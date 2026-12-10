@@ -1,0 +1,27 @@
+---
+title: "RateValidity"
+description: "A ddex:Composite containing details of the Dates and/or quantity of ddex:Use constraints within which the ddex:RoyaltyRate is valid."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of the Dates and/or quantity of ddex:Use constraints within which the ddex:RoyaltyRate is valid. At least one ddex:Element must be present. If two or more ddex:RoyaltyRates apply to the same ddex:Use, ddex:Work or ddex:RightShare, their respective values for Date and NumberOfUses data must not overlap.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartDate` | 0–1 | Optional | date (`YYYY-MM-DD`) | The Date from which the ddex:RoyaltyRate applies. |
+| `EndDate` | 0–1 | Optional | date (`YYYY-MM-DD`) | The Date until which the ddex:RoyaltyRate applies. |
+| `MaximumNumberOfUsages` | 0–1 | Optional | integer | The maximum number of ddex:Uses of a ddex:Resource for which this ddex:RoyaltyRate applies. Typically this refers to number of units sold, but the ddex:UseType is established by the ddex:UseType in the UseComposite. This element is used when there is a 'trigger' for a change in ddex:RoyaltyRate as a result of quantity of ddex:Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old ddex:RoyaltyRate ddex:Composite will include a MaxNumberOfUses of 99,999, and the new ddex:RoyaltyRate ddex:Composite a MinNumberOfUses of 100,000. |
+| `MinimumNumberOfUsages` | 0–1 | Optional | integer | The minimum number of ddex:Uses of a ddex:Resource for which this ddex:RoyaltyRate applies. Typically this refers to number of units sold, but the ddex:UseType is established by the ddex:UseType in the UseComposite. This element is used to show the 'trigger' point at which a change in ddex:Rate applies as a result of quantity of ddex:Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old ddex:RoyaltyRate ddex:Composite will include a MaxNumberOfUses of 99,999, and the new ddex:RoyaltyRate ddex:Composite a MinNumberOfUses of 100,000. |
+| `MaxNumberOfRoyaltyPaidResources` | 0–1 | Optional | integer | The maximum number of ddex:Resources on a ddex:Product on which ddex:Royalties are to be paid under the terms of the ddex:ControlledCompositionAgreement. |
+| `MinNumberOfRoyaltyPaidResources` | 0–1 | Optional | integer | The minimum number of ddex:Resources on a ddex:Product on which ddex:Royalties are to be paid under the terms of the ddex:ControlledCompositionAgreement. |
+
+## Used in
+
+- [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) → `RateValidity`

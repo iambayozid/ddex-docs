@@ -1,0 +1,26 @@
+---
+title: "AspectRatio"
+description: "A Composite containing an AspectRatio and an AspectRatioType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing an AspectRatio and an AspectRatioType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AspectRatioType` | Optional | [AspectRatioType](/reference/allowed-values/aspect-ratio-type) (allowed values) | The Type of the AspectRatio. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the AspectRatio is a PixelAspectRatio. |
+| `@AppliesToCroppedResource` | Optional | boolean (`true` / `false`) | The Flag indicating whether the AspectRatio value applies to a cropped resource (=true) or not (=false). If the Flag is not set, it is assumed that this is the ratio of the un-cropped resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-432/technical-image-details) → `AspectRatio`
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `AspectRatio`

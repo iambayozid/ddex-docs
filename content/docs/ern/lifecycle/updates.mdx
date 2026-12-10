@@ -1,0 +1,66 @@
+---
+title: Updates
+description: How to correct metadata, change deals, swap files and add territories after the first delivery, and how DSPs ingest updates.
+---
+
+There is **no special "update" message** in ERN 4. An update is simply another `NewReleaseMessage` for the same release, sent later. It must be **complete**: the DSP replaces what it has with what you send.
+
+## How a DSP ingests any NewReleaseMessage
+
+This is DDEX's recommended algorithm. Messages are stateless: each one stands on its own.
+
+<Steps>
+<Step>
+**Validate** the message. If it is invalid, reject it all.
+</Step>
+<Step>
+**For each release:** if it is already known (same ID), **replace** its data with what was received. Otherwise create it. Data the DSP collected itself (reviews, play counts) is kept.
+</Step>
+<Step>
+**For each resource:** the same. Replace if known, create if new.
+</Step>
+<Step>
+**For each deal:** keep the ones that are identical, add the new ones, and **discard every deal not in this message**, effective from its `MessageCreatedDateTime`.
+</Step>
+</Steps>
+
+**The one exception: files.** A message without files does not delete files already delivered. You do not need to resend a 20-track album's audio to fix a typo. The presence of `TechnicalDetails` with a `File` says the message carries files. Without a file, it means the files were sent earlier or will come later.
+
+`UpdateIndicator` (ERN 3) played no role in this and is gone from ERN 4. Whether a message is an insert or an update is decided only by whether the DSP already knows the IDs.
+
+## Common updates
+
+| You want to… | Send… |
+| --- | --- |
+| Fix a typo, add credits, change genre | The full message with corrected metadata **and all current deals** |
+| Replace cover art | The full message with the new image file (and new hash) |
+| Replace an audio file (same recording, better master) | The full message with the new file in that resource's `TechnicalDetails`. Large changes should probably get a new ISRC: see below. |
+| Add a territory | All existing deals (with their original start dates) **plus** a deal for the new territory |
+| Change a price | The current deal with an end, plus a new deal from the change date. See [Prices](/ern/deals/prices#changing-a-price-without-an-outage). |
+| Move the street date (not yet released) | The deals with the new start date (and visibility dates) |
+| Add a streaming window | Existing deals + the new streaming deal |
+| End availability in one territory | See [Takedowns](/ern/lifecycle/takedowns) |
+
+## What you cannot "update"
+
+Identifiers are how the DSP matches things. Change them and the DSP sees **something new**:
+
+| Change | Effect | Do this instead |
+| --- | --- | --- |
+| New ISRC on a track | A **new recording**. Play counts, playlists and links do not carry over. | Keep the ISRC unless the recording itself changed |
+| New UPC/EAN (`ICPN`) on the album | A **new release**. The old one stays live unless you take it down. | Keep the UPC. If you must change it, take down the old release and deliver a new one. Some DSPs can link the two. |
+| Change a recording's audio substantially (new mix, edit) | Should be a new recording, with a new ISRC | Deliver it as a new resource |
+| Change the track order or add tracks | Allowed with the same UPC at many DSPs, but policies differ | Check the DSP's rules. Bigger changes often need a new UPC. |
+
+`ReleaseAdminId` (4.3) lets you send your internal release ID too. That helps support teams trace the history of a release, but it is not used for matching.
+
+## Avoiding outages during updates
+
+- ⚠️ **Repeat every active deal with its original start date.** Do not reset starts to "today". Time zones can make "today" still in the future at the DSP, which takes the release offline for a few hours.
+- ⚠️ **Never send a partial message** ("only the deal that changed"). Every omitted deal ends.
+- Updates for one release should be processed **in order**. Send them one at a time, or use the [batch profile](/ern/delivery/cloud-and-sftp) carefully. A later `MessageCreatedDateTime` wins.
+- Keep `MessageThreadId` the same across the messages of one delivery (main delivery plus resource-only follow-ups), if your partner uses it.
+
+## Updates and acknowledgements
+
+With ERN-C, every message gets an acknowledgement. If the DSP rejects an update, the **previous state stays in force**. Check acknowledgements and fix and resend promptly. Otherwise the DSP keeps old metadata or deals while your system thinks they changed.

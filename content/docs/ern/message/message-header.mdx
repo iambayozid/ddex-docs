@@ -1,0 +1,43 @@
+---
+title: MessageHeader
+description: Every element of the ERN MessageHeader, what it controls, and the mistakes to avoid.
+---
+
+The header tells the recipient **who sent this, for whom, when, and whether it is real**. The recipient uses it to pick the agreement (prices, territories, rules) that applies to the message.
+
+```xml
+<MessageHeader>
+  <MessageThreadId>EXR-2025-0042</MessageThreadId>
+  <MessageId>EXR-2025-0042-001</MessageId>
+  <MessageSender>
+    <PartyId>PADPIDA2014120301U</PartyId>
+    <PartyName><FullName>Example Distribution Ltd</FullName></PartyName>
+  </MessageSender>
+  <SentOnBehalfOf>
+    <PartyId>PADPIDA2019051501Y</PartyId>
+  </SentOnBehalfOf>
+  <MessageRecipient>
+    <PartyId>PADPIDA2011072101T</PartyId>
+  </MessageRecipient>
+  <MessageCreatedDateTime>2025-02-01T09:30:00Z</MessageCreatedDateTime>
+  <MessageControlType>LiveMessage</MessageControlType>
+</MessageHeader>
+```
+
+| Element | Card. | What it means | Use / skip | Impact |
+| --- | --- | --- | --- | --- |
+| `MessageThreadId` | 0–1 | Groups related messages, such as every version of one release | Optional. Useful for support conversations. | None on display |
+| `MessageId` | 1 | The ID of **this** message | **Always.** It must be globally unique for your DPID, for ever. Never reuse it, not even for a redelivery. | Duplicate IDs may be rejected or silently ignored as already processed. |
+| `MessageFileName` | 0–1 | The file name the message was saved under | Optional | None |
+| `MessageSender` | 1 | Your `PartyId` (DPID), and optionally `PartyName` and `TradingName` | **Always** use your DPID | Decides which agreement applies |
+| `SentOnBehalfOf` | 0–1 | The party you deliver for, for example the label when you are a distributor | Use it if the DSP has an agreement with the label, or tracks labels separately | Can change royalty routing and reporting |
+| `MessageRecipient` | 1–n | The DSP's DPID | **Always.** Several recipients are allowed but rare. | A message sent to the wrong recipient DPID is usually rejected. |
+| `SentAsRequestedBy` | 0–1 | The party that asked for this message | Rare. Used for re-sends that someone requested. | None |
+| `MessageCreatedDateTime` | 1 | When the message was created, **and when its data was true** | Always, with a time zone. Use the time you generate the message, not the time you upload it. | Used to order messages. A stale timestamp can make an update look older than it is. |
+| `MessageAuditTrail` | 0–1 | A trail of systems the message passed through | Hubs and intermediaries | Debugging only |
+| `MessageControlType` | 0–1 | `LiveMessage` or `TestMessage` | Use `TestMessage` during on-boarding. Leaving it out means live. | ⚠️ A `TestMessage` must never go live. Recipients should process it fully but not publish it. |
+
+## Tips
+
+- 💡 Put the release ID and a sequence number in `MessageId` (for example `5012345678900-000017`) to make support tickets easier, while keeping it unique.
+- ⚠️ Using the **recipient's** DPID as the `Namespace` for your own proprietary IDs is a common mistake. Proprietary IDs carry **your** DPID. Price codes carry the DPID of whoever defines the price-code list, usually the DSP.

@@ -1,0 +1,25 @@
+---
+title: "HashSum"
+description: "A Composite containing details of a hash sum and its governing Algorithm."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of a hash sum and its governing Algorithm.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `HashSumValue` | 1 | Required | string | The value of the hash sum. |
+| `HashSumAlgorithmType` | 1 | Required | [HashSumAlgorithmType](/reference/rdr-c-11/hash-sum-algorithm-type) | A Composite containing details of the Type of HashSumAlgorithm governing the hash sum. |
+| `HashSumDataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the hash sum. |
+
+## Used in
+
+- [FtpMessageHeader](/reference/rdr-c-11/ftp-message-header) → `HashSum`
+- [MessageInBatch](/reference/rdr-c-11/message-in-batch) → `HashSum`

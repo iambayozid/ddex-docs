@@ -1,0 +1,60 @@
+---
+title: DJ mixes
+description: The DjMix profile, with one continuous mix and its component recordings linked with start points and durations.
+---
+
+A DJ mix is **one continuous recording** made from other recordings. DSPs need to know which recordings it contains, and **when**, so they can pay the right rights holders and show the track list.
+
+## Profile rules (`ReleaseProfileVersionId="DjMix"`, `ReleaseType` `DjMix`)
+
+1. **Exactly one** primary `SoundRecording`: the mix. It is the only one in the `ResourceGroup`.
+2. **At least two** secondary `SoundRecording`s: the mix components. They are **not** in the `ResourceGroup`.
+3. Each component has `IsSupplemental="true"`.
+4. Each component is **identified by its ISRC** (a proprietary ID is not required).
+5. The mix points to **each** component with a `RelatedResource` of type `HasContentFrom`, including a `StartPoint` and `DurationUsed`.
+
+```xml
+<SoundRecording>
+  <ResourceReference>A1</ResourceReference>       <!-- the mix -->
+  <Type>MusicalWorkSoundRecording</Type>
+  <ResourceId><ISRC>GBXYZ2500001</ISRC></ResourceId>
+  …
+  <RelatedResource>
+    <ResourceRelationshipType>HasContentFrom</ResourceRelationshipType>
+    <ResourceRelatedResourceReference>A2</ResourceRelatedResourceReference>
+    <ResourceId><ISRC>USABC1900123</ISRC></ResourceId>
+    <Timing>
+      <StartPoint>PT0M0S</StartPoint>
+      <DurationUsed>PT4M12S</DurationUsed>
+    </Timing>
+  </RelatedResource>
+  <RelatedResource>
+    <ResourceRelationshipType>HasContentFrom</ResourceRelationshipType>
+    <ResourceRelatedResourceReference>A3</ResourceRelatedResourceReference>
+    <ResourceId><ISRC>DEDEF2100456</ISRC></ResourceId>
+    <Timing>
+      <StartPoint>PT4M05S</StartPoint>
+      <DurationUsed>PT5M30S</DurationUsed>
+    </Timing>
+  </RelatedResource>
+</SoundRecording>
+
+<SoundRecording IsSupplemental="true">            <!-- component A2 -->
+  <ResourceReference>A2</ResourceReference>
+  <ResourceId><ISRC>USABC1900123</ISRC></ResourceId>
+  <DisplayTitleText>Original Track</DisplayTitleText>
+  …
+</SoundRecording>
+```
+
+Start points may overlap (transitions). `DurationUsed` is how long that component is heard.
+
+## If you do not have the component data
+
+**Do not use the DjMix profile.** Deliver it as an ordinary [Audio profile](/ern/release-profiles) release instead, with the mix as a single track. The profile is only meaningful with full component data.
+
+## Tips
+
+- The DJ is the `DisplayArtist` (`MainArtist`) and a `Contributor` with role `DJ` (or `Mixer`/`Compiler` as appropriate). Original artists go on the component recordings.
+- Set `DisableCrossfade` on the mix.
+- Get licences for the component recordings **before** delivery. A DSP may block a mix with unknown components.

@@ -1,0 +1,26 @@
+---
+title: "ContributorRole"
+description: "A Composite containing details of a ContributorRole."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a ContributorRole. Note: this can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Value` | 1 | Required | [ContributorRoleValue](/reference/ern-432/contributor-role-value) | The value of the ContributorRole. |
+| `InstrumentType` | 0–n | Optional, repeatable | [InstrumentType](/reference/ern-432/instrument-type) | A Type of musical Instrument played by the Contributor. |
+
+## Used in
+
+- [Contributor](/reference/ern-432/contributor) → `Role`
+- [DetailedResourceContributor](/reference/ern-432/detailed-resource-contributor) → `Role`
+- [DisplayArtist](/reference/ern-432/display-artist) → `ArtisticRole`
+- [EditionContributor](/reference/ern-432/edition-contributor) → `Role`

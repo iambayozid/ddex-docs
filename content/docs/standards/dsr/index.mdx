@@ -1,0 +1,110 @@
+---
+title: DSR (Digital Sales Reporting)
+description: How DSPs report sales and usage to labels, publishers and CMOs. Covers the file format, structure, blocks, profiles, file naming and delivery.
+---
+
+**DSR** is the flat-file standard DSPs use to tell rights holders what was sold, streamed or used, and how much revenue it earned. It goes the opposite way to ERN: **DSP → licensor** (record company, music publisher, CMO, the MLC).
+
+Unlike ERN, DSR is **not XML**. It is tab-separated text, because reports can contain billions of lines.
+
+## The parts
+
+| Part | Content |
+| --- | --- |
+| 1 | **Architecture**: file structure, technical rules, file naming, delivery |
+| 2 | Allowed value sets |
+| 3 | **Basic Audio** profile (downloads and audio streaming): the most used |
+| 4 | **UGC** profile (user-generated content platforms) |
+| 5 | **Audio-visual** profile |
+| 6 | **Royalty reporting** profile |
+| 7 | **Radio / broadcast** profile |
+| 8 | **Record type definitions**: every record. See [DSR record types](/standards/dsr/records). |
+| 9 | **Financial reporting to record companies** profile |
+| 10 | **Masterlist** profile |
+| 11 | **Basic audio for the MLC** (US Mechanical Licensing Collective) |
+
+## File structure
+
+```text
+HEAD   …                                ← exactly 1, first line
+SY02.04 …                               ← 1+ summary records (totals per sales context)
+SY03.02 …
+RE01   BlockId=1 …                      ← block 1: a release…
+AS02   BlockId=1 …                      ← …its resources (with work data)…
+SU02   BlockId=1 …                      ← …and its sales / usage
+RE01   BlockId=2 …                      ← block 2
+…
+FOOT   …                                ← exactly 1, last line
+```
+
+- **Blocks** group a release or resource with its usage records. Every record in a block shares a `BlockId`. Block IDs are unique within the report. **Never use an ISRC or ISWC as a BlockId.** Count 1, 2, 3…
+- In multi-release blocks, usage records point to what was used via `TransactedRelease` / `TransactedResource` (the record's `ReleaseReference` / `ResourceReference`).
+- **Single-record-block variants (SRBV)** put a whole block into one `SR…` line. This is simpler, and the footer is `SRFO` instead of `FOOT`.
+- **No sales?** Send `HEAD` + summary + `FOOT` only.
+- **Multi-file reports:** each file repeats `HEAD`, the summary records and `FOOT`. `FileNumber`/`NumberOfFiles` in `HEAD` count the files. **Blocks are never split** across files.
+
+## Technical rules
+
+| Rule | Detail |
+| --- | --- |
+| Encoding | UTF-8 |
+| Primary delimiter | **Tab** (between cells) |
+| Secondary delimiter | Pipe `\|` (several values in one cell: `GB\|IE`) |
+| Namespace delimiter | `::` (for example `ISNI::0000000121032683`, `ProprietaryId` namespaces) |
+| Escaping | A backslash before a literal tab or pipe. Comment lines start with `#` and are ignored. |
+| Empty records | Not allowed |
+| Empty cells | Allowed for optional cells: leave them empty, but keep the tabs |
+| Unknown mandatory values | `#unknown#` (string), `9999-01-01` (date), `PT9999H01M01S` (duration) |
+| Unknown record types | Recipients should ignore records they do not understand |
+| Decimals | No fixed precision. Agree it bilaterally (some accounting systems only handle 4–6 decimals). |
+| Dates | ISO 8601. Date-times per RFC 3339 with a time zone. |
+| Version | `HEAD` cell `MessageVersion` = `dsrf/<arch>/<avs>/<records>`, for example `dsrf/1.1.2/6/1.0` |
+
+## Profiles and record types
+
+| Profile (`HEAD/Profile`) | Typical sender → recipient | Record types used |
+| --- | --- | --- |
+| `BasicAudioProfile` (Part 3) | Download / streaming DSP → label, publisher, CMO | `SY01`–`SY06`, `SY12`, `RE01`, `RE02`, `AS01`, `AS02`, `MW01`, `SU01`, `SU02`, `SR01`, `SR02` |
+| `UGCProfile` (Part 4) | UGC platform → rights holders | Adds `SY09`, `LC01`, `LI01`, `RU01`, `RU02`, `SU03`, `SR03`, `SR06` |
+| `AudiovisualProfile` (Part 5) | Video services → rights holders | `RE03`, `AS03`, `AS04`, `SU04`–`SU06`, `SR04`, `SR05` |
+| `RoyaltyReportingProfile` (Part 6) | Licensor → its members (royalty statements) | `SY07`, `LI01`, `RU01`/`RU02` |
+| `BroadcastReportingProfile` (Part 7) | Radio broadcasters → CMOs | `SY08`, `SU05` |
+| Financial reporting (Part 9) | DSP → record company (financial) | `SY10`, `DE01`, `SR08` |
+| `MasterListProfile` (Part 10) | DSP → licensor: list of all works or recordings in scope | `SY11`, `ML01`, `SR07`, `LC01` |
+| MLC basic audio (Part 11) | DSP → the MLC (US) | `SY12`, `RE04`, `AS05`, `AS06`, `MW02`, `RC01` |
+
+The [record types page](/standards/dsr/records) lists every cell. Six records named in the profiles (`DE01`, `ML01`, `RC01`, `SR03`, `SU05`, `SY10`) were not in the published record-definition pages used to build it, so look those up in the relevant profile part.
+
+## Summary records = sales contexts
+
+Summary (`SY…`) records carry totals **per sales context**: territory × currency × use type × commercial model × service description. One report may mix contexts only if both sides agree. Otherwise send one report per context.
+
+## File naming
+
+```text
+DSR_<Recipient>_<Sender>_<ServiceDescription>_<Period>_<Territory>_<x>of<y>_<CreatedDateTime>.tsv
+DSR_PADPIDA2014120301U_PADPIDA2013020802I_Premium_2025-Q1_GB_1of3_20250415T101500.tsv
+```
+
+- Recipient and sender: names or DPIDs, matching `HEAD`. The recipient may be omitted for multi-licensor reports.
+- Several service tiers: join them with dashes (U+2010).
+- The `xofy` part numbers the files of a multi-file report.
+
+## Delivery
+
+<Steps>
+<Step>
+The DSP uploads all files of the report into the agreed cloud folder.
+</Step>
+<Step>
+It then places a **zero-byte semaphore** file: same name, but `ACK_` instead of `DSR_`, no `xofy`, and the extension `.ctrl`.
+</Step>
+<Step>
+The licensor downloads the report once it sees the semaphore, then **deletes the semaphore** to acknowledge receipt (and optionally deletes the report too).
+</Step>
+</Steps>
+
+## Related
+
+- [CDM](/standards/cdm): how publishers and CMOs **reply** to a DSR with claims and invoices details.
+- [RDR](/standards/rdr): revenue reporting among music licensing companies.

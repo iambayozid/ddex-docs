@@ -1,0 +1,35 @@
+---
+title: "ParentalWarningType"
+description: "A Type of Creation according to advice which it carries about the level of explicitness or offensiveness of its content."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Creation according to advice which it carries about the level of explicitness or offensiveness of its content.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Explicit` | A ParentalWarningType of a Creation which contains sexual, violent or other explicit material. |
+| `ExplicitContentEdited` | A ParentalWarningType of a Creation in which sexual or other explicit material has been edited. |
+| `NoAdviceAvailable` | A ParentalWarningType of a Creation for which no advice about sexual or other explicit content is available. This allowed value is deprecated and 'Unknown' should be used. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `NotExplicit` | A ParentalWarningType of a Creation which contains no sexual, violent or other explicit material. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ParentalWarningType](/reference/ern-383/parental-warning-type) | `(value)` |
+| ERN 4.3.2 | [ParentalWarningTypeWithStandard](/reference/ern-432/parental-warning-type-with-standard) | `(value)` |
+| MLC 1.4.1 | [ParentalWarningType](/reference/mlc-141/parental-warning-type) | `(value)` |
+| RDR-N 1.5 | [ParentalWarningType](/reference/rdr-n-15/parental-warning-type) | `(value)` |
+| RIN 2.1 | [ParentalWarningTypeWithTerritory](/reference/rin-21/parental-warning-type-with-territory) | `(value)` |

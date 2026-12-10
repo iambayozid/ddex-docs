@@ -1,0 +1,26 @@
+---
+title: "ContainerFormat"
+description: "A Composite containing details of a ContainerFormat."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a ContainerFormat.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ContainerFormat](/reference/allowed-values/container-format) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ContainerFormat. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ContainerFormat. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [AudioDeliveryFile](/reference/ern-432/audio-delivery-file) → `ContainerFormat`
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `ContainerFormat`

@@ -1,0 +1,27 @@
+---
+title: "ReleaseTypeForReleaseNotification"
+description: "A Composite containing details of a ReleaseType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a ReleaseType.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ReleaseTypeForReleaseNotification to disambiguate it from the basic ReleaseType Composite. The name indicates that it is ERN specific.
+
+## Value
+
+The element's text content is: [ReleaseType_ERN4](/reference/allowed-values/release-type-ern4) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ReleaseType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ReleaseType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Release](/reference/ern-432/release) → `ReleaseType`

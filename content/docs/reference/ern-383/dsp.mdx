@@ -1,0 +1,35 @@
+---
+title: "DSP"
+description: "A Composite containing details of a DSP acting as a Licensee in a commercial relationship."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a DSP acting as a Licensee in a commercial relationship.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `TradingName` | 0–1 | Optional | [Name](/reference/ern-383/name) | A Composite containing a TradingName of the DSP. |
+| `URL` | 0–n | Optional, repeatable | string | A URL for the DSP's web site. |
+| `TerritoryCode` | 0–1 | Optional | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | The Territory from which the DSP operates. This Territory may differ from the one in which SalesTransactions occur. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the DSP as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ern-383/deal-terms) → `DistributionChannel`
+- [DealTerms](/reference/ern-383/deal-terms) → `ExcludedDistributionChannel`

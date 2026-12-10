@@ -1,0 +1,43 @@
+---
+title: Release types
+description: Album, EP, Single and the other ReleaseType values, what DDEX means by each, and how they map to profiles.
+---
+
+`ReleaseType` tells the DSP what kind of product this is. DDEX defines 50 values. The most common:
+
+| ReleaseType | DDEX definition (simplified) | Typical profile |
+| --- | --- | --- |
+| `Album` | Digital equivalent of a long physical carrier with multiple tracks; may include bonus material | Audio / Video / MixedMedia |
+| `EP` | Mid-size: between a single and an album | Audio |
+| `Single` | Short total duration, typically one or two tracks | Audio or SimpleAudioSingle |
+| `SingleResourceRelease` | Exactly one resource, usually without cover art (often for fingerprinting and UGC) | SimpleAudioSingle / SimpleVideoSingle |
+| `VideoSingle` / `VideoAlbum` | One or two short videos / several videos | Video |
+| `Bundle` | Several resources of *different* types compiled together | Audio / Video / MixedMedia |
+| `ClassicalAlbum` | Album of classical works, with a work → movement hierarchy | Audio (+ Classical variant) |
+| `DigitalBoxSetRelease` | A bundle assembled from existing albums | Any + BoxedSet variant |
+| `DjMix` | One recording mixed from several others | DjMix |
+| `StemBundle` | The stems or channels of a studio recording | Audio |
+| `KaraokeRelease` | For karaoke apps | Audio / SimpleAudioSingle |
+| `AudioBookRelease`, `AudioDramaRelease` | Spoken word, drama, comedy | AudioDramaOrBook |
+| `ConcertVideo`, `LiveEventVideo`, `Documentary`, `FeatureFilm`, `ShortFilm`, `Episode`, `Season`, `Series` | Long-form audiovisual | LongFormMusicalWorkVideo (or Video) |
+| `RingtoneRelease`, `RingbackToneRelease`, `AlertToneRelease`, `VideoMastertoneRelease` | Mobile tones | Ringtone |
+| `PlayList` | A sequence of resources, usually compiled by a distributor or consumer | Any |
+
+The complete list with official definitions is in the [ReleaseType reference](/reference/allowed-values/release-type). For which profile accepts which type, see the [mapping table](/ern/release-profiles#which-profile-for-my-release-type).
+
+## Album vs. EP vs. Single: who decides?
+
+DDEX deliberately does **not** set track counts or durations. The definitions are "typically one or two tracks" and "mid-size". The **label** chooses the type. However, **DSPs apply their own rules** and may relabel or reject a release. A widely used DSP convention (not part of DDEX) is:
+
+- **Single**: 1–3 tracks, each under 10 minutes, total under 30 minutes.
+- **EP**: 1–3 tracks with at least one of 10 minutes or more and a total under 30 minutes, **or** 4–6 tracks totalling under 30 minutes.
+- **Album**: 7 or more tracks, or more than 30 minutes.
+
+Check each DSP's style guide. Getting it wrong usually means the release shows under the wrong section of the artist page.
+
+## Things to know
+
+- **One type per release** is the norm, even though the schema allows 1–n.
+- A **single-track release** with cover art is a `Single`, not a `SingleResourceRelease`.
+- `TrackRelease` exists as a value but is not something you put in `ReleaseType`. Track releases are their own composite.
+- Using `UserDefined` here is almost always a mistake. DSPs will not know how to file the release.

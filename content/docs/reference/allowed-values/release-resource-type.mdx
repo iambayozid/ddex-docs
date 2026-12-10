@@ -1,0 +1,29 @@
+---
+title: "ReleaseResourceType"
+description: "A Type of Resource in the context of a Release."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Resource in the context of a Release.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `PrimaryResource` | A Resource that is a main Resource of a Release. |
+| `SecondaryResource` | A Resource that is not a main Resource of a Release. It supports the PrimaryResources (examples are lyrics, cover art etc). In accordance with the GRid standard, a change in a PrimaryResource mandates a new GRid wheras a change in a SecondaryResource does not mandate a new GRid. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ReleaseCollectionReference](/reference/ern-383/release-collection-reference) | `@ReleaseResourceType` |
+| ERN 3.8.3 | [ReleaseResourceReference](/reference/ern-383/release-resource-reference) | `@ReleaseResourceType` |
+| ERN 3.8.3 | [SoundRecordingCollectionReference](/reference/ern-383/sound-recording-collection-reference) | `ReleaseResourceType` |
+| US Letters of Direction 1.0 | [ReleaseResourceReference](/reference/lod-10/release-resource-reference) | `@ReleaseResourceType` |
+| MLC 1.4.1 | [SoundRecordingCollectionReference](/reference/mlc-141/sound-recording-collection-reference) | `ReleaseResourceType` |
+| MWN 1.3.1 (choreography) | [ReleaseResourceReference](/reference/mwn-131/release-resource-reference) | `@ReleaseResourceType` |
+| RDR-N 1.5 | [SoundRecordingCollectionReference](/reference/rdr-n-15/sound-recording-collection-reference) | `ReleaseResourceType` |

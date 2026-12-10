@@ -1,0 +1,23 @@
+---
+title: "WorkList"
+description: "A Composite containing details of one or more Works."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more Works.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWork` | 1–n | Required, repeatable | [MusicalWork](/reference/mwl-us-101/musical-work) | A Composite containing details of a MusicalWork contained in a Resource. |
+
+## Used in
+
+- [LicenseMessage](/reference/mwl-us-101/license-message) → `WorkList`
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `WorkList`

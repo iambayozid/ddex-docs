@@ -1,0 +1,37 @@
+---
+title: "EditionContributor"
+description: "A Composite containing details of the Name, Identifier and Role(s) of a Contributor to a SoundRecordingEdition."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the Name, Identifier and Role(s) of a Contributor to a SoundRecordingEdition.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ContributorPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| ↳ `SpecialContributor` | 1 | Required | [SpecialContributorType](/reference/ern-432/special-contributor-type) | A special Type of Contributor. |
+| `Role` | 0–n | Optional, repeatable | [ContributorRole](/reference/ern-432/contributor-role) | A Composite containing details of a Role played by the Contributor. |
+| `AiContribution` | 0–1 | Optional | [ContainsAI](/reference/allowed-values/contains-ai) (allowed values) | A Type indicating the contribution of GenerativeAI. This element defaults to All if SpecialContributor is GenerativeAI. In all other cases, the contribution of GenerativeAI can be None or Partly. |
+| `HasMadeFeaturedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Party is a featured Artist (=true) or not (=false). |
+| `HasMadeContractedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Party is an Artist that has a contract for its part in creating the Resource (=true) or not (=false). |
+| `IsCredited` | 0–1 | Optional | [IsCredited](/reference/ern-432/is-credited) | A Flag indicating whether the Contributor is credited as having played a role in creating the Recording (=true) or not (=false). |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/ern-432/display-credits) | A Role for which the Party is credited. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecordingEdition](/reference/ern-432/sound-recording-edition) → `EditionContributor`
+- [VideoEdition](/reference/ern-432/video-edition) → `EditionContributor`

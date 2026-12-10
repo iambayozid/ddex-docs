@@ -1,0 +1,29 @@
+---
+title: "ErrorType"
+description: "A Type of Error."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Error.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ConformanceError` | An Error due to data that is missing while it is mandatory, either in the standard or in the business rules of the recipient. |
+| `LogicalError` | An Error due to data that is not compatible with other data, e.g. a year of publication that is anterior to the year of recording. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MLC 1.4.1 | [ErrorType](/reference/mlc-141/error-type) | `(value)` |
+| RDR-N 1.5 | [ErrorType](/reference/rdr-n-15/error-type) | `(value)` |

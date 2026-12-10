@@ -1,0 +1,44 @@
+---
+title: "RelatedCreationForParty"
+description: "A Composite containing details of a related Creation (a Work, a Release or a Resource)."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a related Creation (a Work, a Release or a Resource).
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named RelatedCreationForParty to disambiguate it from the basic RelatedCreation Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `CreationType` | 1 | Required | [CreationType](/reference/allowed-values/creation-type) (allowed values) | The Type of the Creation. |
+| `Contribution` | 1 | Required | [Contribution](/reference/pie-10/contribution) | A Composite containing details of the Party's contribution. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ReleaseId` | 1 | Required | [ReleaseId](/reference/pie-10/release-id) | A Composite containing details of a ReleaseId. |
+| ↳ `ResourceId` | 1 | Required | [ResourceIdWithoutFlag](/reference/pie-10/resource-id-without-flag) | A Composite containing details of a ResourceId. |
+| ↳ `MusicalWorkId` | 1 | Required | [MusicalWorkIdWithoutFlag](/reference/pie-10/musical-work-id-without-flag) | A Composite containing details of a MusicalWorkId. |
+| ↳ `CreationDescription` | 1 | Required | [CreationDescription](/reference/pie-10/creation-description) | A Composite containing details of a Description for the Creation. |
+| `RelationshipDescription` | 0–n | Optional, repeatable | [Description](/reference/pie-10/description) | A Composite containing details of a Description for the relationship. |
+| `Contract` | 0–1 | Optional | string | A Contract in which the Party and the related Creation are involved. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsFalse` | Optional | boolean (`true` / `false`) | A Flag indicating whether the relationship to the Creation is not true (=true) or whether it is (=false). Absence of this Flag means that the relationship is true. |
+| `@IsConfidential` | Optional | boolean (`true` / `false`) | A Flag indicating whether the relationship to the Creation is confidential (=true) or not (=false). Absence of this Flag means that the relationship is not confidential. |
+| `@IsFirstCreation` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Creation is the first one to which the relationship applies (=true) or not (=false). |
+| `@IsLastCreation` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Creation is the last one to which the relationship applies (=true) or not (=false). |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `RelatedCreation`
+- [PartyName](/reference/pie-10/party-name) → `RelatedCreation`
+- [RelatedParty](/reference/pie-10/related-party) → `RelatedCreation`

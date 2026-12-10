@@ -1,0 +1,48 @@
+---
+title: "RightShare"
+description: "A Composite containing details of a RightShare."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a RightShare.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShareId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers for the RightShare. |
+| `RightShareReference` | 1 | Required | ID matching `S[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the RightShare within the Release which contains it. This is a LocalRightShareAnchor starting with the letter S. |
+| `RightShareCreationReferenceList` | 0–1 | Optional | [RightShareCreationReferenceList](/reference/ern-383/right-share-creation-reference-list) | A Composite containing details of one or more Creations contained in the RightShare. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory to which the RightShare applies. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory to which the RightShare does not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `RightsType` | 0–n | Optional, repeatable | [RightsType](/reference/ern-383/rights-type) | A Type of Right covered by the RightShare. One of the Elements RightsType and UseType must be present. The RightsType is defined according to the jurisdiction of the Territory indicated in the TerritoryCode XmlAttribute. |
+| `UseType` | 0–n | Optional, repeatable | [UseType](/reference/ern-383/use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. One of the Elements RightsType and UseType must be present. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/ern-383/user-interface-type) | A Composite containing details of a physical interface by which a Consumer uses a Service or Release. |
+| `DistributionChannelType` | 0–n | Optional, repeatable | [DistributionChannelType](/reference/ern-383/distribution-channel-type) | A Composite containing details of a distribution channel used to disseminate a Service or Release to a Consumer. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/ern-383/carrier-type) | A Composite containing details of a Carrier. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelType](/reference/ern-383/commercial-model-type) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType (allowed values) | A Type of the RightsClaim related to a MusicalWork. |
+| `RightsController` | 0–n | Optional, repeatable | [RightsController](/reference/ern-383/rights-controller) | A Composite containing details of a RightsController of Rights in a Creation. |
+| `ValidityPeriod` | 0–1 | Optional | [Period](/reference/ern-383/period) | A Composite containing details about the Period of Time for which the RightShare is valid. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage is unknown (=true) or not (=false). |
+| ↳ `RightSharePercentage` | 1 | Required | [Percentage](/reference/ern-383/percentage) | The share of the licensed Rights owned by the RightsController. RightShare information is given as a xs:decimal value with up to 6 digits (e.g. '12.5' represents 12.5%). |
+| `TariffReference` | 0–1 | Optional | [TariffReference](/reference/ern-383/tariff-reference) | A Composite containing details of a Reference to a TextDocument containing details of a Tariff (in the form of an Identifier, Name or Description) that is to be applied to the RightShare. |
+| `LicenseStatus` | 0–1 | Optional | LicenseStatus (allowed values) | The legal status of a License for the RightShare. |
+| `HasFirstLicenseRefusal` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether a RightsController retains the right of refusal regarding the granting of the first licence for creating a SoundRecording of a Musical Work (=true) or not (=false). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the RightShare as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MusicalWork](/reference/ern-383/musical-work) → `RightShare`

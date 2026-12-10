@@ -1,0 +1,23 @@
+---
+title: "OriginalPublisherShare"
+description: "A Composite containing details of an OriginalPublisherShare which is related to another RightShare."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of an OriginalPublisherShare which is related to another RightShare.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `OriginalPublisherShare` | 1 | Required | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for an OriginalPublisherShare (specific to this Message). This is a LocalRightShareAnchorReference starting with the letter S. |
+
+## Used in
+
+- [RightShare](/reference/lod-10/right-share) → `HasOriginalPublisherShare`
+- [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) → `HasOriginalPublisherShare`

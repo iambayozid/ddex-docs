@@ -1,0 +1,28 @@
+---
+title: "RequestedParty"
+description: "A Composite containing details of a requested Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a requested Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `PartyId` | 1 | Required | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of a PartyId. |
+| ↳ `PartyName` | 1 | Required | [PartyNameForRequest](/reference/pie-10/party-name-for-request) | A Composite containing details of a Name of the Party. |
+| `Role` | 0–n | Optional, repeatable | [ContributorRole](/reference/pie-10/contributor-role) | A Composite containing details of a Role played by the Party in relation to a Release, Resource or Work. |
+| `Release` | 0–n | Optional, repeatable | [ReleaseForRequest](/reference/pie-10/release-for-request) | A Composite containing details of a Release to which the Party contributed. |
+| `Resource` | 0–n | Optional, repeatable | [ResourceForRequest](/reference/pie-10/resource-for-request) | A Composite containing details of a Resource to which the Party contributed. |
+| `Work` | 0–n | Optional, repeatable | [WorkForRequest](/reference/pie-10/work-for-request) | A Composite containing details of a Work to which the Party contributed. |
+
+## Used in
+
+- [PieRequestMessage](/reference/pie-10/pie-request-message) → `RequestedParty`

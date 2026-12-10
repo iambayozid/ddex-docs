@@ -1,0 +1,42 @@
+---
+title: Parental advisory
+description: ParentalWarningType values, how explicit and clean versions are linked, and AV ratings.
+---
+
+```xml
+<ParentalWarningType>Explicit</ParentalWarningType>
+```
+
+| Value | Meaning | Typical display |
+| --- | --- | --- |
+| `Explicit` | Contains strong language or depictions (violence, sex, substance abuse…) | **E** badge; hidden by parental controls |
+| `ExplicitContentEdited` | An edited ("clean") version of explicit content | Often a **C** / "clean" badge |
+| `NotExplicit` | Contains nothing explicit | No badge |
+| `Unknown` | No rating has been assigned | Treated cautiously |
+| `NoAdviceAvailable` | ⚠️ **Deprecated.** Use `Unknown`. | |
+| `UserDefined` | Your own scheme. Agree it first. | |
+
+These values follow the RIAA Parental Advisory Label idea: explicit, edited, or no rating given.
+
+## Where to send it
+
+- **On every recording and video.** The resource's own rating.
+- **On the release.** `Explicit` if any primary track is explicit. `ExplicitContentEdited` for a clean version of an explicit album.
+- On images, if the artwork itself is explicit.
+- Repeat with `ApplicableTerritoryCode` if the rating differs by country.
+
+## How it affects the release
+
+- Drives the **E badge**, parental-control filtering, and whether a track can appear in kids' or clean modes.
+- It is **guidance, not a permission**. DDEX says DSPs should not use it on its own to decide *whether* to make content available. Each DSP applies its own policy.
+- ⚠️ An explicit track wrongly marked `NotExplicit` is a policy violation at most DSPs, and a common reason for takedown requests.
+
+## Clean and explicit pairs
+
+- The clean version is a **different recording**, so it gets a **different ISRC**. Set `ParentalWarningType` to `ExplicitContentEdited` and `VersionType` to `CleanVersion` or `EditedVersion`.
+- Link the two with `RelatedResource` `IsEditedVersionOf` / `IsSourceOfEditedVersion`. At release level, use the `RelatedRelease` equivalents.
+- **Do not** add "(Clean)" or "(Explicit)" to the title.
+
+## Video age ratings
+
+For films, TV and some music videos, use `AvRating` (on `Video` and `Release`) to carry age ratings from a rating body, in addition to `ParentalWarningType`.

@@ -1,0 +1,46 @@
+---
+title: "DetailedArtist"
+description: "A Composite containing details of an Artist."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of an Artist. An Artist may be described through Name, Identifier and Roles.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `ArtistDelegatedUsageRights` | 0–1 | Optional | [ArtistDelegatedUsageRights](/reference/mlc-141/artist-delegated-usage-rights) | A Composite containing details of the kinds of usage for which rights have been delegated by the Artist. |
+| `Gender` | 0–1 | Optional | [Gender](/reference/allowed-values/gender) (allowed values) | The gender of the Contributor. |
+| `Nationality` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/mlc-141/all-territory-code) | The nationality of the Artist. The use of ISO TerritoryCodes is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `DateAndPlaceOfBirth` | 0–1 | Optional | [EventDateWithTerritoryCode](/reference/mlc-141/event-date-with-territory-code) | A Composite containing details of the Date and Place of birth. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `DateAndPlaceOfDeath` | 0–1 | Optional | [EventDateWithTerritoryCode](/reference/mlc-141/event-date-with-territory-code) | A Composite containing details of the Date and Place of death. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `GoverningAgreementType` | 0–1 | Optional | [GoverningAgreementType](/reference/mlc-141/governing-agreement-type) | A Composite containing details of a Type of an agreement that covers the Contributor's participation in making a SoundRecording. |
+| `ContactInformation` | 0–1 | Optional | [ContactId](/reference/mlc-141/contact-id) | A Composite containing details of contact Identifiers of the Contributor. |
+| `TerritoryOfResidency` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/mlc-141/all-territory-code) | The country of main residency of the Artist. |
+| `AdditionalRoles` | 0–n | Optional, repeatable | [ContributorRole](/reference/mlc-141/contributor-role) | A Composite containing details of the AdditionalRoles played by the Artist. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/mlc-141/genre) | A Composite containing details of a typical or main Genre relating to the Contributor. |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/mlc-141/display-credits) | A Role for which the Contributor is credited. |
+| `Membership` | 0–n | Optional, repeatable | [Membership](/reference/mlc-141/membership) | A Composite containing details of a membership in a collective rights management organization. |
+| `PrimaryRole` | 0–1 | Optional | [ContributorRole](/reference/mlc-141/contributor-role) | A Composite containing details of the primary role played by the Artist in relation to other Artists. |
+| `Date` | 0–1 | Optional | [EventDate](/reference/mlc-141/event-date) | A Composite containing details of the Date of the Performance. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) → `DisplayComposer`
+- [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) → `DisplayConductor`

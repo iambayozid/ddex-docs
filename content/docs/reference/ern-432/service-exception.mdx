@@ -1,0 +1,28 @@
+---
+title: "ServiceException"
+description: "A Composite containing details of a Service run by a Party that is an exception to a Condition."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Service run by a Party that is an exception to a Condition.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-432/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `TradingName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing a TradingName of the Party. |
+| `URL` | 0–n | Optional, repeatable | string | A URL for the Service's web site. |
+| `Channel` | 0–n | Optional, repeatable | [Channel](/reference/ern-432/channel) | A Composite containing details of an excluded channel provided by the Service. This channel may be specific to an Artist. |
+
+## Used in
+
+- [ConditionForRightsClaimPolicy](/reference/ern-432/condition-for-rights-claim-policy) → `ServiceException`

@@ -1,0 +1,22 @@
+---
+title: "CatalogReleaseReferenceList"
+description: "A Composite containing a list of CatalogReleaseReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of CatalogReleaseReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogReleaseReference` | 1–n | Required, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A Reference for a Release (specific to this Message) that is part of the catalog. This is a LocalReleaseAnchorReference starting with the letter R. |
+
+## Used in
+
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `CatalogReleaseReferenceList`

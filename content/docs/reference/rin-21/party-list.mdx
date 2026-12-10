@@ -1,0 +1,23 @@
+---
+title: "PartyList"
+description: "A Composite containing details of one or more Parties."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of one or more Parties.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Party` | 1–n | Required, repeatable | [Party](/reference/rin-21/party) | A Composite containing details of a Party. |
+
+## Used in
+
+- [RecordingInformationNotification](/reference/rin-21/recording-information-notification) → `PartyList`
+- [RecordingInformationNotificationType](/reference/rin-21/recording-information-notification-type) → `PartyList`

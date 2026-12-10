@@ -1,0 +1,38 @@
+---
+title: All DDEX standards at a glance
+description: Every DDEX standard beyond ERN. What it does, who sends it to whom, its format, and when you need it.
+---
+
+ERN gets releases **to** DSPs. The rest of DDEX covers everything around it: richer metadata, sales reporting, publishing, neighbouring rights and data quality.
+
+## The map
+
+| Standard | Purpose | Direction | Format |
+| --- | --- | --- | --- |
+| [ERN](/ern/overview) | Releases, resources, deals | Label → DSP | XML |
+| [MEAD](/standards/mead) | Rich metadata about works, recordings, releases (lyrics, moods, awards…) | Label / metadata provider → DSP | XML |
+| [PIE](/standards/pie) | Rich metadata about **parties** (bios, photos, focus tracks…) | Label / metadata provider → DSP | XML |
+| [RIN](/standards/rin) | Studio session data: who did what, when, where | Studio → label | XML |
+| [DSR](/standards/dsr) | Sales and usage reports | DSP → label, publisher, CMO | Tab-separated text |
+| [CDM](/standards/cdm) | Claims against a DSR, and discrepancy notices | Publisher / CMO ↔ DSP | Tab-separated text |
+| [MWN](/standards/mwn) | Musical work and right-share claims | Publisher ↔ CMO, DSP, label | XML |
+| [MWL](/standards/mwl) | Musical work licence requests and grants | Label / DSP ↔ publisher | XML |
+| [LoD](/standards/lod) | US Letters of Direction (publisher catalogue moves) | Publisher → label / DSP | XML |
+| [BWARM](/standards/bwarm) | Bulk works and recordings data (MLC) | MLC → publishers and others | Parquet |
+| [LRAW](/standards/lraw) | Links between recordings and works | Anyone ↔ anyone | XML |
+| [RDR](/standards/rdr) | Recording rights claims and revenue (neighbouring rights) | Labels / performers ↔ music licensing companies | XML / flat files |
+| [ECM](/standards/ecm) | Clusters of entities (same work, duplicate ISRCs) | Data owners ↔ partners | XML |
+| [AR](/standards/ar) | Anomaly (fraud / artificial streaming) reports | DSP ↔ label / distributor | XML over web services |
+| [Catalogue Transfer](/standards/catalogue-transfer) | Moving a catalogue between labels without outages | Acquiring label → DSP → relinquishing label | XML |
+| [Web3 / NFT](/standards/nft) | Metadata for simple music NFTs | NFT issuer → minting service | XML over web services |
+
+## Which do I need?
+
+<Cards>
+<Card title="I distribute music to DSPs" href="/ern/overview">ERN, plus DSR to read your sales. Add MEAD/PIE for richer pages, and AR if your DSPs report fraud.</Card>
+<Card title="I run a DSP" href="/standards/dsr">Ingest ERN (+ MEAD/PIE), send DSR, receive CDM from publishers, exchange AR.</Card>
+<Card title="I'm a music publisher" href="/standards/mwn">MWN for claims, CDM to answer DSRs, LoD for catalogue moves, BWARM from the MLC.</Card>
+<Card title="I'm a neighbouring-rights society (MLC)" href="/standards/rdr">RDR for claims, revenue and conflicts.</Card>
+</Cards>
+
+See also [Which standard do I need?](/guide/which-standard) in the guide.

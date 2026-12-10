@@ -1,0 +1,47 @@
+---
+title: "Tempo"
+description: "The Type of Tempo."
+---
+
+**Allowed value set** · 22 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Type of Tempo.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Adagietto` | A Tempo slower than Andante (72–76 bpm) or slightly faster than Adagio (70–80 bpm). |
+| `Adagio` | A slow Tempo with great expression (66–76 bpm). |
+| `Adagissimo` | A very slow Tempo. |
+| `Allegretto` | A moderately fast Tempo (112–120 bpm). |
+| `Allegrissimo` | A very fast Tempo, also called allegro vivace (172–176 bpm). |
+| `Allegro` | A fast, quick, and bright Tempo (120–156 bpm). |
+| `AllegroModerato` | A Tempo close to, but not quite Allegro (116–120 bpm). |
+| `Andante` | A Tempo at a walking pace (76–108 bpm). |
+| `AndanteModerato` | A Tempo between Andante and Moderato (92–112 bpm). |
+| `Andantino` | A Tempo slightly faster than Andante (80–108 bpm). |
+| `Grave` | A very slow Tempo (25–45 bpm). |
+| `Larghetto` | A rather broad Tempo (60–66 bpm). |
+| `Larghissimo` | A very, very slow Tempo (24 bpm and under). |
+| `Largo` | A broad Tempo (40–60 bpm). |
+| `Lento` | A slow Tempo (45–60 bpm). |
+| `MarciaModerato` | A moderate Tempo, in the manner of a march (83–85 bpm). |
+| `Moderato` | A Tempo at a moderate speed (108–120 bpm). |
+| `Prestissimo` | A Tempo that is even faster than Presto (200 bpm and over). |
+| `Presto` | A very, very fast Tempo (168–200 bpm). |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Vivace` | A lively and fast Tempo (156–176 bpm). |
+| `Vivacissimo` | A very fast and lively Tempo (172–176 bpm). |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [TempoValue](/reference/mead-11/tempo-value) | `(value)` |

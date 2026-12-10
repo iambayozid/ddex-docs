@@ -1,0 +1,28 @@
+---
+title: "SampledSoundRecording"
+description: "A Composite containing details of a sampled SoundRecording."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a sampled SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISRC` | 0–1 | Optional | string | The ISRC (International Standard Recording Code as defined in ISO 3901) for the SoundRecording. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax \[a-zA-Z\]\{2\}\[a-zA-Z0-9\]\{3\}\[0-9\]\{7\} using XML Schema in the future. |
+| `Title` | 0–n | Optional, repeatable | [TitleWithUDV](/reference/rin-21/title-with-udv) | A Composite containing details of a Title of the SoundRecording. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistName](/reference/rin-21/display-artist-name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [DisplayArtist](/reference/rin-21/display-artist) | A Composite containing details of a DisplayArtist of the SoundRecording (specific to this message). |
+| `StartTime` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The start time of the sample, measured from the start of the SoundRecording (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the sampled SoundRecording (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `AdditionalInformation` | 0–1 | Optional | [AdditionalInformation](/reference/rin-21/additional-information) | A Composite containing additional information about the RIN metadata for the sample. |
+
+## Used in
+
+- [SoundRecording](/reference/rin-21/sound-recording) → `SampledSoundRecording`

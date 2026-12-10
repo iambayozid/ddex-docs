@@ -1,0 +1,26 @@
+---
+title: "LocationAndDateOfSession"
+description: "A Composite containing details of a Session."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Session.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SessionType` | 0–n | Optional, repeatable | [SessionType](/reference/ern-432/session-type) | The Type of Session. |
+| `Period` | 0–1 | Optional | [Period](/reference/ern-432/period) | A Composite containing details about a Period of the Session. Periods are typically described by at least a StartDate or EndDate. |
+| `Venue` | 0–n | Optional, repeatable | [Venue](/reference/ern-432/venue) | A Composite containing details of the venue where the Session took place. |
+| `Comment` | 0–1 | Optional | [TextWithFormat](/reference/ern-432/text-with-format) | A Composite containing a human-readable Comment about the Session. |
+| `Contributor` | 0–n | Optional, repeatable | [PartyWithRole](/reference/ern-432/party-with-role) | A Composite containing details of a Contributor. |
+
+## Used in
+
+- [SoundRecording](/reference/ern-432/sound-recording) → `LocationAndDateOfSession`

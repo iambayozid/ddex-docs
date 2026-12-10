@@ -1,0 +1,24 @@
+---
+title: "SoundRecordingCollectionReferenceList"
+description: "A Composite containing a list of SoundRecordingCollectionReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of SoundRecordingCollectionReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `NumberOfCollections` | 0–1 | Optional | integer | The number of referenced Collections (typically Chapters). |
+| `SoundRecordingCollectionReference` | 1–n | Required, repeatable | [SoundRecordingCollectionReference](/reference/ern-383/sound-recording-collection-reference) | A Composite containing a SoundRecordingCollectionReference for a Collection (specific to this Message). |
+
+## Used in
+
+- [SoundRecording](/reference/ern-383/sound-recording) → `SoundRecordingCollectionReferenceList`
+- [Video](/reference/ern-383/video) → `VideoCollectionReferenceList`

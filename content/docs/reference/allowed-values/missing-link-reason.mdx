@@ -1,0 +1,28 @@
+---
+title: "MissingLinkReason"
+description: "A Reason for a missing link."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Reason for a missing link.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `NoLinkFound` | A value that applies in the generic case where the sender of the link message could not find a link (with no further details given). |
+| `NoMatchFound` | A value that applies if the query was so vague that the sender of the link message could not find the entity described in the query. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| LRAW 1.1 | [MissingLinkReason](/reference/lraw-11/missing-link-reason) | `(value)` |

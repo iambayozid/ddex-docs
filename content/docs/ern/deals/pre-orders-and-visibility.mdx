@@ -1,0 +1,94 @@
+---
+title: Pre-orders, instant gratification & visibility
+description: Showing a release before street date, pre-saves, pre-orders, instant-gratification tracks, and hiding dates.
+---
+
+Two separate questions:
+
+- **Availability**: may consumers *get* it (buy, stream)? Controlled by **deals**.
+- **Visibility**: may the DSP *show* it (page, artwork, track list, clips)? Controlled by **visibility composites**.
+
+## Visibility (ERN 4.2+)
+
+Visibility sits in the `DealList` and is referenced from the release with `ReleaseVisibilityReference`:
+
+```xml
+<!-- In the Release -->
+<ReleaseVisibilityReference>V1</ReleaseVisibilityReference>
+
+<!-- In the DealList, after the ReleaseDeals -->
+<ReleaseVisibility>
+  <VisibilityReference>V1</VisibilityReference>
+  <TerritoryCode>Worldwide</TerritoryCode>
+  <ReleaseDisplayStartDateTime>2025-02-01T00:00:00</ReleaseDisplayStartDateTime>
+  <CoverArtPreviewStartDateTime>2025-02-01T00:00:00</CoverArtPreviewStartDateTime>
+  <FullTrackListingPreviewStartDateTime>2025-02-14T00:00:00</FullTrackListingPreviewStartDateTime>
+  <ClipPreviewStartDateTime>2025-03-01T00:00:00</ClipPreviewStartDateTime>
+</ReleaseVisibility>
+```
+
+| Element | The DSP may, from this moment… |
+| --- | --- |
+| `ReleaseDisplayStartDateTime` | Show that the release exists (title, artist, "coming soon") |
+| `CoverArtPreviewStartDateTime` | Show the cover art |
+| `FullTrackListingPreviewStartDateTime` | Show the whole track list |
+| `ClipPreviewStartDateTime` | Play preview clips |
+| `TrackListingPreviewStartDateTime` (on `TrackReleaseVisibility`) | Show this individual track in the list |
+| Attribute `DoNotDisplayDates="true"` (4.3) | …but **not** display the street date to consumers |
+| `TerritoryCode` / `ExcludedTerritoryCode` (4.3) | Apply these dates only in the given territories |
+
+**Rules and advice:**
+
+- **If you send any visibility date, send all four.** DDEX advises this so no aspect is left undefined.
+- Visibility only matters **before** availability. Once a deal is active, the release is visible anyway.
+- **Pre-saves / pre-adds:** once the track list is visible, users can add tracks to playlists. They play from the street date.
+- **Per-territory dates (4.3):** for example, track list visible in the US from 1 June, in Mexico from 1 July, elsewhere from 1 August. Use several `ReleaseVisibility` composites, each with its own `VisibilityReference` and territories, all referenced from the release.
+- **Track-level visibility** (`TrackReleaseVisibility`) is referenced from `TrackRelease`. Use it to reveal singles ahead of the album track list.
+- **Preview date conflicts:** track-release dates win over album dates. If dates conflict, use the **earliest**. If none are given, use the earliest deal start.
+- In ERN 4.1 and earlier, these dates were inside `DealTerms`. 4.2 moved them into the visibility composites.
+
+## Pre-orders
+
+A pre-order lets people **buy now and receive on street date**. Use a deal with `IsPreOrderDeal="true"` covering only the pre-order period, followed by the normal deal:
+
+```xml
+<ReleaseDeal>
+  <DealReleaseReference>R0</DealReleaseReference>
+  <!-- Pre-order window -->
+  <Deal><DealTerms>
+    <TerritoryCode>Worldwide</TerritoryCode>
+    <ValidityPeriod>
+      <StartDateTime>2025-02-01T00:00:00</StartDateTime>
+      <EndDateTime>2025-03-07T00:00:00</EndDateTime>
+    </ValidityPeriod>
+    <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+    <UseType>PermanentDownload</UseType>
+    <PriceInformation><PriceCode Namespace="PADPIDA2011072101T">ALBUM_FRONTLINE</PriceCode></PriceInformation>
+    <IsPreOrderDeal>true</IsPreOrderDeal>
+    <InstantGratificationResourceList>
+      <DealResourceReference>A3</DealResourceReference>   <!-- the focus single, delivered at once -->
+    </InstantGratificationResourceList>
+  </DealTerms></Deal>
+  <!-- Normal sale from street date -->
+  <Deal><DealTerms>
+    <TerritoryCode>Worldwide</TerritoryCode>
+    <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+    <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+    <UseType>PermanentDownload</UseType>
+    <PriceInformation><PriceCode Namespace="PADPIDA2011072101T">ALBUM_FRONTLINE</PriceCode></PriceInformation>
+  </DealTerms></Deal>
+</ReleaseDeal>
+```
+
+### Instant gratification (IG) tracks
+
+- Tracks given **immediately on pre-order**. List them in `InstantGratificationResourceList` and flag them in the `ResourceGroupContentItem` with `IsInstantGratificationResource="true"`.
+- `IsPreOrderIncentiveResource` marks bonus incentives for pre-ordering.
+- IG tracks are usually also available on their own (download and stream) from the IG date. Give their **track releases** deals starting on that date.
+- **Files:** all resources must reach the DSP before **they** go live. IG tracks are needed by the pre-order start, the rest by street date. The "all primaries" redelivery rule applies to the resources available at that point.
+
+## Checklist for a typical album campaign
+
+1. Announcement (1 Feb): release visible, cover art visible, pre-order deal starts, IG track 1 available (track-release deals from 1 Feb).
+2. Second single (14 Feb): resend the **whole** message, adding deals for track 2's track release from 14 Feb and repeating every earlier deal.
+3. Street date (7 Mar): the main deals start, as already sent. **You do not need a new message.**

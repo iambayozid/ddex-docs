@@ -1,0 +1,32 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Epoch](/reference/pie-10/epoch) → `Value`
+- [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) → `Name`
+- [NameWithScriptCode](/reference/pie-10/name-with-script-code) → `Name`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `AbbreviatedName`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `FullName`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `FullNameIndexed`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `KeyName`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `NamesAfterKeyName`
+- [PartyNameForRequest](/reference/pie-10/party-name-for-request) → `NamesBeforeKeyName`

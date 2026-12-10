@@ -1,0 +1,39 @@
+---
+title: "Session"
+description: "A Composite containing details of a Session."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Session.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SessionId` | 0–n | Optional, repeatable | [SessionId](/reference/rin-21/session-id) | A Composite containing details of an Identifier of the Session. |
+| `SessionReference` | 1 | Required | ID matching `O[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Session. This is a LocalSessionAnchor starting with the letter O. |
+| `SessionType` | 1 | Required | [SessionType](/reference/allowed-values/session-type) (allowed values) | The Type of Session. |
+| `StartDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime that marks the beginning of the Session (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD). |
+| `EndDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime that marks the end of the Session (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD). |
+| `Venue` | 0–n | Optional, repeatable | [Venue](/reference/rin-21/venue) | A Composite containing details of the venue where the Session took place. |
+| `IsUnionSession` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Session is a union Session (=true) or not (=false). |
+| `IsAnalogSession` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Session is an analog Session (=true) or not (=false). |
+| `BitDepth` | 0–1 | Optional | integer | The BitDepth of the Session. |
+| `SamplingRate` | 0–1 | Optional | decimal number | The sample rate of the Session in kHz. |
+| `Timecode` | 0–1 | Optional | [Timecode](/reference/rin-21/timecode) | The FrameRate of the Session. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Session. |
+| `Contributor` | 0–n | Optional, repeatable | [SessionContributorReference](/reference/rin-21/session-contributor-reference) | A Composite containing details of a Contributor to the Session. |
+| `SessionProjectReference` | 0–n | Optional, repeatable | ID reference matching `J[\d\-_a-zA-Z]+` | A Reference for a Project (specific to the File). This is a LocalProjectAnchorReference starting with the letter J. |
+| `SessionEquipmentReference` | 0–n | Optional, repeatable | ID reference matching `I[\d\-_a-zA-Z]+` | A Reference for Equipment used during the Session (specific to this Message). This is a LocalEquipmentAnchorReference starting with the letter I. |
+| `SessionDataCarrierReference` | 0–n | Optional, repeatable | ID reference matching `D[\d\-_a-zA-Z]+` | A Reference for a DataCarrier recorded during the Session (specific to this Message). This is a LocalDataCarrierAnchorReference starting with the letter D. |
+| `SessionSoundRecordingReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a SoundRecording (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+| `SessionRecordingComponentReference` | 0–n | Optional, repeatable | ID reference matching `K[\d\-_a-zA-Z]+` | A Reference for a SoundRecording (specific to this Message). This is a LocalRecordingComponentAnchorReference starting with the letter K. |
+
+## Used in
+
+- [SessionList](/reference/rin-21/session-list) → `Session`

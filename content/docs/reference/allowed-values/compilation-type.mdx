@@ -1,0 +1,25 @@
+---
+title: "CompilationType"
+description: "A Type of Compilation."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Compilation.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `InternalCompilation` | A Compilation where the Rights in all parts are controlled by the RightsHolder declaring the SoundCarrier. |
+| `NonInternalCompilation` | A Compilation where some Rights in a part are controlled by a RightsHolder not declaring the SoundCarrier. |
+| `NotCompiled` | A CompilationType of a Creation which is not a Compilation. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MLC 1.4.1 | [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) | `CompilationType` |
+| RDR-N 1.5 | [HostSoundCarrier](/reference/rdr-n-15/host-sound-carrier) | `CompilationType` |

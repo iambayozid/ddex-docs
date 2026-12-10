@@ -1,0 +1,28 @@
+---
+title: "CollectionDetailsByTerritory"
+description: "A Composite containing details of Descriptors and other attributes of a Collection which may vary according to Territory of release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of Descriptors and other attributes of a Collection which may vary according to Territory of release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the Collection details apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the Collection details do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the Collection. |
+| `Contributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details of a Contributor to the Collection. |
+| `IsComplete` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Collection is complete (=true) or not (=false). Only one of the Elements IsComplete here and in the Collection is valid for a given Collection. |
+| `Character` | 0–n | Optional, repeatable | [Character](/reference/ern-383/character) | A Composite containing details of a Character in the Collection. A Character may be described through Name, Identifier and Roles. |
+
+## Used in
+
+- [Collection](/reference/ern-383/collection) → `CollectionDetailsByTerritory`

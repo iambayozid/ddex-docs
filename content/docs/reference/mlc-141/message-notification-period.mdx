@@ -1,0 +1,27 @@
+---
+title: "MessageNotificationPeriod"
+description: "A Composite containing details of a reporting Period covered by a Message."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a reporting Period covered by a Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date that marks the beginning of the Period (in ISO 8601:2004 format: YYYY-MM-DD). This cannot be a Date in the future. |
+| `EndDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date that marks the end of the Period (in ISO 8601:2004 format: YYYY-MM-DD). This cannot be a Date in the future. |
+
+## Used in
+
+- [DeclarationOfSoundRecordingRightsClaimMessage](/reference/mlc-141/declaration-of-sound-recording-rights-claim-message) → `MessageNotificationPeriod`
+- [ManifestMessage](/reference/mlc-141/manifest-message) → `MessageNotificationPeriod`
+- [RequestSoundRecordingInformationMessage](/reference/mlc-141/request-sound-recording-information-message) → `MessageNotificationPeriod`
+- [RevokeSoundRecordingRightsClaimMessage](/reference/mlc-141/revoke-sound-recording-rights-claim-message) → `MessageNotificationPeriod`
+- [SalesReport](/reference/mlc-141/sales-report) → `MessageNotificationPeriod`

@@ -1,0 +1,43 @@
+---
+title: Proprietary identifiers
+description: How to send your own IDs correctly, with namespaces, multiple ID systems and their limits.
+---
+
+A **proprietary identifier** is an ID your company (or another organisation) allocates, such as a catalogue database key. Every one must carry a `Namespace` saying who controls the ID system. That is normally a DPID, written without any prefix:
+
+```xml
+<ResourceId>
+  <ISRC>GBAAA2400001</ISRC>
+  <ProprietaryId Namespace="PADPIDA2014120301U">SR-000123</ProprietaryId>
+</ResourceId>
+```
+
+## Prefer industry IDs
+
+If an ISRC, ISWC, ICPN or similar exists, **send just that**. Adding a proprietary ID next to it in a release delivery is discouraged. In **sales reports**, the opposite applies: send every ID you have to help matching.
+
+## More than one ID system in one company
+
+If you run several ID systems (for example one for audio and one for video), prefix the value with the system name and a colon. Agree the prefixes with your partners:
+
+```xml
+<ProprietaryId Namespace="PADPIDA2014122301Q">AUDIO:12345</ProprietaryId>
+<ProprietaryId Namespace="PADPIDA2014122301Q">VIDEO:12345</ProprietaryId>
+```
+
+## Third-party IDs (MusicBrainz and others)
+
+You can pass on IDs allocated by organisations that are not part of the exchange. DDEX gives such organisations a DPID to use as the namespace. The DDEX Party Identifier registry lists them.
+
+```xml
+<ProprietaryId Namespace="PADPIDA2014032102X">3bbeb4e3-ab6d-460d-bfc5-de49e4251061</ProprietaryId>
+<!-- MusicBrainz recording ID for The Cranberries – "Zombie" -->
+```
+
+## Why recipients distrust proprietary IDs
+
+- **No public rules.** Nobody else knows when the allocator creates a new ID versus reusing one, so the granularity fits the allocator's needs only.
+- **No guaranteed stability.** The allocator can change them without telling anyone.
+- **Usefulness.** They are fine as one input to *matching*: if title, artist and proprietary ID all match, it is probably the same item. They are not a reliable key.
+
+In DSR flat files the same idea is written `Namespace::Value`, for example `ISNI::0000000081266409`.

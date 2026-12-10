@@ -1,0 +1,139 @@
+---
+title: "RIN 2.1 reference"
+description: "Recording Information Notification: studio session data (who played what, where, when)."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/rin/21` |
+| Schema (XSD) | [recording-information-notification.xsd](https://service.ddex.net/xml/rin/21/recording-information-notification.xsd) |
+| Plain-language guide | [/standards/rin](/standards/rin) |
+| Composites | 117 |
+
+## Messages (root elements)
+
+- [RecordingInformationNotification](/reference/rin-21/recording-information-notification): A Message in the DDEX Recording Information Notification standard, containing information about one or more RecordingComponents or Recordings as well as related entities such as…
+- [ManifestMessage](/reference/rin-21/manifest-message): A Message in the DDEX Recording Information Notification Standard that is sent to document the FTP transfer of a batch of Messages.
+- [FtpAcknowledgementMessage](/reference/rin-21/ftp-acknowledgement-message): A response Message in the DDEX Recording Information Notification Standard that is sent to acknowledge the receipt of a manifest File via FTP.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [AdditionalInformation](/reference/rin-21/additional-information) | A Composite containing details of an AdditionalInformation. |
+| [Affiliation](/reference/rin-21/affiliation) | A Composite containing details of a business deal with another Party. |
+| [AllTerritoryCode](/reference/rin-21/all-territory-code) | A Composite containing details of a TerritoryCode. |
+| [BasicFtpMessageHeader](/reference/rin-21/basic-ftp-message-header) | A Composite placed at the beginning of each FtpAcknowledgementMessage providing information about the FtpAcknowledgementMessage such as MessageSender,… |
+| [CatalogNumber](/reference/rin-21/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [Comment](/reference/rin-21/comment) | A Composite containing details of a Comment. |
+| [ContributorRole](/reference/rin-21/contributor-role) | A Composite containing details of a ContributorRole. |
+| [CurrentTerritoryCode](/reference/rin-21/current-territory-code) | A Composite containing details of a TerritoryCode. |
+| [DataCarrier](/reference/rin-21/data-carrier) | A Composite containing details of a DataCarrier. |
+| [DataCarrierContent](/reference/rin-21/data-carrier-content) | A Composite containing details of items located on a DataCarrier. |
+| [DataCarrierContentItem](/reference/rin-21/data-carrier-content-item) | A Composite containing details of an item located on a DataCarrier. |
+| [DataCarrierId](/reference/rin-21/data-carrier-id) | A Composite containing details of DataCarrierIds. |
+| [DataCarrierList](/reference/rin-21/data-carrier-list) | A Composite containing details of one or more DataCarriers. |
+| [DdexDigitalSignature](/reference/rin-21/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [DetailedHashSum](/reference/rin-21/detailed-hash-sum) | A Composite containing details of a HashSum and its governing Algorithm. |
+| [DetailedPartyId](/reference/rin-21/detailed-party-id) | A Composite containing details of a PartyId. |
+| [DetailedPartyName](/reference/rin-21/detailed-party-name) | A Composite containing details of a PartyName. |
+| [Details](/reference/rin-21/details) | A Composite containing further details of a Transfer. |
+| [DisplayArtist](/reference/rin-21/display-artist) | A Composite containing details of a DisplayArtist of a Resource. |
+| [DisplayArtistName](/reference/rin-21/display-artist-name) | A Composite containing details of a DisplayArtistName. |
+| [DisplayArtistNameWithDefault](/reference/rin-21/display-artist-name-with-default) | A Composite containing details of a DisplayArtistName. |
+| [DisplayCredits](/reference/rin-21/display-credits) | A Composite containing details of a Role and instrumentation for which a Party is credited. |
+| [Element](/reference/rin-21/element) | A Composite containing details of a recording Element. |
+| [ElementDataCarrierReference](/reference/rin-21/element-data-carrier-reference) | A Composite containing details of a DataCarrier in which an Element is used. |
+| [ElementId](/reference/rin-21/element-id) | A Composite containing details of ElementIds. |
+| [ElementList](/reference/rin-21/element-list) | A Composite containing details of one or more Elements. |
+| [EmailAddress](/reference/rin-21/email-address) | A Composite containing details of an EmailAddress. |
+| [Equipment](/reference/rin-21/equipment) | A Composite containing details of a piece of Equipment. |
+| [EquipmentId](/reference/rin-21/equipment-id) | A Composite containing details of EquipmentIds. |
+| [EquipmentList](/reference/rin-21/equipment-list) | A Composite containing details of Equipment. |
+| [EquipmentManufacturer](/reference/rin-21/equipment-manufacturer) | A Composite containing details of an equipment Manufacturer. |
+| [EquipmentModel](/reference/rin-21/equipment-model) | A Composite containing details of an equipment model. |
+| [EquipmentReference](/reference/rin-21/equipment-reference) | A Composite containing a ContributorEquipmentReference. |
+| [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date and Place of an Event. |
+| [File](/reference/rin-21/file) | A Composite containing details of a File. |
+| [FileId](/reference/rin-21/file-id) | A Composite containing details of FileIds. |
+| [FileList](/reference/rin-21/file-list) | A Composite containing details of one or more Files. |
+| [FileStatus](/reference/rin-21/file-status) | A Composite containing details of a File Status. |
+| [FirstPublicationDate](/reference/rin-21/first-publication-date) | A Composite containing details of a FirstPublicationDate. |
+| [FtpMessageHeader](/reference/rin-21/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [GenreCategory](/reference/rin-21/genre-category) | A Composite containing details of a Genre Category. |
+| [GenreCategoryValue](/reference/rin-21/genre-category-value) | A Composite containing details of a Genre Category value. |
+| [GenreWithTerritory](/reference/rin-21/genre-with-territory) | A Composite containing details of a Genre. |
+| [HashSum](/reference/rin-21/hash-sum) | A Composite containing details of a HashSum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/rin-21/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [ImportedRinFiles](/reference/rin-21/imported-rin-files) | A Composite containing details of one or more Files incorporated into the RecordingInformationNotification. |
+| [Instrument](/reference/rin-21/instrument) | A Composite containing details of an Instrument. |
+| [InstrumentManufacturer](/reference/rin-21/instrument-manufacturer) | A Composite containing details of an Instrument Manufacturer. |
+| [InstrumentModel](/reference/rin-21/instrument-model) | A Composite containing details of an Instrument model. |
+| [InstrumentType](/reference/rin-21/instrument-type) | A Composite containing details of an InstrumentType. |
+| [KeyInfo](/reference/rin-21/key-info) | A KeyInfo Composite. |
+| [MessageAuditTrail](/reference/rin-21/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/rin-21/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/rin-21/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageInBatch](/reference/rin-21/message-in-batch) | A Composite containing details of a RIN Message in a Batch. |
+| [MessageNotificationPeriod](/reference/rin-21/message-notification-period) | A Composite containing details of a reporting Period covered by a Message. |
+| [MessagingParty](/reference/rin-21/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/rin-21/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [MusicalWork](/reference/rin-21/musical-work) | A Composite containing details of a MusicalWork. |
+| [MusicalWorkContributorReference](/reference/rin-21/musical-work-contributor-reference) | A Composite containing details of a MusicalWorkContributor to a MusicalWork. |
+| [MusicalWorkContributorRole](/reference/rin-21/musical-work-contributor-role) | A Composite containing details of a MusicalWorkContributorRole. |
+| [MusicalWorkId](/reference/rin-21/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [MusicalWorkList](/reference/rin-21/musical-work-list) | A Composite containing details of one or more Works. |
+| [MusicalWorkType](/reference/rin-21/musical-work-type) | A Composite containing details of a MusicalWorkType. |
+| [Name](/reference/rin-21/name) | A Composite containing details of a Name. |
+| [PLineWithDefault](/reference/rin-21/p-line-with-default) | A Composite containing details of a PLine. |
+| [ParentalWarningTypeWithTerritory](/reference/rin-21/parental-warning-type-with-territory) | A Composite containing details of a ParentalWarningType. |
+| [Party](/reference/rin-21/party) | A Composite containing details of a Party. |
+| [PartyId](/reference/rin-21/party-id) | A Composite containing details of a PartyId. |
+| [PartyList](/reference/rin-21/party-list) | A Composite containing details of one or more Parties. |
+| [PartyName](/reference/rin-21/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/rin-21/party-name-without-code) | A Composite containing details of a PartyName. |
+| [PartyRelationshipType](/reference/rin-21/party-relationship-type) | A Composite containing details of a PartyRelationshipType. |
+| [PhoneNumber](/reference/rin-21/phone-number) | A Composite containing details of a PhoneNumber. |
+| [PostalAddress](/reference/rin-21/postal-address) | A Composite containing details of a PostalAddress. |
+| [Prefix](/reference/rin-21/prefix) | A Composite containing details of a Descriptor that precedes the display artist name when multiple display artist names are given. |
+| [Project](/reference/rin-21/project) | A Composite containing details of a Project. |
+| [ProjectContributorReference](/reference/rin-21/project-contributor-reference) | A Composite containing a ProjectContributorReference. |
+| [ProjectId](/reference/rin-21/project-id) | A Composite containing details of ProjectIds. |
+| [ProjectList](/reference/rin-21/project-list) | A Composite containing details of one or more Projects. |
+| [ProposedActionType](/reference/rin-21/proposed-action-type) | A Composite containing details of a ProposedActionType. |
+| [ProprietaryId](/reference/rin-21/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [RecordingComponent](/reference/rin-21/recording-component) | A Composite containing details of a RecordingComponent. |
+| [RecordingComponentContributorReference](/reference/rin-21/recording-component-contributor-reference) | A Composite containing a RecordingComponentContributorReference. |
+| [RecordingComponentId](/reference/rin-21/recording-component-id) | A Composite containing details of RecordingComponentIds. |
+| [RecordingComponentList](/reference/rin-21/recording-component-list) | A Composite containing details of one or more RecordingComponents. |
+| [RecordingInformationNotificationType](/reference/rin-21/recording-information-notification-type) | A Message in the DDEX Recording Information Notification standard, containing information about one or more RecordingComponents or Recordings as well as… |
+| [RelatedParty](/reference/rin-21/related-party) | A Composite containing details of a PartyRelatedPartyReference for the case where one Party is related to another one. |
+| [ResourceContributorRole](/reference/rin-21/resource-contributor-role) | A Composite containing details of a StudioRole. |
+| [ResourceList](/reference/rin-21/resource-list) | A Composite containing details of one or more Resources. |
+| [RightsController](/reference/rin-21/rights-controller) | A Composite containing details of a RightsController. |
+| [RightsType](/reference/rin-21/rights-type) | A Composite containing details of a RightsType. |
+| [SampledSoundRecording](/reference/rin-21/sampled-sound-recording) | A Composite containing details of a sampled SoundRecording. |
+| [Session](/reference/rin-21/session) | A Composite containing details of a Session. |
+| [SessionContributorReference](/reference/rin-21/session-contributor-reference) | A Composite containing a SessionContributorReference. |
+| [SessionId](/reference/rin-21/session-id) | A Composite containing details of SessionIds. |
+| [SessionList](/reference/rin-21/session-list) | A Composite containing details of one or more Sessions. |
+| [SoundRecording](/reference/rin-21/sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecordingContributorReference](/reference/rin-21/sound-recording-contributor-reference) | A Composite containing details of a Contributor. |
+| [SoundRecordingId](/reference/rin-21/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| [SoundRecordingType](/reference/rin-21/sound-recording-type) | A Composite containing details of a SoundRecordingType. |
+| [Status](/reference/rin-21/status) | A Composite containing details of a Status. |
+| [SubGenreCategory](/reference/rin-21/sub-genre-category) | A Composite containing details of a sub-genre within the classical genre. |
+| [SubGenreCategoryValue](/reference/rin-21/sub-genre-category-value) | A Composite containing details of a sub-genre within the classical genre. |
+| [SubTitle](/reference/rin-21/sub-title) | A Composite containing details of a SubTitle, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid… |
+| [TextWithoutTerritory](/reference/rin-21/text-without-territory) | A Composite containing details of an Annotation, e.g. |
+| [Timecode](/reference/rin-21/timecode) | A Composite containing details of an SMPTE FrameRate. |
+| [TitleDisplayInformation](/reference/rin-21/title-display-information) | A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to… |
+| [TitleWithUDV](/reference/rin-21/title-with-udv) | A Composite containing details of a Title. |
+| [Transfer](/reference/rin-21/transfer) | A Composite containing details of a Transfer. |
+| [TransferDestination](/reference/rin-21/transfer-destination) | A Composite containing details of a destination of a Transfer. |
+| [TransferList](/reference/rin-21/transfer-list) | A Composite containing details of one or more Transfers. |
+| [TransferSource](/reference/rin-21/transfer-source) | A Composite containing details of a source of a Transfer. |
+| [ValidityPeriod](/reference/rin-21/validity-period) | A Composite containing details about a ValidityPeriod of Time. |
+| [Venue](/reference/rin-21/venue) | A Composite containing details of a venue. |
+| [VersionType](/reference/rin-21/version-type) | A Composite containing details of a VersionType. |
+| [X509Data](/reference/rin-21/x509-data) | An X509Data Composite. |

@@ -1,0 +1,33 @@
+---
+title: "AdditionalTitleType"
+description: "A Type of AdditionalTitle."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of AdditionalTitle.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AlternativeTitle` | An alternative to a primary Title. Example: a song may become well known or 'also known as (a.k.a.)' by its first line or a line from its chorus: 'Don't Stop Me Now' performed by Queen may have an AlternativeTitle 'Having A Good Time' or, 'I will always love you' performed by Whitney Houston may have an AlternativeTitle of 'Theme from Bodyguard'. |
+| `FormalTitle` | A Title structured according to a naming convention. In many cases, a FormalTitle will be communicated together with a GroupingTitle. Example: This is often used for classical works. The 1st movement of Vivaldi's Spring concerto may have a FormalTitle of 'Concerto No. 1 in E major, Op. 8, RV 269, 'Spring' (La primavera), 1. Allegro (in E major)'. |
+| `GroupingTitle` | A Title given to a grouping of Creations. This is often used for classical works to indicate the parent work to the one being described. In many cases, a GroupingTitle will be communicated together with a FormalTitle. Example: When describing the 1st movement of Vivaldi's Spring concerto, a suitable GroupingTitle would be its FormalTitle without the last part. 'Concerto No. 1 in E major, Op. 8, RV 269, 'Spring' (La primavera)'. |
+| `MusicalWorkTitle` | A Title of a MusicalWork. |
+| `OriginalTitle` | A Title given to a Creation by its Creator(s), in its original Language. Note: A Creation may be given more than one OriginalTitle. Note: The OriginalTitle of a Creation X may be the DisplayTitle of a Creation that X is based on. Example: the OriginalTitle of the MusicalWork 'My Way' (whose lyrics were written by Paul Anka) is 'Comme d'habitude' (written and composed by Claude François). |
+| `TranslatedTitle` | A translation into a different Language of the value contained in an OriginalTitle Element. Note: this is not the same as the OriginalTitle of a translation of a Creation, though the two will often be represented by the same text string. Example: the TranslatedTitle of 'Le Nozze di Figaro' is 'The Marriage Of Figaro'. |
+| `TransliteratedTitle` | A Title using a different script. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [Title](/reference/ern-432/title) | `@TitleType` |

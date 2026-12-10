@@ -1,0 +1,26 @@
+---
+title: "AcknowledgementMessage"
+description: "A Message in the Catalog Transfer Standard that is sent as an acknowledgement."
+---
+
+**Catalogue Transfer 1.0** · Message · namespace `http://ddex.net/xml/ct/10`
+
+> A Message in the Catalog Transfer Standard that is sent as an acknowledgement.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ct-10/message-header) | The MessageHeader for the AcknowledgementMessage. |
+| `FileName` | 1 | Required | string | A Name of a File. |
+| `Status` | 1 | Required | [CatalogTransferAcknowledgementStatus](/reference/allowed-values/catalog-transfer-acknowledgement-status) (allowed values) | A Status. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

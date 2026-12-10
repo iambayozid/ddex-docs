@@ -1,0 +1,43 @@
+---
+title: "ResourceGroup"
+description: "A Composite containing details of a ResourceGroup."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a ResourceGroup. ResourceGroups are used to signal groupings or sequences of Resources within a Release. Examples include individual carriers in a multi-carrier Release or classical Work groupings as well as the default order of Resources within a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the ResourceGroup. Typically this will apply to 'sub' ResourceGroups within a hierarchy, e.g., different Albums in a Set. |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the ResourceGroup within all ResourceGroups at this level. The default value is 1, and the value must be incremented by 1 for each ResourceGroup occurring at a particular level. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of the DisplayArtist for the ResourceGroup. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `DisplayConductor` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of a DisplayConductor for the ResourceGroup. A DisplayConductor may be described through Name, Identifier and Roles. |
+| `DisplayComposer` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of a DisplayComposer for the ResourceGroup. A DisplayComposer may be described through Name, Identifier and Roles. |
+| `ResourceContributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details of a Contributor to this ResourceGroup. This includes roles such as the compiler of the ResourceGroup, and may summarize details of Contributors to individual SoundRecordings or other content. |
+| `IndirectResourceContributor` | 0–n | Optional, repeatable | [IndirectResourceContributor](/reference/ern-383/indirect-resource-contributor) | A Composite containing details of an indirect Contributor to this ResourceGroup. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/ern-383/carrier-type) | A Composite containing details of a Carrier. |
+| `ResourceGroup` | 0–n | Optional, repeatable | [ResourceGroup](/reference/ern-383/resource-group) | A ResourceGroup contained within this ResourceGroup. ResourceGroups are used to signal groupings or sequences of Resources within a Release. Examples include individual carriers in a multi-carrier Release or classical Work groupings as well as the default order of Resources within a Release. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `ResourceGroupContentItem` | 1–n | Required, repeatable | [ExtendedResourceGroupContentItem](/reference/ern-383/extended-resource-group-content-item) | A Composite containing details of a Resource contained in the ResourceGroup. |
+| ↳ `ResourceGroupResourceReferenceList` | 1 | Required | [ResourceGroupResourceReferenceList](/reference/ern-383/resource-group-resource-reference-list) | A Composite containing details of a Resource contained in the ResourceGroup. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `ResourceGroupReleaseReference` | 1 | Required | ID reference matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of a Release which has the same content as the ResourceGroup. This is a LocalReleaseAnchorReference starting with the letter R. |
+| ↳ `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds of a Release which has the same content as the ResourceGroup. If available, a GRid has to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the ResourceGroup as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `ResourceGroup`
+- [ResourceGroup](/reference/ern-383/resource-group) → `ResourceGroup`

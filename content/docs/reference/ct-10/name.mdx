@@ -1,0 +1,32 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DSP](/reference/ct-10/dsp) → `TradingName`
+- [DistributionChannelPage](/reference/ct-10/distribution-channel-page) → `PageName`
+- [PartyName](/reference/ct-10/party-name) → `AbbreviatedName`
+- [PartyName](/reference/ct-10/party-name) → `FullName`
+- [PartyName](/reference/ct-10/party-name) → `FullNameIndexed`
+- [PartyName](/reference/ct-10/party-name) → `KeyName`
+- [PartyName](/reference/ct-10/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/ct-10/party-name) → `NamesBeforeKeyName`
+- [ServiceException](/reference/ct-10/service-exception) → `TradingName`

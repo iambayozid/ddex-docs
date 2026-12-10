@@ -1,0 +1,24 @@
+---
+title: "Category"
+description: "A Composite containing details of a category."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a category. The Atom cagegory construct is defined in section 4.2.2 of the format spec.
+>
+> — official DDEX definition
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@term` | Required | string | The term. This is represented in an XML schema as an XML Attribute. |
+| `@scheme` | Optional | URI | The scheme. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+| `@label` | Optional | string | The label. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/pie-10/entry) → `category`
+- [Feed](/reference/pie-10/feed) → `category`
+- [Source](/reference/pie-10/source) → `category`

@@ -1,0 +1,26 @@
+---
+title: "AdditionalVideoType"
+description: "A Type of Video."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Video.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Drama` | An audio-visual Recording that is derived from a DramaticoMusicalWork. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2020-05. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `DramaticoMusicalVideo` | An audio-visual Recording that is derived from a DramaticoMusicalWork. |
+| `InteractiveResource` | A Resource which can be interacted with by a User. |
+| `ShortFormMusicalWorkVideo` | A Video whose audio content corresponds exactly or approximately to that of an audio-only Single which embodies at least one MusicalWork. ShortFormMusicalWorkVideos are typically identified by an ISRC. |
+| `ShortFormNonMusicalWorkVideo` | A Video of a short ended duration not specifically embodying a MusicalWork. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WebResource` | A Resource that is accessible in the WWW. |

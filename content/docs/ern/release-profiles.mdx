@@ -1,0 +1,140 @@
+---
+title: Release profiles
+description: The nine ERN release profiles and two variants (Release Profiles 2.3.1), what each requires, and which release types go with which profile.
+---
+
+A **release profile** tells the recipient what kind of product you are sending and which rules your message follows. Set it on the root element:
+
+```xml
+<ern:NewReleaseMessage … ReleaseProfileVersionId="Audio" ReleaseProfileVariantVersionId="Classical">
+```
+
+- `ReleaseProfileVersionId` holds **one** profile ID and must contain no spaces.
+- `ReleaseProfileVariantVersionId` is optional. It holds one or more variants **separated by spaces**: `BoxedSet`, `Classical`, or `BoxedSet Classical`.
+
+## The profiles at a glance
+
+| Profile ID | Use it for | Primary resources | Secondary resources | Track releases? |
+| --- | --- | --- | --- | --- |
+| `Audio` | Audio singles, EPs and albums | 1–n `SoundRecording` (MusicalWork / NonMusicalWork) | **1** `FrontCoverImage`, 0–1 `FrontCoverVideo` (animated cover), clips, bonus material | **Yes**, one per primary |
+| `Video` | Video singles and video albums | 1–n `Video` | Cover image, screen captures… | **Yes** |
+| `MixedMedia` | Audio + video (+ images and text) albums or singles | Sound recordings and videos | 1 cover image, screen captures per video | **Yes** |
+| `SimpleAudioSingle` | One track, mostly for streaming | **Exactly 1** `SoundRecording` | 0–1 `FrontCoverImage`, 0–1 `FrontCoverVideo` | No |
+| `SimpleVideoSingle` | One music video, mostly for streaming | **Exactly 1** `Video` of type `ShortFormMusicalWorkVideo` | 0–1 `FrontCoverImage` or `VideoScreenCapture` | No |
+| `Ringtone` | Mobile ringtones, ringback tones, alert tones | 1 `SoundRecording` (ISRC **or** proprietary ID) | 0–1 cover image / video | No |
+| `LongFormMusicalWorkVideo` | Concert films, documentaries, feature films, TV episodes, seasons and series | Long-form `Video`(s), optionally chaptered | Cover / poster, chapter screen captures | Optional |
+| `DjMix` | Continuous DJ mixes with identified components | **Exactly 1** mix `SoundRecording` | ≥ 2 component recordings (`IsSupplemental="true"`) + cover | No |
+| `AudioDramaOrBook` | Audiobooks, audio dramas, comedy, spoken word | 1–n `NonMusicalWorkSoundRecording` / `SpokenWordSoundRecording` (+ music) | 1 `FrontCoverImage` or `Poster` | Per agreement |
+
+<Callout type="info">
+Every profile also allows **clip releases** (standalone clips cut from a track), except where noted. Previews are not clip releases. See [Clips & previews](/ern/special/clips-and-previews).
+</Callout>
+
+## Which profile for my release type?
+
+This is the official mapping (Release Profiles 2.3.1). ✓ means the `ReleaseType` may be sent with that profile.
+
+| ReleaseType | Audio | Video | Mixed | Simple audio | Simple video | Ringtone | Long-form | DJ mix |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| `Album` | ✓ | ✓ | ✓ | | | | | |
+| `EP`, `MiniAlbum`, `MaxiSingle` | ✓ | ✓ | ✓ | | | | | |
+| `Single` | ✓ | | ✓ | ✓ | ✓ | | | |
+| `SingleResourceRelease` | | | | ✓ | ✓ | | | |
+| `VideoSingle` | | ✓ | | | | | | |
+| `VideoAlbum` | | ✓ | | | | | | |
+| `Bundle` | ✓ | ✓ | ✓ | | | | | |
+| `ClassicalAlbum` | ✓ | ✓ | ✓ | | | | | |
+| `ClassicalDigitalBoxedSet` | ✓ | ✓ | ✓ | | | | | |
+| `ClassicalMultimediaAlbum` | | | ✓ | | | | | |
+| `DigitalBoxSetRelease` | ✓ | ✓ | ✓ | | | | ✓ | |
+| `MultimediaAlbum`, `MultimediaSingle`, `MultimediaDigitalBoxedSet` | | | ✓ | | | | | |
+| `KaraokeRelease` | ✓ | | | ✓ | | | | |
+| `EBookRelease` | ✓ | | ✓ | | | | | |
+| `StemBundle` | ✓ | | | | | | | |
+| `ConcertVideo` | | ✓ | | | | | ✓ | |
+| `LiveEventVideo` | | ✓ | | | | | | |
+| `Documentary`, `Episode`, `Season`, `Series` | ✓ | ✓ | ✓ | | | | ✓ | |
+| `FeatureFilm` | | | | | | | ✓ | |
+| `LongFormMusicalWorkVideoRelease`, `LongFormNonMusicalWorkVideoRelease` | | | | | | | ✓ | |
+| `RingtoneRelease`, `RingbackToneRelease`, `AlertToneRelease`, `VideoMastertoneRelease` | | | | | | ✓ | | |
+| `DjMix` | | | | | | | | ✓ |
+| `PlayList` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+For audiobooks and audio dramas, use `AudioDramaOrBook` with `AudioBookRelease` or `AudioDramaRelease` (this profile is newer than the mapping table above). All release types are listed in the [ReleaseType reference](/reference/allowed-values/release-type).
+
+## Rules that apply to every profile
+
+**Releases**
+- Main releases are identified by `GRid`, `ICPN` or `ProprietaryId`. Track releases by `GRid`, `ICPN` or `ProprietaryId`. **An ISRC used for a track release must be sent as a `ProprietaryId`.** The recommended form is main-release ICPN + ISRC.
+- A `ReleaseLabelReference` is needed for **each territory** that has a deal.
+- If you send a `CLine`, the DSP must ingest it.
+- Send at least one `ReleaseDate` (preferred) or `OriginalReleaseDate` when you know it.
+- `ResourceGroup` type `Side` is only allowed for releases that can also be sold as physical products.
+- When primary resources are split into sets (discs, volumes), use two or more second-level `ResourceGroup`s of type `Side`, `Component` or `ComponentRelease`.
+- Display artists must carry a `SequenceNumber`. Compound artist names use one `DisplayArtistName` plus one `DisplayArtist` per artist. See [Artists](/ern/metadata/artists-and-contributors).
+
+**Resources**
+- Primary resources that can have an ISRC **must** be identified by ISRC. Secondary resources are identified by `ProprietaryId`.
+- At least one resource must be present. Resources follow schema order, and that order does **not** sequence them. Only `ResourceGroup` does.
+- Provide the musical-work ID (preferably ISWC) whenever you have reasonable access to it.
+- Provide writers (`Composer`, `Lyricist`, `ComposerLyricist`, `Adapter`) as contributors on each resource.
+
+**Track releases**: see [Track releases](/ern/releases/track-releases).
+
+## Extra rules per profile
+
+<Accordions>
+<Accordion title="SimpleAudioSingle / SimpleVideoSingle">
+- Exactly one `ResourceGroup` in the main release, with exactly one `ResourceGroupContentItem`.
+- That item has one `ReleaseResourceReference` (the track or video) and one `LinkedReleaseResourceReference` to the cover (`FrontCoverImage` or `VideoScreenCapture`).
+- A `ResourceRightsController` may describe who controls the rights: party, territories, role, dates and share.
+</Accordion>
+<Accordion title="Ringtone">
+- The primary resource may be identified by ISRC **or** proprietary ID.
+- One `ResourceGroup` with one content item (track plus optional linked cover).
+- Add a `RelatedRelease` of type `IsReleaseFromRelease` pointing to the original release, if one exists and you know it.
+</Accordion>
+<Accordion title="LongFormMusicalWorkVideo (concerts, films, TV)">
+- Primary resources are identified by ISRC (if eligible) or proprietary ID.
+- Videos may be **chaptered** (`VideoChapterReference` → `Chapter` with `ChapterId`, `StartTime` and an optional representative screen capture).
+- Each `LongFormMusicalWorkVideo` or `ConcertVideo` resource needs a **`VideoCueSheetReference` or a `ReasonForCueSheetAbsence`**.
+- Each cue needs a `StartTime` or `Duration`, an ISRC/ISWC where eligible, at least one `Contributor`, and a `PLine` if it has an ISRC.
+- `FeatureFilm` releases need an `Image` of type `Poster`.
+
+See [Video & long-form](/ern/special/video-and-long-form).
+</Accordion>
+<Accordion title="DjMix">
+- Exactly **one** primary `SoundRecording` (the mix), referenced from the `ResourceGroup`.
+- At least **two** secondary recordings (the components) that are **not** in the `ResourceGroup` and have `IsSupplemental="true"`.
+- The mix points to each component with `RelatedResource` type `HasContentFrom`, with `StartPoint` and `DurationUsed`.
+- Components are identified by **ISRC**.
+- If you do not have this component data, you cannot use the DjMix profile. Send the mix as `Audio` instead.
+
+See [DJ mixes](/ern/special/dj-mixes).
+</Accordion>
+<Accordion title="AudioDramaOrBook">
+- At least one `Contributor` with role `NonLyricAuthor`, `Actor`, `VoiceActor` or `Narrator`. If none applies, use a suitable alternative such as `Artist`.
+
+See [Audiobooks & spoken word](/ern/special/audiobooks).
+</Accordion>
+</Accordions>
+
+## Variants
+
+### BoxedSet
+
+For a box set made of several releases (for example 5 albums in one box):
+
+- The main release contains **at least two** `ResourceGroup`s of type `ReleaseComponent`. Each is one component release, not the whole box.
+- Each component group follows the rules of its own profile and may contain more groups (discs).
+- Each component's own release ID goes in the `ReleaseId` of its `ResourceGroup`.
+- The group containing the components has type `ComponentRelease`.
+
+### Classical
+
+- At least one primary `SoundRecording` or `Video` has `ApplyClassicalProfileVariant="true"`. This is also allowed for other "art music" traditions, such as Indian classical.
+- Add `OpusNumber` and/or `ComposerCatalogNumber` in the `WorkId`, plus `FormalTitle` and `GroupingTitle`.
+- Every composer is also a **display artist**. The profile text calls the role `DisplayComposer`; in the AVS 12 `DisplayArtistRole` list the value is `Composer`.
+- Check that your partners can ingest it.
+
+See [Classical](/ern/special/classical).

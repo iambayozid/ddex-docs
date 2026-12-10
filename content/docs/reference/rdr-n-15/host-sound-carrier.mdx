@@ -1,0 +1,50 @@
+---
+title: "HostSoundCarrier"
+description: "A Composite containing details of a HostSoundCarrier of a SoundRecording."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a HostSoundCarrier of a SoundRecording. This Composite exists to support the identification and matching of SoundRecording information.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 0–n | Optional, repeatable | [ReleaseId](/reference/rdr-n-15/release-id) | A Composite containing details of ReleaseIds of the HostSoundCarrier. If available, a GRid has to be used. If the HostSoundCarrier contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/rdr-n-15/title) | A Composite containing details of a Title of the HostSoundCarrier. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/rdr-n-15/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the HostSoundCarrier to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/rdr-n-15/artist) | A Composite containing details of the DisplayArtist for the HostSoundCarrier. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `AdministratingRecordCompany` | 0–n | Optional, repeatable | [AdministratingRecordCompany](/reference/rdr-n-15/administrating-record-company) | A Composite containing details of the AdministratingRecordCompany for the Rights in the HostSoundCarrier. |
+| `TrackNumber` | 0–1 | Optional | string | The TrackNumber of the SoundRecording within the HostSoundCarrier. |
+| `VolumeNumberInSet` | 0–1 | Optional | string | The SequenceNumber within the Set of the volume containing the SoundRecording, where the HostSoundCarrier is a Set (such as a 'box set' of CDs). |
+| `SideNumber` | 0–1 | Optional | string | The SideNumber of the SoundRecording within the Release. |
+| `CarrierType` | 0–1 | Optional | [CarrierType](/reference/rdr-n-15/carrier-type) | A Composite containing details of the HostSoundCarrier. |
+| `LabelName` | 0–n | Optional, repeatable | [LabelName](/reference/rdr-n-15/label-name) | A Composite containing the Name of the primary releasing Label (not the original one) under which this HostSoundCarrier is marketed. The use of multiple LabelNames is discouraged unless used to communicate LabelNames in different languages and/or scripts. This field is solely for matching and not to signal rights claims. |
+| `NumberOfSoundRecordingsClaimedInCarrier` | 1 | Required | integer | The number of SoundRecordings that are claimed. |
+| `NumberOfTracksInCarrier` | 0–1 | Optional | integer | The number of Tracks in the HostSoundCarrier. NumberOfTracksInCarrier must be provided if MessageSenderIsCompilationCreator is set to true. |
+| `NumberOfDisks` | 0–1 | Optional | integer | The number of disks comprised by the HostSoundCarrier. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The total Duration of all linear media contained in the HostSoundCarrier (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `CompilationType` | 0–1 | Optional | [CompilationType](/reference/allowed-values/compilation-type) (allowed values) | A Type of Compilation. |
+| `ReleaseType` | 0–1 | Optional | [ReleaseType](/reference/rdr-n-15/release-type) | A Composite containing details of the form in which a ReleaseCreator anticipates offering the Release to Consumers. |
+| `IsPhysicalDistribution` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the HostSoundCarrier is physical or digital/electronic (=true) or not (=false). |
+| `PLine` | 0–1 | Optional | [PLine](/reference/rdr-n-15/p-line) | A Composite containing details of the PLine for the SoundRecording. |
+| `CLine` | 0–1 | Optional | [CLine](/reference/rdr-n-15/c-line) | A Composite containing details of the CLine for the SoundRecording. |
+| `ReleaseDate` | 0–1 | Optional | [EventDate](/reference/rdr-n-15/event-date) | A Composite containing details of the Date and Place of the Event in which the Release is made available for Usage. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `ReleasingCompany` | 0–1 | Optional | [PartyDescriptor](/reference/rdr-n-15/party-descriptor) | A Composite containing details of the company that is releasing the HostSoundCarrier. |
+| `DistributingCompany` | 0–1 | Optional | [PartyDescriptor](/reference/rdr-n-15/party-descriptor) | A Composite containing details of the company that is distributing the HostSoundCarrier. |
+| `CdProtectionType` | 0–1 | Optional | [CdProtectionType](/reference/rdr-n-15/cd-protection-type) | A Composite containing details of a CdProtectionType. |
+| `RecordingMode` | 0–1 | Optional | [RecordingMode](/reference/allowed-values/recording-mode) (allowed values) | A RecordingMode. |
+| `DigitizationMode` | 0–1 | Optional | [DigitizationMode](/reference/allowed-values/digitization-mode) (allowed values) | A DigitizationMode. |
+| `IsHiddenResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SoundRecording is hidden in some way from the Consumer (=true) or not (=false). |
+| `IsBonusResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SoundRecording is additional to those on the original Release of which this is a Version (=true) or not (=false). |
+| `IsInternalCompilation` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the HostSoundCarrier is a Compilation where the rights for all contained SoundRecordings are controlled, for the territory at hand, by the same Party that created the Compilation (=true) or not (=false). |
+| `MessageSenderIsCompilationCreator` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the MessageSender is the Party that has created the Compilation (=true) or no (=false). If this Flag is set to true, the MessageSender is responsible to also provide the NumberOfTracksInCarrier. |
+
+## Used in
+
+- [SoundRecordingDetailsByTerritory](/reference/rdr-n-15/sound-recording-details-by-territory) → `HostSoundCarrier`

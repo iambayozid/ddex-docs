@@ -1,0 +1,26 @@
+---
+title: "ResourceGroupType"
+description: "A Type of ResourceGroup."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of ResourceGroup.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Component` | A ResourceGroupType indicating that a Release is made up of several volumes or carriers, e.g. of two CDs. |
+| `ComponentRelease` | A ResourceGroupType indicating that a Release (e.g. a boxed set) comprises several other Releases. This value applies to the ResourceGroup containing the ReleaseComponents. |
+| `MultiWorkPart` | A ResourceGroupType indicating that a Release is made up of a compound Work. This is often used to separate classical movements. |
+| `ReleaseComponent` | A ResourceGroupType indicating that a Release (e.g. a boxed set) comprises several other Releases. This value applies to the ResourceGroup contained in the ComponentRelease. |
+| `Side` | A ResourceGroupType indicating that a Release is made up of several Sides. This may only be used when communicating data for physical products. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [ResourceSubGroup](/reference/ern-432/resource-sub-group) | `@ResourceGroupType` |

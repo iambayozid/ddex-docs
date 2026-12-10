@@ -1,0 +1,27 @@
+---
+title: "Link"
+description: "A Composite containing details of a link."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a link. The Atom link construct is defined in section 3.4 of the format spec.
+>
+> — official DDEX definition
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@href` | Required | URI | The href. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+| `@rel` | Optional | string | The rel. This is represented in an XML schema as an XML Attribute. |
+| `@type` | Optional | string | The type. This is represented in an XML schema as an XML Attribute. |
+| `@hreflang` | Optional | NMTOKEN | The href lang. This is represented in an XML schema as an XML Attribute of type NMTOKEN. |
+| `@title` | Optional | string | The title. This is represented in an XML schema as an XML Attribute. |
+| `@length` | Optional | positive integer | The length. This is represented in an XML schema as an XML Attribute of type PositiveInteger. |
+
+## Used in
+
+- [Entry](/reference/mead-11/entry) → `link`
+- [Feed](/reference/mead-11/feed) → `link`
+- [Source](/reference/mead-11/source) → `link`

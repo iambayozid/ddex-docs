@@ -1,0 +1,29 @@
+---
+title: "UnitOfDuration"
+description: "A UnitOfMeasure for a Duration."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A UnitOfMeasure for a Duration.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Day` | A day. |
+| `Month` | A month. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Week` | A week. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [Duration](/reference/mead-11/duration) | `@UnitOfDuration` |

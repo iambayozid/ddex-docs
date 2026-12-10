@@ -1,0 +1,25 @@
+---
+title: "SocialMediaURL"
+description: "A Composite containing details of social media Identifiers used by a Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of social media Identifiers used by a Party.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageCode` | Optional | string | The Language for which the URL is valid, as defined in IETF RfC 5646. This is provided as lang\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the URL applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `SocialMediaURL`

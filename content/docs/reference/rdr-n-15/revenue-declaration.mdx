@@ -1,0 +1,26 @@
+---
+title: "RevenueDeclaration"
+description: "A Composite containing details of one or more Revenue declarations."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of one or more Revenue declarations.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecordingId` | 1 | Required | [SoundRecordingId](/reference/rdr-n-15/sound-recording-id) | A Composite containing details of a SoundRecordingId of the SoundRecording for which Revenue is declared. |
+| `ReferenceTitle` | 1 | Required | [ReferenceTitle](/reference/rdr-n-15/reference-title) | A Composite containing details of the ReferenceTitle of the SoundRecording. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithDefault](/reference/rdr-n-15/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `CurrencyOfAccounting` | 1 | Required | [CurrencyCode](/reference/allowed-values/currency-code) (allowed values) | The Currency in which the Revenues are accounted (represented by an ISO 4217 CurrencyCode). |
+| `ReportedUsage` | 1–n | Required, repeatable | [ReportedUsage](/reference/rdr-n-15/reported-usage) | A Composite containing details of one or more Usages for the SoundRecording. |
+
+## Used in
+
+- [DeclarationOfRevenueMessage](/reference/rdr-n-15/declaration-of-revenue-message) → `RevenueDeclaration`

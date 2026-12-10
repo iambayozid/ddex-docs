@@ -1,0 +1,23 @@
+---
+title: "PartyList"
+description: "A Composite containing details of one or more Parties."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more Parties.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Party` | 1–n | Required, repeatable | [Party](/reference/ern-432/party) | A Composite containing details of a Party. |
+| `Brand` | 0–n | Optional, repeatable | [Brand](/reference/ern-432/brand) | A Composite containing details of a Brand. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `PartyList`

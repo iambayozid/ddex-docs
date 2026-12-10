@@ -1,0 +1,38 @@
+---
+title: "Focus"
+description: "A Composite containing details of a focus track."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a focus track.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `FocusTrack` | 0–1 | Optional | [ResourceSummary](/reference/pie-10/resource-summary) | A Composite containing details of a Resource. |
+| `FocusRelease` | 0–1 | Optional | [ReleaseSummary](/reference/pie-10/release-summary) | A Composite containing details of a Release. |
+| `FocusWork` | 0–1 | Optional | [WorkSummary](/reference/pie-10/work-summary) | A Composite containing details of a MusicalWork. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithPronunciation](/reference/pie-10/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist. |
+| `Writer` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a writer of the Work for which information is provided. |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the focus Track in a group of Tracks. It should not be provided unless more than one focus track is provided for a specific Artist. |
+| `PeriodOfBeingFocus` | 0–n | Optional, repeatable | [PeriodWithTime](/reference/pie-10/period-with-time) | A Composite containing details about a focus track period. StartDate and EndDate are deprecated and StartDateTime/EndDateTime should be used instead. DDEX advises that StartDate and EndDate may be removed at a future date and therefore recommends against using them. |
+| `TerritoryOfBeingFocusTrackDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the focus track applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Comment` | 0–n | Optional, repeatable | [TextWithoutTerritory](/reference/pie-10/text-without-territory) | A Comment regarding the focus track. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `Focus`

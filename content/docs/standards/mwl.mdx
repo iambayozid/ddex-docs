@@ -1,0 +1,32 @@
+---
+title: MWL (Musical Work Licensing)
+description: Requesting and granting licences for musical works, including the US mechanical licensing choreography (MWL-US).
+---
+
+Before a label releases a cover, or a DSP offers a work, someone needs a **licence for the musical work** (the song). MWL standardises asking for that licence and answering.
+
+## MWL (international), version 2.1.2
+
+Namespace `http://ddex.net/xml/mwl/212`. [Reference](/reference/mwl-212).
+
+| Message | Direction | Purpose |
+| --- | --- | --- |
+| `LicenseOrClaimRequestMessage` | Licensee → licensor | Ask for a licence (or claim) |
+| `LicenseOrClaimRequestCancellationMessage` | Licensee → licensor | Cancel the request |
+| `LicenseOrClaimMessage` | Licensor → licensee | Grant (or refuse) licences |
+| `LicenseOrClaimConfirmationMessage` | Licensee → licensor | Confirm, keep pending, reject or negotiate |
+| `LicensingProcessStatusRequestMessage` / `…StatusMessage` | Either | Ask for and report progress |
+| `LicensingInformationRequestMessage` | Either | Request licensing information |
+| `LicenseOrClaimRevocationMessage` | Licensor → licensee | Revoke |
+
+## MWL-US (US Musical Work Licensing), version 1.0.1
+
+Namespace `http://ddex.net/xml/mc-us-lic/101`. [Reference](/reference/mwl-us-101). Built for **US mechanical licences**:
+
+| Message | Purpose |
+| --- | --- |
+| `LicenseRequestMessage` | Request a licence, **or** send a notice of **intention to use** (statutory licence, controlled-composition clauses), per `MessagePurpose` |
+| `LicenseMessage` | The licence (or acknowledgement) |
+| `LicenseRevocationMessage` | Revoke |
+
+Transport: SFTP (folder and file naming, `ManifestMessage`, `FtpAcknowledgementMessage`), web services, directly or via a hub.

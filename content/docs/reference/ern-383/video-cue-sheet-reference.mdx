@@ -1,0 +1,22 @@
+---
+title: "VideoCueSheetReference"
+description: "A Composite containing a VideoCueSheetReference."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a VideoCueSheetReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VideoCueSheetReference` | 1 | Required | ID reference matching `Q[\d\-_a-zA-Z]+` | A Reference for a CueSheet (specific to this Message). This is a LocalCueSheetAnchorReference starting with the letter Q. |
+
+## Used in
+
+- [Video](/reference/ern-383/video) → `VideoCueSheetReference`

@@ -1,0 +1,25 @@
+---
+title: "ReportedUsage"
+description: "A Composite containing details of one or more Usages for a Resource."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of one or more Usages for a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RecipientRevenueType` | 1 | Required | [RecipientRevenueType](/reference/allowed-values/recipient-revenue-type) (allowed values) | A Type of Revenue according to the recipient of the payment. |
+| `RevenueSourceType` | 1 | Required | [RevenueSourceType](/reference/allowed-values/revenue-source-type) (allowed values) | A Type of Revenue earned by the SoundRecording, according to the way the Revenue is generated. |
+| `UsagePeriod` | 1 | Required | [Period](/reference/rdr-n-15/period) | A Composite containing details about the Period of Time for which a usage is reported. |
+| `RevenueByUsage` | 1–n | Required, repeatable | [RevenueByUsage](/reference/rdr-n-15/revenue-by-usage) | A Composite containing details of a Revenue specified for a UseType. |
+
+## Used in
+
+- [RevenueDeclaration](/reference/rdr-n-15/revenue-declaration) → `ReportedUsage`

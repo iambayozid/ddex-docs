@@ -1,0 +1,30 @@
+---
+title: "EventDateTime"
+description: "A Composite containing details of the DateTime and Place of an Event."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of the DateTime and Place of an Event.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsApproximate` | Optional | boolean (`true` / `false`) | The Flag indicating whether the reported DateTime is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsBefore` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime before the reported DateTime (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsAfter` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime after the reported DateTime (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@TerritoryCode` | Optional | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | The Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LocationDescription` | Optional | string | A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Period](/reference/rdr-n-15/period) → `EndDateTime`
+- [Period](/reference/rdr-n-15/period) → `StartDateTime`

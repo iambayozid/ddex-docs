@@ -1,0 +1,33 @@
+---
+title: "Project"
+description: "A Composite containing details of a Project."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Project.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ProjectId` | 0–n | Optional, repeatable | [ProjectId](/reference/rin-21/project-id) | A Composite containing details of an Identifier of the Project. This is often referred to as a project number. |
+| `ProjectReference` | 1 | Required | ID matching `J[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Project. This is a LocalProjectAnchor starting with the letter J. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [DisplayArtist](/reference/rin-21/display-artist) | A Composite containing details of a MainArtist of the Project. |
+| `ProjectArtist` | 0–1 | Optional | string | The Name of the Project Artist. This can be different than the MainArtist. |
+| `ProjectName` | 0–1 | Optional | string | The Name of the Project. |
+| `Genre` | 0–n | Optional, repeatable | [GenreWithTerritory](/reference/rin-21/genre-with-territory) | A Composite containing details of a typical or main Genre relating to the Project. |
+| `ProjectLabelReference` | 0–n | Optional, repeatable | ID reference matching `P[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of a label of the Project. This is a LocalPartyAnchorReference starting with the letter P. |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date at which the Project was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `Status` | 0–1 | Optional | [Status](/reference/rin-21/status) | The Status of the Project. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Project. |
+| `Contributor` | 0–n | Optional, repeatable | [ProjectContributorReference](/reference/rin-21/project-contributor-reference) | A Composite containing a ProjectContributorReference. |
+| `ProjectFileReference` | 0–1 | Optional | ID reference matching `F[\d\-_a-zA-Z]+` | A Reference for a File (specific to this Message). This is a LocalFileAnchorReference starting with the letter F. |
+
+## Used in
+
+- [ProjectList](/reference/rin-21/project-list) → `Project`

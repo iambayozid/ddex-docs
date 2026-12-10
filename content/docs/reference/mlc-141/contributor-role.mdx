@@ -1,0 +1,27 @@
+---
+title: "ContributorRole"
+description: "A Composite containing details of a ContributorRole."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a ContributorRole. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ContributorRole](/reference/allowed-values/contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ContributorRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ContributorRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Contribution](/reference/mlc-141/contribution) → `Role`
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `AdditionalRoles`
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `PrimaryRole`

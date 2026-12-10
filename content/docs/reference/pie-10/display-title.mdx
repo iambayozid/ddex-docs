@@ -1,0 +1,32 @@
+---
+title: "DisplayTitle"
+description: "A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TitleText` | 1 | Required | [TitleText](/reference/pie-10/title-text) | The text of the Title. |
+| `SubTitle` | 0–n | Optional, repeatable | [DisplaySubTitle](/reference/pie-10/display-sub-title) | A Composite containing details of a SubTitle of the Title, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Title applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseSummary](/reference/pie-10/release-summary) → `DisplayTitle`
+- [ResourceSummary](/reference/pie-10/resource-summary) → `DisplayTitle`

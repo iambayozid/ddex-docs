@@ -1,0 +1,26 @@
+---
+title: "TechnicalInstantiation"
+description: "A Composite containing technical details of a Release."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing technical details of a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DrmEnforcementType` | 0–1 | Optional | [DrmEnforcementType](/reference/allowed-values/drm-enforcement-type) (allowed values) | A Type of DRM enforcement. |
+| `VideoDefinitionType` | 0–1 | Optional | [VideoDefinitionType](/reference/mwl-us-101/video-definition-type) | A Type of resolution (or definition) in which a Video is provided. |
+| `CodingType` | 0–1 | Optional | [CodingType](/reference/allowed-values/coding-type) (allowed values) | A Type of coding used to encode a Resource. |
+| `BitRate` | 0–1 | Optional | [BitRate](/reference/mwl-us-101/bit-rate) | A Composite containing the BitRate for the audio data and a UnitOfMeasure (the default is kbps). |
+
+## Used in
+
+- [LicenseCondition](/reference/mwl-us-101/license-condition) → `TechnicalInstantiation`
+- [Usage](/reference/mwl-us-101/usage) → `TechnicalInstantiation`

@@ -1,0 +1,29 @@
+---
+title: "RightsClaim"
+description: "A Composite containing details of an Error."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of an Error.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ClaimedSoundRecording` | 1 | Required | [ClaimedSoundRecording](/reference/mlc-141/claimed-sound-recording) | A Composite containing details of a SoundRecording. |
+| ↳ `ClaimedVideo` | 1 | Required | [ClaimedVideo](/reference/mlc-141/claimed-video) | A Composite containing details of a Video. |
+| `MessageId` | 0–1 | Optional | string | An Identifier of the Message in which the claim was communicated. |
+| `RegistrationStatus` | 0–1 | Optional | [RegistrationStatus](/reference/allowed-values/registration-status) (allowed values) | A registration Status of a Resource. |
+| `RegistrationError` | 0–n | Optional, repeatable | [Error](/reference/mlc-141/error) | A Composite containing details of a RegistrationError. |
+| `ClaimStatus` | 0–1 | Optional | [RightsClaimStatus](/reference/allowed-values/rights-claim-status) (allowed values) | A Status of a RightsClaim. |
+| `RightsConflict` | 0–n | Optional, repeatable | [RightsConflict](/reference/mlc-141/rights-conflict) | A Composite containing details of a Rights Conflict. |
+
+## Used in
+
+- [RightsClaimStatusUpdateMessage](/reference/mlc-141/rights-claim-status-update-message) → `RightsClaim`

@@ -1,0 +1,28 @@
+---
+title: "DocumentType_MWL"
+description: "A Type of document."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of document.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Contract` | A (typically) redacted contract that aids the (potential) Licensor to determine whether to issue a license or to determine license conditions. |
+| `RateCalculation` | A document that provides a rate calculation made by the (potential) Licensee to aid the (potential) Licensor to determine license conditions. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Musical Work Licensing Choreography 1.0.1 | [SupplementalDocument](/reference/mwl-us-101/supplemental-document) | `DocumentType` |

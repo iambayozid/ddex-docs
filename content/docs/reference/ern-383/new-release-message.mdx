@@ -1,0 +1,36 @@
+---
+title: "NewReleaseMessage"
+description: "A Message in the Release Notification Message Suite Standard, containing details of a new Release."
+---
+
+**ERN 3.8.3** · Message · namespace `http://ddex.net/xml/ern/383`
+
+> A Message in the Release Notification Message Suite Standard, containing details of a new Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ern-383/message-header) | The MessageHeader for the NewReleaseMessage. |
+| `UpdateIndicator` | 0–1 | Optional | UpdateIndicator (allowed values) | The indicator which distinguishes whether the Message contains original data or updates to previously sent data. This element is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `IsBackfill` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the NewReleaseMessage is sent as part of a backfill activity (as opposed to providing ongoing deliveries of frontline Releases) (=true) or not (=false). When this element is not present, then no information on whether it is part of a backfill activity or not is provided. |
+| `CatalogTransfer` | 0–1 | Optional | [CatalogTransfer](/reference/ern-383/catalog-transfer) | A Composite containing details of a Price change. |
+| `WorkList` | 0–1 | Optional | [WorkList](/reference/ern-383/work-list) | A Composite containing details of one or more MusicalWorks, a Performance of which is contained in the Resources of the NewReleaseMessage. |
+| `CueSheetList` | 0–1 | Optional | [CueSheetList](/reference/ern-383/cue-sheet-list) | A Composite containing details of one or more CueSheets contained in Releases for which data is provided in the NewReleaseMessage. |
+| `ResourceList` | 1 | Required | [ResourceList](/reference/ern-383/resource-list) | A Composite containing details of one or more Resources. |
+| `CollectionList` | 0–1 | Optional | [CollectionList](/reference/ern-383/collection-list) | A Composite containing details of one or more Collections contained in Releases for which data is provided in the NewReleaseMessage. |
+| `ReleaseList` | 1 | Required | [ReleaseList](/reference/ern-383/release-list) | A Composite containing details of one or more DDEX Releases contained in the NewReleaseMessage. |
+| `DealList` | 0–1 | Optional | [DealList](/reference/ern-383/deal-list) | A Composite containing details of one or more Deals governing the Usage of the Releases in the Message. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The Identifier of the Version of the XML schema used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@BusinessProfileVersionId` | Optional | string | The Identifier of the Version of the business profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The Identifier of the Version of the release profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the NewReleaseMessage as defined in IETF RfC 5646. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

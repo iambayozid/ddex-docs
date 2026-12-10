@@ -1,0 +1,29 @@
+{
+  "title": "Other Standards",
+  "icon": "Layers",
+  "root": true,
+  "pages": [
+    "overview",
+    "---Rich metadata---",
+    "mead",
+    "pie",
+    "rin",
+    "---Sales & usage reporting---",
+    "dsr",
+    "cdm",
+    "---Musical works & publishing---",
+    "mwn",
+    "mwl",
+    "lod",
+    "bwarm",
+    "lraw",
+    "---Recording rights (MLCs)---",
+    "rdr",
+    "---Data quality---",
+    "ecm",
+    "ar",
+    "---Business processes---",
+    "catalogue-transfer",
+    "nft"
+  ]
+}

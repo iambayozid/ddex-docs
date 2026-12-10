@@ -1,0 +1,24 @@
+---
+title: "AudioVisualProductionId"
+description: "A Composite containing details of audio-visual production Identifiers."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of audio-visual production Identifiers.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `EIDR` | 0–n | Optional, repeatable | string | An Identifier of the Chapter assigned by the Entertainment Identifier Registry Association (EIDR). |
+| `ISAN` | 0–1 | Optional | string | The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the audio-visual production. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax \[A-F0-9\]\{12\} in the future. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/mwn-131/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the audio-visual production. |
+
+## Used in
+
+- [AudioVisualProduction](/reference/mwn-131/audio-visual-production) → `AudioVisualProductionId`

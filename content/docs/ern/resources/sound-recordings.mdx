@@ -1,0 +1,64 @@
+---
+title: Sound recordings
+description: Every element of the ERN 4.3.2 SoundRecording composite, with when to send it and what it changes.
+---
+
+A `SoundRecording` is one recorded track (or stem, clip or spoken-word piece). Here is every element, in schema order.
+
+| Element | Card. | What it means | When to send / skip | Impact on the release |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Local anchor `A…` | Always | |
+| `Type` | 1 | `MusicalWorkSoundRecording` (music), `NonMusicalWorkSoundRecording` (non-music, for example a sound effect), `SpokenWordSoundRecording`, `AudioStem`, `Clip`, readalong types | Always. Use the right type: profiles restrict which types are allowed. | Spoken word is often shelved separately. Stems and clips are not offered as full tracks. |
+| `SoundRecordingEdition` | **1–n** | ISRC, P line, edition contributors, recording mode and **files** (4.3) | Always at least one. A second one for an immersive mix. | See [Immersive audio](/ern/special/immersive-audio) |
+| `RecordingFormat` | 0–n | Format details of the recording | Rare | |
+| `WorkId` | 0–n | The musical work: `ISWC`, `OpusNumber`, `ComposerCatalogNumber`, `CatalogNumber`, `ProprietaryId` | **Whenever available.** The profiles require it when you have reasonable access to it. | Publishing royalties, work matching, classical display |
+| `DisplayTitleText` | 1–n | Full display title | Always | Shown |
+| `DisplayTitle` | 1–n | `TitleText` + `SubTitle` | Always | Shown and used for shortening |
+| `FormalTitle` | 0–n | The formal or movement title | Classical | |
+| `GroupingTitle` | 0–n | The parent work title | Classical | |
+| `VersionType` | 0–n | `RemixVersion`, `LiveVersion`, `RadioVersion`, `CleanVersion`, `InstrumentalVersion`… | When it is a version | Version labels and filters |
+| `DisplayArtistName` | 1–n | Artist string for this track | Always | Shown |
+| `DisplayArtist` | 1–n | Each artist with role and sequence | Always | **Artist page linking**, featured artists |
+| `Contributor` | 0–n | Performers, producers, engineers, writers (roles + instruments) | **Strongly recommended.** Writers especially. | Credits pages, search, writer royalties |
+| `Character` | 0–n | Roles played (musicals, audio dramas) | When relevant | |
+| `ResourceRightsController` | 0–n | Who controls the rights, where, and what share | UGC / fingerprinting partners. Use RDR-N for CMOs. | Claims on UGC platforms |
+| `WorkRightsController` | 0–n | Rights controller of the musical work | Rare | |
+| `CourtesyLine` | 0–n | "Courtesy of …" | When contractually required | Shown in credits |
+| `Duration` | **1** | Length, for example `PT3M27S` | Always. Must match the file (within a second or so). | Shown. A mismatch is a common rejection reason. |
+| `CreationDate` | 0–1 | When it was recorded | Optional | Liner notes |
+| `MasteredDate`, `RemasteredDate` | 0–1 | Mastering dates | Remasters | "Remastered 2024" labels |
+| `FirstPublicationDate` | 0–n | First publication of the recording | Recommended when known | Rights calculations (term of protection) |
+| `LocationAndDateOfSession` | 0–n | Studio sessions (from 4.2) | Rich credits | |
+| `ParentalWarningType` | 0–n | Explicit / NotExplicit / ExplicitContentEdited / Unknown | **Always** | The E badge and filtering |
+| `RelatedRelease` / `RelatedResource` | 0–n | `IsCoverOf`, `ContainsSamplesFrom`, `HasContentFrom`, `IsImmersiveEditionOf`, `IsSpedUpOf`, `IsSlowedDownOf`… | Remixes, sped-up versions, DJ mixes, editions | Linking versions together |
+| `CompositeMusicalWorkType` | 0–1 | `Medley` or `Potpourri` | When true | |
+| `ContainsAI` | 0–1 | Generative AI involvement: `None` / `Partly` / `All` | Increasingly required | AI labelling policies |
+| `IsCover` | 0–1 | Cover of another artist's song | When true | Cover tagging, publishing |
+| `HasVocalPerformance`, `HasForegroundVocalPerformance`, `IsInstrumental` | 0–1 | Vocal or instrumental flags | Recommended | Instrumental filters, lyrics expectations |
+| `ContainsHiddenContent` | 0–1 | Hidden content inside the recording | When true (better: unhide it) | |
+| `IsRemastered`, `IsHiResMusic` | 0–1 | Remaster / Hi-Res eligibility | When true | Badges |
+| `DisableCrossfade` | 0–1 | Do not crossfade into or out of this track | Gapless albums, live sets | Playback behaviour |
+| `DisableSearch` | 0–1 | Exclude from search **and recommendations** | Rare (for example interludes) | Discoverability |
+| `DisplayCredits` | 0–n | A free-form credit string | Optional | Credits display |
+| `LanguageOfPerformance` | 0–n | Language sung or spoken (ISO 639) | **Recommended** | Language browsing, lyrics |
+| `Raga`, `Tala`, `Deity` | 0–n | Indian classical and devotional metadata | Those repertoires | |
+| `AudioChapterReference` | 0–n | Chapters of this recording | Audiobooks, long mixes | Chapter navigation |
+
+Attributes: `IsSupplemental` (described only, not distributed, for example DJ-mix components), `ApplyClassicalProfileVariant`, `LanguageAndScriptCode`.
+
+## SoundRecordingEdition
+
+| Element | Card. | What it means |
+| --- | --- | --- |
+| `Type` | 0–1 | `NonImmersiveEdition` or `ImmersiveEdition` |
+| `ResourceId` | 1–n | `ISRC` (required for primaries), `CatalogNumber`, `ProprietaryId`. The attribute `IsReplaced="true"` marks an old ID that this one replaces. |
+| `EditionContributor` | 0–n | Contributors specific to this edition, for example the Atmos mixing engineer |
+| `PLine` | 0–n | ℗ line of this edition |
+| `RecordingMode` | 0–1 | `Stereo`, `Mono`, `ImmersiveAudio`, `BinauralAudio`, `SurroundSound`, `MultichannelAudio`… |
+| `TechnicalDetails` | 0–n | The files. See [Resource files](/ern/resources/files). |
+
+## Same recording, different releases
+
+- The **same ISRC** can appear on many releases (single, album, compilation). Send it each time with the metadata that is correct **in that context**. DDEX allows the duration to differ by a few seconds (up to 10 seconds under the ISRC rules).
+- The **same audio** in a music video needs a **different ISRC** for the video.
+- If you change the audio (new mix, new master that is audibly different, edit), get a new ISRC.

@@ -1,0 +1,32 @@
+---
+title: "RdrMessageType"
+description: "A Type of Message in the Recording Data and Rights Notification Standard."
+---
+
+**Allowed value set** · 10 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Message in the Recording Data and Rights Notification Standard.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DeclarationOfSoundRecordingRightsClaimMessage` | A Message in the Recording Data and Rights Notification Standard containing details of a SoundRecording. |
+| `RequestSoundRecordingRightsClaimMessage` | A Message in the Recording Data and Rights Notification Standard containing a request for a declaration of SoundRecordings. |
+| `RevokeSoundRecordingRightsClaimMessage` | A Message in the Recording Data and Rights Notification Standard in which a claim, typically communicated via a DeclarationOfSoundRecordingRightsClaimMessage, is revoked. |
+| `SalesReportMessage` | A Message in the Recording Data and Rights Notification Standard used by one Music Licensing Company to inform a second Music Licensing Company about unit sales of Releases in electronic or physical formats. |
+| `DeclarationOfRevenueMessage` | A Message in the Recording Data and Rights Notification Standard containing a declaration of Revenue from the usage of Releases. |
+| `RightsClaimStatusUpdateMessage` | A Message in the Recording Data and Rights Notification Standard that allows updating a RightsClaim status. |
+| `AssertionOfCollectionMandateMessage` | A Message in the Recording Data and Rights Notification Standard containing details of an Assertion of a collection Mandate. |
+| `AssertionOfCollectionMandateStatusUpdateMessage` | A Message in the Recording Data and Rights Notification Standard containing details of a status update of an Assertion of a collection Mandate. |
+| `RevokeCollectionMandateMessage` | A Message in the Recording Data and Rights Notification Standard containing details of a revocation of a prior Assertion of a collection Mandate. |
+| `RevenueDeclarationMessage` | A Message in the Recording Data and Rights Revenue Reporting Standard for declaring revenues. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-C 1.1 | [MessageAcknowledgement](/reference/rdr-c-11/message-acknowledgement) | `MessageType` |
+| RDR-C 1.1 | [MessageInBatch](/reference/rdr-c-11/message-in-batch) | `MessageType` |

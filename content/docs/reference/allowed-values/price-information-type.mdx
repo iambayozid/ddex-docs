@@ -1,0 +1,30 @@
+---
+title: "PriceInformationType"
+description: "A Type of Price for which information is provided."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Price for which information is provided.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `StandardRetailPrice` | A regular RetailPrice. |
+| `PreOrderPrice` | A Price to be paid during a pre-order period. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [PriceInformationWithType](/reference/ct-10/price-information-with-type) | `@PriceType` |
+| ERN 3.8.3 | [PriceInformation](/reference/ern-383/price-information) | `@PriceType` |
+| ERN 4.3.2 | [PriceInformation](/reference/ern-432/price-information) | `@PriceType` |

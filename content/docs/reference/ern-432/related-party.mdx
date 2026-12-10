@@ -1,0 +1,23 @@
+---
+title: "RelatedParty"
+description: "A Composite containing details of a PartyRelatedPartyReference for the case where one Party is related to another one."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a PartyRelatedPartyReference for the case where one Party is related to another one.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyRelatedPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a related Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `PartyRelationshipType` | 1 | Required | [PartyRelationshipType](/reference/ern-432/party-relationship-type) | A Type of relationship between two Parties. |
+
+## Used in
+
+- [Party](/reference/ern-432/party) → `RelatedParty`

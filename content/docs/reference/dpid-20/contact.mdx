@@ -1,0 +1,32 @@
+---
+title: "Contact"
+description: "A Composite containing details of a Person that can be contacted for specific purposes."
+---
+
+**DPID 2.0** · Composite · namespace `http://ddex.net/xml/dpid/20`
+
+> A Composite containing details of a Person that can be contacted for specific purposes.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | string | The Name of the contact person. |
+| `Email` | 1 | Required | string | An EmailAddress of the contact person. |
+| `Telephone` | 1 | Required | string | A PhoneNumber of the contact person. |
+| `Address` | 1 | Required | string | An Address of the contact person. |
+| `Annotation` | 0–1 | Optional | string | An Annotation of the contact person. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Role` | Required | string | The role played by the contact person. |
+
+## Used in
+
+- [DpidOwner](/reference/dpid-20/dpid-owner) → `Contact`

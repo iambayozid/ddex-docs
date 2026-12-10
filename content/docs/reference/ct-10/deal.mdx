@@ -1,0 +1,26 @@
+---
+title: "Deal"
+description: "A Composite containing details (in full or in summary) of a Deal made between a DSP (as Licensee) and a Licensor of Works or Releases."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details (in full or in summary) of a Deal made between a DSP (as Licensee) and a Licensor of Works or Releases. When any new DealTerms are added or removed from an existing Deal (different UseTypes, Prices, Territories, DistributionChannels) then a new Deal is created, and (if appropriate) the ValidityPeriod of the existing Deal should be terminated. The only changes which should be made to the DealTerms of an existing Deal are corrections required because of an earlier error or omission, or the addition of an EndDate to the Deal's ValidityPeriod.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DealReference` | 0–n | Optional, repeatable | string | A Reference to a TextDocument containing details of the Deal (in the form of an Identifier, Name or Description). |
+| `IsCommunicatedOutOfBand` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Deal is communicated outside the usual ERN delivery and identified by an Identifier in the DealReference element (=true) or not (=false). It would be up to the MessageSender and MessageRecipient to ensure that this Deal Identifier is unique. |
+| `DealTerms` | 0–1 | Optional | [DealTerms](/reference/ct-10/deal-terms) | A Composite containing details of the terms of the Deal. |
+| `DealTechnicalResourceDetailsReferenceList` | 0–1 | Optional | [DealTechnicalResourceDetailsReferenceList](/reference/ct-10/deal-technical-resource-details-reference-list) | A Composite containing a list of DealTechnicalResourceDetailsReferences for the Deal. |
+| `DistributionChannelPage` | 0–n | Optional, repeatable | [DistributionChannelPage](/reference/ct-10/distribution-channel-page) | A Composite containing details of a WebPage for the DistributionChannel. |
+
+## Used in
+
+- [ReleaseDeal](/reference/ct-10/release-deal) → `Deal`

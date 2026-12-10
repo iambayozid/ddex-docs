@@ -1,0 +1,26 @@
+---
+title: "ContactId"
+description: "A Composite containing details of contact Identifiers of a Party."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of contact Identifiers of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `EmailAddress` | 0–n | Optional, repeatable | string | An EmailAddress of the Party. |
+| `PhoneNumber` | 0–n | Optional, repeatable | string | A PhoneNumber of the Party. |
+| `FaxNumber` | 0–n | Optional, repeatable | string | A FaxNumber of the Party. |
+
+## Used in
+
+- [DetailedArtist](/reference/rdr-n-15/detailed-artist) → `ContactInformation`
+- [OtherContributor](/reference/rdr-n-15/other-contributor) → `ContactInformation`
+- [PerformingContributor](/reference/rdr-n-15/performing-contributor) → `ContactInformation`

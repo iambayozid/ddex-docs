@@ -1,0 +1,26 @@
+---
+title: "Venue"
+description: "A Composite containing details of a venue."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a venue.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VenueName` | 0–1 | Optional | string | The Name of the venue. |
+| `VenueAddress` | 0–1 | Optional | string | The Address of the venue. The level of description may be more or less granular, possibly including only the name of the city. |
+| `TerritoryCode` | 0–1 | Optional | [AllTerritoryCode](/reference/rin-21/all-territory-code) | A Territory of the VenueAddress. The use of ISO TerritoryCodes is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `LocationCode` | 0–1 | Optional | string | An UN/Locode of the venue. |
+| `VenueRoom` | 0–1 | Optional | string | A specific studio of the venue where a Session took place. |
+
+## Used in
+
+- [Session](/reference/rin-21/session) → `Venue`

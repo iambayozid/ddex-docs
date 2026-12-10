@@ -1,0 +1,28 @@
+---
+title: "DSP"
+description: "A Composite containing details of a DSP acting as a Licensee in a commercial relationship."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a DSP acting as a Licensee in a commercial relationship.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/ct-10/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ct-10/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ct-10/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `TradingName` | 0–1 | Optional | [Name](/reference/ct-10/name) | A Composite containing a TradingName of the DSP. |
+| `URL` | 0–n | Optional, repeatable | string | A URL for the DSP's web site. |
+
+## Used in
+
+- [DealTerms](/reference/ct-10/deal-terms) → `DistributionChannel`
+- [DealTerms](/reference/ct-10/deal-terms) → `ExcludedDistributionChannel`

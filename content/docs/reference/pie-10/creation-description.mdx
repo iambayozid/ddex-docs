@@ -1,0 +1,24 @@
+---
+title: "CreationDescription"
+description: "A Composite containing details of a Description for a Creation."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Description for a Creation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Title` | 0–n | Optional, repeatable | [TitleWithUDV](/reference/pie-10/title-with-udv) | A Composite containing details of a Title. |
+| `DisplayArtistName` | 0–1 | Optional | [DisplayArtistName](/reference/pie-10/display-artist-name) | A Composite containing the Name used when presenting Artist details of the Creation to a Consumer. |
+| `PublicationDate` | 0–1 | Optional | [EventDate](/reference/pie-10/event-date) | A Composite containing details of the Date and Place at which the Creation was published. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Used in
+
+- [RelatedCreationForParty](/reference/pie-10/related-creation-for-party) → `CreationDescription`

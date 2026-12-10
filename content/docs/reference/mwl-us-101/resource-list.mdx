@@ -1,0 +1,23 @@
+---
+title: "ResourceList"
+description: "A Composite containing details of one or more Resources."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more Resources. ResourceList provides a simple means of aggregating Resources without any explicit sequencing or grouping: if it is needed, that is provided by the ResourceGroup Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecording` | 0–n | Optional, repeatable | [SoundRecording](/reference/mwl-us-101/sound-recording) | A Composite containing details of a SoundRecording. |
+| `Video` | 0–n | Optional, repeatable | [Video](/reference/mwl-us-101/video) | A Composite containing details of a Video. |
+
+## Used in
+
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `ResourceList`

@@ -1,0 +1,27 @@
+---
+title: "ReleaseId"
+description: "A Composite containing details of a ReleaseId."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a ReleaseId. If available, a GRid should always to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GRid` | 0–1 | Optional | string | The GRid identifying the Release. This is the preferred Element and is mandatory if a GRid is available. A GRid comprises four parts: the xs:string 'A1', followed by five alphanumeric characters, ten alphanumeric characters and and one alphanumeric character. DDEX will enforce the syntax \[a-zA-Z0-9\]\{18\} using XML Schema in the future. |
+| `ISRC` | 0–1 | Optional | string | The ISRC (International Standard Recording Code as defined in ISO 3901) used as proxy for identification of the Release. Only applicable when the Release only contains one SoundRecording or one MusicalWorkVideo. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax \[a-zA-Z\]\{2\}\[a-zA-Z0-9\]\{3\}\[0-9\]\{7\} using XML Schema in the future. |
+| `ICPN` | 0–1 | Optional | string | An ICPN used as proxy for identification of the Release. Only applicable when the Release is an abstraction of a complete PhysicalProduct. An ICPN comprises 12 or 13 digits, depending whether it is an EAN (13) or a UPC (12). DDEX will enforce the syntax \[0-9\]\{12,13\} using XML Schema in the future. |
+| `CatalogNumber` | 0–1 | Optional | [CatalogNumber](/reference/mead-11/catalog-number) | A Composite containing details of the CatalogNumber of the Release. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/mead-11/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Release. |
+
+## Used in
+
+- [RelatedCreation](/reference/mead-11/related-creation) → `ReleaseId`
+- [ReleaseSummary](/reference/mead-11/release-summary) → `ReleaseId`

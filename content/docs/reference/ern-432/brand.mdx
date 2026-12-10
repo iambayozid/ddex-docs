@@ -1,0 +1,26 @@
+---
+title: "Brand"
+description: "A Composite containing details of a Brand."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Brand.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `BrandReference` | 1 | Required | ID matching `P[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Brand. This is a LocalPartyAnchor starting with the letter P. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `BrandId` | 1–n | Required, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryId for the Brand. |
+| ↳ `BrandName` | 1–n | Required, repeatable | [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) | A Composite containing details of the BrandName(s). |
+| ↳ `BrandId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryId for the Brand. |
+
+## Used in
+
+- [PartyList](/reference/ern-432/party-list) → `Brand`

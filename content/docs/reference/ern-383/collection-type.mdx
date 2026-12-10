@@ -1,0 +1,25 @@
+---
+title: "CollectionType"
+description: "A Composite containing details of a CollectionType."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a CollectionType. Collections referenced from Video Resources are of CollectionType VideoChapter . Collections referenced from a Release composite are of CollectionType Series, Season or Episode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: CollectionType (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the CollectionType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the CollectionType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Collection](/reference/ern-383/collection) → `CollectionType`

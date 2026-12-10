@@ -1,0 +1,28 @@
+---
+title: "ContributorClaimStatus"
+description: "A Status of a RightsClaim at a Contributor level."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status of a RightsClaim at a Contributor level.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Accepted` | Accepted. |
+| `Conflict` | A State in which there is a Conflict. |
+| `DataInconsistent` | A State in which a RightsClaim cannot be accepted because of, for example, an email conversation that described a different claim picture. This value can also be used to signal when the sender repeats claim information that has been agreed between sender and recipient to be false. |
+| `NoConflict` | A State in which there is no Conflict. |
+| `PendingReview` | A State in which a RightsClaim is pending review. |
+| `Rejected` | A State in which a RightsClaim is rejected for whatever reason. |
+| `Revoked` | A State in which the status message is sent in reply to a RevokeResourceRightsClaimMessage. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-N 1.5 | [ContributorClaim](/reference/rdr-n-15/contributor-claim) | `ContributorClaimStatus` |

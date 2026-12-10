@@ -1,0 +1,30 @@
+---
+title: "RejectedLicenseOrClaim"
+description: "A ddex:Composite containing details of a ddex:License or ddex:Claim that is rejected."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:License or ddex:Claim that is rejected.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimId` | 1 | Required | RightsAgreementId | A ddex:Composite containing details of an ddex:Identifier of the rejected ddex:License or ddex:Claim. |
+| `LicenseOrClaimRequestId` | 0–n | Optional, repeatable | ProprietaryId | A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is referred to. |
+| `RejectionWorkReference` | 0–n | Optional, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Work (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W. |
+| `RejectionResourceReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Resource (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalResourceAnchorReference starting with the letter A. |
+| `RejectionReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Release (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalReleaseAnchorReference starting with the letter R. |
+| `RejectionRightShareReference` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+| `RejectionConditionReference` | 0–n | Optional, repeatable | ID reference matching `E[\d\-_a-zA-Z]+` | A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message) that is part of the ddex:License or ddex:Claim. This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E. |
+| `LicenseRejectionReason` | 1 | Required | LicenseRejectionReason | A ddex:Composite containing a reason for a rejecting a ddex:License. |
+| `IsPublicDomainWork` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating that all ddex:MusicalWorks subject to the rejected ddex:License or ddex:Claim are in the ddex:PublicDomain (=Yes) or not (=No). |
+
+## Used in
+
+- [RejectedLicenseOrClaimList](/reference/mwl-212/rejected-license-or-claim-list) → `RejectedLicenseOrClaim`

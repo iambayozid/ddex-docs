@@ -1,0 +1,24 @@
+---
+title: "License"
+description: "A Composite containing details of a License."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a License.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseId` | 1 | Required | [RightsAgreementId](/reference/mwl-us-101/rights-agreement-id) | A Composite containing details of an Identifier of the License. |
+| `LicenseRequestId` | 1 | Required | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of an Identifier of the License request that is referred to. |
+| `LicenseRightShareReference` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for a RightShare (specific to this Message) that is referred to in the License. This is a LocalRightShareAnchorReference starting with the letter S. |
+
+## Used in
+
+- [LicenseList](/reference/mwl-us-101/license-list) → `License`

@@ -1,0 +1,22 @@
+---
+title: "MetadataSourceList"
+description: "A Composite containing details of one or more Parties that created the metadata."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of one or more Parties that created the metadata.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSource` | 1–n | Required, repeatable | [MetadataSource](/reference/pie-10/metadata-source) | A Composite containing details of a metadata source. |
+
+## Used in
+
+- [PieMessage](/reference/pie-10/pie-message) → `MetadataSourceList`

@@ -1,0 +1,23 @@
+---
+title: "PrimaryRole"
+description: "A Composite containing details of a PrimaryRole."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a PrimaryRole.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Value` | 1 | Required | [ContributorRole](/reference/pie-10/contributor-role) | The value of the PrimaryRole. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `PrimaryRole`

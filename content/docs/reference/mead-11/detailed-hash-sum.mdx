@@ -1,0 +1,28 @@
+---
+title: "DetailedHashSum"
+description: "A Composite containing details of a HashSum and its governing Algorithm."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a HashSum and its governing Algorithm.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DetailedHashSum to disambiguate it from the basic HashSum Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Algorithm` | 1 | Required | [HashSumAlgorithmType](/reference/mead-11/hash-sum-algorithm-type) | A Composite containing details of the Type of HashSumAlgorithm governing the HashSum. |
+| `Version` | 0–1 | Optional | string | The Identifier of the Version of the HashSumAlgorithm. |
+| `Parameter` | 0–1 | Optional | string | A Parameter of the HashSumAlgorithm. |
+| `DataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the HashSum. |
+| `HashSumValue` | 1 | Required | string | The value of the HashSum. |
+
+## Used in
+
+- [File](/reference/mead-11/file) → `HashSum`

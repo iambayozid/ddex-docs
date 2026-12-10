@@ -1,0 +1,36 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `AbbreviatedName`
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `FullName`
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `FullNameIndexed`
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `KeyName`
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `NamesAfterKeyName`
+- [DetailedPartyName](/reference/rin-21/detailed-party-name) → `NamesBeforeKeyName`
+- [MessagingParty](/reference/rin-21/messaging-party) → `TradingName`
+- [PartyName](/reference/rin-21/party-name) → `AbbreviatedName`
+- [PartyName](/reference/rin-21/party-name) → `FullName`
+- [PartyName](/reference/rin-21/party-name) → `FullNameIndexed`
+- [PartyName](/reference/rin-21/party-name) → `KeyName`
+- [PartyName](/reference/rin-21/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/rin-21/party-name) → `NamesBeforeKeyName`

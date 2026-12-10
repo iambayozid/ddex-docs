@@ -1,0 +1,27 @@
+---
+title: "ValidityPeriod"
+description: "A Composite containing details about a ValidityPeriod of Time."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details about a ValidityPeriod of Time. Periods are typically describedby at least a StartDate or EndDate where the StartDate and EndDate are included in the Period. Thus a one-day period can be described by using the same date in the StartDate and EndDate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartDate` | 0–1 | Optional | [EventDate](/reference/lod-10/event-date) | A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DD). The StartDate must be no later than the EndDate if both are provided. |
+| `EndDate` | 0–1 | Optional | [EventDate](/reference/lod-10/event-date) | A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `CollectionPeriod`
+- [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) → `CollectionPeriod`
+- [RightShare](/reference/lod-10/right-share) → `ValidityPeriod`
+- [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) → `ValidityPeriod`
+- [SocietyAffiliation](/reference/lod-10/society-affiliation) → `ValidityPeriod`

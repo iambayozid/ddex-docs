@@ -1,0 +1,29 @@
+---
+title: "PreviewDetails"
+description: "A Composite containing details of a preview."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a preview.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartType` | 0–1 | Optional | [Description](/reference/ern-383/description) | A Composite containing a Description of the Type of Part that the preview relates to, e.g. chorus or intro. |
+| `TopLeftCorner` | 0–1 | Optional | decimal number | The position of the preview measured in Pixels or millimetres from the top left corner of the Resource. |
+| `BottomRightCorner` | 0–1 | Optional | decimal number | The position of the preview measured in Pixels or millimetres from the bottom right corner of the Resource. |
+| `ExpressionType` | 1 | Required | [ExpressionType](/reference/allowed-values/expression-type) (allowed values) | A Type of expression indicating how this should be perceived, e.g. as instruction (meaning that this has to be done to create the preview) or as information (meaning that this has been done to craete the preview). |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `PreviewDetails`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `PreviewDetails`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `PreviewDetails`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `PreviewDetails`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `PreviewDetails`

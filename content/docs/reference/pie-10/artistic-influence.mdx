@@ -1,0 +1,29 @@
+---
+title: "ArtisticInfluence"
+description: "A Composite containing details of a related Artist that was influenced or that was an influencer."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a related Artist that was influenced or that was an influencer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Party` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a Party. |
+| `Work` | 0–n | Optional, repeatable | [Work](/reference/pie-10/work) | A Composite containing details of a Work. |
+| `Resource` | 0–n | Optional, repeatable | [Resource](/reference/pie-10/resource) | A Composite containing details of a Resource. |
+| `Release` | 0–n | Optional, repeatable | [Release](/reference/pie-10/release) | A Composite containing details of a Release. |
+| `Description` | 0–n | Optional, repeatable | [TextWithFormat](/reference/pie-10/text-with-format) | A Composite containing Description of the relationship. |
+| `IsInfluenced` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the related Party is influenced by the current Party (=true) or not (=false). |
+| `IsInfluencer` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the related Party has influenced the current Party (=true) or not (=false). |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `ArtisticInfluence`

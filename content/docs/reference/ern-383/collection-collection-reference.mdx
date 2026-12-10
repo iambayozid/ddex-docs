@@ -1,0 +1,27 @@
+---
+title: "CollectionCollectionReference"
+description: "A Composite containing a CollectionCollectionReference."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a CollectionCollectionReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the Collection in a group of Collections within a Medley, SoundRecording or other Collection. |
+| `CollectionCollectionReference` | 1 | Required | ID reference matching `X[\d\-_a-zA-Z]+` | A Reference for a Collection (specific to this Message). This is a LocalCollectionAnchorReference starting with the letter X. The referenced Collection has to be of CollectionType Series, Season or Episode. |
+| `StartTime` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The start time of the Creation, measured from the start of the Resource from which the CueSheet is referenced (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the use of the Creation that is referenced in the CueCreationReference (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `EndTime` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The end time of the Creation, measured from the start of the Resource from which the CueSheet is referenced (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `InclusionDate` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | A Date on which the Collection or Resource was included in the parent Collection. |
+
+## Used in
+
+- [CollectionCollectionReferenceList](/reference/ern-383/collection-collection-reference-list) → `CollectionCollectionReference`

@@ -1,0 +1,25 @@
+---
+title: "RequestReason"
+description: "A Composite containing details of a RequestReason."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a RequestReason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RequestReason](/reference/allowed-values/request-reason) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the RequestReason. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the RequestReason. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Request](/reference/mwn-131/request) → `RequestReason`

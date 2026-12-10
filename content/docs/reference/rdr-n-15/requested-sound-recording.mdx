@@ -1,0 +1,28 @@
+---
+title: "RequestedSoundRecording"
+description: "A Composite containing details of a requested SoundRecording."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a requested SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecordingId` | 0–1 | Optional | [SoundRecordingId](/reference/rdr-n-15/sound-recording-id) | A Composite containing details of a SoundRecordingId. |
+| `ReferenceTitle` | 0–1 | Optional | [ReferenceTitle](/reference/rdr-n-15/reference-title) | A Composite containing details of the ReferenceTitle of the SoundRecording. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/rdr-n-15/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/rdr-n-15/artist) | A Composite containing details of a DisplayArtist. A DisplayArtist may be described through Name, Identifier and Roles. |
+| `PerformingContributor` | 0–n | Optional, repeatable | [PerformingContributor](/reference/rdr-n-15/performing-contributor) | A Composite containing details of a performing Contributor to the SoundRecording, as defined in the International Treaties. While there is a semantic difference between a performing and a non-performing Contributor, some MLCs may classify a specific contribution as one while other MLCs may classify the same contribution as the other. Therefore, it is necessary to carry some of the attributes specific to performances (esp. the flags) on both composites while in theory they make no sense for non-performing contributions. |
+| `HostSoundCarrier` | 0–n | Optional, repeatable | [SimpleHostSoundCarrier](/reference/rdr-n-15/simple-host-sound-carrier) | A Composite containing details of a HostSoundCarrier on which the SoundRecording appears (e.g., the CD on which it was originally released). This Composite exists in the Release Notification Message Suite Standard, to support the identification and matching of SoundRecording information. |
+| `Weight` | 0–1 | Optional | integer matching `[0-9]\|10` | An integer value that allows signaling to the sender of a claim how much the SoundRecording that is subject to the claim has been used. This is a value between 0 and 10, where 10 means 'a lot' and 0 means 'nothing' and 1 means 'just a little' by the judgement of the sender of the request Message. |
+
+## Used in
+
+- [RequestSoundRecordingRightsClaimMessage](/reference/rdr-n-15/request-sound-recording-rights-claim-message) → `RequestedSoundRecording`

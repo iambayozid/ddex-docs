@@ -1,0 +1,23 @@
+---
+title: "ResourceMusicalWorkReferenceList"
+description: "A Composite containing a list of ResourceMusicalWorkReferences."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing a list of ResourceMusicalWorkReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceMusicalWorkReference` | 1–n | Required, repeatable | [ResourceMusicalWorkReference](/reference/rdr-n-15/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference for a MusicalWork (specific to this Message). |
+
+## Used in
+
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `ResourceMusicalWorkReferenceList`
+- [Video](/reference/rdr-n-15/video) → `ResourceMusicalWorkReferenceList`

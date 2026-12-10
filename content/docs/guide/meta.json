@@ -1,0 +1,25 @@
+{
+  "title": "Guide",
+  "description": "Start here: how DDEX works",
+  "root": true,
+  "icon": "BookOpen",
+  "pages": [
+    "---Start here---",
+    "introduction",
+    "which-standard",
+    "how-ddex-works",
+    "---Core concepts---",
+    "concepts",
+    "identifiers",
+    "dates-and-times",
+    "territories",
+    "languages-and-text",
+    "---Working with the XML---",
+    "xml-basics",
+    "versions",
+    "validation",
+    "---Business---",
+    "licensing",
+    "glossary"
+  ]
+}

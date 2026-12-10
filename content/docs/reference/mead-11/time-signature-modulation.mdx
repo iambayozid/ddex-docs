@@ -1,0 +1,30 @@
+---
+title: "TimeSignatureModulation"
+description: "A Composite containing details of a time signature modulation."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a time signature modulation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `StartPoint` | 1 | Required | decimal number | The start point given in seconds from the start of the referenced Resource. |
+| ↳ `EndPoint` | 0–1 | Optional | decimal number | The end point given in seconds from the start of the referenced Resource. |
+| ↳ `StartBar` | 1 | Required | integer | The start point given in bars from the start of the referenced Work. |
+| ↳ `EndBar` | 0–1 | Optional | integer | The end point given in bars from the start of the referenced Work. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `Meter` | 1 | Required | [Meter](/reference/mead-11/meter) | A Composite containing details of a meter of the modulation. |
+| ↳ `NoMeterAvailable` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a meter was not available (=true) or whether it was (=false). |
+| `Value` | 1 | Required | decimal number | The value of the beats per minute. |
+
+## Used in
+
+- [TimeSignature](/reference/mead-11/time-signature) → `Modulation`

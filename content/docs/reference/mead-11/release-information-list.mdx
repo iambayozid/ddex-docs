@@ -1,0 +1,22 @@
+---
+title: "ReleaseInformationList"
+description: "A Composite containing detailed information about one or more Releases."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing detailed information about one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseInformation` | 1–n | Required, repeatable | [ReleaseInformation](/reference/mead-11/release-information) | A Composite containing detailed information about a Release. |
+
+## Used in
+
+- [MeadMessage](/reference/mead-11/mead-message) → `ReleaseInformationList`

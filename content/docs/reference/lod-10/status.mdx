@@ -1,0 +1,25 @@
+---
+title: "Status"
+description: "A Composite containing details of a Status of a MusicalWork."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a Status of a MusicalWork.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ClaimStatus` | 1 | Required | [ClaimStatus](/reference/allowed-values/claim-status) (allowed values) | A Status of the RightsClaim for the MusicalWork. |
+| `RightsType` | 1–n | Required, repeatable | RightsCoverage_MWNL (allowed values) | A Type of Right referenced by the RightsClaim. |
+| `ClaimStatusDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date on which the claim Status was updated. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Used in
+
+- [MusicalWork](/reference/lod-10/musical-work) → `Status`
+- [MusicalWorkForConfirmation](/reference/lod-10/musical-work-for-confirmation) → `Status`

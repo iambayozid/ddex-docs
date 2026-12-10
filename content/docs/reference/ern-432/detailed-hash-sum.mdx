@@ -1,0 +1,28 @@
+---
+title: "DetailedHashSum"
+description: "A Composite containing details of a hash sum and its governing Algorithm."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a hash sum and its governing Algorithm.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DetailedHashSum to disambiguate it from the basic HashSum Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Algorithm` | 1 | Required | [HashSumAlgorithmType](/reference/ern-432/hash-sum-algorithm-type) | A Composite containing details of the Type of HashSumAlgorithm governing the hash sum. |
+| `Version` | 0–1 | Optional | string | The Identifier of the Version of the HashSumAlgorithm. |
+| `Parameter` | 0–1 | Optional | string | A Parameter of the HashSumAlgorithm. |
+| `DataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the hash sum. |
+| `HashSumValue` | 1 | Required | string | The value of the hash sum. |
+
+## Used in
+
+- [File](/reference/ern-432/file) → `HashSum`

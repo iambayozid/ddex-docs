@@ -1,0 +1,25 @@
+---
+title: "MessageAcknowledgement"
+description: "A Composite containing details of an Acknowledgement for a Message."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of an Acknowledgement for a Message.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageType` | 1 | Required | [RdrMessageType](/reference/allowed-values/rdr-message-type) (allowed values) | The Type of Message. |
+| `MessageId` | 1 | Required | string | An Identifier of the Message. |
+| `MessageStatus` | 1 | Required | [MessageStatus](/reference/rdr-c-11/message-status) | A Composite containing details of the Message Status. |
+
+## Used in
+
+- [BatchAcknowledgement](/reference/rdr-c-11/batch-acknowledgement) → `MessageAcknowledgement`
+- [RdrAcknowledgementMessage](/reference/rdr-c-11/rdr-acknowledgement-message) → `MessageAcknowledgement`

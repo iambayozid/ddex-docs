@@ -1,0 +1,42 @@
+---
+title: "ReleaseDetailsByTerritory"
+description: "A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Release which may vary according to ddex:Territory of release."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Release which may vary according to ddex:Territory of release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddexC:ReleaseSummaryDetailsByTerritory apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddexC:ReleaseSummaryDetailsByTerritory do not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | Name | A ddex:Composite containing the ddex:Name to be used by a ddex:DSP when presenting ddex:Artist details of the ddex:Release to a ddex:Consumer. |
+| `LabelName` | 0–n | Optional, repeatable | LabelName | A ddex:Composite containing the ddex:Name of the ddex:Label for the ddex:Release. |
+| `RightsAgreementId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddex:Release. |
+| `Title` | 0–n | Optional, repeatable | Title | A ddex:Composite containing details of a ddex:Title of the ddex:Release. |
+| `DisplayArtist` | 1–n | Required, repeatable | Artist | A ddex:Composite containing details of the ddex:DisplayArtist for the ddex:Release. The ddex:DisplayArtist may be described through ddex:Name, ddex:Identifier and Roles. |
+| `IsMultiArtistCompilation` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddex:Release is a multiartist compilation (=True) or not (=False). |
+| `AdministratingRecordCompany` | 0–n | Optional, repeatable | AdministratingRecordCompany | A ddex:Composite containing details of the ddex:AdministratingRecordCompany for the ddex:Release. |
+| `ReleaseType` | 0–n | Optional, repeatable | ReleaseType | A ddex:Composite containing details of the form in which a ddex:ReleaseCreator anticipates offering the ddex:Release to ddex:Consumers. This overrides the ddex:ReleaseType specified globally for the ddex:Release. |
+| `RelatedRelease` | 0–n | Optional, repeatable | RelatedRelease | A ddex:Composite containing details of a ddex:Release (or a ddex:PhysicalProduct or a ddex:DigitalProduct derived from such a ddex:Release) which is related to this ddex:Release. |
+| `ResourceGroup` | 0–n | Optional, repeatable | ResourceGroup | A ddex:Composite containing details of a group of some or all of the ddex:Resources in the ddex:Release. ResourceGroups are used to signal groupings or sequences of ddex:Resources within a ddex:Release. Examples include individual carriers in a multi-carrier ddex:Release or classical ddex:Work groupings as well as the default order of ddex:Resources within a ddex:Release. |
+| `ReleaseDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddex:Release was or will be first made available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `OriginalReleaseDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the collection of tracks for the ddex:Release (e.g. the equivalent physical album on vinyl) was or will be first made available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:ReleaseSummaryDetailsByTerritory as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [Release](/reference/mwl-212/release) → `ReleaseDetailsByTerritory`

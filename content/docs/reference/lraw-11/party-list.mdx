@@ -1,0 +1,23 @@
+---
+title: "PartyList"
+description: "A Composite containing details of one or more Parties."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of one or more Parties.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Party` | 1–n | Required, repeatable | [Party](/reference/lraw-11/party) | A Composite containing details of a Party. |
+
+## Used in
+
+- [LinkRequestMessage](/reference/lraw-11/link-request-message) → `PartyList`
+- [LinkResourceAndWorkMessage](/reference/lraw-11/link-resource-and-work-message) → `PartyList`

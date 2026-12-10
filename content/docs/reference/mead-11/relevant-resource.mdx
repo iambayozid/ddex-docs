@@ -1,0 +1,23 @@
+---
+title: "RelevantResource"
+description: "A Composite containing details of a related Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a related Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceId` | 1 | Required | [ResourceIdWithoutFlag](/reference/mead-11/resource-id-without-flag) | A Composite containing details of ResourceIds for the Resource. |
+| `ResourceRelationshipType` | 1 | Required | [ResourceRelationshipType](/reference/mead-11/resource-relationship-type) | A Type of relationship between two Resources. |
+
+## Used in
+
+- [Usage](/reference/mead-11/usage) → `RelevantResource`

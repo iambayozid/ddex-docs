@@ -1,0 +1,26 @@
+---
+title: "ExternalResourceLink"
+description: "A Composite containing details of promotional or other material in digital form related to a Release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of promotional or other material in digital form related to a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `URL` | 1–n | Required, repeatable | string | A URL of the linked external Resource. |
+| `ValidityPeriod` | 0–1 | Optional | [Period](/reference/ern-383/period) | A Composite containing details about the Period of Time during which the ExternalResourceLink is active. |
+| `ExternalLink` | 0–1 | Optional | string | The Identifier which provides a communication link to the related external Resource. |
+| `ExternallyLinkedResourceType` | 0–n | Optional, repeatable | [ExternallyLinkedResourceType](/reference/ern-383/externally-linked-resource-type) | A Composite containing details of the Type of a Resource pointed to by the ExternalResourceLink. |
+| `FileFormat` | 0–1 | Optional | string | The FileFormat of the external Resource. |
+
+## Used in
+
+- [Release](/reference/ern-383/release) → `ExternalResourceLink`

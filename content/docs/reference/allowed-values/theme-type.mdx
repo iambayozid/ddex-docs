@@ -1,0 +1,32 @@
+---
+title: "ThemeType"
+description: "A Type of Theme."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Theme.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ClosingTheme` | A Theme used in the final moments of the containing Resource, Collection or Release. |
+| `MainTheme` | A Theme used throughout the containing Resource, Collection or Release. |
+| `OpeningTheme` | A Theme used in the introduction of the containing Resource, Collection or Release. |
+| `SegmentTheme` | A Theme used during a part of the containing Resource, Collection or Release. |
+| `TitleTheme` | A Theme used during the display of title of the containing Resource, Collection or Release. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [CueThemeType](/reference/ern-383/cue-theme-type) | `(value)` |
+| ERN 4.3.2 | [CueThemeType](/reference/ern-432/cue-theme-type) | `(value)` |

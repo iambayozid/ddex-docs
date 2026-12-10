@@ -1,0 +1,68 @@
+---
+title: XML basics for DDEX
+description: The message preamble, namespaces, schema locations, element order, repeated tags, and the XML mistakes to avoid.
+---
+
+## The preamble
+
+Every DDEX XML message starts like this (ERN 4.3.2 shown):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<ern:NewReleaseMessage
+    xmlns:ern="http://ddex.net/xml/ern/432"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/ern/432 http://ddex.net/xml/ern/432/release-notification.xsd"
+    ReleaseProfileVersionId="Audio"
+    AvsVersionId="12"
+    LanguageAndScriptCode="en">
+  …
+</ern:NewReleaseMessage>
+```
+
+| Line | What it does |
+| --- | --- |
+| `<?xml version="1.0" encoding="UTF-8"?>` | Must be the very first bytes of the file. Always use UTF-8. |
+| `ern:NewReleaseMessage` | The root element, with a namespace **prefix**. The prefix (`ern`) can be any token, but it must be used consistently. |
+| `xmlns:ern="http://ddex.net/xml/ern/432"` | Binds the prefix to the standard's namespace. This is a URI, an **identifier**: it does not have to be downloadable. The namespace is also how the recipient tells which version you sent. |
+| `xmlns:xsi=…` | The XML Schema instance namespace. |
+| `xsi:schemaLocation="<namespace> <url>"` | A pair: the namespace and where its XSD is. Point to the official `http://ddex.net/xml/…` location in messages you send to partners. |
+| `AvsVersionId` | The version of the [allowed-value-set](/guide/concepts/allowed-value-sets) file. **Required.** |
+| `LanguageAndScriptCode` | The main language of the message. **Required.** |
+| `ReleaseProfileVersionId` / `ReleaseProfileVariantVersionId` | ERN only. The [release profile](/ern/release-profiles) and optional variant. |
+
+<Callout type="info" title="Only the root is prefixed">
+DDEX schemas use `elementFormDefault="unqualified"`. Only the root element carries the namespace prefix. Child elements (`<MessageHeader>`, `<PartyList>`…) have **no** prefix. A default namespace (`xmlns="…"`) on the root makes the children qualified, which fails validation.
+</Callout>
+
+## Where the XSDs live
+
+- Official location: `http://ddex.net/xml/<standard>/<version>/<file>.xsd`, also served from `https://service.ddex.net/xml/…`. For example `http://ddex.net/xml/ern/432/release-notification.xsd`.
+- A zip of all XSDs is on each standard's download page. **Validate against local copies.** Do not fetch from ddex.net for every message.
+- The [Reference](/reference/overview) section of this site lists every schema URL.
+
+## Rules that the XSD enforces
+
+- **Element order matters.** Elements must appear in the order the schema gives (`xs:sequence`). The reference pages list them in schema order.
+- **Attribute order does not matter.**
+- **Cardinality**: `1`, `0–1`, `1–n` and `0–n`.
+- **Choices**: "choose one of" groups (for example `TerritoryCode` *or* `ExcludedTerritoryCode`).
+- **ID/IDREF**: every reference must point to an existing anchor. See [References](/guide/concepts/references-and-identifiers).
+
+## What repeated tags mean
+
+The same element repeated means different things in different message types:
+
+| Message type | `<UseType>Download</UseType><UseType>OnDemandStream</UseType>` means… |
+| --- | --- |
+| **Instructions** (release deliveries, licences) | **OR**: you *may* offer it as a download *or* as a stream. |
+| **Reports** (sales reports, invoices) | **AND**: it *was* used as a download *and* as a stream. |
+
+## Mistakes to avoid
+
+- **Hyphenated identifiers** (`GB-AAA-24-00001`). These are invalid. See [Identifiers](/guide/identifiers).
+- **Empty elements where data is required** (`<TitleText/>`). Use the [unknown tokens](/guide/dates-and-times#placeholder-values-for-unknown-data) if you really do not know the value.
+- **Double-escaped ampersands** (`&amp;amp;`). See [Languages & text](/guide/languages-and-text#special-characters).
+- **CDATA blocks** used to smuggle lists into one field.
+- **A BOM or whitespace before the XML declaration.**
+- **Messages built by string concatenation.** Use a real XML library so escaping and encoding are always correct.

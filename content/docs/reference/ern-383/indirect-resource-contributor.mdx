@@ -1,0 +1,41 @@
+---
+title: "IndirectResourceContributor"
+description: "A Composite containing details of the Name, Identifier and role(s) of an indirect Contributor to a Resource."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of the Name, Identifier and role(s) of an indirect Contributor to a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `IndirectResourceContributorRole` | 0–n | Optional, repeatable | [MusicalWorkContributorRole](/reference/ern-383/musical-work-contributor-role) | A Composite containing details of a role played by the indirect Contributor. |
+| `Nationality` | 0–n | Optional, repeatable | one of `IdentifierType` | The nationality of the indirect Contributor. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the indirect ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `IndirectResourceContributor`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `IndirectResourceContributor`
+- [ResourceGroup](/reference/ern-383/resource-group) → `IndirectResourceContributor`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `IndirectResourceContributor`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `IndirectResourceContributor`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `IndirectResourceContributor`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `IndirectResourceContributor`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `IndirectResourceContributor`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `IndirectResourceContributor`

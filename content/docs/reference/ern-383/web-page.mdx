@@ -1,0 +1,28 @@
+---
+title: "WebPage"
+description: "A Composite containing details of a WebPage."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a WebPage.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for a Party owning the WebPage. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `ReleaseId` | 0–n | Optional, repeatable | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds. If available, a GRid should always be used. |
+| `PageName` | 0–1 | Optional | [Name](/reference/ern-383/name) | A Composite containing the Name of the WebPage. |
+| `URL` | 0–1 | Optional | string | A URL of the WebPage. |
+| `UserName` | 0–1 | Optional | string | An Identifier of a computer user who is granted maintenance access to the WebPage. |
+| `Password` | 0–1 | Optional | string | A Password needed to grant a user maintenance access to the WebPage in combination with the UserName. |
+
+## Used in
+
+- [Deal](/reference/ern-383/deal) → `DistributionChannelPage`
+- [Release](/reference/ern-383/release) → `ArtistProfilePage`

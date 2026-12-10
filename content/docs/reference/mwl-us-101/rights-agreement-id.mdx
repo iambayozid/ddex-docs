@@ -1,0 +1,23 @@
+---
+title: "RightsAgreementId"
+description: "A Composite containing details of Identifiers of a License, Claim, RightShare or contract."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of Identifiers of a License, Claim, RightShare or contract.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ProprietaryId` | 1–n | Required, repeatable | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the License, Claim, RightShare or contract. |
+
+## Used in
+
+- [License](/reference/mwl-us-101/license) → `LicenseId`
+- [LicenseRevocationItem](/reference/mwl-us-101/license-revocation-item) → `LicenseId`

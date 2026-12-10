@@ -1,0 +1,14 @@
+{
+  "title": "MWN 1.3.1 (choreography)",
+  "pages": [
+    "index",
+    "ManifestMessage",
+    "FtpAcknowledgementMessage",
+    "MusicalWorkClaimNotificationMessage",
+    "MusicalWorkClaimRequestMessage",
+    "MusicalWorkClaimNotificationRecallMessage",
+    "MusicalWorkClaimRequestRecallMessage",
+    "Feed",
+    "Entry"
+  ]
+}

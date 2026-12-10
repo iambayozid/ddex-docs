@@ -1,0 +1,62 @@
+---
+title: Statements of truth
+description: The rule that every DDEX message replaces all earlier ones, and what that means for senders and receivers.
+---
+
+> **A DDEX message is a statement of truth, as known to the sender at the time of sending.**
+
+This is the most important rule in DDEX. When a recipient receives a message about a release, **everything** it was told before about that release is replaced by the new message. DDEX has no "patch", "update field" or "delete deal" operation.
+
+## What it means for senders
+
+- Every `NewReleaseMessage` must contain **all** current metadata, **all** resources, and **all active and future deals** for the release. It is not enough to send only what changed.
+- To change the price in one country, resend the full release with every deal, including the changed one.
+- To fix a typo in a track title, resend the full release with every deal.
+- A deal you leave out is a deal you have **withdrawn**.
+- **Exception: binaries.** You do not need to resend audio and image files when you update metadata or deals. See [Resource files](/ern/resources/files).
+
+<Callout type="warn" title="⚠️ The classic outage">
+A label sends a metadata correction generated from a system that only knows about the "new" deals. The update has no deal for the territories set up earlier. The DSP correctly takes the release down in those territories, and the label wonders why it disappeared. **Always generate updates from the complete current state.**
+</Callout>
+
+## What it means for receivers
+
+The ingestion algorithm DDEX recommends:
+
+<Steps>
+<Step>
+**Validate the message.** If it is invalid, reject it completely. Do not partially ingest it.
+</Step>
+<Step>
+**For each release:** if it already exists, replace its data with the new data. If not, create it.
+Keep data you produced yourself (reviews, play counts, editorial playlists). Those are not part of the label's statement.
+</Step>
+<Step>
+**For each resource:** match it to what you already hold and replace or create it, in the same way.
+</Step>
+<Step>
+**For each deal:** if you already hold an identical deal, keep it. If it is new, create it.
+**Then discard (or archive) every deal for this release that was not in this message.**
+</Step>
+</Steps>
+
+### UpdateIndicator is dead
+
+ERN 3 had an `UpdateIndicator` (`OriginalMessage` / `UpdateMessage`). It must play **no part** in processing, and ERN 4 removed it. Whether a message is "new" or an "update" is decided only by whether you already hold the release.
+
+## Ordering matters
+
+Because each message replaces the previous one, **processing order is critical**. If an old message is processed after a newer one, you can bring back a release that was taken down.
+
+- **SFTP batches:** process in order of the batch folder's timestamp (`YYYYMMDDhhmmssnnn`), not the file timestamps.
+- **Senders:** never put the same release into two open batches for the same recipient, unless you can guarantee that the batches close in the order they were created.
+- **Within a batch:** a release may appear only once.
+
+See [Delivery: cloud & SFTP](/ern/delivery/cloud-and-sftp).
+
+## The same rule in other standards
+
+- **MEAD:** each MEAD message about an item replaces what that *metadata provider* said earlier. To retract a genre, send the remaining genres without it. To retract all genres, leave the genre composite out completely. MEAD is not tied to ERN updates: an ERN update does not cancel earlier MEAD information.
+- **MEAD after a takedown:** if all deals for the releases in an ERN feed have expired, the DSP may no longer use MEAD data that came with that feed, unless the label has said otherwise.
+- **MWN / RDR:** the latest claim from a party for a work or recording replaces its earlier claims.
+- **Timestamps:** DDEX messages have no separate "data is accurate as of" field. `MessageCreatedDateTime` is that time, so make sure your data is current when you build the message.

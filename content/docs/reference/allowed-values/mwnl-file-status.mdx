@@ -1,0 +1,29 @@
+---
+title: "MwnlFileStatus"
+description: "A Status of a File in terms of its validity."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status of a File in terms of its validity.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `FileOK` | A State in which a File contains no Errors. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Letters of Direction 1.0 | [FileStatus](/reference/lod-10/file-status) | `(value)` |
+| US Musical Work Licensing Choreography 1.0.1 | [FileStatus](/reference/mwl-us-101/file-status) | `(value)` |
+| MWN 1.3.1 (choreography) | [FileStatus](/reference/mwn-131/file-status) | `(value)` |

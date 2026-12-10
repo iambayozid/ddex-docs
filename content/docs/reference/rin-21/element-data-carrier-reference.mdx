@@ -1,0 +1,23 @@
+---
+title: "ElementDataCarrierReference"
+description: "A Composite containing details of a DataCarrier in which an Element is used."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a DataCarrier in which an Element is used.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ElementDataCarrierReference` | 0–n | Optional, repeatable | ID reference matching `D[\d\-_a-zA-Z]+` | A Reference for a DataCarrier in which an Element is used (specific to this Message). This is a LocalDataCarrierAnchorReference starting with the letter D. |
+| `DataCarrierFormat` | 1 | Required | [DataCarrierFormat](/reference/allowed-values/data-carrier-format) (allowed values) | The format of the DataCarrier. |
+
+## Used in
+
+- [Element](/reference/rin-21/element) → `ElementDataCarrierReference`

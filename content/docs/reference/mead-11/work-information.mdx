@@ -1,0 +1,49 @@
+---
+title: "WorkInformation"
+description: "A Composite containing details of a Work."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWorkReference` | 0–1 | Optional | ID matching `W[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the MusicalWork. This is a LocalMusicalWorkAnchor starting with the letter W. This element is only needed if and when a ResourceInformation composite that provides musical-work level information is used in the same MEAD message. |
+| `WorkSummary` | 1 | Required | [WorkSummary](/reference/mead-11/work-summary) | A Composite containing summary details of the Work. |
+| `GenreCategory` | 0–n | Optional, repeatable | [GenreCategory](/reference/mead-11/genre-category) | A Composite containing details of a Genre Category. |
+| `SubGenreCategory` | 0–n | Optional, repeatable | [SubGenreCategory](/reference/mead-11/sub-genre-category) | A Composite containing details of a sub-genre of the Work. |
+| `Form` | 0–1 | Optional | [Form](/reference/mead-11/form) | A Composite containing details of a form of the Work (e.g. Concerto, Aria, 12 bar blues, etc.). |
+| `VocalRegister` | 0–n | Optional, repeatable | [VocalRegister](/reference/mead-11/vocal-register) | A Composite containing details of a vocal register of the Work. |
+| `Focus` | 0–n | Optional, repeatable | [Focus](/reference/mead-11/focus) | A Composite containing details of a focus track. |
+| `TimeSignature` | 0–n | Optional, repeatable | [TimeSignature](/reference/mead-11/time-signature) | A Composite containing details of a time signature of the Work. |
+| `Tempo` | 0–n | Optional, repeatable | [TempoValue](/reference/mead-11/tempo-value) | A Composite containing details of a tempo. |
+| `TargetInstrument` | 0–n | Optional, repeatable | [Instrument](/reference/mead-11/instrument) | A Composite containing details of an Instrument relating to the Work. |
+| `Harmony` | 0–n | Optional, repeatable | [Harmony](/reference/mead-11/harmony) | A Composite containing details of a harmony of the Work. |
+| `Mood` | 0–n | Optional, repeatable | [Mood](/reference/mead-11/mood) | A Composite containing details of a Mood. |
+| `DanceStyle` | 0–n | Optional, repeatable | [DanceStyle](/reference/mead-11/dance-style) | A Composite containing details of a dance style. |
+| `RhythmStyle` | 0–n | Optional, repeatable | [RhythmStyle](/reference/mead-11/rhythm-style) | A Composite containing details of a rhythm style. |
+| `Theme` | 0–n | Optional, repeatable | [Theme](/reference/mead-11/theme) | A Composite containing details of a Theme. |
+| `Activity` | 0–n | Optional, repeatable | [Activity](/reference/mead-11/activity) | A Composite containing details of an activity that the content is for. |
+| `WorkHierarchy` | 0–n | Optional, repeatable | [WorkHierarchy](/reference/mead-11/work-hierarchy) | A Composite containing details of parents, children and siblings of the Work. |
+| `RelatedWork` | 0–n | Optional, repeatable | [RelatedWork](/reference/mead-11/related-work) | A Composite containing details of a Work relating to the Work. |
+| `DerivedRecording` | 0–n | Optional, repeatable | [DerivedRecording](/reference/mead-11/derived-recording) | A Composite containing details of a Recording of the Work. |
+| `Lyrics` | 0–n | Optional, repeatable | [Lyrics](/reference/mead-11/lyrics) | A Composite containing details of Lyrics. |
+| `CommentaryNote` | 0–n | Optional, repeatable | [CommentaryNote](/reference/mead-11/commentary-note) | A Composite containing details of a commentary note. |
+| `ClassicalPeriod` | 0–1 | Optional | [ClassicalPeriod](/reference/mead-11/classical-period) | A Composite containing details of a period of the Work. |
+| `Epoch` | 0–n | Optional, repeatable | [Epoch](/reference/mead-11/epoch) | A Composite containing details of an epoch in a artist's career which the Work is related to. |
+| `ArtisticInfluence` | 0–n | Optional, repeatable | [ArtisticInfluence](/reference/mead-11/artistic-influence) | A Composite containing details of a related Artist that was influenced or that was an influencer. |
+| `IsSimilar` | 0–n | Optional, repeatable | [SimilarWork](/reference/mead-11/similar-work) | A Composite containing details of a similar Work. |
+| `Award` | 0–n | Optional, repeatable | [Award](/reference/mead-11/award) | A Composite containing details of an award. Recipients are requested to make sure they only trust this information if it is sent from a reputable and, ideally, authoritative source. |
+| `AlternativeTitle` | 0–n | Optional, repeatable | [AlternativeTitle](/reference/mead-11/alternative-title) | A Composite containing details of an AlternativeTitle of the Work to aid the recipient to identify the recording by Titles other than the official Title. |
+| *any element* | 0–n | Optional, repeatable | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Used in
+
+- [WorkInformationList](/reference/mead-11/work-information-list) → `WorkInformation`

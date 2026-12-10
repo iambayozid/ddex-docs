@@ -1,0 +1,25 @@
+---
+title: "RoyaltyRate"
+description: "A ddex:Composite containing details of a ddex:RoyaltyRate."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:RoyaltyRate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RoyaltyCode` | 0–1 | Optional | RoyaltyCode | A ddex:Composite containing details of the ddex:Type of the ddex:RoyaltyRate. Either this ddex:Element or ddex:RoyaltyAmount shall be present, but not both. |
+| `RoyaltyAmount` | 0–1 | Optional | RoyaltyAmount | A ddex:Composite containing details of a ddex:RoyaltyAmount. Either this ddex:Element or ddex:RoyaltyCode shall be present, but not both. |
+| `RoyaltyRateCalculationType` | 0–1 | Optional | RoyaltyRateCalculationType | A ddex:Type of ddex:RoyaltyRateCalculation according to the ddex:License or ddex:Claim conditions. |
+| `RoyaltyRateType` | 0–1 | Optional | RoyaltyRateType | A ddex:Type of ddex:RoyaltyRate according to the ddex:License or ddex:Claim conditions. |
+
+## Used in
+
+- [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) → `RoyaltyRate`

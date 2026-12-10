@@ -1,0 +1,31 @@
+---
+title: "File"
+description: "A Composite containing details of a File."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a File.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `URI` | 1 | Required | string | A URI of the File (this can be a URL or another type of Identifier using a scheme identifier, e.g. http or ftp, as defined in RFC 3986). |
+| `HashSum` | 0–1 | Optional | [DetailedHashSum](/reference/ern-432/detailed-hash-sum) | A Composite containing a hash sum of the File and information about the Algorithm with which it has been generated. |
+| `FileSize` | 0–1 | Optional | decimal number | The size of the File in kilobytes. |
+
+## Used in
+
+- [AudioDeliveryFile](/reference/ern-432/audio-delivery-file) → `File`
+- [Fingerprint](/reference/ern-432/fingerprint) → `File`
+- [SupplementalDocumentList](/reference/ern-432/supplemental-document-list) → `SupplementalDocument`
+- [TechnicalImageDetails](/reference/ern-432/technical-image-details) → `File`
+- [TechnicalSheetMusicDetails](/reference/ern-432/technical-sheet-music-details) → `File`
+- [TechnicalSoftwareDetails](/reference/ern-432/technical-software-details) → `File`
+- [TechnicalTextDetails](/reference/ern-432/technical-text-details) → `File`
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `File`

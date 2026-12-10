@@ -1,0 +1,38 @@
+---
+title: "PartyNameWithPronunciation"
+description: "A Composite containing details of a PartyName."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a PartyName.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyNameWithPronunciation to disambiguate it from the basic PartyName Composite. Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names) Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers)
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FullName` | 1 | Required | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles). |
+| `FullNameAsciiTranscribed` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | The FullName transcribed using 7-bit ASCII code. |
+| `FullNameIndexed` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The). |
+| `NamesBeforeKeyName` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc). |
+| `KeyName` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName. |
+| `NamesAfterKeyName` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names. |
+| `AbbreviatedName` | 0–1 | Optional | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | A Composite containing a short version of the PartyName (e.g. for use on devices with a small display). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the PartyName applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [MetadataSource](/reference/pie-10/metadata-source) → `PartyName`
+- [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) → `PartyName`

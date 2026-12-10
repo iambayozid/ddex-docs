@@ -1,0 +1,30 @@
+---
+title: "ReleaseStatus"
+description: "A Composite containing details of a Release status."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a Release status.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-c-sftp-181/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `ReleaseStatus` | 1 | Required | [SupplyChainStatus](/reference/ern-c-sftp-181/supply-chain-status) | A Composite containing details of the status of the Release. |
+| `ErrorText` | 0–1 | Optional | string | A Comment about the Message. This is solely to aid the MessageRecipient of the Message to resolve the issues complained about. |
+| `ProposedActionType` | 0–1 | Optional | [ProposedActionType](/reference/ern-c-sftp-181/proposed-action-type) | A Composite containing details of the Type of action that is proposed by the MessageSender. |
+| `ManualCheckRequired` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the sender just needs to resend the same material again (=false) or whether someone needs to look at the material before the re-delivery is done (=true). |
+| `ProprietaryIdMapping` | 0–n | Optional, repeatable | [ProprietaryIdMapping](/reference/ern-c-sftp-181/proprietary-id-mapping) | A Composite containing details of a ProprietaryIdentifier mapping. |
+| `AffectedResource` | 0–n | Optional, repeatable | [ResourceId](/reference/ern-c-sftp-181/resource-id) | A Composite containing details of ResourceIds for the Resources that are affected. |
+| `Acknowledgement` | 0–n | Optional, repeatable | [Acknowledgement](/reference/ern-c-sftp-181/acknowledgement) | A Composite containing details of an acknowledgement. |
+| `Claimant` | 0–n | Optional, repeatable | [PartyDescriptor](/reference/ern-c-sftp-181/party-descriptor) | A Composite containing details of a Party that has also claimed the same SoundRecording for the same territory and time. |
+
+## Used in
+
+- [AcknowledgementMessage](/reference/ern-c-sftp-181/acknowledgement-message) → `ReleaseStatus`

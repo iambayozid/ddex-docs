@@ -1,0 +1,49 @@
+---
+title: "VideoDeliveryFile"
+description: "A Composite containing details of one or more video delivery Files."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more video delivery Files.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Type` | 1 | Required | [DeliveryFileType](/reference/allowed-values/delivery-file-type) (allowed values) | A Type of delivery File. |
+| `ContainerFormat` | 0–1 | Optional | [ContainerFormat](/reference/ern-432/container-format) | A Composite containing details of a ContainerFormat. |
+| `VideoCodecType` | 0–1 | Optional | [VideoCodecType](/reference/ern-432/video-codec-type) | A Composite containing details of a Type of VideoCodec. |
+| `VideoBitRate` | 0–1 | Optional | [BitRate](/reference/ern-432/bit-rate) | A Composite containing the BitRate for the video data and a UnitOfMeasure (the default is kbps). |
+| `FrameRate` | 0–1 | Optional | [FrameRate](/reference/ern-432/frame-rate) | A Composite containing the Rate for a number of frames shown in the Video in a specific Period of Time and a UnitOfMeasure (the default is Hz, interlaced). |
+| `ImageHeight` | 0–1 | Optional | [Extent](/reference/ern-432/extent) | A Composite containing the vertical Extent of an Image of the Video and a UnitOfMeasure (the default is Pixels). |
+| `ImageWidth` | 0–1 | Optional | [Extent](/reference/ern-432/extent) | A Composite containing the horizontal Extent of an Image of the Video and a UnitOfMeasure (the default is Pixels). |
+| `AspectRatio` | 0–n | Optional, repeatable | [AspectRatio](/reference/ern-432/aspect-ratio) | A Composite containing the ratio formed by dividing the ImageHeight by the ImageWidth. |
+| `CoreArea` | 0–1 | Optional | [CoreArea](/reference/ern-432/core-area) | A Composite containing details of the core part of the Video. |
+| `ColorDepth` | 0–1 | Optional | integer | An amount of data determining the color of a pixel of an Image of the Video (given in bits per pixel). |
+| `VideoDefinitionType` | 0–1 | Optional | [VideoDefinitionType](/reference/ern-432/video-definition-type) | A Type of resolution (or definition) in which the Video is provided. |
+| `AudioCodecType` | 0–1 | Optional | [AudioCodecType](/reference/ern-432/audio-codec-type) | A Composite containing details of a Type of AudioCodec. |
+| `HasImmersiveAudioMetadata` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether immersive audio metadata is present in the File (=true) or not (=false). |
+| `ElectroOpticalTransferFunctionType` | 0–1 | Optional | [ElectroOpticalTransferFunctionType](/reference/allowed-values/electro-optical-transfer-function-type) (allowed values) | An electro-optical transfer function (EOTF) used for the video signal. |
+| `PrimaryColorType` | 0–1 | Optional | [PrimaryColorType](/reference/allowed-values/primary-color-type) (allowed values) | A specification for the primary colors. |
+| `HdrVideoDynamicMetadataType` | 0–1 | Optional | [HdrVideoDynamicMetadataType](/reference/ern-432/hdr-video-dynamic-metadata-type) | A Composite containing details of Dolby vision metadata. This element may only be used for a VisualFile or AudioVisualFile, and if it is used, an ElectroOpticalTransferFunctionType element must also be present with a value of ST2084. Also, if this Flag is set to StandAlone, there needs to be a further delivery file of type ColorInformationFile. |
+| `HdrVideoStaticMetadataType` | 0–1 | Optional | [HdrVideoStaticMetadataType](/reference/allowed-values/hdr-video-static-metadata-type) (allowed values) | A Type of HDR video static metadata. |
+| `AudioBitRate` | 0–1 | Optional | [BitRate](/reference/ern-432/bit-rate) | A Composite containing the BitRate for the audio data and a UnitOfMeasure (the default is kbps). |
+| `NumberOfAudioChannels` | 0–1 | Optional | integer | A number of audio channels. |
+| `NumberOfAudioObjects` | 0–1 | Optional | integer | A number of audio objects used to create the auditory experience. |
+| `AudioSamplingRate` | 0–1 | Optional | [SamplingRate](/reference/ern-432/sampling-rate) | A Composite containing the SamplingRate for the audio data and a UnitOfMeasure (the default is Hz). |
+| `AudioBitsPerSample` | 0–1 | Optional | integer | An amount of audio data in a sample. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the instantiation of the Video if this differs from the Duration provided for the Video itself (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). This element must only be used if and when there are no royalty reporting implications on this change in duration and when the specific technical instantiation is a clip taken from a technical instantiation representing the whole Video. |
+| `BitDepth` | 0–1 | Optional | integer | The BitDepth of the File. |
+| `File` | 0–1 | Optional | [File](/reference/ern-432/file) | A Composite containing details of a File containing the Video that a DSP can obtain. |
+| `Fingerprint` | 0–n | Optional, repeatable | [Fingerprint](/reference/ern-432/fingerprint) | A Composite containing details of a Fingerprint and its governing algorithm. |
+| `IsProvidedInDelivery` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the File containing the Video is a provided in a delivery (=true) or not (=false). |
+
+## Used in
+
+- [TechnicalVideoDetails](/reference/ern-432/technical-video-details) → `DeliveryFile`
+- [VideoClipDetails](/reference/ern-432/video-clip-details) → `DeliveryFile`

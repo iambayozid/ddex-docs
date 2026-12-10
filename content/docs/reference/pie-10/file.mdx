@@ -1,0 +1,24 @@
+---
+title: "File"
+description: "A Composite containing details of a File."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a File.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `URI` | 1 | Required | string | A URI of the File (this can be a URL or another type of Identifier using a scheme identifier, e.g. http or ftp, as defined in RFC 3986). |
+| `HashSum` | 0–1 | Optional | [DetailedHashSum](/reference/pie-10/detailed-hash-sum) | A Composite containing a HashSum of the File and information about the algorithm with which it has been generated. |
+| `FileSize` | 0–1 | Optional | decimal number | The size of the File in kilobytes. |
+
+## Used in
+
+- [Image](/reference/pie-10/image) → `File`

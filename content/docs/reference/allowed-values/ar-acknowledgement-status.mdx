@@ -1,0 +1,24 @@
+---
+title: "ArAcknowledgementStatus"
+description: "A Status for a response to an anomaly report."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status for a response to an anomaly report.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Acknowledged` | Acknowledged, with no view on validity. |
+| `Confirmed` | Anomaly has been investigated and corroborated, without determination whether it is suspicious or not. |
+| `NotSuspicious` | Anomaly has been investigated and determined not to be suspicious. |
+| `Suspicious` | Anomaly has been investigated and determined to be suspicious. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

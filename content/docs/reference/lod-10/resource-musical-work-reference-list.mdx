@@ -1,0 +1,25 @@
+---
+title: "ResourceMusicalWorkReferenceList"
+description: "A Composite containing a list of ResourceMusicalWorkReferences."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing a list of ResourceMusicalWorkReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceMusicalWorkReference` | 1–n | Required, repeatable | [ResourceMusicalWorkReference](/reference/lod-10/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference for a MusicalWork (specific to this Message). |
+
+## Used in
+
+- [SoundRecording](/reference/lod-10/sound-recording) → `ResourceMusicalWorkReferenceList`
+- [SoundRecordingForConfirmation](/reference/lod-10/sound-recording-for-confirmation) → `ResourceMusicalWorkReferenceList`
+- [Video](/reference/lod-10/video) → `ResourceMusicalWorkReferenceList`
+- [VideoForConfirmation](/reference/lod-10/video-for-confirmation) → `ResourceMusicalWorkReferenceList`

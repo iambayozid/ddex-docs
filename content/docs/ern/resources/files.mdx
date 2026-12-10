@@ -1,0 +1,87 @@
+---
+title: Resource files (TechnicalDetails)
+description: How to describe and deliver audio, video and image files, when to resend them, and how to add or remove encodings.
+---
+
+The **files** (binaries) are described in `TechnicalDetails`. For sound recordings and videos, this sits inside each **edition**. For images and texts, it sits directly in the resource. There is one `TechnicalDetails` per file or encoding, each with a `T…` reference.
+
+```xml
+<TechnicalDetails>
+  <TechnicalResourceDetailsReference>T1</TechnicalResourceDetailsReference>
+  <DeliveryFile>
+    <Type>AudioFile</Type>
+    <AudioCodecType>FLAC</AudioCodecType>
+    <NumberOfChannels>2</NumberOfChannels>
+    <SamplingRate UnitOfMeasure="kHz">44.1</SamplingRate>
+    <BitsPerSample>16</BitsPerSample>
+    <File>
+      <URI>resources/5012345678900_01_01.flac</URI>
+      <HashSum>
+        <Algorithm>MD5</Algorithm>
+        <HashSumValue>0f343b0931126a20f133d67c2b018a3b</HashSumValue>
+      </HashSum>
+    </File>
+    <IsProvidedInDelivery>true</IsProvidedInDelivery>
+  </DeliveryFile>
+  <IsClip>false</IsClip>
+</TechnicalDetails>
+```
+
+## Key elements (audio)
+
+| Element | What it means | Notes |
+| --- | --- | --- |
+| `TechnicalResourceDetailsReference` | Local anchor `T…` | Deals can point to specific encodings with it |
+| `DeliveryFile/Type` | `AudioFile` | |
+| `ContainerFormat`, `AudioCodecType` | Container and codec: `FLAC`, `PCM` (WAV), `AAC`, `MP3`, `DolbyAtmosMasterADM`, `AC-4`, `MPEG-H_3D`, `MQA`… | |
+| `BitRate`, `SamplingRate`, `BitsPerSample`, `NumberOfChannels`, `NumberOfAudioObjects` | Technical properties | Used to decide quality tiers (lossless, hi-res, spatial) |
+| `OriginalBitRate`, `OriginalSamplingRate` | Properties of the source master | Hi-res provenance |
+| `Duration` | File duration | Should match the resource `Duration` |
+| `File/URI` | Location of the file, relative to the delivery folder or a URL | |
+| `File/HashSum` | Checksum (`Algorithm`: `MD5`, `SHA1`, `SHA-256`…) | **Strongly recommended.** It lets the DSP detect corruption and skip unchanged files. |
+| `File/FileSize` | Size in bytes | |
+| `Fingerprint` | Audio fingerprint data | UGC and identification partners |
+| `IsProvidedInDelivery` | `true` = this file is in this delivery | See the rules below |
+| `HasImmersiveAudioMetadata` | The file carries immersive metadata | Atmos and other spatial formats |
+| `IsClip` / `ClipDetails` | This technical instantiation is a clip or preview | See [Clips & previews](/ern/special/clips-and-previews) |
+
+Images use `TechnicalImageDetails` (codec, height, width, aspect ratio, colour depth, resolution, file, `IsProvidedInDelivery`). Videos use `TechnicalVideoDetails` (codecs, frame rate, resolution, audio tracks…).
+
+## The rules for sending files
+
+From Release Profiles clause 12 and the DDEX Knowledge Base:
+
+1. **Announce each file you deliver.** Include a `TechnicalDetails` with `IsProvidedInDelivery="true"` for every file in the delivery.
+2. **Metadata-only updates do not need files.** You may update metadata without resending binaries. That is the one exception to "[statements of truth](/guide/concepts/statements-of-truth)".
+3. **But keep describing the files.** Leave out `IsProvidedInDelivery` (or set it to `false`) in an update, but still send the `TechnicalDetails`. ⚠️ Dropping `TechnicalDetails` completely can "orphan" deals that reference them, and can tell the DSP that the encoding was **removed**.
+4. **`IsProvidedInDelivery="true"` in an update means "here is a new version of the file".** Only set it when you are really replacing the file.
+5. **Primary files go together.** To replace one primary file, resend **all** primary files of the **same edition or type**. For example, replacing track 3's stereo FLAC means resending all the stereo FLACs, but not the Atmos files.
+6. **Secondary files go together.** To replace one secondary file (for example the cover), resend **all** secondary files. Primaries are not affected.
+7. **Pre-orders:** "all" means all resources that are, or are about to be, available.
+8. **Timing:** every file must reach the DSP early enough to meet the go-live date. A first delivery may arrive without files, or with only some, as long as everything arrives before release. Sending everything together is preferred.
+
+💡 If you always send hash sums, a DSP can skip downloading files it already has. That gives you the simplicity of "always send everything" without the traffic.
+
+## Adding an encoding
+
+For example, adding FLAC to a release that so far had MP3 and AAC. Send a full `NewReleaseMessage` with:
+
+- All metadata and all active deals.
+- `TechnicalDetails` for **all** encodings, old (MP3, AAC) and new (FLAC).
+- **All primary files of all encodings** (`IsProvidedInDelivery="true"`).
+
+## Removing an encoding
+
+To withdraw the MP3s, send the full message with `TechnicalDetails` **only for the encodings you keep**, plus their files. The absence of a previously sent set of `TechnicalDetails` tells the DSP to remove those encodings, from the start date of the relevant deals.
+
+## File naming in SFTP deliveries
+
+ERN Part 3 defines the naming:
+
+```text
+<ReleaseId>.xml                                      the NewReleaseMessage
+resources/<Label>_<ReleaseId>_<TechnicalResourceId>_<ResourceType>_<Hierarchy>.<ext>
+   e.g. resources/A10301A0001887532A_T1_001.mp3      (Label, ResourceType and Hierarchy are optional)
+```
+
+See [Cloud & SFTP delivery](/ern/delivery/cloud-and-sftp).

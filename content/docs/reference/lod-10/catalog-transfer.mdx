@@ -1,0 +1,30 @@
+---
+title: "CatalogTransfer"
+description: "A Composite containing details of a CatalogTransfer."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogTransferId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of the CatalogTransfer. |
+| `CatalogTransferType` | 1 | Required | [CatalogTransferType](/reference/allowed-values/catalog-transfer-type) (allowed values) | A Type of the CatalogTransfer. |
+| `CatalogName` | 1–n | Required, repeatable | [CatalogName](/reference/lod-10/catalog-name) | A Composite containing details of the CatalogName. |
+| `RelinquishingPublisher` | 0–1 | Optional | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for the catalog's RelinquishingPublisher (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `TransferredRightShareList` | 1 | Required | [TransferredRightShareList](/reference/lod-10/transferred-right-share-list) | A Composite collating the RightShares being transferred in the form of RightShares before the transfer and RightShares after the transfer. |
+| `Condition` | 1 | Required | [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) | A Composite containing details of conditions and/or limitations for the catalog transfer. |
+| `RestrictingResourceList` | 0–1 | Optional | [LoDResourceList](/reference/lod-10/lo-d-resource-list) | A Composite containing details of one or more Resources to which the CatalogTransfer is restricted (i.e. all other Resources contained in the catalog are not included in the transfer). |
+| `RestrictingReleaseList` | 0–1 | Optional | [LoDReleaseList](/reference/lod-10/lo-d-release-list) | A Composite containing details of one or more Releases to which the CatalogTransfer is restricted (i.e. all other Releases contained in the catalog are not included in the transfer). |
+| `RestrictionDescription` | 0–1 | Optional | string | A free-text Description of, or Comment on, the restriction of the CatalogTransfer using RestrictingResourceList or RestrictingReleaseList. |
+
+## Used in
+
+- [CatalogTransferList](/reference/lod-10/catalog-transfer-list) → `CatalogTransfer`

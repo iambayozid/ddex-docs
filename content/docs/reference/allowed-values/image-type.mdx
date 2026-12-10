@@ -1,0 +1,45 @@
+---
+title: "ImageType"
+description: "A Type of Image."
+---
+
+**Allowed value set** · 17 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Image.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BackCoverImage` | A still Image representing or accompanying a Release other than the FrontCoverImage. For a Release in a physical Carrier (for example on CD or vinyl) this Image will normally be the back cover artwork or an Image from somewhere else in the sleeve or packaging. |
+| `BookletBackImage` | An Image on the back of a small book usually in reference to the packaging relating to a physical Creation. |
+| `BookletFrontImage` | An Image on the front of a small book usually in reference to the packaging relating to a physical Creation. |
+| `DocumentImage` | An Image of written Text. |
+| `FrontCoverImage` | The main still Image representing and accompanying a Release. For a Release in a physical Carrier (for example on CD or vinyl) this Image will normally be the front cover artwork and/or be imprinted on the Carrier itself. |
+| `Icon` | An Image used in a graphical user interface (e.g., of a computer or mobile phone) to represent a program, hyperlink, Creation or command. |
+| `Logo` | An Image representing a Brand or Organization. |
+| `Photograph` | A still Image recorded by a camera. |
+| `Portrait` | A Photograph showing a portrait of a Person. |
+| `Poster` | A large-scale Image usually intended for display in a public place. |
+| `ProfilePicture` | An Image usually (but not exclusively) used for an account on social media platforms. |
+| `SocialBannerImage` | An Image usually (but not exclusively) used as a banner on social media platforms. |
+| `TrayImage` | An Image located behind the CD when packaged in a jewel case. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `VideoScreenCapture` | A still Image captured from a Video. |
+| `Wallpaper` | An Image intended as background on a portable device such as a mobile phone or computer. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ImageType](/reference/ern-383/image-type) | `(value)` |
+| ERN 4.3.2 | [ImageType](/reference/ern-432/image-type) | `(value)` |
+| MEAD 1.1 | [ImageType](/reference/mead-11/image-type) | `(value)` |
+| PIE 1.0 | [ImageType](/reference/pie-10/image-type) | `(value)` |

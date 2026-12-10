@@ -1,0 +1,35 @@
+---
+title: "MusicalWorkContributor"
+description: "A Composite containing details a MusicalWorkContributor."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details a MusicalWorkContributor.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `MusicalWorkContributorRole` | 0–n | Optional, repeatable | [MusicalWorkContributorRole](/reference/ern-383/musical-work-contributor-role) | A Composite containing details of a role played by the Contributor in relation to the MusicalWork. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork. |
+| `SocietyAffiliation` | 0–n | Optional, repeatable | [SocietyAffiliation](/reference/ern-383/society-affiliation) | A Composite containing details of a society affiliation for the MusicalWorkContributor. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the MusicalWorkContributor in a group of MusicalWorkContributors that have contributed to a MusicalWork. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Cue](/reference/ern-383/cue) → `ReferencedIndirectCreationContributor`
+- [MusicalWork](/reference/ern-383/musical-work) → `MusicalWorkContributor`
+- [MusicalWorkDetailsByTerritory](/reference/ern-383/musical-work-details-by-territory) → `MusicalWorkContributor`

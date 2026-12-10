@@ -1,0 +1,27 @@
+---
+title: "ResourceList"
+description: "A Composite containing details of one or more Resources."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more Resources. ResourceList provides a simple means of aggregating Resources without any explicit sequencing or grouping: if that is needed it is provided by the ResourceGroup Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecording` | 0–n | Optional, repeatable | [SoundRecording](/reference/ern-432/sound-recording) | A Composite containing details of a SoundRecording. |
+| `Video` | 0–n | Optional, repeatable | [Video](/reference/ern-432/video) | A Composite containing details of a Video. |
+| `Image` | 0–n | Optional, repeatable | [Image](/reference/ern-432/image) | A Composite containing details of an Image. |
+| `Text` | 0–n | Optional, repeatable | [Text](/reference/ern-432/text) | A Composite containing details of a Text. |
+| `SheetMusic` | 0–n | Optional, repeatable | [SheetMusic](/reference/ern-432/sheet-music) | A Composite containing details of a SheetMusic. |
+| `Software` | 0–n | Optional, repeatable | [Software](/reference/ern-432/software) | A Composite containing details of an item of Software. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `ResourceList`

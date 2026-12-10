@@ -1,0 +1,32 @@
+---
+title: "NameWithPronunciationAndScriptCode"
+description: "A Composite containing details of a Name and its pronunciation."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Name and its pronunciation.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named NameWithPronunciationAndScriptCode to disambiguate it from the basic Name Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | [Name](/reference/pie-10/name) | The Name string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/pie-10/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [Award](/reference/pie-10/award) → `AwardName`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `AbbreviatedName`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `FullName`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `FullNameAsciiTranscribed`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `FullNameIndexed`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `KeyName`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `NamesAfterKeyName`
+- [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) → `NamesBeforeKeyName`

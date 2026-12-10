@@ -1,0 +1,188 @@
+{
+ "targetNamespace": "http://ddex.net/xml/dpid/20",
+ "elements": {
+  "DpidDatabase": {
+   "type": null,
+   "def": "A Message in the DDEX Party ID Standard, containing Licensee information.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "DpidOwner",
+      "type": "dpid:DpidOwner",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A Composite containing details of an owner of a DDEX Party ID.",
+      "comment": null
+     }
+    ],
+    "attrs": [],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "Contact": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Name",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The Name of the contact person.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Email",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An EmailAddress of the contact person.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Telephone",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A PhoneNumber of the contact person.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Address",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Address of the contact person.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Annotation",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An Annotation of the contact person.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "Role",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The role played by the contact person.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Person that can be contacted for specific purposes.",
+   "comment": null
+  },
+  "DpidOwner": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Status",
+     "type": "avs:DpidStatus",
+     "min": "0",
+     "max": "1",
+     "def": "The Status of the DDEX Party ID.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DPID",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The DDEX Party ID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "PreferredDPID",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "A DDEX Party ID that should be used instead of the current one.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "CompanyName",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The Name of the company owning the DDEX Party ID.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ServiceName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name of the Service associated with the DDEX Party ID.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseRecord",
+     "type": "avs:LicenseRecord",
+     "min": "0",
+     "max": "1",
+     "def": "The license record of the Party.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Address",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An Address of the Party.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Contact",
+     "type": "dpid:Contact",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Person that can be contacted for specific purposes.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "SequenceNumber",
+     "type": "xs:integer",
+     "use": "required",
+     "def": "The number indicating the order of the owner in a group of owners.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of an owner of a DDEX Party ID.",
+   "comment": null
+  }
+ },
+ "simpleTypes": {}
+}

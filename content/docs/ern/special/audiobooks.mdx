@@ -1,0 +1,45 @@
+---
+title: Audiobooks & audio dramas
+description: Delivering spoken-word releases, with release types, contributor roles, chapters, sound recording types and practical tips.
+---
+
+## Setup
+
+| Item | Value |
+| --- | --- |
+| `ReleaseType` | `AudioBookRelease` or `AudioDramaRelease` |
+| Release profile | The profile standard defines *AudioDramaOrBook*. It is **not** in the 4.3.2 `ReleaseProfileVersionId` list, so most senders use `Audio` (check with the DSP). |
+| `SoundRecording/Type` | `SpokenWordSoundRecording` (or `NonMusicalWorkSoundRecording`; `…ReadalongSoundRecording` for read-along tracks) |
+| Book identifiers | Put ISBN in `ProprietaryId` (or as the release's own ID if agreed), alongside the UPC |
+
+## Required contributor (profile rule)
+
+At least one `Contributor` with role **`NonLyricAuthor`** (the book's author), **`Narrator`**, **`Actor`** or **`VoiceActor`**. If none applies, use a suitable alternative.
+
+Typical credits:
+
+| Person | `DisplayArtist`? | `Contributor` role |
+| --- | --- | --- |
+| Author | Often `MainArtist` (DSP-dependent) | `NonLyricAuthor` |
+| Narrator | Often `MainArtist` or `FeaturedArtist` | `Narrator` |
+| Cast (drama) | Optional | `Actor` / `VoiceActor` |
+| Translator, adapter | — | `Translator`, `Adapter` |
+| Composer of incidental music | — | `Composer` |
+
+## Splitting into tracks
+
+Two common patterns:
+
+1. **One file per chapter.** Each chapter is a `SoundRecording` (with its own ISRC if you register them), in a single resource group in reading order. Titles: "Chapter 1: The Arrival".
+2. **One long file + chapters.** One `SoundRecording` with `AudioChapterReference`s to `Chapter`s in the `ChapterList`, each with a `StartTime` and title.
+
+Many audiobook services prefer files of limited length, so check their style guide.
+
+## Other fields worth sending
+
+- `Synopsis`: the book blurb.
+- `LanguageOfPerformance`: the spoken language.
+- `ParentalWarningType` / `AvRating` for mature content.
+- `DisableSearch` for intro and outro tracks such as "Opening credits".
+- `ContainsAI`: important for AI-narrated books.
+- Genres: book genres (fiction, crime…) in `DisplayGenre`. MEAD can carry more.

@@ -1,0 +1,75 @@
+---
+title: "Video"
+description: "A Composite containing details of a Video."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Required | ID matching `A[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Video within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `Type` | 1 | Required | [VideoType](/reference/ern-432/video-type) | A Composite containing details of the Type of the Video. |
+| `VideoEdition` | 1–n | Required, repeatable | [VideoEdition](/reference/ern-432/video-edition) | A Composite containing details of a Video that has been created based on the same content as the 'main' Video but specifically for a different encoding for the audio such as immersive audio. It can be the same Video (in accordance with the ISRC standard) but more likely than not will be a different Video because the sound engineer/producer will be different. If an element in this Composite is not provided, the data is assumed to be the same as for the 'main' Video. |
+| `RecordingFormat` | 0–n | Optional, repeatable | [RecordingFormat](/reference/ern-432/recording-format) | A Composite containing details of a Type of the Video based on its content, intended audience, format or technical characteristics. |
+| `WorkId` | 0–n | Optional, repeatable | [MusicalWorkId](/reference/ern-432/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork used in the Video. |
+| `DisplayTitleText` | 1–n | Required, repeatable | [DisplayTitleText](/reference/ern-432/display-title-text) | A Composite containing details of a Title of the Video as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. One such element is required for each DisplayTitle element and its content typically provides the same information as the concatenation of the DisplayTitle's sub-elements. |
+| `DisplayTitle` | 1–n | Required, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a Title of the Video as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `FormalTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a FormalTitle of the Video. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `GroupingTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a GroupingTitle of the Video. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType](/reference/ern-432/version-type) | A Composite containing details of a Type of Version given by the releasing party to characterise and differentiate one Video from another with identical or similar Title metadata. VersionTypes may be used for disambiguating a Video that has been derived from another Video by using the value EditedVersion. EditedVersion value is often combined with another VersionType such as RadioVersion. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithOriginalLanguage](/reference/ern-432/display-artist-name-with-original-language) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 1–n | Required, repeatable | [DisplayArtist](/reference/ern-432/display-artist) | A Composite containing details of the DisplayArtist for the Video. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `Contributor` | 0–n | Optional, repeatable | [Contributor](/reference/ern-432/contributor) | A Composite containing details of a Contributor to the Video. |
+| `Character` | 0–n | Optional, repeatable | [Character](/reference/ern-432/character) | A Composite containing details of a Character in the Video. A Character may be described through Name, Identifier and Roles. |
+| `ResourceRightsController` | 0–n | Optional, repeatable | [ResourceRightsController](/reference/ern-432/resource-rights-controller) | A Composite containing details of RightsController of Rights in the Video. |
+| `WorkRightsController` | 0–n | Optional, repeatable | [WorkRightsController](/reference/ern-432/work-rights-controller) | A Composite containing details of RightsController of Rights in the Work. |
+| `CourtesyLine` | 0–n | Optional, repeatable | [CourtesyLine](/reference/ern-432/courtesy-line) | A Composite containing an Annotation Annotation which acknowledges record companies and/or other Parties giving permission for guests Artists or others featured on the Video. |
+| `Duration` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the Video (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `CreationDate` | 0–1 | Optional | [EventDateWithoutFlags](/reference/ern-432/event-date-without-flags) | A Composite containing details of the Date and Place of the Event in which the Video was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `MasteredDate` | 0–1 | Optional | [EventDateWithoutFlags](/reference/ern-432/event-date-without-flags) | A Composite containing details of the Date and Place of the Event in which the Video was originally mastered (in either analogue or digital form). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `RemasteredDate` | 0–n | Optional, repeatable | [EventDateWithoutFlags](/reference/ern-432/event-date-without-flags) | A Composite containing details of the Date and Place of the Event in which the Video was re-mastered (usually digitally). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `FirstPublicationDate` | 0–n | Optional, repeatable | [FulfillmentDate](/reference/ern-432/fulfillment-date) | A Composite containing details of the Date and Place of the Event in which the Video was first published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningTypeWithStandard](/reference/ern-432/parental-warning-type-with-standard) | A Composite containing details of the classification of the Video according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `AvRating` | 0–n | Optional, repeatable | [AvRating](/reference/ern-432/av-rating) | A Composite containing details of a rating for the Video. |
+| `RelatedRelease` | 0–n | Optional, repeatable | [RelatedRelease](/reference/ern-432/related-release) | A Composite containing details of a Release (or a PhysicalProduct or a DigitalProduct derived from such a Release) which is related to current Video. |
+| `RelatedResource` | 0–n | Optional, repeatable | [RelatedResource](/reference/ern-432/related-resource) | A Composite containing details of a ResourceRelatedResourceReference referring to a Resource that is related to the current Video. |
+| `CompositeMusicalWorkType` | 0–1 | Optional | [CompositeMusicalWorkType](/reference/allowed-values/composite-musical-work-type) (allowed values) | A Type of the Video indicating whether it is a Medley or a Potpourri. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `VideoCueSheetReference` | 1–n | Required, repeatable | ID reference matching `Q[_0-9a-zA-Z-]+` | A Reference for a CueSheet (specific to this Message). This is a LocalCueSheetAnchorReference starting with the letter Q. |
+| ↳ `ReasonForCueSheetAbsence` | 1 | Required | [Reason](/reference/ern-432/reason) | A Composite containing the textual Description of the reason for the Identifier being used as a proxy. |
+| `ContainsAI` | 0–1 | Optional | [ContainsAI](/reference/allowed-values/contains-ai) (allowed values) | A Type of the Video indicating the contribution of GenerativeAI. If the value of this element is All, only Contributors of type GenerativeAI shall be specified. If the value of this element is None, no Contributors with AiContribution set to Partly or All shall be specified. |
+| `IsCover` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Video is a Cover (=true) or not (=false). This is not legal information, but meant to help Consumers to differentiate originals from covers. |
+| `HasVocalPerformance` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Video relates to a (human) Vocal Performance (=true) or not (=false). |
+| `HasForegroundVocalPerformance` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Video relates to a (human) Vocal Performance that is not merely background vocals (=true) or not (=false). |
+| `IsInstrumental` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is Instrumental (=true) or not (=false). This element is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `ContainsHiddenContent` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video contains content that is hidden in some way from the Consumer (=true) or not (=false). |
+| `IsRemastered` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is remastered (=true) or not (=false). |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/ern-432/display-credits) | A Role and instrumentation for which a Party is credited. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | [Language](/reference/ern-432/language) | The original Language of the Performance as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. |
+| `LanguageOfDubbing` | 0–n | Optional, repeatable | string matching `[a-zA-Z]{2,3}(-[a-zA-Z]+){0,1}(-[a-zA-Z]{2}\|-[0-9]{3}){0,1}(-[a-zA-Z][a-zA-Z0-9]{4}[a-zA-Z0-9]*){0,1}` | The Language of dubbing used in the Video as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. |
+| `SubTitleLanguage` | 0–n | Optional, repeatable | string matching `[a-zA-Z]{2,3}(-[a-zA-Z]+){0,1}(-[a-zA-Z]{2}\|-[0-9]{3}){0,1}(-[a-zA-Z][a-zA-Z0-9]{4}[a-zA-Z0-9]*){0,1}` | The Language of SubTitles in the Video as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | [ResourceContainedResourceReferenceList](/reference/ern-432/resource-contained-resource-reference-list) | A Composite containing details of ResourceContainedResourceReferences referring to a Resource that is contained in the current Video. |
+| `Raga` | 0–n | Optional, repeatable | string | A Description of the melodic mode of a MusicalWork in the Video. |
+| `Tala` | 0–n | Optional, repeatable | string | A Description of the rhythmic pattern of a MusicalWork in the Video. |
+| `Deity` | 0–n | Optional, repeatable | string | A deity name relating to the Video. |
+| `VideoChapterReference` | 0–n | Optional, repeatable | ID reference matching `X[_0-9a-zA-Z-]+` | A Reference for a Chapter (specific to this Message). This is a LocalCollectionAnchorReference starting with the letter X. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Video as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+| `@IsSupplemental` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is provided in addition to the Resources that form part of the Release (=true) or not (=false). If the flag is set to false (or absent) the Video is part of at least one Release in the message. This is represented in an XML schema as an XML Attribute. |
+| `@ApplyClassicalProfileVariant` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is part of the hierarchical structure indicated by the classical release profile variant used for the Message. If the flag is set to false (or absent) the rules for the classical release profile variant do not apply. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/ern-432/resource-list) → `Video`

@@ -1,0 +1,28 @@
+---
+title: "RoyaltyRateCalculationType"
+description: "A Type of RoyaltyRate according to the calculation method, as used in the MWNL messages."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of RoyaltyRate according to the calculation method, as used in the MWNL messages.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ControlledCompositionRoyaltyRate` | A RoyaltyRate calculated through provisions of a contract containing a 'controlled composition' clause. |
+| `MinimumStatutoryRoyaltyRate` | A minimum statutory RoyaltyRate. |
+| `NegotiatedRoyaltyRate` | A RoyaltyRate negotiated between individual Licensor and Licensee. |
+| `ReducedStatutoryRoyaltyRate` | A reduced StatutoryRoyaltyRate. |
+| `StatutoryRoyaltyRate` | A statutory RoyaltyRate. |
+| `PPD` | A Published Price to Dealer (PPD) or wholesale unit price used as the basis for calculating a royalty rate. |
+| `RetailPrice` | A Price at which a Product is offered to Consumers. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Musical Work Licensing Choreography 1.0.1 | [RoyaltyRate](/reference/mwl-us-101/royalty-rate) | `RoyaltyRateCalculationType` |

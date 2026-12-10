@@ -1,0 +1,24 @@
+---
+title: "SimilarResource"
+description: "A Composite containing details of a similar Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a similar Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Resource` | 1 | Required | [Resource](/reference/mead-11/resource) | A Composite containing details of the Resource. |
+| `Description` | 1–n | Required, repeatable | [Annotation](/reference/mead-11/annotation) | A Composite containing a Description of the similarity. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `IsSimilar`

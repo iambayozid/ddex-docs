@@ -1,0 +1,28 @@
+---
+title: "FingerprintAlgorithmType"
+description: "A Type of Fingerprint Algorithm."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Fingerprint Algorithm.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ISCC` | An International Standard Content Code, the ISO 24138 StandardIdentifier for digital content. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [FingerprintAlgorithmType](/reference/ern-383/fingerprint-algorithm-type) | `(value)` |
+| ERN 4.3.2 | [FingerprintAlgorithmType](/reference/ern-432/fingerprint-algorithm-type) | `(value)` |

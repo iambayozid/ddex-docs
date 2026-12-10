@@ -1,0 +1,51 @@
+---
+title: "TitleType"
+description: "A Type of Title which defines its origin, form or the function it fulfils in relation to a Creation."
+---
+
+**Allowed value set** · 18 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Title which defines its origin, form or the function it fulfils in relation to a Creation. Note: A Title may fulfil more than one role. Example: 'Help' may be both the OriginalTitle and the DisplayTitle for the well-known Beatles song.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AbbreviatedDisplayTitle` | A shortened version of the DisplayTitle which may be used for devices that have limited display capability. |
+| `AlternativeTitle` | An alternative to a primary Title. Example: a song may become well known or 'also known as (a.k.a.)' by its first line or a line from its chorus: 'Don't Stop Me Now' performed by Queen may have an AlternativeTitle 'Having A Good Time' or, 'I will always love you' performed by Whitney Houston may have an AlternativeTitle of 'Theme from Bodyguard'. |
+| `DisplayTitle` | A Title expressed by the RightsController as to how a Title should be displayed for presentation to the Consumer. |
+| `FirstLineOfText` | A Title which consists of the first line of the text of which it is a Title. |
+| `FormalTitle` | A Title structured according to a naming convention. In many cases, a FormalTitle will be communicated together with a GroupingTitle. Example: This is often used for classical works. The 1st movement of Vivaldi's Spring concerto may have a FormalTitle of 'Concerto No. 1 in E major, Op. 8, RV 269, 'Spring' (La primavera), 1. Allegro (in E major)'. |
+| `GroupingTitle` | A Title given to a grouping of Creations. This is often used for classical works to indicate the parent work to the one being described. In many cases, a GroupingTitle will be communicated together with a FormalTitle. Example: When describing the 1st movement of Vivaldi's Spring concerto, a suitable GroupingTitle would be its FormalTitle without the last part. 'Concerto No. 1 in E major, Op. 8, RV 269, 'Spring' (La primavera)'. |
+| `IncorrectTitle` | A Title by which a Creation is often incorrectly known. |
+| `MisspelledTitle` | A Title that contains common typographic errors. |
+| `MusicalWorkTitle` | A Title of a MusicalWork. |
+| `OriginalTitle` | A Title given to a Creation by its Creator(s), in its original Language. Note: A Creation may be given more than one OriginalTitle. Note: The OriginalTitle of a Creation X may be the DisplayTitle of a Creation that X is based on. Example: the OriginalTitle of the MusicalWork 'My Way' (whose lyrics were written by Paul Anka) is 'Comme d'habitude' (written and composed by Claude François). |
+| `SearchTitle` | A Title created to aid database searching (for example, where special characters, puns, or slang have been replaced by standardized elements). |
+| `SortingTitle` | A Title which has been arranged such that it can be used for alphabetic sorting. |
+| `TitleAsPart` | A Title of a Creation as Part of another Creation. |
+| `TitleWithoutPunctuation` | A Title from which all initial articles and punctuation have been removed. |
+| `TranslatedTitle` | A translation into a different Language of the value contained in an OriginalTitle Element. Note: this is not the same as the OriginalTitle of a translation of a Creation, though the two will often be represented by the same text string. Example: the TranslatedTitle of 'Le Nozze di Figaro' is 'The Marriage Of Figaro'. |
+| `TransliteratedTitle` | A Title using a different script. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [Title](/reference/ern-383/title) | `@TitleType` |
+| MEAD 1.1 | [AlternativeTitle](/reference/mead-11/alternative-title) | `@TitleType` |
+| MEAD 1.1 | [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) | `@TitleType` |
+| MLC 1.4.1 | [Title](/reference/mlc-141/title) | `@TitleType` |
+| MWN 1.3.1 (choreography) | [MusicalWorkTitle](/reference/mwn-131/musical-work-title) | `@TitleType` |
+| PIE 1.0 | [TitleWithPronunciation](/reference/pie-10/title-with-pronunciation) | `@TitleType` |
+| PIE 1.0 | [TitleWithUDV](/reference/pie-10/title-with-udv) | `@TitleType` |
+| RDR-N 1.5 | [Title](/reference/rdr-n-15/title) | `@TitleType` |
+| RIN 2.1 | [TitleWithUDV](/reference/rin-21/title-with-udv) | `@TitleType` |

@@ -1,0 +1,26 @@
+---
+title: "ExceptionFromConfirmation"
+description: "A Composite containing details of one or more RightShares that are an exception from a confirmation."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more RightShares that are an exception from a confirmation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareId` | 1–n | Required, repeatable | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of Identifiers for the RightShare. This element is to be used if the RightShare reported in the LoDMessage has a RightShareId. |
+| ↳ `RightShare` | 1–n | Required, repeatable | [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) | A Composite containing details of the RightShare. This element is to be used if the RightShare reported in the LoDMessage does not have a RightShareId. |
+| `ExceptionReason` | 1 | Required | [ExceptionReason](/reference/lod-10/exception-reason) | A Type of reason for the exception. |
+| `Reason` | 0–1 | Optional | [Reason](/reference/lod-10/reason) | A Composite containing the textual Description of the reason. |
+
+## Used in
+
+- [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) → `Exception`

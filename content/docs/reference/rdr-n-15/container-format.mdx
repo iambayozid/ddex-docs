@@ -1,0 +1,26 @@
+---
+title: "ContainerFormat"
+description: "A Composite containing details of a ContainerFormat."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a ContainerFormat.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ContainerFormat](/reference/allowed-values/container-format) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ContainerFormat. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ContainerFormat. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalSoundRecordingDetails](/reference/rdr-n-15/technical-sound-recording-details) → `ContainerFormat`
+- [TechnicalVideoDetails](/reference/rdr-n-15/technical-video-details) → `ContainerFormat`

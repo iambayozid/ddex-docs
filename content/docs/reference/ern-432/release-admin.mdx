@@ -1,0 +1,24 @@
+---
+title: "ReleaseAdmin"
+description: "A Composite containing details of Release administration."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of Release administration.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseAdminId` | 1 | Required | string | An Identifier specified by the MessageSender that identifies a group of record company personnel to be granted access to the MessageRecipient’s systems to administer the Release. Note that the communication of user access credentials is out of scope for the NewReleaseMessage. |
+| `PersonnelDescription` | 0–1 | Optional | string | A textual Description of the group of people that are to be given access to the DSP’s system. This information is auxiliary to the ReleaseAdminId element, which is the authoritative source of information for the DSP. |
+| `SystemDescription` | 0–n | Optional, repeatable | string | A textual Description indicating which system a person in the group identified by the Release is allowed to access. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `ReleaseAdmin`

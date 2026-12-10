@@ -1,0 +1,25 @@
+---
+title: "UserInterfaceType"
+description: "A Composite containing details of a UserInterfaceType."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a UserInterfaceType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [UserInterfaceType_ERN](/reference/allowed-values/user-interface-type-ern) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UserInterfaceType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UserInterfaceType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ct-10/deal-terms) → `UserInterfaceType`

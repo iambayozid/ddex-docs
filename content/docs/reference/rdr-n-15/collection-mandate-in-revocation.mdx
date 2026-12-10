@@ -1,0 +1,24 @@
+---
+title: "CollectionMandateInRevocation"
+description: "A Composite containing details of a collection Mandate."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a collection Mandate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MandateId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/rdr-n-15/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the collection Mandate. |
+| `CollectionMandateAssignee` | 1 | Required | [CollectionMandateAssignee](/reference/rdr-n-15/collection-mandate-assignee) | A Composite containing details of an assignee of a collection Mandate (this will be a CollectiveManagementOrganization). |
+| `CollectionMandateType` | 1 | Required | [CollectionMandateType](/reference/allowed-values/collection-mandate-type) (allowed values) | A Type of the collection Mandate. |
+
+## Used in
+
+- [RevokedCollectionMandateAssertion](/reference/rdr-n-15/revoked-collection-mandate-assertion) → `AssignedCollectionMandate`

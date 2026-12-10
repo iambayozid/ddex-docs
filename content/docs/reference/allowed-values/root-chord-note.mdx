@@ -1,0 +1,38 @@
+---
+title: "RootChordNote"
+description: "The Type of root chord note."
+---
+
+**Allowed value set** · 13 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Type of root chord note.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `A` | A chord on A. |
+| `Ab/G#` | A chord on A Flat, G Sharp. |
+| `B` | A chord on B. |
+| `Bb/A#` | A chord on A Sharp, B Flat. |
+| `C` | A chord on C. |
+| `C#/Db` | A chord on D Flat, C Sharp. |
+| `D` | A chord on D. |
+| `E` | A chord on E. |
+| `Eb/D#` | A chord on D Sharp, E Flat. |
+| `F` | A chord on F. |
+| `G` | A chord on G. |
+| `Gb/F#` | A chord on F Sharp, G Flat. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [RootChordNote](/reference/mead-11/root-chord-note) | `(value)` |

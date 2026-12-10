@@ -1,0 +1,36 @@
+---
+title: "DataCarrier"
+description: "A Composite containing details of a DataCarrier."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a DataCarrier.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DataCarrierId` | 0–n | Optional, repeatable | [DataCarrierId](/reference/rin-21/data-carrier-id) | A Composite containing details of an Identifier of the DataCarrier. |
+| `DataCarrierReference` | 1 | Required | ID matching `D[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the DataCarrier. This is a LocalDataCarrierAnchor starting with the letter D. |
+| `DataCarrierType` | 1 | Required | [DataCarrierType](/reference/allowed-values/data-carrier-type) (allowed values) | The Type of DataCarrier. |
+| `Title` | 0–n | Optional, repeatable | [TitleWithUDV](/reference/rin-21/title-with-udv) | A Composite containing details of a Title of the DataCarrier. |
+| `ManufacturerName` | 0–1 | Optional | string | The Name of the Party manufacturing the DataCarrier. |
+| `ModelName` | 0–1 | Optional | string | The Name of the model. |
+| `SerialNumber` | 0–1 | Optional | string | The serial number of the DataCarrier. |
+| `NumberOfDataCarriersInSet` | 0–1 | Optional | integer | The total number of DataCarriers in a multi-DataCarrier set. |
+| `DataCarrierOfSet` | 0–1 | Optional | integer | The DataCarrier item number in a multi-DataCarrier set. |
+| `ContentSummary` | 0–1 | Optional | string | A summary of the contents of the DataCarrier. |
+| `CurrentLocation` | 0–1 | Optional | string | A Description of the current location of the DataCarrier. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the DataCarrier. |
+| `DataCarrierProjectReference` | 0–n | Optional, repeatable | ID reference matching `J[\d\-_a-zA-Z]+` | A Reference for a Project (specific to the File). This is a LocalProjectAnchorReference starting with the letter J. |
+| `DataCarrierFileReference` | 0–n | Optional, repeatable | ID reference matching `F[\d\-_a-zA-Z]+` | A Reference for a File stored on the DataCarrier (specific to this Message). This is a LocalFileAnchorReference starting with the letter F. |
+| `DataCarrierContent` | 0–n | Optional, repeatable | [DataCarrierContent](/reference/rin-21/data-carrier-content) | A Composite containing details of items located on the DataCarrier. |
+
+## Used in
+
+- [DataCarrierList](/reference/rin-21/data-carrier-list) → `DataCarrier`

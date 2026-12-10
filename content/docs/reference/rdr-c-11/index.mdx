@@ -1,0 +1,44 @@
+---
+title: "RDR-C 1.1 reference"
+description: "Recording Data and Rights communication protocol (manifests and acknowledgements)."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/rdr-c/11` |
+| Schema (XSD) | [rdr-choreography.xsd](https://service.ddex.net/xml/rdr-c/11/rdr-choreography.xsd) |
+| Plain-language guide | [/standards/rdr](/standards/rdr) |
+| Composites | 23 |
+
+## Messages (root elements)
+
+- [ManifestMessage](/reference/rdr-c-11/manifest-message): A Message in the RDR Choreography Standard that is sent to document the FTP transfer of a Batch of Messages.
+- [RdrAcknowledgementMessage](/reference/rdr-c-11/rdr-acknowledgement-message): A Message in the Recording Data and Rights Notification Standard that is sent as an acknowledgement.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [BatchAcknowledgement](/reference/rdr-c-11/batch-acknowledgement) | A Composite containing details of an Acknowledgement for a Batch. |
+| [BatchStatus](/reference/rdr-c-11/batch-status) | A Composite containing details of a Batch Status. |
+| [DdexDigitalSignature](/reference/rdr-c-11/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [FileStatus](/reference/rdr-c-11/file-status) | A Composite containing details of a Message Status. |
+| [FtpMessageHeader](/reference/rdr-c-11/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [HashSum](/reference/rdr-c-11/hash-sum) | A Composite containing details of a hash sum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/rdr-c-11/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [KeyInfo](/reference/rdr-c-11/key-info) | A KeyInfo Composite. |
+| [MessageAcknowledgement](/reference/rdr-c-11/message-acknowledgement) | A Composite containing details of an Acknowledgement for a Message. |
+| [MessageAuditTrail](/reference/rdr-c-11/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/rdr-c-11/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/rdr-c-11/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageInBatch](/reference/rdr-c-11/message-in-batch) | A Composite containing details of a Recording Data and Rights Message in a Batch. |
+| [MessageNotificationPeriod](/reference/rdr-c-11/message-notification-period) | A Composite containing details of a reporting Period covered by a Message. |
+| [MessageStatus](/reference/rdr-c-11/message-status) | A Composite containing details of a Message Status. |
+| [MessagingParty](/reference/rdr-c-11/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/rdr-c-11/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [Name](/reference/rdr-c-11/name) | A Composite containing details of a Name. |
+| [PartyId](/reference/rdr-c-11/party-id) | A Composite containing details of a PartyId. |
+| [PartyName](/reference/rdr-c-11/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/rdr-c-11/party-name-without-code) | A Composite containing details of a PartyName. |
+| [Status](/reference/rdr-c-11/status) | A Composite containing details of a Batch Status. |
+| [X509Data](/reference/rdr-c-11/x509-data) | An X509Data Composite. |

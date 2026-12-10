@@ -1,0 +1,30 @@
+---
+title: "ErnMessageInBatch"
+description: "A Composite containing details of a Release Notification Message in a Batch."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a Release Notification Message in a Batch.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageType` | 1 | Required | [ErnMessageType](/reference/allowed-values/ern-message-type) (allowed values) | The Type of Message. |
+| `MessageId` | 1 | Required | string | An Identifier of the Message. |
+| `URL` | 1 | Required | string | A URL of the Message. |
+| `IncludedReleaseId` | 1–n | Required, repeatable | [ReleaseId](/reference/ern-c-sftp-181/release-id) | A Composite containing details of ReleaseIds. If available, a GRid should always be used. |
+| `DeliveryType` | 1 | Required | [MessageActionType](/reference/ern-c-sftp-181/message-action-type) | A Composite containing details of the Type of action that the MessageSender applies to the Message. |
+| `ProductType` | 1 | Required | [ProductType](/reference/ern-c-sftp-181/product-type) | A Composite containing details of the Type of a Product defining which kinds of Products are within the delivered batch. Each batch may only contain one type of Products. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `HashSum` | 1 | Required | [HashSum](/reference/ern-c-sftp-181/hash-sum) | A Composite containing a hash sum of the File and information about the Algorithm with which it has been generated. |
+| ↳ `Signature` | 1 | Required | string | A digital signature in accordance with DDEX-DSIG. |
+
+## Used in
+
+- [ManifestMessage](/reference/ern-c-sftp-181/manifest-message) → `MessageInBatch`

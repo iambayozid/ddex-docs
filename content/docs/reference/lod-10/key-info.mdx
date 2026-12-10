@@ -1,0 +1,28 @@
+---
+title: "KeyInfo"
+description: "A KeyInfo Composite."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A KeyInfo Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `X509Data` | 1 | Required | [X509Data](/reference/lod-10/x509-data) | An X509Data Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. |
+
+## Used in
+
+- [DdexDigitalSignature](/reference/lod-10/ddex-digital-signature) → `KeyInfo`

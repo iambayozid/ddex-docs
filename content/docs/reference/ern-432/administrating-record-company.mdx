@@ -1,0 +1,23 @@
+---
+title: "AdministratingRecordCompany"
+description: "A Composite containing details of an AdministratingRecordCompany."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of an AdministratingRecordCompany.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RecordCompanyPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `Role` | 1 | Required | [AdministratingRecordCompanyRole](/reference/ern-432/administrating-record-company-role) | The role played by the Party responsible for administering Rights in a Resource or a Release. |
+
+## Used in
+
+- [Release](/reference/ern-432/release) → `AdministratingRecordCompany`

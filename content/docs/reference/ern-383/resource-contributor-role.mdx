@@ -1,0 +1,26 @@
+---
+title: "ResourceContributorRole"
+description: "A Composite containing details of a ResourceContributorRole."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a ResourceContributorRole. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ResourceContributorRole](/reference/allowed-values/resource-contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ResourceContributorRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ResourceContributorRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `ResourceContributorRole`
+- [ResourceContributor](/reference/ern-383/resource-contributor) → `ResourceContributorRole`

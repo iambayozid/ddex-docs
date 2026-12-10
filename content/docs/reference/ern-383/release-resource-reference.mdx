@@ -1,0 +1,25 @@
+---
+title: "ReleaseResourceReference"
+description: "A Composite containing details of a ReleaseResourceReference."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a ReleaseResourceReference.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `A[\d\-_a-zA-Z]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ReleaseResourceType` | Optional | [ReleaseResourceType](/reference/allowed-values/release-resource-type) (allowed values) | A Type of Resource in the context of a Release. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ExtendedResourceGroupContentItem](/reference/ern-383/extended-resource-group-content-item) → `ReleaseResourceReference`
+- [ReleaseResourceReferenceList](/reference/ern-383/release-resource-reference-list) → `ReleaseResourceReference`

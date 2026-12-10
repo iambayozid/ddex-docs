@@ -1,0 +1,22 @@
+---
+title: "WorkList"
+description: "A Composite containing details of one or more Works."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more Works.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWork` | 1–n | Required, repeatable | [MusicalWork](/reference/lod-10/musical-work) | A Composite containing details of a MusicalWork contained in a Resource. |
+
+## Used in
+
+- [LoDMessage](/reference/lod-10/lo-d-message) → `WorkList`

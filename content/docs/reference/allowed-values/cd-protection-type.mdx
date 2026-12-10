@@ -1,0 +1,34 @@
+---
+title: "CdProtectionType"
+description: "A Type of CD protection."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of CD protection.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `CDS100` | Cactus Data Shield 100, as developed by Midbar Tech. |
+| `CDS200` | Cactus Data Shield 200, as developed by Midbar Tech. |
+| `CDS300` | Cactus Data Shield 300, as developed by Midbar Tech. |
+| `Key2Audio` | The key2audio copy restriction system for Audio CDs, as developed by Sony DADC. |
+| `MediaMaxCD3` | The MediaMaxCD3 copy restriction system for Audio CDs, as developed by SunnComm. |
+| `NotProtected` | A CdProtectionType of a CD which is not protected. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MLC 1.4.1 | [CdProtectionType](/reference/mlc-141/cd-protection-type) | `(value)` |
+| RDR-N 1.5 | [CdProtectionType](/reference/rdr-n-15/cd-protection-type) | `(value)` |

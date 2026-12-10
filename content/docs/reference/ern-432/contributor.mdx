@@ -1,0 +1,45 @@
+---
+title: "Contributor"
+description: "A Composite containing details of the Name, Identifier and Role(s) of a Contributor to a Resource."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the Name, Identifier and Role(s) of a Contributor to a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ContributorPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| ↳ `SpecialContributor` | 1 | Required | [SpecialContributorType](/reference/ern-432/special-contributor-type) | A special Type of Contributor. |
+| `Role` | 0–n | Optional, repeatable | [ContributorRole](/reference/ern-432/contributor-role) | A Composite containing details of a Role played by the Contributor. |
+| `InstrumentType` | 0–n | Optional, repeatable | [InstrumentType](/reference/ern-432/instrument-type) | A Type of musical Instrument played by the Contributor whose Role is a Performer role such as Musician or Soloist. This element is deprecated and the Role element should be used instead to specify an Instrument. DDEX advises that this element may be removed at a future date and therefore recommends against using it. |
+| `AiContribution` | 0–1 | Optional | [ContainsAI](/reference/allowed-values/contains-ai) (allowed values) | A Type indicating the contribution of GenerativeAI. This element defaults to All if SpecialContributor is GenerativeAI. In all other cases, the contribution of GenerativeAI can be None or Partly. |
+| `HasMadeFeaturedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Party is a featured Artist (=true) or not (=false). |
+| `HasMadeContractedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Party is an Artist that has a contract for its part in creating the Resource (=true) or not (=false). |
+| `IsCredited` | 0–1 | Optional | [IsCredited](/reference/ern-432/is-credited) | A Flag indicating whether the Contributor is credited as having played a role in creating the Recording (=true) or not (=false). |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/ern-432/display-credits) | A Role for which the Party is credited. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Chapter](/reference/ern-432/chapter) → `Contributor`
+- [Character](/reference/ern-432/character) → `Performer`
+- [Cue](/reference/ern-432/cue) → `Contributor`
+- [Image](/reference/ern-432/image) → `Contributor`
+- [SheetMusic](/reference/ern-432/sheet-music) → `Contributor`
+- [Software](/reference/ern-432/software) → `Contributor`
+- [SoundRecording](/reference/ern-432/sound-recording) → `Contributor`
+- [Text](/reference/ern-432/text) → `Contributor`
+- [Video](/reference/ern-432/video) → `Contributor`

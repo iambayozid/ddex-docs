@@ -1,0 +1,35 @@
+---
+title: "Party"
+description: "A Composite containing details of a Party."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/rin-21/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `PartyReference` | 1 | Required | ID matching `P[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P. |
+| `PartyName` | 1–n | Required, repeatable | [DetailedPartyName](/reference/rin-21/detailed-party-name) | A Composite containing details of the PartyName(s). |
+| `Affiliation` | 0–n | Optional, repeatable | [Affiliation](/reference/rin-21/affiliation) | A Composite containing details of an affiliation. |
+| `RelatedParty` | 0–n | Optional, repeatable | [RelatedParty](/reference/rin-21/related-party) | A Composite containing details of a PartyRelatedPartyReference referring to a Party that is related to the current Party. This can be used to express, for instance, relationships between a band and its members or between a label and its parent company. |
+| `Gender` | 0–1 | Optional | [Gender](/reference/allowed-values/gender) (allowed values) | The gender of the Party. |
+| `TerritoryOfResidency` | 0–1 | Optional | [AllTerritoryCode](/reference/rin-21/all-territory-code) | The country of main residency of the Party. |
+| `IsOrganization` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the Party is an Organization (=true) or a Person (=false). |
+| `PostalAddress` | 0–n | Optional, repeatable | [PostalAddress](/reference/rin-21/postal-address) | A Composite containing details of a PostalAddress of the Party. |
+| `PhoneNumber` | 0–n | Optional, repeatable | [PhoneNumber](/reference/rin-21/phone-number) | A Composite containing details of a PhoneNumber of the Party. |
+| `EmailAddress` | 0–n | Optional, repeatable | [EmailAddress](/reference/rin-21/email-address) | A Composite containing details of an EmailAddress of the Party. |
+| `Nationality` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/rin-21/current-territory-code) | The nationality of the Party. |
+| `DateAndPlaceOfBirth` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date and Place of birth. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `DateAndPlaceOfDeath` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date and Place of death. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Used in
+
+- [PartyList](/reference/rin-21/party-list) → `Party`

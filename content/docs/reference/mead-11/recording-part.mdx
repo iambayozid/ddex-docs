@@ -1,0 +1,34 @@
+---
+title: "RecordingPart"
+description: "A Composite containing details of a Recording part."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Recording part.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Unit` | 1 | Required | [UnitOfCuePoints](/reference/allowed-values/unit-of-cue-points) (allowed values) | A UnitOfMeasure used for the specification of the cue points. |
+| `StartPoint` | 0–1 | Optional | decimal number | The start point of the recording part measured in the specified unit from the start of the Recording. Seconds may include fractions (e.g. 30.5 seconds would be 30.5). |
+| `EndPoint` | 0–1 | Optional | decimal number | The end point of the recording part measured in the specified unit from the start of the Recording. Seconds may include fractions (e.g. 30.5 seconds would be 30.5). |
+| `RecordingPartType` | 0–1 | Optional | [RecordingPartType](/reference/mead-11/recording-part-type) | A Composite containing details of a part of the Recording identified by the cue point. |
+| `Comment` | 0–n | Optional, repeatable | [Annotation](/reference/mead-11/annotation) | A Comment on the Recording part. |
+| `UsageInformation` | 0–n | Optional, repeatable | [TextWithFormat](/reference/mead-11/text-with-format) | An Annotation providing information on the usage of the Recording. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | A number indicating the order of the Recording part in a group of parts. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `RecordingPart`

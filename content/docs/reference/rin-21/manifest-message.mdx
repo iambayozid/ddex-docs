@@ -1,0 +1,32 @@
+---
+title: "ManifestMessage"
+description: "A Message in the DDEX Recording Information Notification Standard that is sent to document the FTP transfer of a batch of Messages."
+---
+
+**RIN 2.1** · Message · namespace `http://ddex.net/xml/rin/21`
+
+> A Message in the DDEX Recording Information Notification Standard that is sent to document the FTP transfer of a batch of Messages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [FtpMessageHeader](/reference/rin-21/ftp-message-header) | The MessageHeader for the ManifestMessage. |
+| `IsTestFlag` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false). |
+| `MessageNotificationPeriod` | 1 | Required | [MessageNotificationPeriod](/reference/rin-21/message-notification-period) | A Composite containing details of a reporting Period covered by the Messages. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `RootDirectory` | 1 | Required | string | An Identifier of the root directory of all Messages in the batch communicated through the ManifestMessage. |
+| `NumberOfMessages` | 1 | Required | integer | The number of Messages in the batch communicated through the ManifestMessage. |
+| `MessageInBatch` | 1–n | Required, repeatable | [MessageInBatch](/reference/rin-21/message-in-batch) | A Composite containing details of a Message in the Batch. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageVersionId` | Required | string | The Version of the Message. |
+| `@BusinessProfileVersionId` | Optional | string | The Identifier of the Version of the business profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The Identifier of the Version of the release profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

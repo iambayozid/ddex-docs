@@ -1,0 +1,25 @@
+---
+title: "MoodOrThemeType"
+description: "A Type of source for a Mood or a Theme."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of source for a Mood or a Theme.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Lyrics` | A LexicalManifestation consisting of the words of a MusicalWork. |
+| `LyricsAndMelody` | A Manifestation consisting of the music and the words of a MusicalWork. |
+| `Melody` | A MusicalManifestation consisting of the music of a MusicalWork. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [Mood](/reference/mead-11/mood) | `@MoodType` |
+| MEAD 1.1 | [Theme](/reference/mead-11/theme) | `@ThemeType` |

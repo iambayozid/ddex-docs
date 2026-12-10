@@ -1,0 +1,36 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MessagingParty](/reference/mwl-us-101/messaging-party) → `TradingName`
+- [PartyName](/reference/mwl-us-101/party-name) → `AbbreviatedName`
+- [PartyName](/reference/mwl-us-101/party-name) → `FullName`
+- [PartyName](/reference/mwl-us-101/party-name) → `FullNameIndexed`
+- [PartyName](/reference/mwl-us-101/party-name) → `KeyName`
+- [PartyName](/reference/mwl-us-101/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/mwl-us-101/party-name) → `NamesBeforeKeyName`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `AbbreviatedName`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `FullName`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `FullNameIndexed`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `KeyName`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `NamesAfterKeyName`
+- [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) → `NamesBeforeKeyName`

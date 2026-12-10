@@ -1,0 +1,31 @@
+---
+title: "DisplayArtistNameWithPronunciation"
+description: "A Composite containing details of a DisplayArtistName."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a DisplayArtistName.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DisplayArtistNameWithPronunciation to disambiguate it from the basic DisplayArtistName Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | [DisplayArtistNameWithDefault](/reference/mead-11/display-artist-name-with-default) | The Name string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/mead-11/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [DerivedRecording](/reference/mead-11/derived-recording) → `DisplayArtistName`
+- [Focus](/reference/mead-11/focus) → `DisplayArtistName`
+- [Release](/reference/mead-11/release) → `DisplayArtistName`
+- [ReleaseSummary](/reference/mead-11/release-summary) → `DisplayArtistName`
+- [Resource](/reference/mead-11/resource) → `DisplayArtistName`
+- [ResourceRelationship](/reference/mead-11/resource-relationship) → `DisplayArtistName`
+- [ResourceSummary](/reference/mead-11/resource-summary) → `DisplayArtistName`

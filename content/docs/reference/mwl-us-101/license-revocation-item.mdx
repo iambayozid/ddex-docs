@@ -1,0 +1,24 @@
+---
+title: "LicenseRevocationItem"
+description: "A Composite containing details of a License or Claim that is revoked."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a License or Claim that is revoked.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseId` | 1 | Required | [RightsAgreementId](/reference/mwl-us-101/rights-agreement-id) | A Composite containing details of an Identifier of the License or Claim that is being revoked. |
+| `RevocationDate` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime at which the License is revoked (in ISO 8601:2004 format: YYYY-MM-DDThh:mm:ssZ). |
+| `Reason` | 0–1 | Optional | [LicenseRefusalReason](/reference/mwl-us-101/license-refusal-reason) | A Composite containing details of the reason for the revocation. |
+
+## Used in
+
+- [LicenseRevocationMessage](/reference/mwl-us-101/license-revocation-message) → `LicenseRevocationItem`

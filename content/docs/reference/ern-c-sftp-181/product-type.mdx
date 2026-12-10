@@ -1,0 +1,25 @@
+---
+title: "ProductType"
+description: "A Composite containing details of a ProductType."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a ProductType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ProductType](/reference/allowed-values/product-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ProductType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ProductType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ErnMessageInBatch](/reference/ern-c-sftp-181/ern-message-in-batch) → `ProductType`

@@ -1,0 +1,39 @@
+---
+title: "AudioVisualProduction"
+description: "A Composite containing details of one or more audioviusal productions."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of one or more audioviusal productions.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `AudioVisualProductionId` | 1–n | Required, repeatable | [AudioVisualProductionId](/reference/mwn-131/audio-visual-production-id) | A Composite containing details of an Identifier for the audioviusal production. |
+| ↳ `AudioVisualProductionResourceReference` | 1 | Required | ID reference matching `A[_0-9a-zA-Z-]+` | An AudioVisualProductionResourceReference for the audioviusal production (specific to this Message). The LocalAnchorReference in this Composite is a xs:string starting with the letter A. |
+| `Title` | 1 | Required | [Title](/reference/mwn-131/title) | A Composite containing details of the ReferenceTitle of the audioviusal production. |
+| `EpisodeTitle` | 0–1 | Optional | string | The Title of the Episode within a Season (if available) or Series. |
+| `SeasonNumber` | 0–1 | Optional | integer | The number indicating the order of the Seasons within a Series. |
+| `EpisodeNumber` | 0–1 | Optional | integer | The number indicating the order of the Episodes within a Season (if available) or Series. |
+| `ExploitationMusicalWorkReferenceList` | 1 | Required | [ExploitationMusicalWorkReferenceList](/reference/mwn-131/exploitation-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the audio-visual production. |
+| `AudioVisualType` | 1 | Required | [AudioVisualType](/reference/allowed-values/audio-visual-type) (allowed values) | The type of the the audio-visual production. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType_MWDR](/reference/allowed-values/version-type-mwdr) (allowed values) | A Type of Version given by the releasing party to characterise and differentiate one audio-viusal production from another with identical or similar Title metadata. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `TerritoryReference` | 1–n | Required, repeatable | ID reference matching `Y[_0-9a-zA-Z-]+` | A Reference for a Territory of the audioviusal production (specific to this message). This is a LocalTerritoryAnchorReference starting with the letter Y. Territory information shall be provided if available to the MessageSender. |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mwn-131/current-territory-code) | A Territory of the audioviusal production. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. Territory information shall be provided if available to the MessageSender. |
+| `LanguageOfProduction` | 0–n | Optional, repeatable | string matching `[a-zA-Z]{2,3}(-[a-zA-Z]+){0,1}(-[a-zA-Z]{2}\|-[0-9]{3}){0,1}(-[a-zA-Z][a-zA-Z0-9]{4}[a-zA-Z0-9]*){0,1}` | The Language of the audio-visual production as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `ProductionDate` | 0–1 | Optional | [EventDateWithTerritoryReference](/reference/mwn-131/event-date-with-territory-reference) | A Composite containing details of the Date and Place when the audio-visual production was completed (in ISO 8601 format: YYYY-MM-DD). |
+| ↳ `OriginalReleaseDate` | 0–1 | Optional | [EventDateWithTerritoryReference](/reference/mwn-131/event-date-with-territory-reference) | A Composite containing details of the Date and Place of the original release of the audio-visual production (in ISO 8601 format: YYYY-MM-DD). |
+| `OriginalBroadcastChannel` | 0–1 | Optional | string | The broadcast channel on which the audio-visual production was originally broadcast. |
+
+## Used in
+
+- [ExploitationList](/reference/mwn-131/exploitation-list) → `AudioVisualProduction`

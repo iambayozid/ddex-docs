@@ -1,0 +1,25 @@
+---
+title: "ReleaseSummary"
+description: "A Composite containing summary details of a Release."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing summary details of a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/mead-11/release-id) | A Composite containing details of a ReleaseId. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/mead-11/display-title) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithPronunciation](/reference/mead-11/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist of the Release for which information is provided. |
+
+## Used in
+
+- [ReleaseInformation](/reference/mead-11/release-information) → `ReleaseSummary`

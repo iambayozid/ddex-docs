@@ -1,0 +1,41 @@
+---
+title: ReleaseList
+description: Main release, track releases and clip releases, and how they relate.
+---
+
+```text
+ReleaseList
+├── Release       0–1   the main release (album, single, video…)   R0
+├── TrackRelease  0–n   one per primary resource                    R1, R2…
+└── ClipRelease   0–n   standalone clips sold separately            R9…
+```
+
+## Why three kinds?
+
+A DSP sells or streams things at two levels:
+
+- **The product as a whole.** An album download, a bundle, the "album page". That is the `Release`.
+- **Individual tracks *in the context of* that product.** Each stream of track 3 of the album is a use of a track release. That is the `TrackRelease`.
+
+Deals are attached to releases, not resources. That is why streaming permissions go on the **track releases**: you cannot stream "an album", only its tracks. Download deals usually exist at both levels (album download and track download).
+
+`ClipRelease`s are for clips that are products in their own right, such as a 30-second cut sold as a ringtone. **Previews are not clip releases.** Previews are described inside the recording's technical details. See [Clips & previews](/ern/special/clips-and-previews).
+
+## Main release vs. track release at a glance
+
+| | `Release` | `TrackRelease` |
+| --- | --- | --- |
+| ID | ICPN (UPC/EAN), GRid or proprietary | GRid, ICPN or proprietary. Recommended: `<UPC>_<ISRC>` as a `ProprietaryId`. |
+| Contents | `ResourceGroup` (track list, artwork, bonus material) | Exactly one primary resource (`ReleaseResourceReference`), no secondaries |
+| Title / artist | Required | **Only if different** from the resource |
+| Genre | `DisplayGenre` 1–n | `DisplayGenre` 1–n |
+| Label | `ReleaseLabelReference` 1–n | `ReleaseLabelReference` 1–n |
+| Typical deals | Download, physical, bundle | Streams, track downloads |
+| Attribute | | `IsMainRelease` (rare) |
+
+## Details
+
+- [The main release](/ern/releases/main-release): every element, with when to use it.
+- [Track releases](/ern/releases/track-releases): IDs, uniqueness, what to include.
+- [Resource groups](/ern/releases/resource-groups): track lists, discs, box sets, bonus tracks, instant gratification.
+- [Release types](/ern/releases/release-types): Album vs EP vs Single, and more.

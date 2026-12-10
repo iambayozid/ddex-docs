@@ -1,0 +1,54 @@
+---
+title: DPID (DDEX Party ID)
+description: What a DPID is, how to get one, how many you need, and where it goes in a message.
+---
+
+A **DPID** (DDEX Party Identifier) identifies a company in the DDEX supply chain: a label, distributor, DSP, publisher or society. You get one, free, when you apply for the DDEX implementation licence. See [Licensing](/guide/licensing).
+
+## Format
+
+18 characters in four parts:
+
+| Part | Length | Example |
+| --- | --- | --- |
+| Identifier scheme | 2 | `PA` |
+| ID type | 5 | `DPIDA` |
+| Party number | 10 | `3897722461` |
+| Check character | 1 | `G` |
+
+**In messages, write it without hyphens:** `PADPIDA3897722461G`. The hyphenated form `PA-DPIDA-3897722461-G` is for humans only. That is why the registry's HTML export shows hyphens and its XML export does not.
+
+## Where it is used
+
+```xml
+<MessageHeader>
+  <MessageId>a1b2c3-2025-03-01-0001</MessageId>
+  <MessageSender>
+    <PartyId>PADPIDA2014120301U</PartyId>
+    <PartyName><FullName>Example Distribution Ltd</FullName></PartyName>
+  </MessageSender>
+  <SentOnBehalfOf>                               <!-- optional: the label you deliver for -->
+    <PartyId>PADPIDA2019051501Y</PartyId>
+  </SentOnBehalfOf>
+  <MessageRecipient>
+    <PartyId>PADPIDA2011072101T</PartyId>
+  </MessageRecipient>
+  <MessageCreatedDateTime>2025-03-01T10:15:00Z</MessageCreatedDateTime>
+</MessageHeader>
+```
+
+- `MessageSender` / `MessageRecipient` tell the recipient's system **which agreement applies**: which prices, which territories and which rules.
+- The **`Namespace` attribute** of every proprietary ID and every user-defined value should be the DPID of the organisation that controls that ID system or term.
+- **ERN 4 `Party` composites** for labels and distributors can carry the DPID as their `PartyId`.
+
+## How many do I need?
+
+**Usually one per company.** One company with several business models (downloads, streaming, ringtones) still needs only one DPID. The partner can tell the products apart from the release and deal data.
+
+You may need **more than one** if:
+
+- Separate business units run **independent supply chains**.
+- You are an **aggregator or distributor** serving many labels. A DPID per client lets DSPs apply each label's own agreement.
+- You run **white-label** services or several distribution channels.
+
+You need an existing DPID to apply for more. Third-party ID systems that are not part of the exchange also get DPIDs so they can be used as namespaces. For example, MusicBrainz is `PADPIDA2014032102X`.

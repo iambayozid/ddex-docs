@@ -1,0 +1,40 @@
+---
+title: "Element"
+description: "A Composite containing details of a recording Element."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a recording Element.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ElementId` | 0–n | Optional, repeatable | [ElementId](/reference/rin-21/element-id) | A Composite containing details of an Identifier of the Element. |
+| `ElementReference` | 1 | Required | ID matching `M[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Element. This is a LocalElementAnchor starting with the letter M. |
+| `Title` | 0–n | Optional, repeatable | [TitleWithUDV](/reference/rin-21/title-with-udv) | A Composite containing details of a Title of the Element. |
+| `RightsController` | 0–n | Optional, repeatable | [RightsController](/reference/rin-21/rights-controller) | A Composite containing details of RightsController of Rights in the Element. |
+| `IsMultiTrack` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Element is a multitrack Element (=true) or not (=false). |
+| `Designation` | 0–1 | Optional | [ElementDesignation](/reference/allowed-values/element-designation) (allowed values) | A Type of the Element based on its designation. |
+| `Configuration` | 0–1 | Optional | [ElementConfiguration](/reference/allowed-values/element-configuration) (allowed values) | A Type of the Element based on its configuration. |
+| `BitDepth` | 0–1 | Optional | integer | The BitDepth of the Element. |
+| `SamplingRate` | 0–1 | Optional | decimal number | The sample rate of the Element in kHz. |
+| `Timecode` | 0–1 | Optional | [Timecode](/reference/rin-21/timecode) | A Composite containing the time code of the Element. |
+| `FileType` | 0–1 | Optional | [FileType](/reference/allowed-values/file-type) (allowed values) | The Type of File. |
+| `PLine` | 0–1 | Optional | [PLineWithDefault](/reference/rin-21/p-line-with-default) | A Composite containing details of the PLine for the Element. |
+| `ParentalWarningType` | 0–1 | Optional | [ParentalWarningTypeWithTerritory](/reference/rin-21/parental-warning-type-with-territory) | A Composite containing details of the classification of the Element according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `Genre` | 0–n | Optional, repeatable | [GenreWithTerritory](/reference/rin-21/genre-with-territory) | A Composite containing details of a Genre to which the Element belongs. |
+| `Status` | 0–1 | Optional | [Status](/reference/rin-21/status) | The Status of the Element. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Element. |
+| `ElementDataCarrierReference` | 1 | Required | [ElementDataCarrierReference](/reference/rin-21/element-data-carrier-reference) | A Composite containing details of a DataCarrier in which the Element is used. |
+| `ElementSessionReference` | 0–n | Optional, repeatable | ID reference matching `O[\d\-_a-zA-Z]+` | A Reference for a Session (specific to the File). This is a LocalSessionAnchorReference starting with the letter O. |
+| `ElementSoundRecordingReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a SoundRecording for the Element (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+
+## Used in
+
+- [ElementList](/reference/rin-21/element-list) → `Element`

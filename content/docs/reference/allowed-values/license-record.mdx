@@ -1,0 +1,24 @@
+---
+title: "LicenseRecord"
+description: "A Type of license resord."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of license resord.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `HasLicense` | A value indicating that a Party has a License. |
+| `HasNoLicense` | A value indicating that a Party doesn't have a License. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| DPID 2.0 | [DpidOwner](/reference/dpid-20/dpid-owner) | `LicenseRecord` |

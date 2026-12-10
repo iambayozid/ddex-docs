@@ -1,0 +1,58 @@
+---
+title: PartyList
+description: Describing every person and company once, and how to identify and link parties.
+---
+
+In ERN 4, every party is defined **once** in the `PartyList` and then referenced by role. This removed a major ERN 3 problem: when two tracks both credited "John Williams", the recipient could not tell whether that was one person or two.
+
+```xml
+<PartyList>
+  <Party>
+    <PartyReference>P1</PartyReference>
+    <PartyName>
+      <FullName>Ludwig van Beethoven</FullName>
+      <NamesBeforeKeyName>Ludwig van</NamesBeforeKeyName>
+      <KeyName>Beethoven</KeyName>
+    </PartyName>
+    <PartyId><ISNI>0000000121268987</ISNI></PartyId>
+  </Party>
+</PartyList>
+```
+
+## Party elements
+
+| Element | Card. | What it is | Use it when | Impact |
+| --- | --- | --- | --- | --- |
+| `PartyReference` | 1 | Local anchor, `P…` | Always | Links only |
+| `PartyName` | 1–n (or 0 if only an ID is given) | The name, optionally split into parts | Always for artists and contributors. Repeat it with `LanguageAndScriptCode` for other scripts or translations. | What is displayed and searched |
+| `PartyId` | 0–n (1–n if no name) | `ISNI`, `DPID`, `IpiNameNumber`, `IPN`, `CisacSocietyId`, `ProprietaryId` | **Whenever you have one.** ISNI for artists, DPID for labels. | DSPs use IDs to attach releases to the **right artist page**. A missing ID is the main cause of releases appearing on the wrong artist's page. |
+| `Affiliation` | 0–n | Membership of a society, publisher or label (with validity period and share) | Rights-related deliveries | Rarely displayed |
+| `RelatedParty` | 0–n | Links to other parties (`HasMember`, `IsMemberOf`, `HasPart`…) | Bands and members, different personas of one person | Helps DSPs connect artist pages |
+| `ArtistProfilePage` | 0–n | URL of a web page for the artist | You and the DSP agreed to exchange profile URLs (for example the artist's existing page on that service) | Can help the DSP map the release to the right artist page |
+
+### The name parts
+
+| Part | Example: "Ludwig van Beethoven" | Example: "The Beatles" |
+| --- | --- | --- |
+| `FullName` | Ludwig van Beethoven | The Beatles |
+| `NamesBeforeKeyName` | Ludwig van | The |
+| `KeyName` | **Beethoven** | **Beatles** |
+| `NamesAfterKeyName` | | |
+| `FullNameIndexed` | Beethoven, Ludwig van | Beatles, The |
+| `FullNameAsciiTranscribed` | (only needed for non-Latin names) | |
+
+`KeyName` is what lists and indexes sort by. Without it, a DSP has to guess. Some languages put the family name first, some names have no family name, and some names are made-up words. Send it whenever you can.
+
+## Rules and best practice
+
+- **One `Party` per real-world identity.** The same person in two roles is **one** party referenced twice, not two parties. Two different people with the same name are **two** parties.
+- **Different names of the same person** (for example Lady Gaga as artist and Stefani Germanotta as writer): ERN 4.3 has no "alias" element in `DisplayArtist`. Create one `Party` per name and link them with `RelatedParty`. DDEX expects ERN 4.4 to improve this.
+- **Name changes** (Pink → P!nk): the label must redeliver every affected release. DSPs should not apply a new name to other releases on their own.
+- **There is no canonical spelling.** Names vary by script and language. The only reliable way to match parties is an identifier (ISNI).
+- **"Various Artists"** is fine as a release-level display artist for compilations, but should almost never be used on a track.
+- **No length limit.** DDEX does not cap name lengths, but DSP databases may.
+- **Band members** are optional. If you send them, link the members to the band with `RelatedParty` (`HasMember` / `IsMemberOf`) and/or list them as contributors on the recording.
+
+## Brands (4.3.1+)
+
+Franchises and brands (for example "Fast & Furious") used to be sent as a `Party`. From ERN 4.3.1 there is a separate `Brand` composite. Either way, the brand is linked to the release or track through a `DisplayArtist` with `DisplayArtistRole` = `Brand`.

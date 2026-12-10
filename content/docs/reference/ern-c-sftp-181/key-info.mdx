@@ -1,0 +1,28 @@
+---
+title: "KeyInfo"
+description: "A KeyInfo Composite."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A KeyInfo Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `X509Data` | 1 | Required | [X509Data](/reference/ern-c-sftp-181/x509-data) | An X509Data Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DdexDigitalSignature](/reference/ern-c-sftp-181/ddex-digital-signature) → `KeyInfo`

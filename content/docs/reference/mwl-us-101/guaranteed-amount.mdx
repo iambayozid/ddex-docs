@@ -1,0 +1,25 @@
+---
+title: "GuaranteedAmount"
+description: "A Composite containing details of a GuaranteedAmount."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a GuaranteedAmount.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@CurrencyCode` | Required | [CurrencyCode](/reference/allowed-values/currency-code) (allowed values) | The Currency of the GuaranteedAmount (represented by an ISO 4217 CurrencyCode). This is represented in an XML schema as an XML Attribute. |
+| `@ReferenceUnit` | Required | [ReferenceUnit](/reference/allowed-values/reference-unit) (allowed values) | A unit to which the GuaranteedAmount refers (per Use or for the whole License). |
+
+## Used in
+
+- [LicenseCondition](/reference/mwl-us-101/license-condition) → `GuaranteedAmount`

@@ -1,0 +1,24 @@
+---
+title: "RightShareCreationReferenceList"
+description: "A Composite containing a list of RightShareCreationReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of RightShareCreationReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShareWorkReference` | 0–n | Optional, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for a Work (specific to this Message) that is part of the RightShare. This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| `RightShareResourceReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a Resource (specific to this Message) that is part of the RightShare. This is a LocalResourceAnchorReference starting with the letter A. The RightShare covers the Works used in the Resource(s). |
+| `RightShareReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A Reference for a Release (specific to this Message) that is part of the RightShare. This is a LocalReleaseAnchorReference starting with the letter R. The RightShare covers the Works used in the Release(s). |
+
+## Used in
+
+- [RightShare](/reference/ern-383/right-share) → `RightShareCreationReferenceList`

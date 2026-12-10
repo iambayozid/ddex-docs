@@ -1,0 +1,31 @@
+---
+title: "ResourceId"
+description: "A Composite containing details of ResourceIds."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of ResourceIds.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISRC` | 0–1 | Optional | string | The ISRC (International Standard Recording Code as defined in ISO 3901) for the Resource. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax \[a-zA-Z\]\{2\}\[a-zA-Z0-9\]\{3\}\[0-9\]\{7\} in the future. |
+| `ISMN` | 0–1 | Optional | string | The ISMN (International Standard Music Number defined in ISO 10957) for the Resource. An ISMN is a thirteen-digit number. Pre-2008 ISMNs, which had 10 characters and are now deprecated, are converted by replacing the initial letter ('M') with '979-0'. DDEX will enforce the syntax 979\[0-9\]\{9\}\[X0-9\] in the future. |
+| `ISAN` | 0–1 | Optional | string | The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Resource. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax \[A-F0-9\]\{12\} in the future. |
+| `VISAN` | 0–1 | Optional | string | The V-ISAN (Version Identifier of an International Standard Audiovisual Number as defined in ISO 15706-2) for the Resource. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax \[A-F0-9\]\{24\} in the future. |
+| `ISBN` | 0–1 | Optional | string | The ISBN (International Standard Book Number defined in ISO 2108) for the Resource. An ISBN is a 13-digit number. Pre-2007, ISBNs, which had 10-digits and are now deprecated, are converted by adding the prefix '978' and re-calculating the check character. DDEX will enforce the syntax 97\[8-9\]\[0-9\]\{9\}\[X0-9\] in the future. |
+| `ISSN` | 0–1 | Optional | string | The ISSN (International Standard Serial Number defined in ISO 3297) for the Resource. An ISSN comprises two groups of four digits, separated by a hyphen and a control digit. DDEX will enforce the syntax \[0-9\]\{4\}-\[0-9\]\{3\}\[X0-9\] in the future. |
+| `SICI` | 0–1 | Optional | string | The SICI (Serial Item and Contribution Identifier defined in ANSI/NISO Z39.56-199) for the Resource. DDEX will enforce the syntax \[0-9\]\{4\}-\[0-9\]\{3\}\[X0-9\].+ in the future. |
+| `CatalogNumber` | 0–1 | Optional | [CatalogNumber](/reference/ern-c-sftp-181/catalog-number) | A Composite containing details of the CatalogNumber of the Resource. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-c-sftp-181/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Resource. |
+
+## Used in
+
+- [FormalIdentifier](/reference/ern-c-sftp-181/formal-identifier) → `ResourceId`
+- [ReleaseStatus](/reference/ern-c-sftp-181/release-status) → `AffectedResource`

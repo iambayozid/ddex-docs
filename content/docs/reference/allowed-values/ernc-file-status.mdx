@@ -1,0 +1,47 @@
+---
+title: "ErncFileStatus"
+description: "A Status of a File in terms of its validity in the Release Delivery Choreography Standard."
+---
+
+**Allowed value set** · 21 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status of a File in terms of its validity in the Release Delivery Choreography Standard.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ArtistRoleUnknown` | A State in which an ArtistRole is unknown. |
+| `CommercialReleaseDateInvalid` | A State in which a commercial ReleaseDate is not valid. |
+| `ConflictingAvailabilityPeriods` | A State in which multiple availability Periods are given that start on the same date for the same country for the same usage. |
+| `DuplicatedPublisherNames` | A State in which duplicate publisher names are given. |
+| `ErnMissing` | A State in which an ERN File is missing. |
+| `FileOK` | A State in which a File contains no Errors. |
+| `IdentifierInvalid` | A State in which an Identifier is not valid, e.g. because the same ISRC is given for two different Tracks. |
+| `IdentifierSyntaxInvalid` | A State in which an Identifier syntax is not valid. |
+| `InternalError` | A State in which there is an internal Error at the MessageRecipient. |
+| `MetadataMissing` | A State in which metadata fields required according to the Profile in use are missing. |
+| `NewReleaseMessageInvalid` | A State in which a NewReleaseMessage doesn't validate. |
+| `NoDealForTrackRelease` | A State in which there is no Deal for any TrackRelease. |
+| `NoDealInNewReleaseMessage` | A State in which there is no Deal section in the NewReleaseMessage. |
+| `OriginalReleaseDateLaterThanReleaseDate` | A State in which the OriginalReleaseDate is later than the ReleaseDate. |
+| `PrimaryArtistNameMissing` | A State in which a Name of the primary Artist is missing. |
+| `ResourceCorrupt` | A State in which a Resource is corrupt. |
+| `ResourceMissing` | A State in which a Resource is missing from a context in which it was expected to be found. |
+| `ResourceNotMeetingSpecifications` | A State in which a Resource is valid, but does not meet required minimum specifications. |
+| `SignatureOrHashSumWrongOrMissing` | A State in which a Signature or a HashSumValue is incorrect or missing. |
+| `UnsupportedUsage` | A State in which a usage (e.g. a CommercialModelType or a UseType for the commercial relationship between the MessageSender and the MessageRecipient) is invalid. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [Status](/reference/ern-c-sftp-181/status) | `(value)` |
+| ERN Choreography (web services) 1.8 | [Status](/reference/ern-c-ws-18/status) | `(value)` |

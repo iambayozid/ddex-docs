@@ -1,0 +1,13 @@
+{
+  "title": "MLC 1.4.1",
+  "pages": [
+    "index",
+    "DeclarationOfSoundRecordingRightsClaimMessage",
+    "RequestSoundRecordingInformationMessage",
+    "RevokeSoundRecordingRightsClaimMessage",
+    "SalesReportMessage",
+    "DeclarationOfRevenueMessage",
+    "ManifestMessage",
+    "RightsClaimStatusUpdateMessage"
+  ]
+}

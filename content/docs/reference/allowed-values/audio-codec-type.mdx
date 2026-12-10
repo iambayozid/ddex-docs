@@ -1,0 +1,53 @@
+---
+title: "AudioCodecType"
+description: "A Type of AudioCodec."
+---
+
+**Allowed value set** · 25 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of AudioCodec.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AAC` | Advanced Audio Coding as standardized in ISO/IEC 13817-7. |
+| `AC-4` | Dolby AC-4, an audio format developed by Dolby Laboratories. |
+| `DolbyAtmosMasterADM` | Dolby Atmos Master ADM Profile specification, a profile defined by Dolby Laboratories of the Broadcast Wave Format RF64 \[ITU-BS.2088-1\] with Audio Definition Model (ADM) as defined by ITU-BS.2076. |
+| `ADPCM` | Adaptive Differential PCM audio as defined in ITU G.721, 726 and 727. |
+| `ALaw` | An AudioCodec to optimize, i.e. modify, the dynamic range of an analogue signal for digitizing, mostly used in Europe. |
+| `AMR` | Adaptive Multi-Rate AudioCodec. |
+| `AMR-NB` | Adaptive Multi-Rate Narrowband. |
+| `AMR-WB` | Adaptive Multi-Rate Wideband. |
+| `DolbyDigitalPlus` | Dolby Digital Plus AudioCodec for surround sound technology, which is used by Dolby in its ‘Atmos' system |
+| `FLAC` | Free Lossless Audio Codec developed by the Xiph.Org Foundation. |
+| `MP` | MPEG Audio Layer, as standardized in ISO/IEC 11172-3 and 13818-3. |
+| `MP2` | MPEG Audio Layer II, as standardized in ISO/IEC 11172-3 and 13818-3. |
+| `MP3` | MPEG Audio Layer III, as standardized in ISO/IEC 11172-3 and 13818-3. |
+| `MPEG-H_3D` | MPEG-H Part 3, as specified in ISO/IEC 23008-3, which is used by Sony in its '360 Reality Audio' system. |
+| `MQA` | Master Quality Authenticated, an AudioCodec developed by Meridian Audio. |
+| `MuLaw` | An AudioCodec to optimize, i.e. modify, the dynamic range of an analogue signal for digitizing, mostly used in North America and Japan. |
+| `PCM` | Pulse-code modulated audio as used e.g. on audio CDs. Typically, but not exclusively, PCM bit streams are communicated in WAV containers. |
+| `PDM` | Pulse-Density Modulation, a form of modulation used to represent an analog signal with digital data. Direct-Stream Digital (DSD) is the trademark name used by Sony and Philips for PDM. |
+| `QCELP` | Qualcomm Code Excited Linear Prediction as developed by Qualcomm. |
+| `RealAudio` | Real Audio as developed by RealNetworks Inc. |
+| `Shockwave` | Shockwave as developed by Macromedia Inc. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Vorbis` | An AudioCodec developed by the Xiph.Org Foundation. |
+| `WMA` | Windows Media Audio as developed by Microsoft Corp. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [AudioCodecType](/reference/ern-383/audio-codec-type) | `(value)` |
+| ERN 4.3.2 | [AudioCodecType](/reference/ern-432/audio-codec-type) | `(value)` |
+| MLC 1.4.1 | [AudioCodecType](/reference/mlc-141/audio-codec-type) | `(value)` |
+| RDR-N 1.5 | [AudioCodecType](/reference/rdr-n-15/audio-codec-type) | `(value)` |

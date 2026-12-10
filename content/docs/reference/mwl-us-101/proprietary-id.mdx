@@ -1,0 +1,42 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedPartyId](/reference/mwl-us-101/detailed-party-id) → `ProprietaryId`
+- [Entry](/reference/mwl-us-101/entry) → `NotificationId`
+- [Entry](/reference/mwl-us-101/entry) → `RequestId`
+- [EntryType](/reference/mwl-us-101/entry-type) → `NotificationId`
+- [EntryType](/reference/mwl-us-101/entry-type) → `RequestId`
+- [License](/reference/mwl-us-101/license) → `LicenseRequestId`
+- [LicenseRejection](/reference/mwl-us-101/license-rejection) → `LicenseRejectionId`
+- [LicenseRejection](/reference/mwl-us-101/license-rejection) → `LicenseRequestId`
+- [LicenseRequest](/reference/mwl-us-101/license-request) → `LicenseRequestId`
+- [LicenseRequest](/reference/mwl-us-101/license-request) → `RelatedLicenseRequestId`
+- [MusicalWorkId](/reference/mwl-us-101/musical-work-id) → `ProprietaryId`
+- [PartyIdForNotification](/reference/mwl-us-101/party-id-for-notification) → `ProprietaryId`
+- [ReleaseIdForNotification](/reference/mwl-us-101/release-id-for-notification) → `ProprietaryId`
+- [RightShare](/reference/mwl-us-101/right-share) → `RightShareId`
+- [RightsAgreementId](/reference/mwl-us-101/rights-agreement-id) → `ProprietaryId`
+- [SoundRecordingId](/reference/mwl-us-101/sound-recording-id) → `ProprietaryId`
+- [SupplementalDocument](/reference/mwl-us-101/supplemental-document) → `DocumentId`
+- [SupplementalDocument](/reference/mwl-us-101/supplemental-document) → `ReferencedDocumentId`
+- [VideoId](/reference/mwl-us-101/video-id) → `ProprietaryId`

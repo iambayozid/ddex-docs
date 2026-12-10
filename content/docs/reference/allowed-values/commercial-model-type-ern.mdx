@@ -1,0 +1,34 @@
+---
+title: "CommercialModelType_ERN"
+description: "A Type of CommercialModel (e.g."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of CommercialModel (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how a Consumer pays for a Service or Release.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AdvertisementSupportedModel` | A CommercialModel where the Service or Product offering is financed by revenue generated from the sale of advertising. |
+| `DeviceFeeModel` | A CommercialModel in which revenues generated from the sale of devices are shared with RightsHolders. The relevant content does not need to be pre-loaded onto the device for the model to apply. |
+| `FreeOfChargeModel` | A CommercialModel in which a Resource, Release or Product is made available free of charge to Consumers. |
+| `PayAsYouGoModel` | A CommercialModel where the Service or Product offering is financed by revenue generated from payment (set at any level but not zero) for each Usage which the Customer makes of the Service or Product. |
+| `PerformanceRoyaltiesModel` | A CommercialModel in which royalties are based on performances. |
+| `RightsClaimModel` | A CommercialModel in which a MessageSender is claiming ownership of rights in Release(s). |
+| `SubscriptionModel` | A CommercialModel where the Service or Product offering is financed by revenue generated from a Customer Subscription. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [CommercialModelType](/reference/ct-10/commercial-model-type) | `(value)` |
+| ERN 4.3.2 | [CommercialModelType](/reference/ern-432/commercial-model-type) | `(value)` |

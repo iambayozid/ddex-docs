@@ -1,0 +1,27 @@
+---
+title: "WorkTitle"
+description: "A Composite containing details of a WorkTitle."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a WorkTitle.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the WorkTitle as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ChildWorkHierarchy](/reference/mead-11/child-work-hierarchy) → `WorkTitle`
+- [RelatedWork](/reference/mead-11/related-work) → `WorkTitle`
+- [Work](/reference/mead-11/work) → `WorkTitle`
+- [WorkHierarchy](/reference/mead-11/work-hierarchy) → `WorkTitle`

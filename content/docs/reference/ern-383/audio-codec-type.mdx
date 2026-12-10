@@ -1,0 +1,27 @@
+---
+title: "AudioCodecType"
+description: "A Composite containing details of an AudioCodecType."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of an AudioCodecType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [AudioCodecType](/reference/allowed-values/audio-codec-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Version` | Optional | string | The Identifier of the Version of the AudioCodecType. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the AudioCodecType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the AudioCodecType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `AudioCodecType`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `AudioCodecType`

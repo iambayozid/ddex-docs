@@ -1,0 +1,37 @@
+---
+title: "Reference overview"
+description: "Element-by-element reference for every current DDEX XML standard, generated from the official XML Schema files."
+---
+
+Everything in this section is generated from the official DDEX XML Schema Definition (XSD) files, so it is complete: every message, composite, element, attribute and allowed value is here.
+Each composite page shows the elements in schema order, whether they are required or repeatable, their type and the official definition. Some also add a 💡 plain-language note.
+Every page also lists where the composite is used.
+
+<Callout type="warn" title="Reading cardinality">
+`1` = exactly one (required) · `0–1` = optional · `1–n` = at least one (required, repeatable) · `0–n` = optional, repeatable. Elements must appear in the order shown.
+</Callout>
+
+## Standards
+
+| Standard | Version | What it's for |
+| --- | --- | --- |
+| [ERN 4.3.2](/reference/ern-432) | 4.3.2 | Electronic Release Notification: labels and distributors send releases, resources and deals to DSPs. |
+| [ERN 3.8.3](/reference/ern-383) | 3.8.3 | The last ERN 3 version. Still used by many legacy pipelines. |
+| [ERN Choreography (cloud/SFTP) 1.8.1](/reference/ern-c-sftp-181) | 1.8.1 | Batch manifests and acknowledgements for file-drop (SFTP / cloud bucket) ERN delivery. |
+| [ERN Choreography (web services) 1.8](/reference/ern-c-ws-18) | 1.8 | Messages used when ERNs are exchanged through web-service calls. |
+| [MEAD 1.1](/reference/mead-11) | 1.1 | Media Enrichment and Description: extra descriptive metadata (moods, lyrics, awards, focus tracks...). |
+| [PIE 1.0](/reference/pie-10) | 1.0 | Party Identification and Enrichment: biographies, images, identifiers and links for artists and other parties. |
+| [RIN 2.1](/reference/rin-21) | 2.1 | Recording Information Notification: studio session data (who played what, where, when). |
+| [MWN 1.3.1 (choreography)](/reference/mwn-131) | 1.3.1 | Musical Work Right Share Notification: publishers and societies exchanging work claims and shares. |
+| [MWL 2.1.2](/reference/mwl-212) | 2.1.2 | Musical Works Licensing: requesting and granting licences or claims for musical works. |
+| [US Musical Work Licensing Choreography 1.0.1](/reference/mwl-us-101) | 1.0.1 | US-specific mechanical licensing choreography (DSP ↔ publisher / licensing administrator). |
+| [US Letters of Direction 1.0](/reference/lod-10) | 1.0 | Letters of Direction: telling a licensee who should be paid for a musical work in the US. |
+| [RDR-N 1.5](/reference/rdr-n-15) | 1.5 | Recording Data and Rights Notification: claims, mandates and revenue between rights owners and MLCs. |
+| [RDR-C 1.1](/reference/rdr-c-11) | 1.1 | Recording Data and Rights communication protocol (manifests and acknowledgements). |
+| [MLC 1.4.1](/reference/mlc-141) | 1.4.1 | Messages between record companies and music licensing companies (neighbouring-rights CMOs). |
+| [LRAW 1.1](/reference/lraw-11) | 1.1 | Links between Resources and Musical Works: which recordings embody which works. |
+| [Catalogue Transfer 1.0](/reference/ct-10) | 1.0 | Transferring catalogues between rights controllers by reassigning rights-controller information. |
+| [DPID 2.0](/reference/dpid-20) | 2.0 | The DDEX Party Identifier record format. |
+| [Allowed value sets](/reference/allowed-values) | AVS 12 | 291 shared code lists used by all standards above |
+
+Flat-file standards (DSR, CDM, BWARM) have no XSD. Their record layouts are covered in [Other Standards](/standards/overview).

@@ -1,0 +1,22 @@
+---
+title: "ReleaseResourceReferenceList"
+description: "A Composite containing a list of ReleaseResourceReferences."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing a list of ReleaseResourceReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseResourceReference` | 1–n | Required, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a Resource (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+
+## Used in
+
+- [Release](/reference/mwl-us-101/release) → `ReleaseResourceReferenceList`

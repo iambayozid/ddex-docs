@@ -1,0 +1,27 @@
+---
+title: "SpecialContributorType"
+description: "A Composite containing details of a special Contributor or Artist type."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a special Contributor or Artist type.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [SpecialContributorType](/reference/allowed-values/special-contributor-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the special contributor type. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the special contributor type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Contributor](/reference/ern-432/contributor) → `SpecialContributor`
+- [DisplayArtist](/reference/ern-432/display-artist) → `SpecialDisplayArtist`
+- [EditionContributor](/reference/ern-432/edition-contributor) → `SpecialContributor`

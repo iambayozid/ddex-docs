@@ -1,0 +1,50 @@
+---
+title: "Title"
+description: "A Composite containing details of a Title."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Title.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TitleText` | 1 | Required | [TitleText](/reference/ern-383/title-text) | A Composite containing the text of the Title. |
+| `SubTitle` | 0–n | Optional, repeatable | [TypedSubTitle](/reference/ern-383/typed-sub-title) | A Composite containing details of a SubTitle of the Title, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@TitleType` | Optional | [TitleType](/reference/allowed-values/title-type) (allowed values) | A Type of the Title which defines its origin or the function it fulfils in relation to a Creation. Note: A Title may fulfil more than one role. Example: 'Help' may be both the OriginalTitle and the DisplayTitle for the well-known Beatles song. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogItem](/reference/ern-383/catalog-item) → `Title`
+- [Collection](/reference/ern-383/collection) → `Title`
+- [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) → `Title`
+- [Cue](/reference/ern-383/cue) → `ReferencedCreationTitle`
+- [HostSoundCarrier](/reference/ern-383/host-sound-carrier) → `Title`
+- [Image](/reference/ern-383/image) → `Title`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `Title`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `Title`
+- [PurgedRelease](/reference/ern-383/purged-release) → `Title`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `Title`
+- [ResourceGroup](/reference/ern-383/resource-group) → `Title`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `Title`
+- [Software](/reference/ern-383/software) → `Title`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `Title`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `Title`
+- [Text](/reference/ern-383/text) → `Title`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `Title`
+- [UserDefinedResource](/reference/ern-383/user-defined-resource) → `Title`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `Title`
+- [Video](/reference/ern-383/video) → `Title`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `Title`

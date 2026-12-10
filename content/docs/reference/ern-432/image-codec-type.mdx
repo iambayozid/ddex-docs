@@ -1,0 +1,26 @@
+---
+title: "ImageCodecType"
+description: "A Composite containing details of an ImageCodecType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of an ImageCodecType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ImageCodecType](/reference/allowed-values/image-codec-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Version` | Optional | string | The Identifier of the Version of the ImageCodecType. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the ImageCodecType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ImageCodecType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-432/technical-image-details) → `ImageCodecType`

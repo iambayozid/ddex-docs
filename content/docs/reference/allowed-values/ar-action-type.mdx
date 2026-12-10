@@ -1,0 +1,30 @@
+---
+title: "ArActionType"
+description: "A Type of action that is planned."
+---
+
+**Allowed value set** · 11 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of action that is planned.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AccountDisabled` | The user account relating to the anomaly has been disabled. |
+| `AccountRemoved` | The user account relating to the anomaly has been deleted. |
+| `AnomalyAdjusted` | The sales/usage figures relating to the anomaly have been adjusted to numbers that are deemed appropriate. |
+| `AnomalyNotReported` | The sales/usage figures have not been included in any sales/usage report. |
+| `AnomalyReported` | The sales/usage figures have been included in any sales/usage report despite being considered to be anomalous. |
+| `CreationRemoved` | A Creation or catalogue/repertoire created by the same Creator or with the same designated Payee has been deleted. |
+| `Monitor` | To monitor the anomalous usage. |
+| `MonitorRelatedCreation` | To Monitor a Creation or catalogue/repertoire created by the same Creator or with the same designated Payee. |
+| `PaymentMade` | The payment relating to the anomaly has been made despite the figures being considered to be anomalous. |
+| `PaymentWithheld` | The payment relating to the anomaly has been withheld. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

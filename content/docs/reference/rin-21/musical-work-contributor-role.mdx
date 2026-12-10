@@ -1,0 +1,25 @@
+---
+title: "MusicalWorkContributorRole"
+description: "A Composite containing details of a MusicalWorkContributorRole."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a MusicalWorkContributorRole. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [MusicalWorkContributorRole](/reference/allowed-values/musical-work-contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the MusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the MusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MusicalWorkContributorReference](/reference/rin-21/musical-work-contributor-reference) → `Role`

@@ -1,0 +1,29 @@
+---
+title: "HarmonyModulation"
+description: "A Composite containing details of the harmony modulation of a MusicalWork or a Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of the harmony modulation of a MusicalWork or a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `StartPoint` | 1 | Required | decimal number | The start point given in seconds from the start of the referenced Resource. |
+| ↳ `EndPoint` | 0–1 | Optional | decimal number | The end point given in seconds from the start of the referenced Resource. |
+| ↳ `StartBar` | 1 | Required | integer | The start point given in bars from the start of the referenced Work. |
+| ↳ `EndBar` | 0–1 | Optional | integer | The end point given in bars from the start of the referenced Work. |
+| `RootChordNote` | 0–1 | Optional | [RootChordNote](/reference/mead-11/root-chord-note) | A root chord note of the modulation. |
+| `RootChordQuality` | 0–1 | Optional | [RootChordQuality](/reference/mead-11/root-chord-quality) | A root chord quality of the modulation. |
+| `Mode` | 0–1 | Optional | [Mode](/reference/mead-11/mode) | A mode of the modulation, i.e. a type of musical scale coupled with a set of characteristic melodic behaviours. |
+
+## Used in
+
+- [Harmony](/reference/mead-11/harmony) → `Modulation`

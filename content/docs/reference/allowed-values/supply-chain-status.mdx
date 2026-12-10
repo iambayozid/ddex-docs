@@ -1,0 +1,40 @@
+---
+title: "SupplyChainStatus"
+description: "A Status of a Release in a supply chain."
+---
+
+**Allowed value set** · 14 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status of a Release in a supply chain.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DeliveredToReleaseDistributor` | A SupplyChainStatus indicating that a Release has been delivered to the ReleaseDistributor. |
+| `InDeliveryToReleaseDistributor` | A SupplyChainStatus indicating that a Release is currently being delivered to the ReleaseDistributor. |
+| `InPreparationForDeliveryToReleaseDistributor` | A SupplyChainStatus indicating that a Release is currently being prepared to be delivered to the ReleaseDistributor. |
+| `OrderPlacedForReleaseDistributor` | A SupplyChainStatus indicating that an order for delivery has been placed with the ReleaseCreator. |
+| `ProcessingErrorAtReleaseCreator` | A SupplyChainStatus indicating that the ReleaseCreator has encountered a processing Error with respect to the Release. |
+| `ProcessingErrorAtReleaseDistributor` | A SupplyChainStatus indicating that the ReleaseDistributor has encountered a processing Error with respect to the Release. |
+| `ReleaseMadeAvailableToConsumers` | A SupplyChainStatus indicating that a Release has been made available to Consumers. |
+| `ReleaseNotAvailable` | A SupplyChainStatus indicating that a Release is currently not available from the ReleaseCreator. |
+| `ReleaseReceivedByReleaseDistributor` | A SupplyChainStatus indicating that a Release has been received by the ReleaseDistributor. |
+| `ReleaseStagedForPublication` | A SupplyChainStatus indicating that a Release has been staged for publication by the ReleaseCreator. |
+| `ReleaseViolatesTermsOfService` | A SupplyChainStatus that allows the ReleaseDistributor to signal to the ReleaseCreator that a Release (or some or all of its Resources) violates the terms of service of the ReleaseDistributor. |
+| `RightsConflict` | A SupplyChainStatus that allows the ReleaseDistributor to signal a RightsConflict. |
+| `SuccessfullyIngestedByReleaseDistributor` | A SupplyChainStatus indicating that a Release has been successfully ingested by the ReleaseDistributor. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [SupplyChainStatus](/reference/ern-c-sftp-181/supply-chain-status) | `(value)` |
+| ERN Choreography (web services) 1.8 | [SupplyChainStatus](/reference/ern-c-ws-18/supply-chain-status) | `(value)` |

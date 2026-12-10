@@ -1,0 +1,26 @@
+---
+title: "ContactId"
+description: "A Composite containing details of contact Identifiers of a Party."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of contact Identifiers of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `EmailAddress` | 0–n | Optional, repeatable | string | An EmailAddress of the Party. |
+| `PhoneNumber` | 0–n | Optional, repeatable | string | A PhoneNumber of the Party. |
+| `FaxNumber` | 0–n | Optional, repeatable | string | A FaxNumber of the Party. |
+
+## Used in
+
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `ContactInformation`
+- [OtherContributor](/reference/mlc-141/other-contributor) → `ContactInformation`
+- [PerformingContributor](/reference/mlc-141/performing-contributor) → `ContactInformation`

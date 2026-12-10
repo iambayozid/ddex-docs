@@ -1,0 +1,33 @@
+---
+title: "Fingerprint"
+description: "A Composite containing details of a Fingerprint and its governing algorithm."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Fingerprint and its governing algorithm.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Algorithm` | 1 | Required | [FingerprintAlgorithmType](/reference/ern-432/fingerprint-algorithm-type) | A Composite containing details of the Type of Algorithm governing the Fingerprint. |
+| `Version` | 0–1 | Optional | string | The Identifier of the Version of the FingerprintAlgorithm. |
+| `Parameter` | 0–1 | Optional | string | A parameter of the FingerprintAlgorithm. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `File` | 1 | Required | [File](/reference/ern-432/file) | A Composite containing details of a File containing the Fingerprint. |
+| ↳ `DataType` | 1 | Required | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the Fingerprint. |
+| ↳ `FingerprintValue` | 1 | Required | string | The value of the Fingerprint. |
+
+## Used in
+
+- [AudioDeliveryFile](/reference/ern-432/audio-delivery-file) → `Fingerprint`
+- [TechnicalImageDetails](/reference/ern-432/technical-image-details) → `Fingerprint`
+- [TechnicalSheetMusicDetails](/reference/ern-432/technical-sheet-music-details) → `Fingerprint`
+- [TechnicalSoftwareDetails](/reference/ern-432/technical-software-details) → `Fingerprint`
+- [TechnicalTextDetails](/reference/ern-432/technical-text-details) → `Fingerprint`
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `Fingerprint`

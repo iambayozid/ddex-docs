@@ -1,0 +1,23 @@
+---
+title: "Writer"
+description: "A Composite containing details a MusicalWorkContributor."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details a MusicalWorkContributor.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `WriterPartyReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `Role` | 0–n | Optional, repeatable | [CreativeMusicalWorkContributorRole](/reference/mwl-us-101/creative-musical-work-contributor-role) | A Composite containing details of a role played by the Contributor in relation to the MusicalWork. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork. |
+
+## Used in
+
+- [MusicalWork](/reference/mwl-us-101/musical-work) → `Writer`

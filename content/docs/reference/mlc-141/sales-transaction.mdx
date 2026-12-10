@@ -1,0 +1,26 @@
+---
+title: "SalesTransaction"
+description: "A Composite containing details of a SalesTransaction."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a SalesTransaction.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/mlc-141/release-id) | A Composite containing details of ReleaseIds of the Release. If available, a GRid has to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. |
+| `Label` | 0–1 | Optional | [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Composite containing details of the Label on which the Release was marketed. |
+| `IsCompilation` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Release is a Compilation (=true) or not (=false). |
+| `NumberOfSoundRecordingsClaimedInCarrier` | 0–1 | Optional | integer | The number of SoundRecordings that are claimed. |
+| `NumberOfUnitsSold` | 1 | Required | integer | The number of unit sales of the Release. |
+
+## Used in
+
+- [SalesReport](/reference/mlc-141/sales-report) → `SalesTransaction`

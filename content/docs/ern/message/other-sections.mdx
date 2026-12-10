@@ -1,0 +1,49 @@
+---
+title: Other sections
+description: ReleaseAdmin, CueSheetList, ChapterList and SupplementalDocumentList.
+---
+
+## ReleaseAdmin
+
+*New in ERN 4.2.* Some DSPs give label staff access to a content console. `ReleaseAdmin` names the **access group** that may administer the release(s) in this message.
+
+| Element | What it is |
+| --- | --- |
+| `ReleaseAdminId` | The access code / group ID agreed with the DSP |
+| `PersonnelDescription` | Who that group is (free text) |
+| `SystemDescription` | Which DSP system it applies to |
+
+Usernames and passwords are **never** exchanged in ERN. Set them up with the DSP directly. Skip `ReleaseAdmin` unless the DSP asks for it.
+
+## CueSheetList
+
+A **cue sheet** lists the music used inside a video: which recording or work plays, from when to when, and how it is used (background, theme, visual vocal…). Collecting societies need it to pay writers.
+
+```text
+CueSheetList
+└── CueSheet (CueSheetReference Q…, CueSheetType)
+    └── Cue  1–n  CueUseType, CueThemeType, CueVocalType, CueVisualPerceptionType, CueOrigin,
+                  ISRC/ISWC (choice), DisplayTitle…, Contributor, PLine/CLine,
+                  StartTime / Duration / EndTime
+```
+
+**When to use it:** long-form videos (concerts, documentaries, films, TV). In the `LongFormMusicalWorkVideo` profile, each `LongFormMusicalWorkVideo` and `ConcertVideo` resource needs a `VideoCueSheetReference` **or** a `ReasonForCueSheetAbsence`. **Skip it** for audio releases and ordinary music videos. See [Video & long-form](/ern/special/video-and-long-form).
+
+## ChapterList
+
+*New in ERN 4.2 (replacing ERN 4.1's `CollectionList`).* Chapters split one long resource into navigable parts: songs in a concert film, chapters in an audiobook.
+
+```text
+ChapterList
+└── Chapter (ChapterReference X…)
+    ChapterId, DisplayTitleText/DisplayTitle, SequenceNumber, Contributor, Character,
+    RepresentativeImageReference, StartTime / Duration / EndTime
+```
+
+- The resource points to its chapters with `VideoChapterReference` or `AudioChapterReference`.
+- Give each chapter an ID. For a song inside a concert video, use the ISRC of **that exact performance** in `ChapterId` with `Namespace="ISRC"`. Do not use the studio version's ISRC.
+- Chapters let DSPs report usage per chapter, so the right writers get paid.
+
+## SupplementalDocumentList
+
+Holds references to supplementary documents that travel with the delivery (for example a PDF of special terms). Use it only if you and your partner have agreed what goes in it.

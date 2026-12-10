@@ -1,0 +1,25 @@
+---
+title: "RejectionReason"
+description: "A Composite containing details of a RejectionReason."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a RejectionReason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RejectionReason](/reference/allowed-values/rejection-reason) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the RejectionReason. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the RejectionReason. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RejectedRelease](/reference/ct-10/rejected-release) → `RejectionReason`

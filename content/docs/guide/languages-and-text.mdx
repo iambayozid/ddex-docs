@@ -1,0 +1,70 @@
+---
+title: Languages & text
+description: LanguageAndScriptCode, defaults, right-to-left text, special characters, field lengths, numbers and percentages.
+---
+
+## LanguageAndScriptCode
+
+Every DDEX XML message declares its main language and script on the root element. The value follows **IETF RFC 5646** (BCP 47), restricted to `lang[-script][-region][-variant]`:
+
+```xml
+<ern:NewReleaseMessage … LanguageAndScriptCode="en">
+```
+
+| Value | Meaning |
+| --- | --- |
+| `en` | English |
+| `ja-Jpan` | Japanese in Japanese script |
+| `ja-Latn` | Japanese transliterated to Latin script (romaji) |
+| `zh-Hant-TW` | Chinese, traditional script, Taiwan |
+| `sr-Cyrl` / `sr-Latn` | Serbian in Cyrillic / Latin |
+
+Any valid RFC 5646 combination is allowed. MESA's Language Metadata Table is a useful list of common ones.
+
+Individual elements can override the message language:
+
+```xml
+<PartyName LanguageAndScriptCode="ru-Cyrl"><FullName>Дмитрий Шостакович</FullName></PartyName>
+<PartyName LanguageAndScriptCode="en" IsDefault="true"><FullName>Dmitri Shostakovich</FullName></PartyName>
+```
+
+### Saying which version to show: `IsDefault`
+
+When you send several versions of the same text (languages, scripts, territories), mark the one you want shown with `IsDefault="true"`. Labels use this to get consistent display across DSPs. You do not need to set `false` on the others.
+
+## Writing direction
+
+- Mono-directional text: the direction follows from `LanguageAndScriptCode`. Arabic and Hebrew are right-to-left.
+- Mixed LTR/RTL text: set the code to the main language and use Unicode direction controls inside the string: U+202A (LRE), U+202B (RLE), U+202C (PDF), U+202D (LRO), U+202E (RLO).
+
+## Special characters
+
+**XML escaping.** `&` must be written `&amp;` and `<` must be written `&lt;`:
+
+```xml
+<DisplayArtistName>George Benson &amp; Al Jarreau</DisplayArtistName>
+```
+
+⚠️ Receivers must **unescape** values when they store them. Otherwise, when you build your own outgoing XML you escape them again (`&amp;amp;`) and the store shows "George Benson &amp;amp; Al Jarreau".
+
+**Unusual glyphs** (a symbol for a name, emoji in titles such as 🪐): send them as they are, so they display correctly. Also send a searchable transliterated version (ERN 4 `TitleType` `TransliteratedTitle`, or a second name) so users can type a search for it.
+
+**No CDATA tricks.** Do not use `<![CDATA[…]]>` to pack several people into one field ("Barbara Bonney [Soprano] & Hans Peter Blochwitz [Tenor]…"). Give each contributor their own `Party`.
+
+**No artificial separators.** Do not concatenate artists as "Name 1/Name 2" unless that really is the agreed display brand.
+
+## Field lengths and precision
+
+DDEX defines **no maximum length** for free-text fields and **no maximum precision** for decimals. The one exception is RDR-R, which defines precision.
+
+- **Senders:** long titles and names are legal, but displays are small. Keep `TitleText` clean and put version information in `SubTitle`. See [Titles](/ern/metadata/titles).
+- **Receivers:** decide in advance what you do when data exceeds your limits (truncate for display, but keep the full value). Do not round share percentages: MWN precision must pass through hubs unchanged.
+
+## Numbers and percentages
+
+- Decimals use `.` as the separator, with no thousands separators.
+- Percentages are written **0–100**: `12.5` means 12.5%. Some composites accept a 0–1 scale for old systems, but only where the schema has an explicit attribute for it, so always check.
+
+## Comments
+
+Do not put information meant for machines into comments. If you must annotate a message (for example for audits), use XML comments (`<!-- … -->`) rather than a `Comment` element.

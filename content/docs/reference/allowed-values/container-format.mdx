@@ -1,0 +1,37 @@
+---
+title: "ContainerFormat"
+description: "A Type of Container according to its FileFormat."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Container according to its FileFormat.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AIFF` | Audio Interchange File Format |
+| `AVI` | Audio Video Interleave. |
+| `MP4` | MPEG-4 Part 14 or MP4 file format, formally ISO/IEC 14496-14:2003. |
+| `Ogg` | Multimedia container format maintained by the Xiph.Org Foundation |
+| `QuickTime` | QuickTime as developed by Apple Inc. |
+| `RealMedia` | Multimedia container format created by RealNetworks. |
+| `RMF` | Rich Music Format, as defined by Beatnik Inc. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WAV` | Waveform Audio File Format |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ContainerFormat](/reference/ern-383/container-format) | `(value)` |
+| ERN 4.3.2 | [ContainerFormat](/reference/ern-432/container-format) | `(value)` |
+| MLC 1.4.1 | [ContainerFormat](/reference/mlc-141/container-format) | `(value)` |
+| RDR-N 1.5 | [ContainerFormat](/reference/rdr-n-15/container-format) | `(value)` |

@@ -1,0 +1,24 @@
+---
+title: "ReleaseListForConfirmation"
+description: "A Composite containing details of one or more Releases."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more Releases.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ReleaseListForConfirmation to disambiguate it from the basic mc-us-lic:ReleaseList Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Release` | 1–n | Required, repeatable | [ReleaseForConfirmation](/reference/lod-10/release-for-confirmation) | A Composite containing details of a DDEX Release. |
+
+## Used in
+
+- [LoDConfirmationMessage](/reference/lod-10/lo-d-confirmation-message) → `ReleaseList`

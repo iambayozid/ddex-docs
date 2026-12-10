@@ -1,0 +1,32 @@
+---
+title: "SoftwareType"
+description: "A Type of Software."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Software.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `InteractiveBooklet` | Software providing access, by using technology that provides User interaction, to Resources which add user value to the Release. This is often, but not always, related to the packaging of the PhysicalProduct. |
+| `MusicalWorkBasedGame` | Game Software, containing sounds which embody a MusicalWork. |
+| `NonMusicalWorkBasedGame` | Game Software, containing sounds which do not embody a MusicalWork. |
+| `Screensaver` | A Software application which is a screensaver for a display (e.g. on a mobile phone) or monitor (e.g. on a PersonalComputer). |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [SoftwareType](/reference/ern-383/software-type) | `(value)` |
+| ERN 4.3.2 | [SoftwareType](/reference/ern-432/software-type) | `(value)` |

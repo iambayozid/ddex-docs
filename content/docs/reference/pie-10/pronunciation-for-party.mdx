@@ -1,0 +1,32 @@
+---
+title: "PronunciationForParty"
+description: "A Composite containing details of a pronunciation of a Name."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a pronunciation of a Name.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PronunciationForParty to disambiguate it from the basic Pronunciation Composite.
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsCanonical` | Optional | boolean (`true` / `false`) | A Flag indicating whether the pronunciation is canonical (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsMispronounced` | Optional | boolean (`true` / `false`) | A Flag indicating whether the pronunciation is wrong (=true) or not (=false). |
+| `@LanguageCode` | Optional | string | The Language for which the pronunciation is valid, as defined in IETF RfC 5646. This is provided as lang\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@EncodingType` | Optional | [EncodingType](/reference/allowed-values/encoding-type) (allowed values) | A Type of encoding system used for the pronunciation respelling. If this attribute is missing, then the International Phonetic Alphabet without opening or closing dashes or brackets is used. |
+| `@EncodingNamespace` | Optional | string | The Namespace of the EncodingType. This is represented in an XML schema as an XML Attribute. |
+| `@EncodingUserDefinedValue` | Optional | string | A UserDefined value of the EncodingType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [NameWithPronunciation](/reference/pie-10/name-with-pronunciation) → `Pronunciation`
+- [NameWithScriptCode](/reference/pie-10/name-with-script-code) → `Pronunciation`

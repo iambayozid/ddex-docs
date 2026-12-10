@@ -1,0 +1,36 @@
+---
+title: "Image"
+description: "A ddex:Composite containing details of an ddex:Image."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of an ddex:Image.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ImageType` | 0–1 | Optional | ImageType | A ddex:Composite containing details of the ddex:Type of the ddexC:Image. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddexC:Image is related to an ddex:Artist (=True) or not (=False). |
+| `ImageId` | 1–n | Required, repeatable | ImageId | A ddex:Composite containing details of ddex:Identifiers of the ddexC:Image. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddexC:Image within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A. |
+| `Title` | 0–n | Optional, repeatable | Title | A ddex:Composite containing details of a ddex:Title of the ddexC:Image. |
+| `CreationDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:Image was created. |
+| `ImageDetailsByTerritory` | 1–n | Required, repeatable | ImageDetailsByTerritory | A ddex:Composite containing details of the ddexC:Image which may vary according to ddex:Territory of release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:Image as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Image ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Image data with the now provided data. |
+
+## Used in
+
+- [ResourceList](/reference/mwl-212/resource-list) → `Image`

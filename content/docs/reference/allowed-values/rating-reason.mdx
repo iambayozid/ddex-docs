@@ -1,0 +1,44 @@
+---
+title: "RatingReason"
+description: "A Reason for a rating."
+---
+
+**Allowed value set** · 19 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Reason for a rating.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Behaviour` | Potentially dangerous behaviour which young children are likely to copy. |
+| `Blasphemy` | Blasphemy. |
+| `Crime` | \[missing definition\] |
+| `DiscriminationOrPrejudice` | Discriminatory language or behaviour. |
+| `Drugs` | Encouragement of the use of tobacco or alcohol or depictions of the use of illegal drugs. |
+| `ExplicitSex` | Explicit sex. |
+| `ExtremeViolence` | Extreme Violence. |
+| `FearOrHorror` | Pictures or sounds likely to be scary or frightening to young children. |
+| `Gambling` | Encouragement of the use of games of chance. |
+| `IllegalDrugs` | Illegal drugs. |
+| `Language` | Swearing, offensive language, sexual expletives or blasphemy. |
+| `LegalDrugs` | Legal drugs. |
+| `Nudity` | Nudity. |
+| `OnlineGameplay` | \[missing definition\] |
+| `Sex` | Obvious sexual innuendo or explicit sexual descriptions or images or sexual posturing; erotic or sexual nudity; sexual intercourse. |
+| `SexualViolence` | Sexual Violence. |
+| `Theme` | Problematic themes, e.g. crime, suicide. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Violence` | Violence. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [RatingReason](/reference/ern-432/rating-reason) | `(value)` |

@@ -1,0 +1,30 @@
+---
+title: "CatalogName"
+description: "A Composite containing details of a CatalogName."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a CatalogName.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | string | The Name of the Catalog. |
+| `Description` | 0–1 | Optional | string | A textual Description of the Catalog. |
+| `SubCatalog` | 0–n | Optional, repeatable | [Catalog](/reference/lod-10/catalog) | A Composite containing details of another Catalog that is part of this Catalog. It is not permissible to have more than nine SubCatalog levels. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the CatalogName. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogTransfer](/reference/lod-10/catalog-transfer) → `CatalogName`

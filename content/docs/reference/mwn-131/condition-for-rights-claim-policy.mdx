@@ -1,0 +1,27 @@
+---
+title: "ConditionForRightsClaimPolicy"
+description: "A Composite containing details of a Condition."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a Condition.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ConditionForRightsClaimPolicy to disambiguate it from the basic Condition Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Value` | 1 | Required | decimal number | The numeric value of the Condition. |
+| `Unit` | 1 | Required | [UnitOfConditionValue](/reference/allowed-values/unit-of-condition-value) (allowed values) | A UnitOfMeasure for the condition value. |
+| `ReferenceCreation` | 0–1 | Optional | [ReferenceCreation](/reference/allowed-values/reference-creation) (allowed values) | A Creation that is used as a reference when the unit is Percent, so it can be expressed whether the value is a percentage of the reference Resource for which rights are claimed or of a consumer's UserGeneratedContent. |
+| `RelationalRelator` | 1 | Required | [RelationalRelator](/reference/allowed-values/relational-relator) (allowed values) | A Relator expressing the accuracy of the condition value. |
+
+## Used in
+
+- [RightsClaimPolicy](/reference/mwn-131/rights-claim-policy) → `Condition`

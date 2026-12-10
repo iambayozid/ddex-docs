@@ -1,0 +1,51 @@
+---
+title: MEAD (Media Enrichment and Description)
+description: Rich, non-core metadata about works, recordings and releases, such as lyrics, moods, tempo, alternative titles, awards and chart history, sent alongside ERN.
+---
+
+ERN carries what a DSP **needs** to sell a release. **MEAD** carries what makes it **discoverable**: lyrics, moods, tempo, alternative titles, awards, chart history, liner-note text and more. It powers features like voice search ("play something upbeat by…") and richer artist and album pages.
+
+- Current version: **1.1**. Namespace `http://ddex.net/xml/mead/11`. Schema: [MEAD 1.1 reference](/reference/mead-11).
+- Parties (artists, writers) moved from MEAD 1.0 into [PIE](/standards/pie).
+- Senders: labels, distributors **and third-party metadata companies**. A DSP may receive MEAD about the same recording from several sources.
+
+## Message structure
+
+```xml
+<mead:MeadMessage xmlns:mead="http://ddex.net/xml/mead/11" …>
+  <MessageHeader>…</MessageHeader>
+  <MetadataSourceList>…</MetadataSourceList>        <!-- who supplied each fact -->
+  <WorkInformationList>…</WorkInformationList>
+  <ResourceInformationList>…</ResourceInformationList>
+  <ReleaseInformationList>…</ReleaseInformationList>
+</mead:MeadMessage>
+```
+
+Each `…Information` starts with a **summary** (`WorkSummary`, `ResourceSummary`, `ReleaseSummary`) that identifies the creation (ISWC, ISRC, UPC, titles), followed by any facts you want to add.
+
+## What you can send
+
+| Information | Works | Recordings | Releases |
+| --- | :-: | :-: | :-: |
+| Genre / sub-genre categories | ✓ | ✓ | ✓ |
+| Mood, theme, activity ("workout", "focus") | ✓ | ✓ | ✓ |
+| Tempo, BPM, time signature, absolute pitch, harmony, intensity | Some | ✓ | |
+| Instruments, vocal register, dance and rhythm style | ✓ | ✓ | |
+| **Lyrics** (text, language, pronunciation, timing) | ✓ | ✓ | |
+| Alternative titles (translated, transliterated, search, misspelled) | ✓ | ✓ | ✓ |
+| Awards, historic chart positions | ✓ | ✓ | ✓ |
+| Commentary notes, artistic influences, "similar to" | ✓ | ✓ | ✓ |
+| Classical period, epoch, work hierarchy | ✓ | ✓ | |
+| Samples, recording parts, usage, impact dates, session location and date | | ✓ | |
+| Images | | ✓ | ✓ |
+
+## The rules that matter
+
+- **MEAD supplements ERN. It never replaces it.** Core data (titles, artists, deals) stays in ERN.
+- **Statement of truth, per provider:** each MEAD message from a provider is that provider's complete view of the creation. To retract a fact, send the message again without it. To retract everything, send just the summary.
+- **No all-or-nothing:** unlike ERN, a MEAD message may cover only one aspect (for example only lyrics). The DSP merges facts from several providers.
+- Delivered as a **secondary file** alongside the ERN in ERN-C deliveries, or on its own feed. A failed MEAD file should not block the release.
+
+## Where ERN points to MEAD
+
+ERN guidance sends these to MEAD: [genres beyond the marketing genre](/ern/metadata/genres), [alternative titles](/ern/metadata/titles#alternative-titles) and [lyrics](/ern/metadata/other-flags#lyrics).

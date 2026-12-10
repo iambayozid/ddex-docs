@@ -1,0 +1,24 @@
+---
+title: "ContactId"
+description: "A Composite containing details of contact Identifiers of a Party."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of contact Identifiers of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `EmailAddress` | 0–n | Optional, repeatable | string | An EmailAddress of the Party. |
+| `PhoneNumber` | 0–n | Optional, repeatable | string | A PhoneNumber of the Party. |
+| `FaxNumber` | 0–n | Optional, repeatable | string | A FaxNumber of the Party. |
+
+## Used in
+
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `ContactInformation`

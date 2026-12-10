@@ -1,0 +1,27 @@
+---
+title: "InstrumentType"
+description: "A Composite containing details of an InstrumentType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of an InstrumentType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [InstrumentType](/reference/allowed-values/instrument-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Contributor](/reference/ern-432/contributor) → `InstrumentType`
+- [ContributorRole](/reference/ern-432/contributor-role) → `InstrumentType`
+- [DetailedResourceContributor](/reference/ern-432/detailed-resource-contributor) → `InstrumentType`

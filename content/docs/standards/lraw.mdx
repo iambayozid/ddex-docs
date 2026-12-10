@@ -1,0 +1,19 @@
+---
+title: LRAW (Link Resource And Work)
+description: Telling partners which musical work(s) a recording or video embodies, or does not embody, and requesting such links.
+---
+
+Matching recordings (ISRC) to works (ISWC) is the key to paying songwriters. **LRAW** is a small, focused standard for sharing those links.
+
+- Version 1.1. Namespace `http://ddex.net/xml/lraw/11`. [Reference](/reference/lraw-11).
+
+| Message | Purpose |
+| --- | --- |
+| `LinkResourceAndWorkMessage` | Assert links: "recording X embodies work Y" (`AssertedLink`), or "X does **not** embody Y" |
+| `LinkRequestMessage` | Ask a partner for links for given recordings or works |
+| `LinkAcknowledgementMessage` | Reply with a status per link: `Accepted`, `Acknowledged`, `Conflict` |
+
+## Notes
+
+- Any party can send links: labels, publishers, CMOs, DSPs, data companies. You can also **forward** links received from third parties, stating the source.
+- Only assert links you have established. Identify recordings by ISRC and works by ISWC or proprietary IDs.

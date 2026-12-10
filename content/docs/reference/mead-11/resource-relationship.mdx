@@ -1,0 +1,27 @@
+---
+title: "ResourceRelationship"
+description: "A Composite containing details of a related Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a related Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `ResourceId` | 1 | Required | [ResourceIdWithoutFlag](/reference/mead-11/resource-id-without-flag) | A Composite containing details of ResourceIds for the related Resource. |
+| `RelatedResourceType` | 1 | Required | [RelatedResourceType](/reference/mead-11/related-resource-type) | A Type of the related Resource. |
+| `Title` | 1–n | Required, repeatable | [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) | A Composite containing details of a Title of the related Resource. |
+| `DisplayArtistName` | 1 | Required | [DisplayArtistNameWithPronunciation](/reference/mead-11/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the related Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `RelatedResource`

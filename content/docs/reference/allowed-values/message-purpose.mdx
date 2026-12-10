@@ -1,0 +1,24 @@
+---
+title: "MessagePurpose"
+description: "A Purpose of Message."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Purpose of Message.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `License` | A value to indicate that the LicenseMessage is neither for a License under a 'New Digital Media Agreement', nor for a License that is already in place, e.g. because of a controlled composition clause. |
+| `NdmaLicense` | A value to indicate that the LicenseMessage is for a License under a 'New Digital Media Agreement'. |
+| `Acknowledgement` | A value to indicate that the LicenseMessage is sent as an Acknowledgement for the use of a License that is already in place, e.g. in the case of statutory licences or licenses granted by the artist in a controlled composition clause. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Musical Work Licensing Choreography 1.0.1 | [LicenseMessage](/reference/mwl-us-101/license-message) | `MessagePurpose` |

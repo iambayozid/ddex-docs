@@ -1,0 +1,29 @@
+---
+title: "Usage"
+description: "A Composite containing details of a Context in which a Work or Resource has been used."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Context in which a Work or Resource has been used.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `UsageDate` | 1–n | Required, repeatable | [EventDate](/reference/mead-11/event-date) | A Composite containing details of the Date and Place of the usage (in ISO 8601 format: YYYY-MM-DD). |
+| ↳ `UsagePeriod` | 1–n | Required, repeatable | [UsagePeriod](/reference/mead-11/usage-period) | A Composite containing details about the Period of Time for which a usage is reported. |
+| `Description` | 0–n | Optional, repeatable | [TextWithFormat](/reference/mead-11/text-with-format) | A Composite containing a textual Description of the usage, e.g. 'Woodstock festival' or 'advert' or 'theme song from movie XYZ'. |
+| `TerritoryOfUsageDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory in which the usage applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the usage in a group of usages. |
+| `RelevantResource` | 0–n | Optional, repeatable | [RelevantResource](/reference/mead-11/relevant-resource) | A Composite containing details of a relevant Resource. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `Usage`

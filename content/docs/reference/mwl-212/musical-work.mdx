@@ -1,0 +1,39 @@
+---
+title: "MusicalWork"
+description: "A ddex:Composite containing details of a ddex:MusicalWork."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:MusicalWork.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWorkId` | 1–n | Required, repeatable | MusicalWorkId | A ddex:Composite containing details of a ddex:MusicalWorkId of the ddex:MusicalWork. |
+| `MusicalWorkReference` | 1 | Required | ID matching `W[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddex:MusicalWork within the ddex:Release which contains it. This is a ddex:LocalMusicalWorkAnchor starting with the letter W. |
+| `ReferenceTitle` | 1 | Required | ReferenceTitle | A ddex:Composite containing details of a ddex:ReferenceTitle of the ddex:MusicalWork. |
+| `IsMedley` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:MusicalWork is a ddex:Medley (=True) or not (=False). |
+| `HasRightsInDispute` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether some rights in the mwl:MusicalWork are in dispute as to ownership and/or share percentage (=True) or not (=False). Absence of this element should not be interpreted as there being no dispute. |
+| `RightsAgreementId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License or a ddex:Claim for the ddex:MusicalWork. |
+| `WorkRightShareReferenceList` | 0–1 | Optional | [WorkRightShareReferenceList](/reference/mwl-212/work-right-share-reference-list) | A ddex:Composite containing details of one or more ddex:RightShares contained in the ddex:MusicalWork. |
+| `MusicalWorkContributor` | 1–n | Required, repeatable | MusicalWorkContributor | A ddex:Composite containing details a ddex:MusicalWorkContributor to the ddex:MusicalWork. |
+| `MusicalWorkType` | 0–n | Optional, repeatable | MusicalWorkType | A ddex:Composite containing details of the ddex:Type of the ddex:MusicalWork. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to the ddex:MusicalWork. |
+| `MusicalWorkDetailsByTerritory` | 0–n | Optional, repeatable | MusicalWorkDetailsByTerritory | A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddex:MusicalWork which may vary according to ddex:Territory of release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddex:MusicalWork ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:MusicalWork data with the now provided data. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddex:MusicalWork as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [WorkList](/reference/mwl-212/work-list) → `MusicalWork`

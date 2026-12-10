@@ -1,0 +1,36 @@
+---
+title: "RecordingMode"
+description: "A mode of a Recording."
+---
+
+**Allowed value set** · 11 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A mode of a Recording.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BinauralAudio` | A SoundRecording made in binaural audio mode. |
+| `ImmersiveAudio` | A SoundRecording with immersive audio encoding. |
+| `LCR` | A 3-channel mix (Left-Center-Right). |
+| `Mono` | Either a single-channel or 2-channel file with mono on both. |
+| `MultichannelAudio` | A mix that does not fall within the standard set of surround mixes. |
+| `MultiTrack` | Raw or unmixed studio Tracks or mixed sub-groups of studio Tracks. |
+| `Quad` | 4-channel surround sound. |
+| `Stems` | A core performance of the musical arrangement of each Master Mix, such as each featured vocal, core or featured instrument, instrument section or vocal group and any additional sounds. |
+| `Stereo` | Specifically 2-channel stereo. |
+| `SurroundSound` | Standard surround formats, e.g. 5.1, 7.1 etc. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [SoundRecordingEdition](/reference/ern-432/sound-recording-edition) | `RecordingMode` |
+| ERN 4.3.2 | [VideoEdition](/reference/ern-432/video-edition) | `RecordingMode` |
+| MLC 1.4.1 | [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) | `RecordingMode` |
+| RDR-N 1.5 | [HostSoundCarrier](/reference/rdr-n-15/host-sound-carrier) | `RecordingMode` |
+| RIN 2.1 | [SoundRecording](/reference/rin-21/sound-recording) | `AudioChannelConfiguration` |

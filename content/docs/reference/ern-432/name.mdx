@@ -1,0 +1,38 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DSP](/reference/ern-432/dsp) → `TradingName`
+- [DistributionChannelPage](/reference/ern-432/distribution-channel-page) → `PageName`
+- [PartyName](/reference/ern-432/party-name) → `AbbreviatedName`
+- [PartyName](/reference/ern-432/party-name) → `FullName`
+- [PartyName](/reference/ern-432/party-name) → `FullNameIndexed`
+- [PartyName](/reference/ern-432/party-name) → `KeyName`
+- [PartyName](/reference/ern-432/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/ern-432/party-name) → `NamesBeforeKeyName`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `AbbreviatedName`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `FullName`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `FullNameIndexed`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `KeyName`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `NamesAfterKeyName`
+- [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) → `NamesBeforeKeyName`
+- [ServiceException](/reference/ern-432/service-exception) → `TradingName`

@@ -1,0 +1,20 @@
+---
+title: "LinkResourceAndWorkMessage"
+description: "A Message in the LRAW Standard, containing details of a link between a Resource eligible to be allocated an ISRC (i.e."
+---
+
+**LRAW 1.1** · Message · namespace `http://ddex.net/xml/lraw/11`
+
+> A Message in the LRAW Standard, containing details of a link between a Resource eligible to be allocated an ISRC (i.e. a SoundRecording or a (short form) Video) and the MusicalWork(s) it uses.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/lraw-11/message-header) | The MessageHeader for the LinkResourceAndWorkMessage. |
+| `PartyList` | 1 | Required | [PartyList](/reference/lraw-11/party-list) | A Composite containing details of one or more Parties relating to the reported MusicalWorks. |
+| `AssertedLink` | 1–n | Required, repeatable | [AssertedLink](/reference/lraw-11/asserted-link) | A Composite containing details of the link between a SoundRecording and one or more MusicalWorks that it uses. |

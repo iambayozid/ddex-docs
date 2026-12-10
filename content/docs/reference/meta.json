@@ -1,0 +1,28 @@
+{
+  "title": "Reference",
+  "icon": "FileCode",
+  "root": true,
+  "pages": [
+    "overview",
+    "---XML standards---",
+    "ern-432",
+    "ern-383",
+    "ern-c-sftp-181",
+    "ern-c-ws-18",
+    "mead-11",
+    "pie-10",
+    "rin-21",
+    "mwn-131",
+    "mwl-212",
+    "mwl-us-101",
+    "lod-10",
+    "rdr-n-15",
+    "rdr-c-11",
+    "mlc-141",
+    "lraw-11",
+    "ct-10",
+    "dpid-20",
+    "---Code lists---",
+    "allowed-values"
+  ]
+}

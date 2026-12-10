@@ -1,0 +1,25 @@
+---
+title: "IsCredited"
+description: "A Composite containing details of a Flag indicating whether the Contributor is credited as having played a role in creating the Recording."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Flag indicating whether the Contributor is credited as having played a role in creating the Recording.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: boolean (`true` / `false`).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MayBeShared` | Optional | boolean (`true` / `false`) | A Flag indicating whether this information may be shared (=true) or not (=false). If the Flag is not present, the Contributor may be credited. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Contributor](/reference/ern-432/contributor) → `IsCredited`
+- [EditionContributor](/reference/ern-432/edition-contributor) → `IsCredited`

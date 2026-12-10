@@ -1,0 +1,26 @@
+---
+title: "Annotation"
+description: "A Composite containing details of an Annotation, e.g."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an Annotation, e.g. a Description or a Comment.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Text` | 1 | Required | [TextWithFormat](/reference/mead-11/text-with-format) | The text of the Annotation. |
+
+## Used in
+
+- [RecordingPart](/reference/mead-11/recording-part) → `Comment`
+- [SimilarRelease](/reference/mead-11/similar-release) → `Description`
+- [SimilarResource](/reference/mead-11/similar-resource) → `Description`
+- [SimilarWork](/reference/mead-11/similar-work) → `Description`

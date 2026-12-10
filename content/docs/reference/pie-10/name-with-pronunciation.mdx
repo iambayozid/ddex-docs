@@ -1,0 +1,25 @@
+---
+title: "NameWithPronunciation"
+description: "A Composite containing details of a Name and its pronunciation."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Name and its pronunciation.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named NameWithPronunciation to disambiguate it from the basic Name Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | string | The Name string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [PronunciationForParty](/reference/pie-10/pronunciation-for-party) | The string describing the pronunciation. |
+
+## Used in
+
+- [PartyName](/reference/pie-10/party-name) → `FullNameAsciiTranscribed`

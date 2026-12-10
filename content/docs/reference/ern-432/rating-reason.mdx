@@ -1,0 +1,25 @@
+---
+title: "RatingReason"
+description: "A Composite containing details of a RatingReason."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a RatingReason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RatingReason](/reference/allowed-values/rating-reason) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the RatingReason. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the RatingReason. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [AvRating](/reference/ern-432/av-rating) → `Reason`

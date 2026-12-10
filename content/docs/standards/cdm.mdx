@@ -1,0 +1,24 @@
+---
+title: CDM (Claim Detail Messages)
+description: How publishers and CMOs answer a DSR with their claims and calculations, and how DSPs flag discrepancies.
+---
+
+A DSP sends a [DSR](/standards/dsr) listing usage. Each musical-work licensor (publisher, CMO) replies with what it **claims** from that usage. **CDM** standardises those replies, and the DSP's notes about problems.
+
+## Profiles
+
+| Profile | Sender → recipient | Content |
+| --- | --- | --- |
+| **Claims Amounts** | Licensor → DSP | Each claim per right share **with amounts and calculation details**: enough for the DSP to accept the invoice |
+| **Claims** | Licensor → DSP | Claims without amounts |
+| **Claims Corrections Amounts** / **Claims Corrections** | Licensor → DSP | Corrections to earlier claims |
+| **Notification of Data Discrepancies** | DSP → licensor | "Your claim data doesn't match our data" |
+| **Notification of Overclaim Discrepancies** | DSP → licensor | Total claims for a work exceed 100% |
+
+## Rules
+
+- A CDM statement responds to **exactly one DSR message**. Several CDM statements may answer the same DSR.
+- If the DSR had several sales contexts, each CDM statement has the same contexts, or a subset.
+- Statements with invoice data must use a **Claims Amounts** or **Claims Corrections Amounts** profile.
+- Format: tab-separated flat files like DSR (header `CDMH`, summary `CS…` and detail `CD…` records).
+- Timing and invoicing are bilateral. CDM covers the **data**, not the invoice itself.

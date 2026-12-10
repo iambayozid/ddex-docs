@@ -1,0 +1,40 @@
+---
+title: "EntryType"
+description: "A Message in the Letters Of Direction Choreography Standard for atom feeds defined by W3C/IETF."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Message in the Letters Of Direction Choreography Standard for atom feeds defined by W3C/IETF.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1–n | Required, repeatable | | |
+| ↳ `author` | 0–n | Optional, repeatable | [Person](/reference/lod-10/person) | A Composite containing details of the Name, Identifier and Role(s) of an author of a Resource. |
+| ↳ `category` | 0–n | Optional, repeatable | [Category](/reference/lod-10/category) | A Composite containing details of a category. |
+| ↳ `content` | 0–1 | Optional | [Content](/reference/lod-10/content) | A Composite containing details of a content. |
+| ↳ `contributor` | 0–n | Optional, repeatable | [Person](/reference/lod-10/person) | A Composite containing details of the Name, Identifier and Role(s) of a contributor to a Resource. |
+| ↳ `id` | 1 | Required | [Id](/reference/lod-10/id) | A Composite containing details of an ID. |
+| ↳ `link` | 0–n | Optional, repeatable | [Link](/reference/lod-10/link) | A Composite containing details of a link. |
+| ↳ `published` | 0–1 | Optional | [DateTime](/reference/lod-10/date-time) | A Composite containing details of a published. |
+| ↳ `rights` | 0–1 | Optional | [Text](/reference/lod-10/text) | A Composite containing details of rights. |
+| ↳ `source` | 0–1 | Optional | [Source](/reference/lod-10/source) | A Composite containing details of a source. |
+| ↳ `summary` | 0–1 | Optional | [Text](/reference/lod-10/text) | A Composite containing details of a summary. |
+| ↳ `title` | 1 | Required | [Text](/reference/lod-10/text) | A Composite containing details of a title. |
+| ↳ `updated` | 1 | Required | [DateTime](/reference/lod-10/date-time) | A Composite containing details of an update. |
+| ↳ `RequestId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of the Request to which the Notification is a reply. |
+| ↳ `MessageType` | 0–1 | Optional | [MessageType](/reference/allowed-values/message-type) (allowed values) | A Type of Message that can be downloaded from the atom feed’s link. If this element is not present, then the Message is meant to be a message as defined in mc-notif/11. |
+| ↳ `NotificationId` | 0–1 | Optional | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of the Notification. |
+| ↳ `MusicalWorkId` | 0–1 | Optional | [MusicalWorkId](/reference/lod-10/musical-work-id) | A Composite containing details of a MusicalWorkId of the MusicalWork. |
+| ↳ `Title` | 1 | Required | [ReferenceTitle](/reference/lod-10/reference-title) | A Composite containing details of a ReferenceTitle of the MusicalWork. |
+| ↳ `Writer` | 0–n | Optional, repeatable | [AtomWriter](/reference/lod-10/atom-writer) | A Composite containing details a MusicalWorkContributor to the MusicalWork. |
+
+## Used in
+
+- [Feed](/reference/lod-10/feed) → `entry`

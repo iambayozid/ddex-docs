@@ -1,0 +1,33 @@
+---
+title: "AdministratingRecordCompanyRole"
+description: "A Role played by a Party responsible for administering Rights in a Resource or a Release."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Role played by a Party responsible for administering Rights in a Resource or a Release.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DesignatedDsrMessageRecipient` | An AdministratingRecordCompany that is designated to receive a SalesReport for Releases. Note: typically this Report is in the form of a DSR Message. |
+| `RightsAdministrator` | A Party that is authorised by a RightsController to administer some or all rights in one or more Creations for specific territories, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all rights for the world, in perpetuity, for all types of Usage and for all types of CommercialModels). This may or may not include authority for the RightsAdministrator to also be a Licensor. The RightsAdministrator may or may not be the MessageSender or MessageRecipient of a message in a specific information exchange defined by a DDEX standard. |
+| `RoyaltyAdministrator` | A Party that collects and distributes royalties on behalf of one or more RightsControllers. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [AdministratingRecordCompany](/reference/ern-383/administrating-record-company) | `@Role` |
+| ERN 4.3.2 | [AdministratingRecordCompanyRole](/reference/ern-432/administrating-record-company-role) | `(value)` |
+| MLC 1.4.1 | [AdministratingRecordCompany](/reference/mlc-141/administrating-record-company) | `@Role` |
+| RDR-N 1.5 | [AdministratingRecordCompany](/reference/rdr-n-15/administrating-record-company) | `@Role` |

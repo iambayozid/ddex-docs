@@ -1,0 +1,25 @@
+---
+title: "ReleaseForRequest"
+description: "A Composite containing details of a related Work."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a related Work.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ReleaseForRequest to disambiguate it from the basic Release Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 0–1 | Optional | [ReleaseId](/reference/pie-10/release-id) | A Composite containing details of a ReleaseId. |
+| `ReleaseTitle` | 0–1 | Optional | [ReleaseTitle](/reference/pie-10/release-title) | A Composite containing details of a Title of the Release. |
+
+## Used in
+
+- [RequestedParty](/reference/pie-10/requested-party) → `Release`

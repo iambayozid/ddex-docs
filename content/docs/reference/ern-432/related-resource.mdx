@@ -1,0 +1,33 @@
+---
+title: "RelatedResource"
+description: "A Composite containing details of a ResourceRelatedResourceReference for the case where one Resource is related to another one."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a ResourceRelatedResourceReference for the case where one Resource is related to another one.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceRelationshipType` | 1 | Required | [ResourceRelationshipType](/reference/allowed-values/resource-relationship-type) (allowed values) | A Type of relationship between two Resources. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `ResourceRelatedResourceReference` | 1 | Required | ID reference matching `A[_0-9a-zA-Z-]+` | A Reference for a related Resource (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. If neither a Reference nor a ResourceId is provided, the RelatedResource composite indicates the existence of such a related Resource without identifying it. |
+| ↳ `ResourceId` | 1 | Required | [ResourceId](/reference/ern-432/resource-id) | A Composite containing details of ResourceIds, which allows referencing a related Resource that is not in this message. If neither a Reference nor a ResourceId is provided, the RelatedResource composite indicates the existence of such a related Resource without identifying it. |
+| `Timing` | 0–n | Optional, repeatable | [Timing](/reference/ern-432/timing) | A Composite containing details of a StartTime and/or a Duration of the related Resource. |
+
+## Used in
+
+- [Image](/reference/ern-432/image) → `RelatedResource`
+- [Release](/reference/ern-432/release) → `RelatedResource`
+- [SheetMusic](/reference/ern-432/sheet-music) → `RelatedResource`
+- [Software](/reference/ern-432/software) → `RelatedResource`
+- [SoundRecording](/reference/ern-432/sound-recording) → `RelatedResource`
+- [Text](/reference/ern-432/text) → `RelatedResource`
+- [TrackRelease](/reference/ern-432/track-release) → `RelatedResource`
+- [Video](/reference/ern-432/video) → `RelatedResource`

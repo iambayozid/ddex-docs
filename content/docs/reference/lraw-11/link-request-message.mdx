@@ -1,0 +1,20 @@
+---
+title: "LinkRequestMessage"
+description: "A Message in the LRAW Standard that is sent to request a LinkResourceAndWorkMessage."
+---
+
+**LRAW 1.1** · Message · namespace `http://ddex.net/xml/lraw/11`
+
+> A Message in the LRAW Standard that is sent to request a LinkResourceAndWorkMessage.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/lraw-11/message-header) | The MessageHeader for the LinkRequestMessage. |
+| `PartyList` | 1 | Required | [PartyList](/reference/lraw-11/party-list) | A Composite containing details of one or more Parties relating to the requested links. |
+| `LinkRequest` | 1–n | Required, repeatable | [LinkRequest](/reference/lraw-11/link-request) | A link that is requested. |

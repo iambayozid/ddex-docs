@@ -1,0 +1,29 @@
+---
+title: "WorkHierarchy"
+description: "A Composite containing details of parents, children and siblings of a Work."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of parents, children and siblings of a Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `IsDescribedElement` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether this element of the hierarchy is the Work for which the hierarchy is described (=true) or not (=false). |
+| `IsComplete` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the hierarchy level is complete (=true) or not (=false). |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the Work in a group of Works. |
+| `WorkId` | 1 | Required | [MusicalWorkIdWithoutFlag](/reference/mead-11/musical-work-id-without-flag) | A Composite containing details of a MusicalWorkId. |
+| `WorkTitle` | 0–n | Optional, repeatable | [WorkTitle](/reference/mead-11/work-title) | A Composite containing details of a Title of the Work. |
+| `Child` | 0–n | Optional, repeatable | [ChildWorkHierarchy](/reference/mead-11/child-work-hierarchy) | A Composite containing details of parents, children and siblings of the Work. |
+| `Form` | 0–1 | Optional | [Form](/reference/mead-11/form) | A Composite containing details of a form of the Work (e.g. Concerto, Aria, 12 bar blues, etc.). |
+
+## Used in
+
+- [WorkInformation](/reference/mead-11/work-information) → `WorkHierarchy`

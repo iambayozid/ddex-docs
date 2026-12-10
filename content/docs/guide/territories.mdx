@@ -1,0 +1,59 @@
+---
+title: Territories
+description: TerritoryCode, ExcludedTerritoryCode and Worldwide, ISO vs. TIS codes, and territorial variations.
+---
+
+## Code lists
+
+| Code type | Example | Where to use it |
+| --- | --- | --- |
+| ISO 3166-1 alpha-2 | `JP`, `DE`, `US` | Everywhere. This is the default. |
+| Common "user-assigned" ISO codes | `XK` (Kosovo) | Everywhere |
+| ISO 3166-2 subdivisions | `ES-CE` (Ceuta) | Only where DDEX added them (on request) |
+| ISO 3166-3 former countries | `SUHH` (USSR), `DDDE` (GDR) | Historical data, for example where a recording was made |
+| CISAC TIS numeric codes | `276` (Germany), `2123` (EU) | **Publishing standards only** (MWN, CDM…). **Not allowed in ERN** unless agreed bilaterally. |
+| `Worldwide` | | Everywhere |
+
+## Including and excluding
+
+Lists of territories (in deals, rights, and similar) come as **either** a list of included codes **or** a list of excluded codes. You cannot mix them in one list.
+
+```xml
+<!-- Only these four -->
+<TerritoryCode>DE</TerritoryCode><TerritoryCode>BE</TerritoryCode>
+<TerritoryCode>NL</TerritoryCode><TerritoryCode>LU</TerritoryCode>
+
+<!-- Everywhere EXCEPT these four (no TerritoryCode at all) -->
+<ExcludedTerritoryCode>DE</ExcludedTerritoryCode><ExcludedTerritoryCode>BE</ExcludedTerritoryCode>
+<ExcludedTerritoryCode>NL</ExcludedTerritoryCode><ExcludedTerritoryCode>LU</ExcludedTerritoryCode>
+
+<!-- Everywhere -->
+<TerritoryCode>Worldwide</TerritoryCode>
+```
+
+<Callout type="warn" title="⚠️ ExcludedTerritoryCode Worldwide">
+Excluding `Worldwide` would leave only outer space. **Never use it as a takedown.** To take a release down, follow [Takedowns](/ern/lifecycle/takedowns).
+</Callout>
+
+In ERN 4.3.2 [`DealTerms`](/reference/ern-432/deal-terms), this is an XSD *choice*: either 1–n `TerritoryCode` (which may be `Worldwide`) or 1–n `ExcludedTerritoryCode` ("the whole world except these"), never both. 💡 Always send one of them, even though the choice is technically optional. A deal with no territory is ambiguous, and most recipients reject it.
+
+## Single-territory attributes
+
+When something has exactly one territory, such as the place a recording was made or a territory-specific name, DDEX uses an attribute:
+
+```xml
+<CreationDate ApplicableTerritoryCode="GB">2000-01-27</CreationDate>
+<DisplayArtistName ApplicableTerritoryCode="GB">Suede</DisplayArtistName>
+<DisplayArtistName ApplicableTerritoryCode="US">The London Suede</DisplayArtistName>
+```
+
+In ERN 4, most descriptive elements can repeat with an `ApplicableTerritoryCode`. This replaces ERN 3's `…DetailsByTerritory` blocks. Mark the default variant with `IsDefault="true"`.
+
+## Territorial variation: localise or not?
+
+- **The data differs in substance** (a different band name in the US, a different label per territory): repeat the element with `ApplicableTerritoryCode`.
+- **Translations or transliterations of the same name** (Tchaikovsky / Чайковский): repeat the element with a `LanguageAndScriptCode`. See [Languages & text](/guide/languages-and-text).
+
+## Territories in MWN 1.3
+
+MWN 1.3 adds message-level **territory groups**: you define a group once in the message and refer to it. It is based on ISO codes plus `Worldwide`, which removes the ambiguity of TIS regions whose members change over time. See [MWN](/standards/mwn).

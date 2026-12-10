@@ -1,0 +1,25 @@
+---
+title: "Territory"
+description: "A Composite containing details of a Set of Territories."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a Set of Territories.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryReference` | 1 | Required | ID matching `Y[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Territory. This is a LocalTerritoryAnchor starting with the letter Y. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [AllIsoTerritoryCode](/reference/allowed-values/all-iso-territory-code) (allowed values) | A TerritoryCode that identifies a Territory that is part of this Set of Territories. Either this Element or ExcludedTerritoryCode shall be present, but not both. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [AllIsoTerritoryCode](/reference/allowed-values/all-iso-territory-code) (allowed values) | A TerritoryCode that identifies a Territory that is not part of this Set of Territories. Either this Element or TerritoryCode shall be present, but not both. |
+
+## Used in
+
+- [TerritoryList](/reference/mwn-131/territory-list) → `Territory`

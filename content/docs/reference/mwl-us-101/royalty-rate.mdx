@@ -1,0 +1,26 @@
+---
+title: "RoyaltyRate"
+description: "A Composite containing details of a RoyaltyRate."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a RoyaltyRate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RoyaltyCode` | 0–1 | Optional | [RoyaltyCode](/reference/mwl-us-101/royalty-code) | A Composite containing details of the Type of the RoyaltyRate. Either this Element or RoyaltyAmount shall be present, but not both. |
+| `RoyaltyAmount` | 0–1 | Optional | [RoyaltyAmount](/reference/mwl-us-101/royalty-amount) | A Composite containing details of a RoyaltyAmount. Either this Element or RoyaltyCode shall be present, but not both. |
+| `RoyaltyRateCalculationType` | 0–1 | Optional | [RoyaltyRateCalculationType](/reference/allowed-values/royalty-rate-calculation-type) (allowed values) | A Type of RoyaltyRate Calculation according to the License or Claim conditions. |
+| `RoyaltyRateType` | 0–1 | Optional | [RoyaltyRateType](/reference/allowed-values/royalty-rate-type) (allowed values) | A Type of RoyaltyRate according to the License or Claim conditions. |
+| `PercentageRate` | 0–n | Optional, repeatable | [PercentageRate](/reference/mwl-us-101/percentage-rate) | A Composite containing details of a PercentageRate. The percentage is given as a xs:decimal value with up to 6 digits (e.g. '12.5' represents 12.5%). |
+
+## Used in
+
+- [LicenseCondition](/reference/mwl-us-101/license-condition) → `RoyaltyRate`

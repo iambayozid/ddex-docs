@@ -1,0 +1,24 @@
+---
+title: "LinkId"
+description: "A Composite containing details of Identifiers of a link."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of Identifiers of a link.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISLI` | 0–1 | Optional | string | The ISLI (International Standard Link Identifier as defined in ISO 17316) for the link. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/lraw-11/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the link. |
+
+## Used in
+
+- [AssertedLink](/reference/lraw-11/asserted-link) → `LinkId`
+- [LinkAcknowledgementMessage](/reference/lraw-11/link-acknowledgement-message) → `LinkId`

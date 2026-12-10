@@ -1,0 +1,38 @@
+---
+title: "LicenseOrClaimMessage"
+description: "A ddex:Message in the Musical Work Licensing Message Suite Standard, which includes a ddex:License or ddex:Claim or a refusal thereof."
+---
+
+**MWL 2.1.2** · Message · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Message in the Musical Work Licensing Message Suite Standard, which includes a ddex:License or ddex:Claim or a refusal thereof.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | MessageHeader | The MessageHeader for the mwl:LicenseOrClaimMessage. |
+| `UpdateIndicator` | 1 | Required | UpdateIndicator | The indicator which distinguishes whether the ddex:Message contains original data or updates to previously sent data. |
+| `LicenseOrClaimList` | 0–1 | Optional | [LicenseOrClaimList](/reference/mwl-212/license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims. |
+| `RefusedLicenseOrClaimList` | 0–1 | Optional | [RefusedLicenseOrClaimList](/reference/mwl-212/refused-license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are refused. |
+| `WorkList` | 0–1 | Optional | [WorkList](/reference/mwl-212/work-list) | A ddex:Composite containing details of one or more ddex:Works being part of the Release(s) referred to in the ddex:License or ddex:Claim. |
+| `CueSheetList` | 0–1 | Optional | CueSheetList | A ddex:Composite containing details of one or more ddex:CueSheets contained in ddex:Releases for which sales data is provided in the ddex:Message. |
+| `ResourceList` | 0–1 | Optional | [ResourceList](/reference/mwl-212/resource-list) | A ddex:Composite containing details of one or more ddex:Resources being part of the Release(s) referred to in the ddex:License or ddex:Claim. |
+| `CollectionList` | 0–1 | Optional | CollectionList | A ddex:Composite containing details of one or more ddex:Collections contained in ddex:Releases for which sales data is provided in the ddex:Message. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseList](/reference/mwl-212/release-list) | A ddex:Composite containing details of one or more ddex:Releases referred to in the ddex:License or ddex:Claim. |
+| `RightShareList` | 0–1 | Optional | [RightShareList](/reference/mwl-212/right-share-list) | A ddex:Composite containing details of ddex:RightShares referred to in the ddex:License or ddex:Claim. |
+| `LicenseOrClaimConditionList` | 0–1 | Optional | [LicenseOrClaimConditionList](/reference/mwl-212/license-or-claim-condition-list) | A ddex:Composite containing details of conditions and/or limitations for Usages which are referred to in the ddex:License or ddex:Claim. |
+| `InvoiceSupportInformationList` | 0–1 | Optional | [InvoiceSupportInformationList](/reference/mwl-212/invoice-support-information-list) | A ddex:Composite containing a list of details to support invoicing. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@BusinessProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |

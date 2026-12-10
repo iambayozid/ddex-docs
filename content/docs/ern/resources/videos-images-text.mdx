@@ -1,0 +1,56 @@
+---
+title: Videos, images & text
+description: Video, Image, Text, SheetMusic and Software resources, and which types to use for covers, screenshots and booklets.
+---
+
+## Video
+
+`Video` mirrors `SoundRecording`. It has a `VideoEdition` (1–n) with IDs and files, display titles and artists, contributors, a required `Duration`, and parental warnings. It adds:
+
+| Extra element | What it means | Use it for |
+| --- | --- | --- |
+| `AvRating` | Age ratings (for example FSK, BBFC) | Films, TV, some music videos |
+| `VideoCueSheetReference` / `ReasonForCueSheetAbsence` | Music used inside the video | **Required** (one of the two) for `LongFormMusicalWorkVideo` and `ConcertVideo` in the long-form profile |
+| `LanguageOfDubbing`, `SubTitleLanguage` | Dubbed audio and subtitle languages | Films, documentaries |
+| `ResourceContainedResourceReferenceList` | Resources contained in the video, such as the audio recording used | Linking a video to its audio |
+| `VideoChapterReference` | Chapters | Concert films |
+
+**Common video `Type`s:**
+
+| Type | Use for |
+| --- | --- |
+| `ShortFormMusicalWorkVideo` | A normal music video. Required in the SimpleVideoSingle profile. |
+| `LyricVideo` | Lyric videos |
+| `ConcertVideo`, `ConcertClip` | Live concert films / a song from one |
+| `LongFormMusicalWorkVideo` | Long music films |
+| `Documentary`, `Interview`, `BehindTheScenes` | Bonus and long-form non-music |
+| `VideoStem` | Video stems |
+| `TrailerVideo`, `MusicalWorkTrailer` | Trailers |
+
+`FrontCoverVideo` is used for **animated cover art**. In the Audio profile, send it **in addition to** a static `FrontCoverImage`, never instead of it.
+
+## Image
+
+| Element | What it means |
+| --- | --- |
+| `Type` | `FrontCoverImage` (album art), `BackCoverImage`, `BookletFrontImage`, `BookletBackImage`, `VideoScreenCapture`, `Poster` (films, audiobooks), `Photograph`, `Portrait`, `Logo`, `Icon`, `Wallpaper`, `SocialBannerImage`… |
+| `ResourceId` | **A proprietary ID.** Images have no industry identifier. |
+| `Description` | Alt-text style description |
+| `ParentalWarningType` | If the artwork itself is explicit |
+| `TechnicalDetails` | `ImageCodecType` (JPEG, PNG…), `ImageHeight`/`ImageWidth` (`UnitOfMeasure="Pixel"`), `AspectRatio`, `ColorDepth`, `ImageResolution`, `File`, `IsProvidedInDelivery` |
+
+**Cover art rules of thumb.** These come from DSPs, not DDEX: square, at least 3000 × 3000 px, RGB JPEG or PNG. No URLs, prices, "explicit" stickers or other DSPs' logos. Text must match the metadata.
+
+## Text
+
+`Text` resources cover `LinerNotes`, `LyricText`, `NonInteractiveBooklet` (digital booklets), `EBook`, `Caption`/`ClosedCaption`/`SubTitle` files, and `TextDocument`. Use `LanguageOfText` for the language.
+
+💡 DDEX's guidance is to send **time-synced lyrics through [MEAD](/standards/mead)**, not as a `Text` resource. A PDF booklet is a typical secondary `Text` resource of type `NonInteractiveBooklet`.
+
+## SheetMusic and Software
+
+`SheetMusic` (scores) and `Software` (apps, games, interactive extras) work the same way: type, proprietary ID, titles, contributors and technical details. Few DSPs accept them. Agree first.
+
+## Primary or secondary?
+
+The type alone does not decide this. The **release's `ResourceGroup`** does. A video is primary in a `VideoSingle` and secondary when it is bonus content on an audio album. See [Resource groups](/ern/releases/resource-groups).

@@ -1,0 +1,33 @@
+---
+title: "Person"
+description: "A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource. The Atom person construct is defined in section 3.2 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1–n | Required, repeatable | | |
+| ↳ `name` | 1 | Required | string | A Name of the person. |
+| ↳ `uri` | 0–1 | Optional | [URI](/reference/mwn-131/uri) | A Composite containing details of a URI. |
+| ↳ `email` | 0–1 | Optional | string matching `\w+@(\w+\.)+\w+` | A Composite containing details of an Email address. This is a NormalizedString. |
+| ↳ *any element* | 1 | Required | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Used in
+
+- [Entry](/reference/mwn-131/entry) → `author`
+- [Entry](/reference/mwn-131/entry) → `contributor`
+- [EntryType](/reference/mwn-131/entry-type) → `author`
+- [EntryType](/reference/mwn-131/entry-type) → `contributor`
+- [Feed](/reference/mwn-131/feed) → `author`
+- [Feed](/reference/mwn-131/feed) → `contributor`
+- [Source](/reference/mwn-131/source) → `author`
+- [Source](/reference/mwn-131/source) → `contributor`

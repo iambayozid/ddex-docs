@@ -1,0 +1,23 @@
+---
+title: "ResourceContainedResourceReferenceList"
+description: "A Composite containing details of one or more ResourceContainedResourceReferences."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of one or more ResourceContainedResourceReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceContainedResourceReference` | 1–n | Required, repeatable | [ResourceContainedResourceReference](/reference/rdr-n-15/resource-contained-resource-reference) | A Composite containing details of a ResourceContainedResourceReference. |
+
+## Used in
+
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `ResourceContainedResourceReferenceList`
+- [Video](/reference/rdr-n-15/video) → `ResourceContainedResourceReferenceList`

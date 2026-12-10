@@ -1,0 +1,26 @@
+---
+title: "RdrAcknowledgementMessage"
+description: "A Message in the Recording Data and Rights Notification Standard that is sent as an acknowledgement."
+---
+
+**RDR-C 1.1** · Message · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Message in the Recording Data and Rights Notification Standard that is sent as an acknowledgement.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rdr-c-11/message-header) | The MessageHeader for the RdrAcknowledgementMessage. |
+| `BatchAcknowledgement` | 0–n | Optional, repeatable | [BatchAcknowledgement](/reference/rdr-c-11/batch-acknowledgement) | A Composite containing details of an Acknowledgement for a Batch. |
+| `MessageAcknowledgement` | 0–n | Optional, repeatable | [MessageAcknowledgement](/reference/rdr-c-11/message-acknowledgement) | A Composite containing details of an Acknowledgement for a Message. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

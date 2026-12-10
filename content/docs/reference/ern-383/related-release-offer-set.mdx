@@ -1,0 +1,31 @@
+---
+title: "RelatedReleaseOfferSet"
+description: "A Composite containing details of one or more offers related to one or more Releases."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more offers related to one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ReleaseId` | 1–n | Required, repeatable | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds of the Release(s) for which the offer(s) are available. |
+| ↳ `ReleaseDescription` | 1 | Required | [Description](/reference/ern-383/description) | A Composite containing a Description of the Release(s) for which the offer(s) are available.This Element is designed to be used to describe entire collections or repertoires, and is not to be used to list individual Releases by xs:ID or Title. |
+| `Deal` | 0–n | Optional, repeatable | [Deal](/reference/ern-383/deal) | A Composite containing details of a Deal that is available as an offer related to the Release(s). If no Deal is provided, the parent Release and the Releases listed in the RelatedReleaseOfferSet are bundled and offered under the ReleaseOffer associated with the parent Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the RelatedReleaseOfferSet as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ern-383/deal-terms) → `RelatedReleaseOfferSet`

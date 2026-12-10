@@ -1,0 +1,39 @@
+---
+title: "InvoiceSupportInformation"
+description: "A ddex:Composite containing details to support invoicing."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details to support invoicing.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `InvoiceSupportInformationIdentifier` | 0–n | Optional, repeatable | ProprietaryId | A ddex:Composite containing details of an ddex:Identifier of the InvoiceSupportInformation. |
+| `InvoiceSupportInformationLicenseOrClaimReference` | 0–n | Optional, repeatable | ID reference matching `L[\d\-_a-zA-Z]+` | A ddex:Reference to a ddex:License or ddex:Claim (specific to the ddex:Message) which is contained within the specific InvoiceSupportInformation. This is a ddex:LocalLicenseOrClaimAnchorReference starting with the letter L. Either this ddex:Element or the LicenseOrClaimId has to be provided. |
+| `LicenseOrClaimId` | 0–n | Optional, repeatable | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License or ddex:Claim for the ddex:MusicalWork in respect of which the InvoiceSupportInformation is provided. Either this ddex:Element or the ddex:InvoiceSupportInformationLicenseOrClaimReference has to be provided. |
+| `InvoicePeriod` | 1 | Required | Period | A ddex:Composite containing details about the ddex:Period of ddex:Time for which the InvoiceSupportInformation is provided. |
+| `SalesReportReference` | 0–n | Optional, repeatable | Annotation | A ddex:Composite containing a reference to the sales report that was used as a basis for issuing the invoice. This may be used to point to the SalesReport message or to an individual line within such a SalesReport. |
+| `NumberOfUsages` | 1 | Required | integer | The number of times a ddex:Release has been used under the terms and conditions reported in the InvoiceSupportInformation. |
+| `ReleaseUsagePrice` | 1 | Required | Price | A ddex:Composite containing details of the ddex:Price for each of the Usages of a ddex:Release. |
+| `AppliedTariff` | 0–1 | Optional | TariffReference | A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) in respect to which the InvoiceSupportInformation is provided. |
+| `AppliedRoyaltyRate` | 1 | Required | AppliedRoyaltyRate | A ddex:Composite containing the details of the ddex:RoyaltyRate that has been applied when issuing the invoice. |
+| `CalculatedRoyaltyAmountPerUse` | 1 | Required | RoyaltyAmount | A ddex:Composite containing details of the ddex:RoyaltyAmount that has been calculated to be due for the given Usage and ReleaseUsagePrice, based on the applied ddex:Tariff when issuing the invoice. |
+| `CalculatedTax` | 0–n | Optional, repeatable | Tax | A ddex:Composite containing details of the ddex:Tax applicable to the CalculatedRoyaltyAmountPerUse. |
+| `CalculatedRoyaltyAmountPerInvoice` | 1 | Required | RoyaltyAmount | A ddex:Composite containing details of the ddex:RoyaltyAmount that has been calculated for a given Invoice item. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the InvoiceSupportInformation as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [InvoiceSupportInformationList](/reference/mwl-212/invoice-support-information-list) → `InvoiceSupportInformation`

@@ -1,0 +1,29 @@
+---
+title: "RejectedLicenseOrClaimList"
+description: "A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are rejected."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are rejected.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RejectedLicenseOrClaim` | 1–n | Required, repeatable | [RejectedLicenseOrClaim](/reference/mwl-212/rejected-license-or-claim) | A ddex:Composite containing details of the ddex:License or ddex:Claim that is rejected. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the RejectedLicenseOrClaimList as defined in IETF RfC 4646. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimConfirmationMessage](/reference/mwl-212/license-or-claim-confirmation-message) → `LicenseOrClaimForNegotiationList`
+- [LicenseOrClaimConfirmationMessage](/reference/mwl-212/license-or-claim-confirmation-message) → `RejectedLicenseOrClaimList`

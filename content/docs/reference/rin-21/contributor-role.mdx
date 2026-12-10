@@ -1,0 +1,27 @@
+---
+title: "ContributorRole"
+description: "A Composite containing details of a ContributorRole."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a ContributorRole. Note: this can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ContributorRole](/reference/allowed-values/contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ContributorRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ContributorRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DisplayArtist](/reference/rin-21/display-artist) → `ArtisticRole`
+- [RecordingComponentContributorReference](/reference/rin-21/recording-component-contributor-reference) → `Role`
+- [SoundRecordingContributorReference](/reference/rin-21/sound-recording-contributor-reference) → `Role`

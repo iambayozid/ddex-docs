@@ -1,0 +1,30 @@
+---
+title: "RightShareList"
+description: "A ddex:Composite containing details of one or more ddex:RightShares."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of one or more ddex:RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShare` | 1–n | Required, repeatable | [RightShare](/reference/mwl-212/right-share) | A ddex:Composite containing details of a ddex:RightShare. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:RightShareList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimConfirmationMessage](/reference/mwl-212/license-or-claim-confirmation-message) → `RightShareList`
+- [LicenseOrClaimMessage](/reference/mwl-212/license-or-claim-message) → `RightShareList`
+- [LicenseOrClaimRequestMessage](/reference/mwl-212/license-or-claim-request-message) → `RightShareList`

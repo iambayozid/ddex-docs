@@ -1,0 +1,37 @@
+---
+title: "LicenseRejectionReason"
+description: "A Type of Reason for a rejecting a License."
+---
+
+**Allowed value set** · 12 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Reason for a rejecting a License.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DisagreementOverRoyalties` | A disagreement over royalties or RoyaltyRate. |
+| `DisagreementOverScopeOfLicense` | A disagreement over the scope of the License (e.g. the use types granted). |
+| `DuplicateLicenseRequestNumber` | The number of the LicenseRequest is a duplicate. |
+| `LicenseBlocked` | The MusicalWork cannot be licensed because of a specific block per publisher instruction. |
+| `LicenseExists` | A License is already in place. |
+| `LicenseNotNeeded` | A License is not needed any more. |
+| `ReferencedDocumentMissing` | A State in which a referenced document is missing. |
+| `ShareSplitsDiffer` | Share splits for the MusicalWork differ between LicenseRequest and Licensor or agent’s database. |
+| `WorkInPublicDomain` | A Work is in the public domain in a requested Territory. |
+| `WorkUsedMultipleTimes` | The MusicalWork is used multiple times in a single LicenseRequest. |
+| `WrongAddressee` | The MessageSender is not the right Party to send the License to. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Musical Work Licensing Choreography 1.0.1 | [LicenseRejectionReason](/reference/mwl-us-101/license-rejection-reason) | `(value)` |

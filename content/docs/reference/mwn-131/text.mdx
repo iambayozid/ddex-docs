@@ -1,0 +1,39 @@
+---
+title: "Text"
+description: "A Composite containing details of a text."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a text. The Atom text construct is defined in section 3.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–1 | Optional | from namespace `http://www.w3.org/1999/xhtml` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | [TextType_ATOM](/reference/allowed-values/text-type-atom) (allowed values) | The type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/mwn-131/entry) → `rights`
+- [Entry](/reference/mwn-131/entry) → `summary`
+- [Entry](/reference/mwn-131/entry) → `title`
+- [EntryType](/reference/mwn-131/entry-type) → `rights`
+- [EntryType](/reference/mwn-131/entry-type) → `summary`
+- [EntryType](/reference/mwn-131/entry-type) → `title`
+- [Feed](/reference/mwn-131/feed) → `rights`
+- [Feed](/reference/mwn-131/feed) → `subtitle`
+- [Feed](/reference/mwn-131/feed) → `title`
+- [Source](/reference/mwn-131/source) → `rights`
+- [Source](/reference/mwn-131/source) → `subtitle`
+- [Source](/reference/mwn-131/source) → `title`

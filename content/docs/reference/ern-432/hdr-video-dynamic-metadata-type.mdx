@@ -1,0 +1,25 @@
+---
+title: "HdrVideoDynamicMetadataType"
+description: "A Composite containing details of HDR video dynamic metadata."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of HDR video dynamic metadata.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [HdrVideoDynamicMetadataType](/reference/allowed-values/hdr-video-dynamic-metadata-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Version` | Optional | string | The Identifier of the Version of the HdrVideoDynamicMetadataType. This is represented in an XML schema as an XML Attribute. |
+| `@SdrDerivationPermitted` | Optional | boolean (`true` / `false`) | The Flag indicating whether SDR Derivation is permitted by the content owner (=true) or not (=false). If this Flag is not set or set to false, Dolby Vision metadata can be used by a DSP to derive SDR video from the HDR source video using Dolby tools. If this Flag is set to true, this is not permitted and the content provider will provide a separate SDR video track. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `HdrVideoDynamicMetadataType`

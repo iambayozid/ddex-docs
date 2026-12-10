@@ -1,0 +1,29 @@
+---
+title: "Equipment"
+description: "A Composite containing details of a piece of Equipment."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a piece of Equipment.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `EquipmentId` | 0–n | Optional, repeatable | [EquipmentId](/reference/rin-21/equipment-id) | A Composite containing details of an Identifier of the Equipment. |
+| `EquipmentReference` | 1 | Required | ID matching `I[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Equipment. This is a LocalEquipmentAnchor starting with the letter I. |
+| `EquipmentType` | 1 | Required | [EquipmentType](/reference/allowed-values/equipment-type) (allowed values) | The Type of Equipment. |
+| `EquipmentName` | 1 | Required | string | The Name of the Equipment. |
+| `ManufacturerName` | 0–1 | Optional | [EquipmentManufacturer](/reference/rin-21/equipment-manufacturer) | The Name of the Party manufacturing the Equipment. |
+| `ModelName` | 0–1 | Optional | [EquipmentModel](/reference/rin-21/equipment-model) | The Name of the model. |
+| `SerialNumber` | 0–1 | Optional | string | The serial number of the Equipment. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Equipment. |
+
+## Used in
+
+- [EquipmentList](/reference/rin-21/equipment-list) → `Equipment`

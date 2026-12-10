@@ -1,0 +1,26 @@
+---
+title: "Condition"
+description: "A Composite containing details of a condition."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a condition.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Value` | 1 | Required | decimal number | The numeric value of the condition. |
+| `Unit` | 1 | Required | [UnitOfConditionValue](/reference/allowed-values/unit-of-condition-value) (allowed values) | A UnitOfMeasure for the condition value. |
+| `ReferenceCreation` | 0–1 | Optional | [ReferenceCreation](/reference/allowed-values/reference-creation) (allowed values) | A Creation that is used as a reference when the unit is Percent, so it can be expressed whether the value is a percentage of the reference Resource for which rights are claimed or of a consumer's UserGeneratedContent. |
+| `RelationalRelator` | 1 | Required | [RelationalRelator](/reference/allowed-values/relational-relator) (allowed values) | A Relator expressing the accuracy of the condition value. |
+
+## Used in
+
+- [RightsClaimPolicy](/reference/ern-383/rights-claim-policy) → `Condition`
+- [WebPolicy](/reference/ern-383/web-policy) → `Condition`

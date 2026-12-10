@@ -1,0 +1,26 @@
+---
+title: "AssertionOfCollectionMandateStatusUpdateMessage"
+description: "A Message in the Recording Data and Rights Notification Standard containing details of a status update of an Assertion of a collection Mandate."
+---
+
+**RDR-N 1.5** · Message · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Message in the Recording Data and Rights Notification Standard containing details of a status update of an Assertion of a collection Mandate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rdr-n-15/message-header) | The MessageHeader for the AssertionOfCollectionMandateStatusUpdateMessage. |
+| `CollectionMandate` | 1–n | Required, repeatable | [CollectionMandate](/reference/rdr-n-15/collection-mandate) | A Composite containing details of a collection Mandate. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

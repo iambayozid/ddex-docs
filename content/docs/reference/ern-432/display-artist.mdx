@@ -1,0 +1,42 @@
+---
+title: "DisplayArtist"
+description: "A Composite containing details of the Name, Identifier and Role(s) of a DisplayArtist of a Resource."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the Name, Identifier and Role(s) of a DisplayArtist of a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ArtistPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| ↳ `DisplayArtistRole` | 1 | Required | [DisplayArtistRole](/reference/ern-432/display-artist-role) | A Composite containing details of a Role played by the DisplayArtist. |
+| ↳ `SpecialDisplayArtist` | 1 | Required | [SpecialContributorType](/reference/ern-432/special-contributor-type) | A special Type of DisplayArtist. |
+| `ArtisticRole` | 0–n | Optional, repeatable | [ContributorRole](/reference/ern-432/contributor-role) | A Composite containing details of a ContributorRole played by the DisplayArtist. |
+| `TitleDisplayInformation` | 0–n | Optional, repeatable | [TitleDisplayInformation](/reference/ern-432/title-display-information) | A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to displaying the DisplayArtist information). |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/ern-432/display-credits) | A Role for which the Party is credited. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Resource DisplayArtist in a group of Artists that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Image](/reference/ern-432/image) → `DisplayArtist`
+- [Release](/reference/ern-432/release) → `DisplayArtist`
+- [ResourceGroup](/reference/ern-432/resource-group) → `DisplayArtist`
+- [ResourceSubGroup](/reference/ern-432/resource-sub-group) → `DisplayArtist`
+- [SheetMusic](/reference/ern-432/sheet-music) → `DisplayArtist`
+- [Software](/reference/ern-432/software) → `DisplayArtist`
+- [SoundRecording](/reference/ern-432/sound-recording) → `DisplayArtist`
+- [Text](/reference/ern-432/text) → `DisplayArtist`
+- [Video](/reference/ern-432/video) → `DisplayArtist`

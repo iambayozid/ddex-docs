@@ -1,0 +1,41 @@
+---
+title: "SheetMusic"
+description: "A ddex:Composite containing details of a ddex:SheetMusic."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:SheetMusic.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SheetMusicType` | 0–1 | Optional | SheetMusicType | A ddex:Composite containing details of the ddex:Type of the ddexC:SheetMusic. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddexC:SheetMusic is related to an ddex:Artist (=True) or not (=False). |
+| `SheetMusicId` | 1–n | Required, repeatable | SheetMusicId | A ddex:Composite containing details of ddex:Identifiers of the ddexC:SheetMusic. |
+| `IndirectSheetMusicId` | 0–n | Optional, repeatable | MusicalWorkId | A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:SheetMusic. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddexC:SheetMusic within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A. |
+| `LanguageOfLyrics` | 0–1 | Optional | LanguageCode | The ddex:Language of the lyrics of the ddexC:SheetMusic (represented by an ISO 639-2 iso639a2:LanguageCode). |
+| `RightsAgreementId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) related to the ddexC:SheetMusic. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | ResourceMusicalWorkReferenceList | A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:SheetMusic. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | ResourceContainedResourceReferenceList | A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:SheetMusic. |
+| `ReferenceTitle` | 1 | Required | ReferenceTitle | A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:SheetMusic. |
+| `CreationDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:SheetMusic was created. |
+| `SheetMusicDetailsByTerritory` | 1–n | Required, repeatable | SheetMusicDetailsByTerritory | A ddex:Composite containing details of the ddexC:SheetMusic which may vary according to ddex:Territory of release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:SheetMusic as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:SheetMusic ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:SheetMusic data with the now provided data. |
+
+## Used in
+
+- [ResourceList](/reference/mwl-212/resource-list) → `SheetMusic`

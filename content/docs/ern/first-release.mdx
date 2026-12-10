@@ -1,0 +1,459 @@
+---
+title: Your first release
+description: A complete, schema-valid ERN 4.3.2 message for a two-track single, explained section by section.
+---
+
+This page builds a real `NewReleaseMessage` for a small single:
+
+- **"Blue Hour"** by Desmond Jones feat. Martha Dear, with a second track **"Blue Hour (Live)"**.
+- UPC `5012345678900`. Download worldwide from 7 March 2025. Subscription and ad-supported streaming worldwide from the same day.
+
+<Callout type="success" title="Schema-valid">
+The complete file at the bottom of this page validates against the official ERN 4.3.2 XSD with AVS version 12 (checked with `xmllint`). Identifiers, DPIDs and price codes are made up.
+</Callout>
+
+## 1. The root element
+
+```xml
+<ern:NewReleaseMessage
+    xmlns:ern="http://ddex.net/xml/ern/432"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/ern/432 http://ddex.net/xml/ern/432/release-notification.xsd"
+    ReleaseProfileVersionId="Audio"
+    AvsVersionId="12"
+    LanguageAndScriptCode="en">
+```
+
+- `ReleaseProfileVersionId="Audio"` says this message follows the **Audio** [release profile](/ern/release-profiles). A one-track single with cover art could also use `SimpleAudioSingle`. We have two tracks, so we use `Audio`.
+- `AvsVersionId` is **required**. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+- Only the root element has the `ern:` prefix. See [XML basics](/guide/xml-basics).
+
+## 2. MessageHeader: who, to whom, when
+
+```xml
+<MessageHeader>
+  <MessageThreadId>EXR-2025-0042</MessageThreadId>
+  <MessageId>EXR-2025-0042-001</MessageId>
+  <MessageSender>
+    <PartyId>PADPIDA2014120301U</PartyId>
+    <PartyName><FullName>Example Distribution Ltd</FullName></PartyName>
+  </MessageSender>
+  <MessageRecipient>
+    <PartyId>PADPIDA2011072101T</PartyId>
+    <PartyName><FullName>Example Music Service</FullName></PartyName>
+  </MessageRecipient>
+  <MessageCreatedDateTime>2025-02-01T09:30:00Z</MessageCreatedDateTime>
+  <MessageControlType>LiveMessage</MessageControlType>
+</MessageHeader>
+```
+
+- `MessageId` must be **unique for ever** for this sender. Use a UUID or a sequence number with a prefix.
+- `MessageThreadId` (optional) groups related messages, for example all versions of one release.
+- `MessageControlType`: use `TestMessage` during on-boarding so nothing goes live. More in [MessageHeader](/ern/message/message-header).
+
+## 3. PartyList: everybody, once
+
+```xml
+<Party>
+  <PartyReference>PDesmond</PartyReference>
+  <PartyName>
+    <FullName>Desmond Jones</FullName>
+    <NamesBeforeKeyName>Desmond</NamesBeforeKeyName>
+    <KeyName>Jones</KeyName>
+  </PartyName>
+  <PartyId><ISNI>0000000123456789</ISNI></PartyId>
+</Party>
+```
+
+Each person or company gets **one** `Party`, with a reference starting with `P`. Everything else points to it: display artists, contributors and the label. `KeyName` is the name you sort and index by ("Jones"). An ISNI lets DSPs tell apart artists who share a name. See [PartyList](/ern/message/party-list).
+
+## 4. ResourceList: the recordings and the artwork
+
+```xml
+<SoundRecording>
+  <ResourceReference>A1</ResourceReference>
+  <Type>MusicalWorkSoundRecording</Type>
+  <SoundRecordingEdition>
+    <ResourceId><ISRC>GBAAA2500001</ISRC></ResourceId>
+    <PLine>…(P) 2025 Example Records…</PLine>
+    <TechnicalDetails>
+      <TechnicalResourceDetailsReference>T1</TechnicalResourceDetailsReference>
+      <DeliveryFile>
+        <Type>AudioFile</Type>
+        <AudioCodecType>FLAC</AudioCodecType>
+        …
+        <File><URI>resources/5012345678900_01_01.flac</URI><HashSum>…</HashSum></File>
+        <IsProvidedInDelivery>true</IsProvidedInDelivery>
+      </DeliveryFile>
+    </TechnicalDetails>
+  </SoundRecordingEdition>
+  <DisplayTitleText>Blue Hour</DisplayTitleText>
+  <DisplayTitle><TitleText>Blue Hour</TitleText></DisplayTitle>
+  <DisplayArtistName>Desmond Jones feat. Martha Dear</DisplayArtistName>
+  <DisplayArtist SequenceNumber="1">…MainArtist…</DisplayArtist>
+  <DisplayArtist SequenceNumber="2">…FeaturedArtist…</DisplayArtist>
+  <Contributor SequenceNumber="1">
+    <ContributorPartyReference>PDesmond</ContributorPartyReference>
+    <Role><Value>Composer</Value></Role>
+    <Role><Value>Lyricist</Value></Role>
+  </Contributor>
+  …
+  <Duration>PT3M27S</Duration>
+  <ParentalWarningType>NotExplicit</ParentalWarningType>
+</SoundRecording>
+```
+
+Things to notice:
+
+- **`SoundRecordingEdition`** (new in 4.3) holds what can differ between a stereo and an immersive edition: the ISRC, the P line, edition contributors and the files. Most recordings have exactly one edition. See [Immersive audio](/ern/special/immersive-audio).
+- **`DisplayTitleText` and `DisplayTitle` are both required.** The first is the full string to show. The second is split into `TitleText` and `SubTitle`. See [Titles](/ern/metadata/titles).
+- **`DisplayArtistName` and `DisplayArtist` are both required.** The name is the formatted string. Each `DisplayArtist` points to one party, with a role and a sequence number. See [Artists & contributors](/ern/metadata/artists-and-contributors).
+- **`Role` wraps its value** in `<Value>` (ERN 4.3). Writers belong here as contributors with roles such as `Composer`, `Lyricist` or `ComposerLyricist`.
+- **`IsProvidedInDelivery="true"`** means the file is in this delivery, at the given URI. See [Resource files](/ern/resources/files).
+- The live track uses `VersionType` `LiveVersion` and a `SubTitle` with `SubTitleType="Version"`.
+
+The cover art is an `Image` of type `FrontCoverImage`, with its own proprietary ID and technical details.
+
+## 5. ReleaseList: the single and its track releases
+
+```xml
+<Release>
+  <ReleaseReference>R0</ReleaseReference>
+  <ReleaseType>Single</ReleaseType>
+  <ReleaseId><ICPN>5012345678900</ICPN></ReleaseId>
+  <DisplayTitleText>Blue Hour</DisplayTitleText>
+  <DisplayTitle><TitleText>Blue Hour</TitleText></DisplayTitle>
+  <DisplayArtistName>Desmond Jones</DisplayArtistName>
+  <DisplayArtist SequenceNumber="1">…MainArtist…</DisplayArtist>
+  <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+  <PLine>…</PLine>
+  <CLine>…</CLine>
+  <Duration>PT7M7S</Duration>
+  <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+  <ReleaseDate>2025-03-07</ReleaseDate>
+  <ParentalWarningType>NotExplicit</ParentalWarningType>
+  <ResourceGroup>
+    <ResourceGroup ResourceGroupType="Component">   <!-- "disc 1" -->
+      <SequenceNumber>1</SequenceNumber>
+      <ResourceGroupContentItem><SequenceNumber>1</SequenceNumber><ReleaseResourceReference>A1</ReleaseResourceReference></ResourceGroupContentItem>
+      <ResourceGroupContentItem><SequenceNumber>2</SequenceNumber><ReleaseResourceReference>A2</ReleaseResourceReference></ResourceGroupContentItem>
+    </ResourceGroup>
+    <ResourceGroupContentItem><ReleaseResourceReference>A3</ReleaseResourceReference></ResourceGroupContentItem> <!-- cover -->
+  </ResourceGroup>
+</Release>
+<TrackRelease>
+  <ReleaseReference>R1</ReleaseReference>
+  <ReleaseId><ProprietaryId Namespace="PADPIDA2014120301U">5012345678900_GBAAA2500001</ProprietaryId></ReleaseId>
+  <ReleaseResourceReference>A1</ReleaseResourceReference>
+  <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+  <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+</TrackRelease>
+```
+
+- **`ResourceGroup` is the track list.** The nested group holds the tracks in order (the *primary* resources). The cover art sits in the outer group (a *secondary* resource). See [Resource groups](/ern/releases/resource-groups).
+- **Release-level vs. track-level artist.** The release is credited to Desmond Jones alone, while track 1 is "feat. Martha Dear". That is fine. Release display artists are a marketing decision.
+- **`ReleaseLabelReference`** points to the label party. Send one for each territory where the label name differs.
+- **Track releases** have no title or artist of their own unless these differ from the track. They inherit them from the resource. The ID combines UPC and ISRC. See [Track releases](/ern/releases/track-releases).
+
+## 6. DealList: what the DSP may do
+
+```xml
+<ReleaseDeal>
+  <DealReleaseReference>R0</DealReleaseReference>        <!-- the single as a whole -->
+  <Deal><DealTerms>
+    <TerritoryCode>Worldwide</TerritoryCode>
+    <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+    <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+    <UseType>PermanentDownload</UseType>
+    <PriceInformation><PriceCode Namespace="PADPIDA2011072101T">SINGLE_STD</PriceCode></PriceInformation>
+  </DealTerms></Deal>
+</ReleaseDeal>
+<ReleaseDeal>
+  <DealReleaseReference>R1</DealReleaseReference>        <!-- each track -->
+  <DealReleaseReference>R2</DealReleaseReference>
+  <Deal><DealTerms>                                      <!-- streaming -->
+    <TerritoryCode>Worldwide</TerritoryCode>
+    <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+    <CommercialModelType>SubscriptionModel</CommercialModelType>
+    <CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
+    <UseType>OnDemandStream</UseType>
+    <UseType>NonInteractiveStream</UseType>
+  </DealTerms></Deal>
+  <Deal><DealTerms>…PayAsYouGoModel / PermanentDownload / TRACK_STD…</DealTerms></Deal>
+</ReleaseDeal>
+```
+
+- The **album-level deal** is a download of the whole single.
+- **Streaming deals go on the track releases.** One `ReleaseDeal` can point to several releases that share the same deals.
+- Repeated `CommercialModelType` and `UseType` values in one deal mean **OR**: any listed model combined with any listed use.
+- The **price code** is a band agreed with the DSP, namespaced with the DSP's DPID. It is not a price. See [Prices](/ern/deals/prices).
+- `StartDateTime` without a time zone means **midnight local time in each territory**, which is the usual "street date" behaviour. ERN 4.3 deprecates the date-only `StartDate`/`EndDate`, so use date-times.
+- No `EndDateTime` means the deal runs until you send a message without it.
+
+## What happens next
+
+1. You place the XML and the `resources/` files in a delivery folder ([SFTP choreography](/ern/delivery/cloud-and-sftp)).
+2. The DSP validates the message, ingests it, and sends an acknowledgement.
+3. On 7 March, the release goes live worldwide.
+4. To change anything later, send the **whole message again** with the change. You do not need to resend the files. See [Updates](/ern/lifecycle/updates).
+
+## The complete file
+
+<Accordions>
+<Accordion title="Show the full NewReleaseMessage (250 lines)">
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<ern:NewReleaseMessage
+    xmlns:ern="http://ddex.net/xml/ern/432"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/ern/432 http://ddex.net/xml/ern/432/release-notification.xsd"
+    ReleaseProfileVersionId="Audio"
+    AvsVersionId="12"
+    LanguageAndScriptCode="en">
+
+  <MessageHeader>
+    <MessageThreadId>EXR-2025-0042</MessageThreadId>
+    <MessageId>EXR-2025-0042-001</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDA2014120301U</PartyId>
+      <PartyName><FullName>Example Distribution Ltd</FullName></PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDA2011072101T</PartyId>
+      <PartyName><FullName>Example Music Service</FullName></PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2025-02-01T09:30:00Z</MessageCreatedDateTime>
+    <MessageControlType>LiveMessage</MessageControlType>
+  </MessageHeader>
+
+  <PartyList>
+    <Party>
+      <PartyReference>PDesmond</PartyReference>
+      <PartyName>
+        <FullName>Desmond Jones</FullName>
+        <NamesBeforeKeyName>Desmond</NamesBeforeKeyName>
+        <KeyName>Jones</KeyName>
+      </PartyName>
+      <PartyId><ISNI>0000000123456789</ISNI></PartyId>
+    </Party>
+    <Party>
+      <PartyReference>PMartha</PartyReference>
+      <PartyName><FullName>Martha Dear</FullName><KeyName>Dear</KeyName></PartyName>
+    </Party>
+    <Party>
+      <PartyReference>PLabel</PartyReference>
+      <PartyName><FullName>Example Records</FullName></PartyName>
+    </Party>
+  </PartyList>
+
+  <ResourceList>
+    <SoundRecording>
+      <ResourceReference>A1</ResourceReference>
+      <Type>MusicalWorkSoundRecording</Type>
+      <SoundRecordingEdition>
+        <ResourceId><ISRC>GBAAA2500001</ISRC></ResourceId>
+        <PLine>
+          <Year>2025</Year>
+          <PLineCompany>Example Records</PLineCompany>
+          <PLineText>(P) 2025 Example Records</PLineText>
+        </PLine>
+        <TechnicalDetails>
+          <TechnicalResourceDetailsReference>T1</TechnicalResourceDetailsReference>
+          <DeliveryFile>
+            <Type>AudioFile</Type>
+            <AudioCodecType>FLAC</AudioCodecType>
+            <NumberOfChannels>2</NumberOfChannels>
+            <SamplingRate UnitOfMeasure="kHz">44.1</SamplingRate>
+            <BitsPerSample>16</BitsPerSample>
+            <File>
+              <URI>resources/5012345678900_01_01.flac</URI>
+              <HashSum>
+                <Algorithm>MD5</Algorithm>
+                <HashSumValue>0f343b0931126a20f133d67c2b018a3b</HashSumValue>
+              </HashSum>
+            </File>
+            <IsProvidedInDelivery>true</IsProvidedInDelivery>
+          </DeliveryFile>
+          <IsClip>false</IsClip>
+        </TechnicalDetails>
+      </SoundRecordingEdition>
+      <DisplayTitleText>Blue Hour</DisplayTitleText>
+      <DisplayTitle><TitleText>Blue Hour</TitleText></DisplayTitle>
+      <DisplayArtistName>Desmond Jones feat. Martha Dear</DisplayArtistName>
+      <DisplayArtist SequenceNumber="1">
+        <ArtistPartyReference>PDesmond</ArtistPartyReference>
+        <DisplayArtistRole>MainArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <DisplayArtist SequenceNumber="2">
+        <ArtistPartyReference>PMartha</ArtistPartyReference>
+        <DisplayArtistRole>FeaturedArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <Contributor SequenceNumber="1">
+        <ContributorPartyReference>PDesmond</ContributorPartyReference>
+        <Role><Value>Composer</Value></Role>
+        <Role><Value>Lyricist</Value></Role>
+      </Contributor>
+      <Contributor SequenceNumber="2">
+        <ContributorPartyReference>PMartha</ContributorPartyReference>
+        <Role><Value>StudioProducer</Value></Role>
+      </Contributor>
+      <Duration>PT3M27S</Duration>
+      <ParentalWarningType>NotExplicit</ParentalWarningType>
+      <LanguageOfPerformance>en</LanguageOfPerformance>
+    </SoundRecording>
+    <SoundRecording>
+      <ResourceReference>A2</ResourceReference>
+      <Type>MusicalWorkSoundRecording</Type>
+      <SoundRecordingEdition>
+        <ResourceId><ISRC>GBAAA2500002</ISRC></ResourceId>
+        <PLine>
+          <Year>2025</Year>
+          <PLineCompany>Example Records</PLineCompany>
+          <PLineText>(P) 2025 Example Records</PLineText>
+        </PLine>
+        <TechnicalDetails>
+          <TechnicalResourceDetailsReference>T2</TechnicalResourceDetailsReference>
+          <DeliveryFile>
+            <Type>AudioFile</Type>
+            <AudioCodecType>FLAC</AudioCodecType>
+            <File><URI>resources/5012345678900_01_02.flac</URI></File>
+            <IsProvidedInDelivery>true</IsProvidedInDelivery>
+          </DeliveryFile>
+        </TechnicalDetails>
+      </SoundRecordingEdition>
+      <DisplayTitleText>Blue Hour (Live)</DisplayTitleText>
+      <DisplayTitle>
+        <TitleText>Blue Hour</TitleText>
+        <SubTitle SubTitleType="Version">Live</SubTitle>
+      </DisplayTitle>
+      <VersionType>LiveVersion</VersionType>
+      <DisplayArtistName>Desmond Jones</DisplayArtistName>
+      <DisplayArtist SequenceNumber="1">
+        <ArtistPartyReference>PDesmond</ArtistPartyReference>
+        <DisplayArtistRole>MainArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <Duration>PT3M40S</Duration>
+      <ParentalWarningType>NotExplicit</ParentalWarningType>
+    </SoundRecording>
+    <Image>
+      <ResourceReference>A3</ResourceReference>
+      <Type>FrontCoverImage</Type>
+      <ResourceId><ProprietaryId Namespace="PADPIDA2014120301U">IMG-5012345678900</ProprietaryId></ResourceId>
+      <TechnicalDetails>
+        <TechnicalResourceDetailsReference>T3</TechnicalResourceDetailsReference>
+        <ImageCodecType>JPEG</ImageCodecType>
+        <ImageHeight UnitOfMeasure="Pixel">3000</ImageHeight>
+        <ImageWidth UnitOfMeasure="Pixel">3000</ImageWidth>
+        <File><URI>resources/5012345678900_cover.jpg</URI></File>
+        <IsProvidedInDelivery>true</IsProvidedInDelivery>
+      </TechnicalDetails>
+    </Image>
+  </ResourceList>
+
+  <ReleaseList>
+    <Release>
+      <ReleaseReference>R0</ReleaseReference>
+      <ReleaseType>Single</ReleaseType>
+      <ReleaseId><ICPN>5012345678900</ICPN></ReleaseId>
+      <DisplayTitleText>Blue Hour</DisplayTitleText>
+      <DisplayTitle><TitleText>Blue Hour</TitleText></DisplayTitle>
+      <DisplayArtistName>Desmond Jones</DisplayArtistName>
+      <DisplayArtist SequenceNumber="1">
+        <ArtistPartyReference>PDesmond</ArtistPartyReference>
+        <DisplayArtistRole>MainArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+      <PLine>
+        <Year>2025</Year>
+        <PLineCompany>Example Records</PLineCompany>
+        <PLineText>(P) 2025 Example Records</PLineText>
+      </PLine>
+      <CLine>
+        <Year>2025</Year>
+        <CLineCompany>Example Records</CLineCompany>
+        <CLineText>(C) 2025 Example Records</CLineText>
+      </CLine>
+      <Duration>PT7M7S</Duration>
+      <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+      <ReleaseDate>2025-03-07</ReleaseDate>
+      <ParentalWarningType>NotExplicit</ParentalWarningType>
+      <ResourceGroup>
+        <ResourceGroup ResourceGroupType="Component">
+          <SequenceNumber>1</SequenceNumber>
+          <ResourceGroupContentItem>
+            <SequenceNumber>1</SequenceNumber>
+            <ReleaseResourceReference>A1</ReleaseResourceReference>
+          </ResourceGroupContentItem>
+          <ResourceGroupContentItem>
+            <SequenceNumber>2</SequenceNumber>
+            <ReleaseResourceReference>A2</ReleaseResourceReference>
+          </ResourceGroupContentItem>
+        </ResourceGroup>
+        <ResourceGroupContentItem>
+          <ReleaseResourceReference>A3</ReleaseResourceReference>
+        </ResourceGroupContentItem>
+      </ResourceGroup>
+    </Release>
+    <TrackRelease>
+      <ReleaseReference>R1</ReleaseReference>
+      <ReleaseId><ProprietaryId Namespace="PADPIDA2014120301U">5012345678900_GBAAA2500001</ProprietaryId></ReleaseId>
+      <ReleaseResourceReference>A1</ReleaseResourceReference>
+      <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+      <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+    </TrackRelease>
+    <TrackRelease>
+      <ReleaseReference>R2</ReleaseReference>
+      <ReleaseId><ProprietaryId Namespace="PADPIDA2014120301U">5012345678900_GBAAA2500002</ProprietaryId></ReleaseId>
+      <ReleaseResourceReference>A2</ReleaseResourceReference>
+      <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+      <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+    </TrackRelease>
+  </ReleaseList>
+
+  <DealList>
+    <ReleaseDeal>
+      <DealReleaseReference>R0</DealReleaseReference>
+      <Deal>
+        <DealTerms>
+          <TerritoryCode>Worldwide</TerritoryCode>
+          <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+          <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+          <UseType>PermanentDownload</UseType>
+          <PriceInformation>
+            <PriceCode Namespace="PADPIDA2011072101T">SINGLE_STD</PriceCode>
+          </PriceInformation>
+        </DealTerms>
+      </Deal>
+    </ReleaseDeal>
+    <ReleaseDeal>
+      <DealReleaseReference>R1</DealReleaseReference>
+      <DealReleaseReference>R2</DealReleaseReference>
+      <Deal>
+        <DealTerms>
+          <TerritoryCode>Worldwide</TerritoryCode>
+          <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+          <CommercialModelType>SubscriptionModel</CommercialModelType>
+          <CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
+          <UseType>OnDemandStream</UseType>
+          <UseType>NonInteractiveStream</UseType>
+        </DealTerms>
+      </Deal>
+      <Deal>
+        <DealTerms>
+          <TerritoryCode>Worldwide</TerritoryCode>
+          <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+          <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+          <UseType>PermanentDownload</UseType>
+          <PriceInformation>
+            <PriceCode Namespace="PADPIDA2011072101T">TRACK_STD</PriceCode>
+          </PriceInformation>
+        </DealTerms>
+      </Deal>
+    </ReleaseDeal>
+  </DealList>
+</ern:NewReleaseMessage>
+```
+
+</Accordion>
+</Accordions>

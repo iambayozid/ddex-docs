@@ -1,0 +1,36 @@
+---
+title: "TextType"
+description: "A Type of Text."
+---
+
+**Allowed value set** · 10 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Text.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Caption` | A Resource that contains the text to be shown as subtitles, including closed or open captioning, as well as timing information. |
+| `ClosedCaption` | A Caption that can be (de)activated by a User. |
+| `EBook` | A digital equivalent of a conventionally printed book. |
+| `LinerNotes` | A Text included with a SoundCarrier, in the physical world typically in its sleeve or packaging. Example: a mix of factual, anecdotal and discographic material. |
+| `LyricText` | A Text consisting of the words of a MusicalWork. |
+| `NonInteractiveBooklet` | A Text of a small book usually in reference to the packaging relating to a physical Creation which does not use technology that provides User interaction. |
+| `SubTitle` | A textual Annotation accompanying a visual Creation and reflecting spoken words only. |
+| `TextDocument` | A written Text intended to communicate or store collections of data. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [TextType](/reference/ern-383/text-type) | `(value)` |
+| ERN 4.3.2 | [TextType](/reference/ern-432/text-type) | `(value)` |

@@ -1,0 +1,25 @@
+---
+title: "PendingReleaseList"
+description: "A Composite containing details of one or more Releases that are still being processed."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of one or more Releases that are still being processed.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [TerritoryCode](/reference/allowed-values/territory-code) (allowed values) | A Territory to which the pending status applies. Either this Element or ExcludedTerritory shall be present, but not both. If no Territory is specified, the pending status applies to the territories specified for the catalog transfer. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [TerritoryCode](/reference/allowed-values/territory-code) (allowed values) | A Territory to which the pending status does not apply. Either this Element or Territory shall be present, but not both. If no Territory is specified, the pending status applies to the territories specified for the catalog transfer. |
+| `PendingRelease` | 1–n | Required, repeatable | [PendingRelease](/reference/ct-10/pending-release) | A Composite containing details of a pending Release. |
+
+## Used in
+
+- [CatalogTransferConfirmation](/reference/ct-10/catalog-transfer-confirmation) → `PendingReleaseList`

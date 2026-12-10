@@ -1,0 +1,29 @@
+---
+title: "RightsClaimPolicyType"
+description: "A Type of rights claim Policy."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of rights claim Policy.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BlockAccess` | A Policy where the recipient of the Message shall block any use of a Release or Resource that meets the condition. |
+| `Monetize` | A Policy where the recipient of the Message may make the Release or Resource that meets the condition available for commercial purposes and shall report revenues to the relevant RightsHolder(s). |
+| `ReportUsage` | A Policy where the recipient of the Message shall report any use of a Release or Resource that meets the condition to the relevant RightsHolder(s). |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [RightsClaimPolicy](/reference/ct-10/rights-claim-policy) | `RightsClaimPolicyType` |
+| ERN 3.8.3 | [RightsClaimPolicy](/reference/ern-383/rights-claim-policy) | `RightsClaimPolicyType` |
+| ERN 4.3.2 | [RightsClaimPolicy](/reference/ern-432/rights-claim-policy) | `RightsClaimPolicyType` |
+| US Letters of Direction 1.0 | [RightsClaimPolicy](/reference/lod-10/rights-claim-policy) | `RightsClaimPolicyType` |
+| US Musical Work Licensing Choreography 1.0.1 | [RightsClaimPolicy](/reference/mwl-us-101/rights-claim-policy) | `RightsClaimPolicyType` |
+| MWN 1.3.1 (choreography) | [RightsClaimPolicy](/reference/mwn-131/rights-claim-policy) | `RightsClaimPolicyType` |

@@ -1,0 +1,22 @@
+---
+title: "ConsumerEngagementAnomalyType"
+description: "A Type of anomaly reported in a ar2:ConsumerEngagementAnomalyReport."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of anomaly reported in a ar2:ConsumerEngagementAnomalyReport.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ConsumerEngagementAnomaly` | A pattern of apparent Consumer engagements, such as play counts, that falls out of any expectation without a known cause. |
+| `UserAccountAnomaly` | A ConsumerEngagementAnomaly that is related to a specific user account. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

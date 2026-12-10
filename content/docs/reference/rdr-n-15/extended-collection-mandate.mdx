@@ -1,0 +1,33 @@
+---
+title: "ExtendedCollectionMandate"
+description: "A Composite containing details of a collection Mandate."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a collection Mandate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MandateId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/rdr-n-15/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the collection Mandate. |
+| `CollectionMandateAssignee` | 1 | Required | [CollectionMandateAssignee](/reference/rdr-n-15/collection-mandate-assignee) | A Composite containing details of an assignee of a collection Mandate (this will be a CollectiveManagementOrganization). |
+| `CollectionMandateType` | 1 | Required | [CollectionMandateType](/reference/allowed-values/collection-mandate-type) (allowed values) | A Type of the collection Mandate. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/rdr-n-15/current-territory-code) | A Territory to which the collection Mandate details apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/rdr-n-15/current-territory-code) | A Territory to which the collection Mandate details do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/rdr-n-15/use-type) | A Composite containing details of a nature of a usage associated with the collection Mandate. |
+| `CollectionMandateStartDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The StartDate of the collection Mandate (in ISO 8601 format). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `CollectionMandateEndDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The EndDate of the collection Mandate (in ISO 8601 format). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `CollectionMandateStatus` | 1 | Required | [RightsClaimStatus](/reference/allowed-values/rights-claim-status) (allowed values) | A Status of the collection Mandate. |
+| `CollectionMandateNote` | 0–1 | Optional | string | An Annotation of the collection Mandate. |
+| `CollectionMandateConflict` | 0–n | Optional, repeatable | [CollectionMandateConflict](/reference/rdr-n-15/collection-mandate-conflict) | A Composite containing details of a Conflict. |
+
+## Used in
+
+- [CollectionMandate](/reference/rdr-n-15/collection-mandate) → `AssignedCollectionMandate`

@@ -1,0 +1,25 @@
+---
+title: "Work"
+description: "A Composite containing details of a Work."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISWC` | 0–1 | Optional | string | The ISWC of the Work for which information is provided. |
+| `ProprietaryWorkId` | 0–1 | Optional | string | A ProprietaryIdentifier of the Work for which information is provided. |
+| `WorkTitle` | 1–n | Required, repeatable | [WorkTitle](/reference/pie-10/work-title) | The Title of the Work for which information is provided. |
+| `Writer` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a writer of the Work for which information is provided. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/pie-10/artistic-influence) → `Work`

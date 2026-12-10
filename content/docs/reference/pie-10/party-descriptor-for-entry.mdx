@@ -1,0 +1,25 @@
+---
+title: "PartyDescriptorForEntry"
+description: "A Composite containing details of a Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyDescriptorForEntry to disambiguate it from the basic PartyDescriptor Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 0–1 | Optional | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of a PartyId. |
+| `PartyName` | 0–1 | Optional | string | The Name of the Party for which information is provided. |
+
+## Used in
+
+- [Entry](/reference/pie-10/entry) → `Party`

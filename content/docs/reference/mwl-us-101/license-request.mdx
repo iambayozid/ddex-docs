@@ -1,0 +1,26 @@
+---
+title: "LicenseRequest"
+description: "A Composite containing details of a request for a License."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a request for a License.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseRequestId` | 1 | Required | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of an Identifier of the LicenseRequest. |
+| `RelatedLicenseRequestId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of an Identifier of a LicenseRequest that is replaced or updated by the present LicenseRequest. |
+| `RequestRightShareReference` | 1 | Required | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for a RightShare (specific to this Message). This is a LocalRightShareAnchorReference starting with the letter S. |
+| `RequestReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A Reference for a Release (specific to this Message). This is a LocalReleaseAnchorReference starting with the letter R. |
+| `RequestConditionReference` | 1 | Required | ID reference matching `E[\d\-_a-zA-Z]+` | A Reference for a LicenseCondition (specific to this Message). This is a LocalLicenseConditionAnchorReference starting with the letter E. |
+
+## Used in
+
+- [LicenseRequestList](/reference/mwl-us-101/license-request-list) → `LicenseRequest`

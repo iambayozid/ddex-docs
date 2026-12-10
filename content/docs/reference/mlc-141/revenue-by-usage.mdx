@@ -1,0 +1,23 @@
+---
+title: "RevenueByUsage"
+description: "A Composite containing details of a Revenue specified for a UseType."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a Revenue specified for a UseType.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1 | Required | [UseType](/reference/mlc-141/use-type) | A Composite containing details of a nature of a usage. |
+| `RevenueByTerritory` | 1–n | Required, repeatable | [RevenueByTerritory](/reference/mlc-141/revenue-by-territory) | A Composite containing details of a Revenue specified for a Territory. |
+
+## Used in
+
+- [ReportedUsage](/reference/mlc-141/reported-usage) → `RevenueByUsage`

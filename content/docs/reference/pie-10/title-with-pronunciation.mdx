@@ -1,0 +1,35 @@
+---
+title: "TitleWithPronunciation"
+description: "A Composite containing details of a Title."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Title.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named TitleWithPronunciation to disambiguate it from the basic Title Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TitleText` | 1 | Required | [TitleText](/reference/pie-10/title-text) | The text of the Title. |
+| `SubTitle` | 0–1 | Optional | [TitleText](/reference/pie-10/title-text) | A SubTitle of the Title, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@TitleType` | Optional | [TitleType](/reference/allowed-values/title-type) (allowed values) | A Type of the Title which defines its origin or the function it fulfils in relation to a Creation. Note: A Title may fulfil more than one role. Example: 'Help' may be both the OriginalTitle and the DisplayTitle for the well-known Beatles song. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the TitleType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the TitleType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RelatedCreation](/reference/pie-10/related-creation) → `Title`
+- [WorkSummary](/reference/pie-10/work-summary) → `WorkTitle`

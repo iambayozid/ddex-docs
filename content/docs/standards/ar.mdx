@@ -1,0 +1,19 @@
+---
+title: AR (Anomaly Reporting)
+description: Reporting suspicious consumer engagement, such as artificial streams and playlist manipulation, between DSPs, labels and distributors.
+---
+
+Artificial streaming and other manipulation distort charts and royalty pools. **AR** gives companies a standard way to **report anomalies** in consumer engagement and to **respond**.
+
+| Part | Content |
+| --- | --- |
+| 1 | **Web-service protocol**: each company publishes an endpoint. Supplementary evidence files are placed on a file server the recipient can access. |
+| 2 | **Anomaly reports**: the report message (release, resource, work or artist; the kind of anomaly, such as play counts or playlist additions; period; evidence) and the response message |
+
+## Typical flows
+
+- **DSP → label or distributor:** "Track X shows suspicious streams in country Y in March." Royalties may be withheld.
+- **Label → DSP:** "We suspect manipulation on artist Z's page."
+- **Response statuses** include `Acknowledged`, `Confirmed`, `Suspicious` and `NotSuspicious`.
+
+Agree with partners what happens after a confirmed anomaly (takedown, withheld royalties, dispute window). AR standardises the data, not the commercial consequences.

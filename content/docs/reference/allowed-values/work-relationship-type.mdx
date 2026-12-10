@@ -1,0 +1,31 @@
+---
+title: "WorkRelationshipType"
+description: "A Type of relationship between two Works."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Works.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ArrangementOf` | A WorkRelationshipType of a Work that is a MusicArrangement of another Work. |
+| `BasisForArrangement` | A WorkRelationshipType of a Work that is used for a MusicArrangement. |
+| `MelodyBorrowedFrom` | \[missing definition\] |
+| `ReimaginingOf` | \[missing definition\] |
+| `TakenFrom` | \[missing definition\] |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [WorkRelationshipType](/reference/mead-11/work-relationship-type) | `(value)` |

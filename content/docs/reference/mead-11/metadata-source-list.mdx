@@ -1,0 +1,22 @@
+---
+title: "MetadataSourceList"
+description: "A Composite containing details of one or more Parties that created the metadata."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of one or more Parties that created the metadata.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSource` | 1–n | Required, repeatable | [MetadataSource](/reference/mead-11/metadata-source) | A Composite containing details of a metadata source. |
+
+## Used in
+
+- [MeadMessage](/reference/mead-11/mead-message) → `MetadataSourceList`

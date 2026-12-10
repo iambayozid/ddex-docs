@@ -1,0 +1,26 @@
+---
+title: "ExceptionReason"
+description: "A Composite containing details of an ExceptionReason."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of an ExceptionReason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ExceptionReason](/reference/allowed-values/exception-reason) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ExceptionReason. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ExceptionReason. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogTransferException](/reference/lod-10/catalog-transfer-exception) → `ExceptionReason`
+- [ExceptionFromConfirmation](/reference/lod-10/exception-from-confirmation) → `ExceptionReason`

@@ -1,0 +1,24 @@
+---
+title: "FrameRate"
+description: "A Composite containing a FrameRate and a UnitOfMeasure."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing a FrameRate and a UnitOfMeasure.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfMeasure` | Optional | [UnitOfFrameRate](/reference/allowed-values/unit-of-frame-rate) (allowed values) | The UnitOfMeasure of the FrameRate. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `FrameRate`

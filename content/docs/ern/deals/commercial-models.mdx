@@ -1,0 +1,99 @@
+---
+title: Commercial models & use types
+description: How CommercialModelType and UseType combine, the pairs DDEX recommends, parent and child use types, and mistakes to avoid.
+---
+
+Every deal combines two coded lists:
+
+- **`CommercialModelType`**: *how the consumer pays*.
+- **`UseType`**: *what the consumer gets to do*.
+
+## Commercial models
+
+| Value | Meaning |
+| --- | --- |
+| `PayAsYouGoModel` | The consumer pays per use or purchase (iTunes-style downloads) |
+| `SubscriptionModel` | Funded by subscription fees (premium streaming tiers) |
+| `AdvertisementSupportedModel` | Funded by advertising (free, ad-supported tiers) |
+| `FreeOfChargeModel` | Free to the consumer, with no ads paying for it (promotions) |
+| `DeviceFeeModel` | Revenue from selling devices is shared with rights holders |
+| `PerformanceRoyaltiesModel` | Royalties based on performances |
+| `RightsClaimModel` | The sender **claims ownership** (UGC, fingerprinting). Not a consumer offer. |
+| `AsPerContract` | Defined by your contract. Avoid it if you can. |
+
+## Use types you will actually use
+
+| Value | Meaning |
+| --- | --- |
+| `PermanentDownload` | Buy and keep |
+| `ConditionalDownload` | Download tied to a condition, such as an active subscription (offline mode) |
+| `TetheredDownload` | Download that must regularly reconnect to the service |
+| `OnDemandStream` | Fully interactive streaming: pick any track, any time |
+| `NonInteractiveStream` | Radio-style programmed streams. The user cannot choose tracks. |
+| `TimeInfluencedStream` / `ContentInfluencedStream` | Limited interactivity: pause and skip / some steering |
+| `Stream` | **Parent** of all streaming types |
+| `Download` | **Parent** of all download types |
+| `PurchaseAsPhysicalProduct` | Physical sales (CD, vinyl) |
+| `UseAsRingtone`, `UseAsRingbackTone`, `UseAsAlertTone`… | Mobile uses |
+| `UseForIdentification` | Fingerprinting or watermarking reference only |
+| `UserMakeAvailableUserProvided` / `UserMakeAvailableLabelProvided` | UGC: users put the music in their own creations, with the audio uploaded by the user / supplied by the label |
+| `UseForTrainingGenerativeAI` / `UseForTrainingNonGenerativeAI` | Permission to train AI models (subject to agreement) |
+| `Rent` | Time-limited access |
+
+All 63 use types are in the [UseType reference](/reference/allowed-values/use-type).
+
+## Recommended combinations (DDEX)
+
+| Business | `CommercialModelType` | `UseType` | Deal attached to |
+| --- | --- | --- | --- |
+| Download store | `PayAsYouGoModel` | `PermanentDownload` | Main release (album) **and** track releases |
+| Premium streaming | `SubscriptionModel` | `OnDemandStream` (+ `NonInteractiveStream`), or the parent `Stream` | Track releases |
+| Premium streaming with offline mode | `SubscriptionModel` | `Stream` (or the specific streams) + `ConditionalDownload` | Track releases |
+| Free, ad-funded streaming | `AdvertisementSupportedModel` | `OnDemandStream` and/or `NonInteractiveStream`, or `Stream` | Track releases |
+| UGC platform | `RightsClaimModel` | `UserMakeAvailableUserProvided` and/or `UserMakeAvailableLabelProvided` | Track releases or single-resource releases |
+| Fingerprinting service | `RightsClaimModel` | `UseForIdentification` | Releases sent to the service |
+| Physical | `PayAsYouGoModel` | `PurchaseAsPhysicalProduct` | Main release |
+
+## Parents and children
+
+Some use types are **parents** of more specific ones:
+
+| Parent | Children (examples) |
+| --- | --- |
+| `Stream` | `OnDemandStream`, `NonInteractiveStream`, `TimeInfluencedStream`, `ContentInfluencedStream`, `Simulcast`, `Webcast` |
+| `Download` | `PermanentDownload`, `ConditionalDownload`, `TetheredDownload`, `KioskDownload` |
+| `Dub` | `DubForOnDemandStreaming`, `DubForMovies`, `DubForTV`, `DubForRadio`, `DubForPublicPerformance`… |
+| `Perform` | `PerformInPublic`, `PerformInLivePerformance`, `PerformAsMusicOnHold` |
+
+The mobile `UseAs…` values (ringtone, ringback tone, alert tone…) have no common parent in practice. Send the specific ones you mean.
+
+**Never send a parent together with one of its own children in the same deal** (for example `Stream` + `OnDemandStream`). It is redundant and ambiguous. DDEX's advice is to prefer the parent when you mean all of its children, and to send specific children only when you mean to exclude the others.
+
+## Combining in one deal vs. splitting
+
+Repeated values inside one `DealTerms` combine freely (every model × every use). Collapse deals that share everything:
+
+```xml
+<!-- Good: one deal, because subscription and ad-funded share the same uses, territories and dates -->
+<CommercialModelType>SubscriptionModel</CommercialModelType>
+<CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
+<UseType>OnDemandStream</UseType>
+<UseType>NonInteractiveStream</UseType>
+```
+
+**Split** into separate deals when the combinations differ. For example, ad-funded streams plus a subscription-only conditional download:
+
+```xml
+<Deal><DealTerms>… AdvertisementSupportedModel × OnDemandStream, NonInteractiveStream …</DealTerms></Deal>
+<Deal><DealTerms>… SubscriptionModel × OnDemandStream, NonInteractiveStream, ConditionalDownload …</DealTerms></Deal>
+```
+
+In one deal, `AdvertisementSupportedModel` + `ConditionalDownload` would also be granted, which you did not intend.
+
+## Mistakes to avoid
+
+- ⚠️ **A streaming deal on the main (album) release.** "Albums cannot be streamed." DSPs are told to **ignore** such deals.
+- ⚠️ **A parent and a child together** (`Stream` + `OnDemandStream`).
+- ⚠️ **`AsPerContract` or `UserDefined`** without agreement. The DSP may ignore the deal.
+- ⚠️ **`FreeOfChargeModel` used to mean ad-supported.** It means no revenue at all.
+- ⚠️ **Overly complex deals.** DDEX's own experts have needed a long time to decode real-world deals. Fewer, clearer deals mean fewer outages.

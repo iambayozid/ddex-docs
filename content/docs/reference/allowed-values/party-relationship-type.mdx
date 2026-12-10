@@ -1,0 +1,33 @@
+---
+title: "PartyRelationshipType"
+description: "A Type of relationship between two Parties."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Parties.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `HasMember` | A PartyRelationshipType of a Party where the related Party is a member. |
+| `HasPart` | A PartyRelationshipType of a Party of which the related Party is a part (e.g. a department, but not a member of an organization nor a subsidiary). |
+| `IsChildOf` | A PartyRelationshipType of a Party where it is a sub-organization of the related Party. |
+| `IsMemberOf` | A PartyRelationshipType of a Party where it is a member of the related Party. |
+| `IsParentOf` | A PartyRelationshipType of a Party where it is a parent organization of the related Party. |
+| `IsPartOf` | A PartyRelationshipType of a Party where it is a part of the related Party (e.g. a department, but not a member of an organization nor a subsidiary). |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [PartyRelationshipType](/reference/ern-432/party-relationship-type) | `(value)` |
+| RIN 2.1 | [PartyRelationshipType](/reference/rin-21/party-relationship-type) | `(value)` |

@@ -1,0 +1,25 @@
+---
+title: "LicenseRejection"
+description: "A Composite containing details of a License Rejection."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a License Rejection.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseRejectionId` | 1 | Required | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of an Identifier of the License Rejection. |
+| `LicenseRequestId` | 1 | Required | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of an Identifier of the License request that is referred to. |
+| `LicenseRejectionReason` | 1 | Required | [LicenseRejectionReason](/reference/mwl-us-101/license-rejection-reason) | A Composite containing a reason for rejecting a License. |
+| `AdditionalInformation` | 0–1 | Optional | string | A Comment that provides additional information to the LicenseRejectionReason. |
+
+## Used in
+
+- [LicenseList](/reference/mwl-us-101/license-list) → `LicenseRejection`

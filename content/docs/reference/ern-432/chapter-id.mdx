@@ -1,0 +1,28 @@
+---
+title: "ChapterId"
+description: "A Composite containing details of ChapterIds."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of ChapterIds.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISRC` | 0–1 | Optional | string | The ISRC (International Standard Recording Code as defined in ISO 3901) for the Chapter. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax \[a-zA-Z\]\{2\}\[a-zA-Z0-9\]\{3\}\[0-9\]\{7\} in the future. |
+| `ISAN` | 0–1 | Optional | string | The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Chapter. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax \[A-F0-9\]\{12\} in the future. |
+| `VISAN` | 0–1 | Optional | string | The V-ISAN (Version Identifier of an International Standard Audiovisual Number as defined in ISO 15706-2) for the Chapter. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax \[A-F0-9\]\{24\} in the future. |
+| `EIDR` | 0–n | Optional, repeatable | string | An Identifier of the Chapter assigned by the Entertainment Identifier Registry Association (EIDR). |
+| `ISWC` | 0–1 | Optional | string | The ISWC (International Standard Musical Work Code defined in ISO 15707) identifying the Chapter. An ISWC comprises three parts: the letter 'T', followed by nine digits and then one check digit. DDEX will enforce the syntax \[a-zA-Z\]\[0-9\]\{10\} in the future. |
+| `CatalogNumber` | 0–1 | Optional | [CatalogNumber](/reference/ern-432/catalog-number) | A Composite containing details of the CatalogNumber of the Chapter. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Chapter. |
+
+## Used in
+
+- [Chapter](/reference/ern-432/chapter) → `ChapterId`

@@ -1,0 +1,38 @@
+---
+title: "MessageType"
+description: "A Type of Message in a DDEX namespace."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Message in a DDEX namespace.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `LicenseMessage` | A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a granted (or refused) License for a MusicalWork or RightShare thereof. The message can also be used to convey a confirmation of a received intention-to-use notification under an existing License (e.g. when controlled composition clauses apply or when a statutory License applies). This message has been developed specifically for the US market. |
+| `LicenseRequestMessage` | A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a Request for a License for a MusicalWork or RightShare thereof. The message can also be used to convey intentions to use under an existing License (e.g. when controlled composition clauses apply or when a statutory License applies). This message has been developed specifically for the US market. |
+| `LicenseRevocationMessage` | A Message in the Musical Works Notification and Licensing Message Suite Standard, which conveys information about a License or Claim being invalidated. |
+| `LoDConfirmationMessage` | A Message in the Letters Of Direction Choreography Standard, containing details of one or more MusicalWork(s). The Message can also be used to communicate RightShares with respect to the reported MusicalWorks. |
+| `LoDMessage` | A Message in the Letters Of Direction Choreography Standard, sent by an (Acquiring) MusicPublisher to a Licensee or interested Party to inform about a CatalogTransfer. |
+| `MusicalWorkClaimNotificationMessage` | A Message in the Musical Works Notification and Licensing Message Suite Standard, containing details of one or more MusicalWork(s). The Message can also be used to communicate RightShares with respect to the reported MusicalWorks. |
+| `MusicalWorkClaimRequestMessage` | A Message in the Musical Works Notification and Licensing Message Suite Standard, requesting claims for RightShares for one or more MusicalWork(s). |
+| `MusicalWorkClaimNotificationRecallMessage` | A Message in the Musical Works Notification and Licensing Message Suite Standard, recalling a mc-notif:MusicalWorkClaimNotificationMessage. |
+| `MusicalWorkClaimRequestRecallMessage` | A Message in the Musical Works Notification and Licensing Message Suite Standard, recalling a mc-notif:MusicalWorkClaimRequestMessage. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Letters of Direction 1.0 | [Entry](/reference/lod-10/entry) | `MessageType` |
+| US Letters of Direction 1.0 | [EntryType](/reference/lod-10/entry-type) | `MessageType` |
+| US Letters of Direction 1.0 | [MessageInBatch](/reference/lod-10/message-in-batch) | `MessageType` |
+| US Musical Work Licensing Choreography 1.0.1 | [Entry](/reference/mwl-us-101/entry) | `MessageType` |
+| US Musical Work Licensing Choreography 1.0.1 | [EntryType](/reference/mwl-us-101/entry-type) | `MessageType` |
+| US Musical Work Licensing Choreography 1.0.1 | [MessageInBatch](/reference/mwl-us-101/message-in-batch) | `MessageType` |
+| MWN 1.3.1 (choreography) | [Entry](/reference/mwn-131/entry) | `MessageType` |
+| MWN 1.3.1 (choreography) | [EntryType](/reference/mwn-131/entry-type) | `MessageType` |
+| MWN 1.3.1 (choreography) | [MessageInBatch](/reference/mwn-131/message-in-batch) | `MessageType` |

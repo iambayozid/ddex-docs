@@ -1,0 +1,34 @@
+---
+title: "RecordingComponent"
+description: "A Composite containing details of a RecordingComponent."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a RecordingComponent.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RecordingComponentId` | 0–n | Optional, repeatable | [RecordingComponentId](/reference/rin-21/recording-component-id) | A Composite containing details of an Identifier of the RecordingComponent. |
+| `RecordingComponentReference` | 1 | Required | ID matching `K[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the RecordingComponent. This is a LocalRecordingComponentAnchor starting with the letter K. |
+| `SequenceNumber` | 1 | Required | string | The number of the RecordingComponent. |
+| `Title` | 1 | Required | string | The Name of the RecordingComponent. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType](/reference/rin-21/version-type) | A Composite containing details of a Type of Version given by the releasing party to characterise and differentiate one RecordingComponent from another with identical or similar Title metadata. VersionTypes may be used for disambiguating a RecordingComponent that has been derived from another RecordingComponent by using the value EditedVersion. EditedVersion value is often combined with another VersionType such as RadioVersion. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithDefault](/reference/rin-21/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the RecordingComponent to a Consumer. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the RecordingComponent. |
+| `Contributor` | 0–n | Optional, repeatable | [RecordingComponentContributorReference](/reference/rin-21/recording-component-contributor-reference) | A Composite containing a RecordingComponentContributorReference. |
+| `RecordingComponentEquipmentReference` | 0–n | Optional, repeatable | [EquipmentReference](/reference/rin-21/equipment-reference) | A Reference for Equipment used for the RecordingComponent (specific to this Message). This is a LocalEquipmentAnchorReference starting with the letter I. |
+| `RecordingComponentFileReference` | 0–1 | Optional | ID reference matching `F[\d\-_a-zA-Z]+` | A Reference for a File (specific to this Message). This is a LocalFileAnchorReference starting with the letter F. |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date at which the RecordingComponent was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The Language of the Performance recorded in the RecordingComponent (represented by an ISO 639 LanguageCode). |
+| `IsMedley` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the RecordingComponent is a Medley (=true) or not (=false). |
+
+## Used in
+
+- [RecordingComponentList](/reference/rin-21/recording-component-list) → `RecordingComponent`

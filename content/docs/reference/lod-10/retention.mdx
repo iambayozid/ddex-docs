@@ -1,0 +1,24 @@
+---
+title: "Retention"
+description: "A Composite containing details of a retention date applying to one or more MusicalWorks."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a retention date applying to one or more MusicalWorks.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RetentionDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | A RetentionDate applying to MusicalWorks. |
+| `MusicalWorkId` | 1–n | Required, repeatable | [MusicalWorkId](/reference/lod-10/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork for which the RetentionDate is provided. |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `Retention`
+- [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) → `Retention`

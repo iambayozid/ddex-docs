@@ -1,0 +1,43 @@
+---
+title: "PartyDescriptorWithPronunciation"
+description: "A Composite containing details of a Party."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyDescriptorWithPronunciation to disambiguate it from the basic PartyDescriptor Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/mead-11/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mead-11/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/mead-11/artistic-influence) → `Party`
+- [Award](/reference/mead-11/award) → `AwardedParty`
+- [Award](/reference/mead-11/award) → `AwardingBody`
+- [CommentaryNote](/reference/mead-11/commentary-note) → `Author`
+- [DerivedRecording](/reference/mead-11/derived-recording) → `DisplayArtist`
+- [Epoch](/reference/mead-11/epoch) → `RelatedArtist`
+- [Focus](/reference/mead-11/focus) → `DisplayArtist`
+- [Focus](/reference/mead-11/focus) → `Party`
+- [Focus](/reference/mead-11/focus) → `Writer`
+- [RelatedWork](/reference/mead-11/related-work) → `Writer`
+- [Release](/reference/mead-11/release) → `DisplayArtist`
+- [ReleaseSummary](/reference/mead-11/release-summary) → `DisplayArtist`
+- [Resource](/reference/mead-11/resource) → `DisplayArtist`
+- [ResourceRelationship](/reference/mead-11/resource-relationship) → `DisplayArtist`
+- [ResourceSummary](/reference/mead-11/resource-summary) → `DisplayArtist`
+- [Work](/reference/mead-11/work) → `Writer`
+- [WorkSummary](/reference/mead-11/work-summary) → `Writer`

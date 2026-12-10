@@ -1,0 +1,23 @@
+---
+title: "PartyList"
+description: "A Composite containing details of one or more Parties."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more Parties.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Party` | 1–n | Required, repeatable | [Party](/reference/mwl-us-101/party) | A Composite containing details of a Party. |
+
+## Used in
+
+- [LicenseMessage](/reference/mwl-us-101/license-message) → `PartyList`
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `PartyList`

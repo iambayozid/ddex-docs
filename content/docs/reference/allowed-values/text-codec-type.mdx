@@ -1,0 +1,59 @@
+---
+title: "TextCodecType"
+description: "A Type of TextCodec."
+---
+
+**Allowed value set** · 24 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of TextCodec.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ASCII` | American Standard Code for Information Interchange as defined in ISO 464. |
+| `AsciiOrIso8859nText` | Text, generally ASCII or ISO 8859-n. |
+| `DdexLyricsFile` | A DDEX lyrics file as defined in the DDEX Lyrics file format standard. |
+| `EBU-TT` | The EBU-TT format for subtitling data exchange (based on TTML), as defined by the European Broadcasting Union (aka EBU 3264). |
+| `EnhancedLRC` | An LRC format is an extension of SimpleLRC, developed by the designer of A2 Media Player. |
+| `EPUB` | Electronic publication (EPUB). |
+| `HTML` | HyperText Markup Language as defined by W3C. |
+| `LRC` | A computer file format for Lyrics that synchronizes them with an audio file (LRC is short for LyRiCs). |
+| `MicrosoftWord` | Microsoft Word. |
+| `OpenDocumentText` | OpenDocument text document. |
+| `OOXML` | Office Open XML for the representation of texts as defined in ISO/IEC 29500 (also known as Microsoft Word XML format). |
+| `PDF` | Portable Document Format as defined by Adobe. |
+| `PostScript` | Postscript as defined by Adobe. |
+| `RTF` | Rich Text Format as defined by Microsoft. |
+| `SimpleLRC` | An LRC format introduced by the Lyrics Displayer. |
+| `SRT` | The SRT format as developed by SubRip. |
+| `TTML` | Timed Text Markup Language, a coding format used for Captions and for Lyrics (esp. when synchronized with the audio), as defined by W3C. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `UTF8Text` | UTF8 Text. |
+| `VTT` | The Web Video Text Tracks format used for Captions, as defined by W3C. |
+| `WindowsText` | Windows Text. |
+| `XHTML` | XHTML. |
+| `XML` | Extensible Markup Language as defined by W3C. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [TextCodecType](/reference/ern-383/text-codec-type) | `(value)` |
+| ERN 4.3.2 | [TextCodecType](/reference/ern-432/text-codec-type) | `(value)` |
+| ERN 4.3.2 | [TextWithFormat](/reference/ern-432/text-with-format) | `@Format` |
+| ERN 4.3.2 | [TextWithoutTerritory](/reference/ern-432/text-without-territory) | `@Format` |
+| MEAD 1.1 | [LyricsText](/reference/mead-11/lyrics-text) | `@Format` |
+| MEAD 1.1 | [TextWithFormat](/reference/mead-11/text-with-format) | `@Format` |
+| MEAD 1.1 | [TextWithoutTerritory](/reference/mead-11/text-without-territory) | `@Format` |
+| PIE 1.0 | [BiographyText](/reference/pie-10/biography-text) | `@Format` |
+| PIE 1.0 | [TextWithFormat](/reference/pie-10/text-with-format) | `@Format` |
+| PIE 1.0 | [TextWithoutTerritory](/reference/pie-10/text-without-territory) | `@Format` |
+| RIN 2.1 | [TextWithoutTerritory](/reference/rin-21/text-without-territory) | `@Format` |

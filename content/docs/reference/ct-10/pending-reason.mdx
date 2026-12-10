@@ -1,0 +1,25 @@
+---
+title: "PendingReason"
+description: "A Composite containing details of a PendingReason."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a PendingReason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [PendingReason](/reference/allowed-values/pending-reason) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the PendingReason. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the PendingReason. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [PendingRelease](/reference/ct-10/pending-release) → `PendingReason`

@@ -1,0 +1,40 @@
+---
+title: "PartyDescriptorWithPronunciation"
+description: "A Composite containing details of a Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyDescriptorWithPronunciation to disambiguate it from the basic PartyDescriptor Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/pie-10/artistic-influence) → `Party`
+- [Award](/reference/pie-10/award) → `AwardedParty`
+- [Award](/reference/pie-10/award) → `AwardingBody`
+- [Biography](/reference/pie-10/biography) → `Author`
+- [CommentaryNote](/reference/pie-10/commentary-note) → `Author`
+- [Epoch](/reference/pie-10/epoch) → `RelatedArtist`
+- [Focus](/reference/pie-10/focus) → `DisplayArtist`
+- [Focus](/reference/pie-10/focus) → `Writer`
+- [Release](/reference/pie-10/release) → `DisplayArtist`
+- [ReleaseSummary](/reference/pie-10/release-summary) → `DisplayArtist`
+- [Resource](/reference/pie-10/resource) → `DisplayArtist`
+- [ResourceSummary](/reference/pie-10/resource-summary) → `DisplayArtist`
+- [Work](/reference/pie-10/work) → `Writer`
+- [WorkSummary](/reference/pie-10/work-summary) → `Writer`

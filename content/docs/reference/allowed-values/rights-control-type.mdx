@@ -1,0 +1,26 @@
+---
+title: "RightsControlType"
+description: "A Type of Rights control."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Rights control.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ExclusiveLicensee` | The single and only Licensee that is granted a License in respect of some or all Rights in one or more Creations for specific territories, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all Rights for the world, for all types of Usage and for all types of CommercialModels), by a Licensor. |
+| `LocalPayee` | A company that is to be payed for the scope of rights (i.e. Period(s), Territory(/ies), and UseType(s)) defined in the accompanying RightsStatement(s). |
+| `OriginalOwner` | A RightsController who owned and/or controlled the Rights in a Creation when it was first created. The OriginalOwner may be a human being or other legal person or corporate entity. |
+| `RightsAdministrator` | A Party that administers Rights on behalf of one or more RightsControllers. For the purpose of this AVS, this includes RoyaltyAdministrators and AdministratingRecordCompanies. |
+| `SuccessorInTitle` | A RightsController who owns and/or controls the Rights in a Creation subsequent to a previous RightsController whether by assignment, inheritance or other transfer of those Rights. The SuccessorInTitle may be a human being or other legal person or corporate entity. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-N 1.5 | [RightsController](/reference/rdr-n-15/rights-controller) | `RightsControlType` |

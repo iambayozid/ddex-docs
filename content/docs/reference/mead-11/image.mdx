@@ -1,0 +1,25 @@
+---
+title: "Image"
+description: "A Composite containing details of an Image."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an Image.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `File` | 1 | Required | [File](/reference/mead-11/file) | A Composite containing details of a File containing the Image. |
+| `ImageType` | 0–n | Optional, repeatable | [ImageType](/reference/mead-11/image-type) | A Composite containing details of the Type of the Image. |
+
+## Used in
+
+- [ReleaseInformation](/reference/mead-11/release-information) → `Image`
+- [ResourceInformation](/reference/mead-11/resource-information) → `Image`

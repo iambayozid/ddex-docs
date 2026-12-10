@@ -1,0 +1,24 @@
+---
+title: "WorkListForConfirmation"
+description: "A Composite containing details of one or more Works."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more Works.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named WorkListForConfirmation to disambiguate it from the basic WorkList Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWork` | 1–n | Required, repeatable | [MusicalWorkForConfirmation](/reference/lod-10/musical-work-for-confirmation) | A Composite containing details of a MusicalWork contained in a Resource. |
+
+## Used in
+
+- [LoDConfirmationMessage](/reference/lod-10/lo-d-confirmation-message) → `WorkList`

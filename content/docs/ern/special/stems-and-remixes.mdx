@@ -1,0 +1,56 @@
+---
+title: Stems, remixes, sped-up & samples
+description: Delivering stems and stem bundles, remixes, sped-up and slowed versions, covers and samples, with the right types and relationships.
+---
+
+## Stems
+
+**Stems inside a normal release** (bonus stems on a single):
+
+- Each stem is a `SoundRecording` with `Type` **`AudioStem`**, its own file, and normally its own ISRC.
+- Everything else is the same as a normal release. A `RecordingMode` of `Stems` may describe the edition.
+
+**A stem-centred release** (a "stem pack"):
+
+- `ReleaseType` **`StemBundle`**.
+- The stems are `AudioStem`. Any full mixes included are `MusicalWorkSoundRecording`.
+
+**All stems in one file** (for example a multi-track MPEG-4 stems file): DDEX has not yet published a solution. Agree an approach bilaterally.
+
+## Remixes
+
+| Element | Value |
+| --- | --- |
+| New ISRC | Yes. A remix is a new recording. |
+| `VersionType` | `RemixVersion` |
+| Title | `TitleText` "She Loves You" + `SubTitle SubTitleType="Version"` "Martha Dear Remix" |
+| Artists | See the [remix recipes](/ern/metadata/artists-and-contributors#recipes) |
+| `Contributor` | The remixer, with role `Remixer` |
+
+There is no "IsRemixOf" relationship type in the AVS. Rely on the shared work (`WorkId` / ISWC), the version type and the credits.
+
+## Sped-up and slowed versions
+
+ERN 4.3 has dedicated relationship types:
+
+```xml
+<RelatedResource>
+  <ResourceRelationshipType>IsSpedUpOf</ResourceRelationshipType>   <!-- or IsSlowedDownOf -->
+  <ResourceRelatedResourceReference>A1</ResourceRelatedResourceReference>
+  <ResourceId><ISRC>GBXYZ2500001</ISRC></ResourceId>
+</RelatedResource>
+```
+
+A sped-up or slowed version is a different recording, so it gets a **new ISRC**. Use a version subtitle such as "Sped Up" rather than altering the main title text.
+
+## Covers
+
+`IsCover="true"` on the recording. Optionally add `RelatedResource` `IsCoverOf` pointing to the original recording's ISRC. Credit the original **writers** as contributors, because the publishing royalties are theirs.
+
+## Samples and interpolations
+
+`RelatedResource` `ContainsSamplesFrom` (this recording → the sampled one) / `IsSampledBy` (the reverse), with `Timing` if known. List the sampled work's writers as contributors where your agreements require it.
+
+## Edited versions
+
+Clean or radio edits: `IsEditedVersionOf` / `IsSourceOfEditedVersion`, with `VersionType` `CleanVersion`, `EditedVersion` or `RadioVersion`. See [Parental advisory](/ern/metadata/parental-advisory#clean-and-explicit-pairs).

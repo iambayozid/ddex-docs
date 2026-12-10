@@ -1,0 +1,25 @@
+---
+title: "SubGenreCategoryValue"
+description: "A Composite containing details of a SubGenre within the classical genre."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a SubGenre within the classical genre.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [SubGenre](/reference/allowed-values/sub-genre) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the classical sub-genre. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the vocal register. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SubGenreCategory](/reference/ern-432/sub-genre-category) → `Value`

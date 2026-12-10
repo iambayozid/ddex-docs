@@ -1,0 +1,23 @@
+---
+title: "CollectionMandate"
+description: "A Composite containing details of a collection Mandate."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a collection Mandate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CollectionMandateAssigner` | 1 | Required | [CollectionMandateAssigner](/reference/rdr-n-15/collection-mandate-assigner) | A Composite containing details of an assigner of a collection Mandate. |
+| `AssignedCollectionMandate` | 1–n | Required, repeatable | [ExtendedCollectionMandate](/reference/rdr-n-15/extended-collection-mandate) | A Composite containing details of a collection Mandate. |
+
+## Used in
+
+- [AssertionOfCollectionMandateStatusUpdateMessage](/reference/rdr-n-15/assertion-of-collection-mandate-status-update-message) → `CollectionMandate`

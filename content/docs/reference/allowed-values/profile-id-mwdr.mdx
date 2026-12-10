@@ -1,0 +1,26 @@
+---
+title: "ProfileId_MWDR"
+description: "A MessageProfile of the mc-notif:MusicalWorkClaimNotificationMessage and the mc-notif:MusicalWorkClaimRequestMessage."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A MessageProfile of the mc-notif:MusicalWorkClaimNotificationMessage and the mc-notif:MusicalWorkClaimRequestMessage.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ConflictNotification` | A conflict notification as per the profile defined in Cl. 8.3 of Part 2 of the MWN standard. |
+| `LinkNotification` | A link notification as per the profile defined in Cl. 8.4 of Part 2 of the MWN standard. |
+| `Revocation` | A revocation as per the profile defined in Cl. 8.2 of Part 2 of the MWN standard. |
+| `ShareNotification` | A right share notification as per the profile defined in Cl. 8.1 of Part 2 of the MWN standard. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MWN 1.3.1 (choreography) | [MusicalWorkClaimNotificationMessage](/reference/mwn-131/musical-work-claim-notification-message) | `ProfileId` |
+| MWN 1.3.1 (choreography) | [MusicalWorkClaimRequestMessage](/reference/mwn-131/musical-work-claim-request-message) | `ProfileId` |

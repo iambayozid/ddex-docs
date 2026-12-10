@@ -1,0 +1,32 @@
+---
+title: "PostalAddress"
+description: "A Composite containing details of a PostalAddress."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a PostalAddress.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PostalAddressLine` | 1–n | Required, repeatable | string | A text line of the PostalAddress. |
+| `CityName` | 1 | Required | string | The name of the city in the PostalAddress. |
+| `DistrictName` | 0–n | Optional, repeatable | string | The name of a district in the PostalAddress. |
+| `PostCode` | 0–1 | Optional | string | A PostCode or zip code. |
+| `TerritoryCode` | 0–1 | Optional | [AllTerritoryCode](/reference/rin-21/all-territory-code) | The Territory of the PostalAddress. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Required | integer | The number indicating the order of the PostalAddress in a group of PostalAddresses. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Party](/reference/rin-21/party) → `PostalAddress`

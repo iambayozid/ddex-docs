@@ -1,0 +1,30 @@
+---
+title: "Condition"
+description: "A Composite containing details of conditions and/or limitations for Usages."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of conditions and/or limitations for Usages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryReference` | 1 | Required | ID reference matching `Y[_0-9a-zA-Z-]+` | A Reference for a Territory to which the Condition applies (specific to this message). This is a LocalTerritoryAnchorReference starting with the letter Y. |
+| ↳ `TerritoryCode` | 1 | Required | [CurrentTerritoryCode](/reference/mwn-131/current-territory-code) | A Territory to which the Condition applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `ValidityPeriod` | 1 | Required | [ValidityPeriodWithTerritoryReference](/reference/mwn-131/validity-period-with-territory-reference) | A Composite containing details about the Period of Time for which the Condition is valid. |
+| `RightsType` | 1–n | Required, repeatable | [RightsCoverage_MWDR](/reference/allowed-values/rights-coverage-mwdr) (allowed values) | A Type of Right covered by the Condition. One of the Elements RightsType and UseType must be present. The RightsType is defined according to the jurisdiction of the Territory indicated in the TerritoryCode XmlAttribute. |
+| `ResourceType` | 0–n | Optional, repeatable | [ResourceType_MCNOTIF](/reference/allowed-values/resource-type-mcnotif) (allowed values) | A Type of the Resource. |
+| `UseType` | 0–n | Optional, repeatable | [UseTypeForWorksNotificationLicensing](/reference/mwn-131/use-type-for-works-notification-licensing) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. One of the Elements RightsType and UseType must be present. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelTypeForWorksNotificationLicensing](/reference/mwn-131/commercial-model-type-for-works-notification-licensing) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| `CarrierType` | 0–n | Optional, repeatable | [PhysicalCarrierType](/reference/mwn-131/physical-carrier-type) | A Composite containing details of a Carrier. |
+
+## Used in
+
+- [Request](/reference/mwn-131/request) → `Condition`

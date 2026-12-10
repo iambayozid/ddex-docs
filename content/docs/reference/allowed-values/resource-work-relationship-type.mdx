@@ -1,0 +1,26 @@
+---
+title: "ResourceWorkRelationshipType"
+description: "A Type of relationship between a Resource and a Work."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between a Resource and a Work.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Interpellation` | A Resource based on multiple Works where one of them is played by new Musicians. |
+| `Medley` | The Resource is the recording of a Medley. |
+| `MultipleWorkResource` | A Resource based on multiple Works (or on a CompositeMusicalWork). |
+| `MusicalWorkWithSamples` | The Resource is the recording of a MusicalWorkWithSamples. |
+| `SingleWorkResource` | A Resource based on a single Work. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| LRAW 1.1 | [AssertedLink](/reference/lraw-11/asserted-link) | `ResourceWorkRelationshipType` |

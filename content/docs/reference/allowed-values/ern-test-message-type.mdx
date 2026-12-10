@@ -1,0 +1,24 @@
+---
+title: "ErnTestMessageType"
+description: "A Type of Message in the Release Notification Message Suite Standard."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Message in the Release Notification Message Suite Standard.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `NewReleaseMessage` | A Message in the Release Notification Message Suite Standard, containing details of a new Release. |
+| `PurgeReleaseMessage` | A Message in the Release Notification Message Suite Standard, allowing a ReleaseCreator to 'purge' a Release that a DSP has on its books but that cannot be retracted or be taken down in the normal way (e.g. because its metadata is corrupt). |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [Acknowledgement](/reference/ern-c-sftp-181/acknowledgement) | `MessageType` |
+| ERN Choreography (web services) 1.8 | [Acknowledgement](/reference/ern-c-ws-18/acknowledgement) | `MessageType` |

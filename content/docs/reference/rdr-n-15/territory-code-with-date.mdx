@@ -1,0 +1,24 @@
+---
+title: "TerritoryCodeWithDate"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [TerritoryCode](/reference/allowed-values/territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@StartDate` | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | A Date that specifies the beginning of the Period for which the TerritoryCode applies. This is a string with the syntax YYYY\[-MM\[-DD\]\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CommercialAvailbility](/reference/rdr-n-15/commercial-availbility) → `TerritoryCode`

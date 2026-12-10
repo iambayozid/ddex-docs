@@ -1,0 +1,39 @@
+---
+title: "MessageHeader"
+description: "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageThreadId` | 0–1 | Optional | string | A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together. |
+| `MessageId` | 1 | Required | string | A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId. |
+| `MessageFileName` | 0–1 | Optional | string | The FileName, possibly including the FilePath, of the XML File containing the current Message. |
+| `MessageSender` | 1 | Required | [MessagingParty](/reference/ern-383/messaging-party) | A Composite containing details of the MessageSender. |
+| `SentOnBehalfOf` | 0–1 | Optional | [MessagingParty](/reference/ern-383/messaging-party) | A Composite containing details of the Party on whose behalf the Message is sent. |
+| `MessageRecipient` | 1–n | Required, repeatable | [MessagingParty](/reference/ern-383/messaging-party) | A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information. |
+| `MessageCreatedDateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime on which the Message was created (the only allowed format is ISO 8601:2004: YYYY-MM-DDThh:mm:ssTZD). |
+| `MessageAuditTrail` | 0–1 | Optional | [MessageAuditTrail](/reference/ern-383/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/ern-383/comment) | A Composite containing a human-readable Comment about the Message. |
+| `MessageControlType` | 0–1 | Optional | [MessageControlType](/reference/allowed-values/message-control-type) (allowed values) | The indicator used to distinguish a live Message from a test Message. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the MessageHeader as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogListMessage](/reference/ern-383/catalog-list-message) → `MessageHeader`
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `MessageHeader`
+- [PurgeReleaseMessage](/reference/ern-383/purge-release-message) → `MessageHeader`

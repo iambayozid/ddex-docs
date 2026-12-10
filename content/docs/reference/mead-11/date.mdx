@@ -1,0 +1,25 @@
+---
+title: "Date"
+description: "A Composite containing details of a Date."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Date.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsApproximate` | Optional | boolean (`true` / `false`) | The Flag indicating whether the reported Date is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Epoch](/reference/mead-11/epoch) → `EndDate`
+- [Epoch](/reference/mead-11/epoch) → `StartDate`

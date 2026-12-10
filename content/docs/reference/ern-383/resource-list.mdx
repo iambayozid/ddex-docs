@@ -1,0 +1,35 @@
+---
+title: "ResourceList"
+description: "A Composite containing details of one or more Resources."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more Resources. ResourceList provides a simple means of aggregating Resources without any explicit sequencing or grouping: if that is needed it is provided by the ResourceGroup Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecording` | 0–n | Optional, repeatable | [SoundRecording](/reference/ern-383/sound-recording) | A Composite containing details of a SoundRecording. |
+| `MIDI` | 0–n | Optional, repeatable | [MIDI](/reference/ern-383/midi) | A Composite containing details of a MIDI. |
+| `Video` | 0–n | Optional, repeatable | [Video](/reference/ern-383/video) | A Composite containing details of a Video. |
+| `Image` | 0–n | Optional, repeatable | [Image](/reference/ern-383/image) | A Composite containing details of an Image. |
+| `Text` | 0–n | Optional, repeatable | [Text](/reference/ern-383/text) | A Composite containing details of a Text. |
+| `SheetMusic` | 0–n | Optional, repeatable | [SheetMusic](/reference/ern-383/sheet-music) | A Composite containing details of a SheetMusic. |
+| `Software` | 0–n | Optional, repeatable | [Software](/reference/ern-383/software) | A Composite containing details of an item of Software. |
+| `UserDefinedResource` | 0–n | Optional, repeatable | [UserDefinedResource](/reference/ern-383/user-defined-resource) | A Composite containing details of a UserDefinedResource. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the ResourceList as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `ResourceList`

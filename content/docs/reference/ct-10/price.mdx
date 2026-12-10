@@ -1,0 +1,26 @@
+---
+title: "Price"
+description: "A Composite containing details of a Price."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a Price.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@CurrencyCode` | Required | [CurrencyCode](/reference/allowed-values/currency-code) (allowed values) | The Currency of the Price (represented by an ISO 4217 CurrencyCode). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [PriceInformationWithType](/reference/ct-10/price-information-with-type) → `BulkOrderWholesalePricePerUnit`
+- [PriceInformationWithType](/reference/ct-10/price-information-with-type) → `SuggestedRetailPrice`
+- [PriceInformationWithType](/reference/ct-10/price-information-with-type) → `WholesalePricePerUnit`

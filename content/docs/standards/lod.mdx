@@ -1,0 +1,24 @@
+---
+title: LoD (US Letters of Direction)
+description: When a US publisher acquires a catalogue, telling labels and DSPs to pay the new owner, and getting confirmation back.
+---
+
+In the US, when one publisher buys a catalogue of works (or right shares) from another, licensees such as record companies and DSPs must start paying the **acquiring publisher**. The traditional tool is a paper **Letter of Direction**. DDEX's **LoD** standard makes it a message.
+
+- Version 1.0. Namespace `http://ddex.net/xml/mc-us-lod/10`. [Reference](/reference/lod-10).
+
+## Messages
+
+| Message | Direction | Content |
+| --- | --- | --- |
+| `LoDMessage` | Acquiring (or relinquishing) publisher → licensee | `PartyList`, `WorkList`, optional `ResourceList`/`ReleaseList`, `RightShareList`, `CatalogTransferList` (what moves, from whom, to whom, when) |
+| `LoDConfirmationMessage` | Licensee → publisher | Confirms the changes were made |
+
+## Choreography
+
+- **Core:** the publisher sends the LoD, and the licensee confirms.
+- **Extended:** the relinquishing publisher is involved too, to confirm the transfer.
+- **Via a hub**, and a defined process for **disputing** a Letter of Direction.
+- Transport: SFTP (manifest + acknowledgement) or web services.
+
+For **record label** catalogue moves (sound recordings), use [Catalogue Transfer](/standards/catalogue-transfer).

@@ -1,0 +1,28 @@
+---
+title: "RightsStatement"
+description: "A Composite containing details of rights controlled by a RightsController."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of rights controlled by a RightsController.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `UseType` | 1–n | Required, repeatable | [UseType](/reference/rdr-n-15/use-type) | A Composite containing details of the use for which Rights are delegated. |
+| ↳ `ExcludedUseType` | 1–n | Required, repeatable | [UseType](/reference/rdr-n-15/use-type) | A Composite containing details of the use for which Rights are not delegated. |
+| `Period` | 1 | Required | [Period](/reference/rdr-n-15/period) | A Composite containing details about a Period of Time for which the delegation of usage Rights applies. Periods are typically described by at least a StartDate or EndDate. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `Territory` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | A Territory for which the delegation of usage rights applies. |
+| ↳ `ExcludedTerritory` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | A Territory for which the delegation of usage rights does not apply. |
+
+## Used in
+
+- [RightsController](/reference/rdr-n-15/rights-controller) → `RightsStatement`

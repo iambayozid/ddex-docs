@@ -1,0 +1,26 @@
+---
+title: "RightsConflict"
+description: "A Composite containing details of a Rights Conflict."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Rights Conflict.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ConflictingParty` | 0–n | Optional, repeatable | [ConflictingParty](/reference/rdr-n-15/conflicting-party) | A Party involved in the Conflict. |
+| `UseType` | 0–n | Optional, repeatable | [UseType](/reference/rdr-n-15/use-type) | A Composite containing details of a nature of a usage for which the Conflict is reported. |
+| `TerritoryCode` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/rdr-n-15/all-territory-code) | A Territory for which Conflict is reported. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Period` | 0–n | Optional, repeatable | [Period](/reference/rdr-n-15/period) | A Composite containing details about the Period of Time for which the Conflict is reported. |
+| `IsInternalConflictOnly` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Conflict is internal only (=true) or not (=false). |
+
+## Used in
+
+- [RightsClaim](/reference/rdr-n-15/rights-claim) → `RightsConflict`

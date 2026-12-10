@@ -1,0 +1,26 @@
+---
+title: "SoundRecordingClipDetails"
+description: "A Composite containing details of a clip."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a clip.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TechnicalResourceDetailsReference` | 1 | Required | ID matching `T[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the TechnicalSoundRecordingDetails within the Release which contains it. This is a LocalTechnicalResourceDetailsAnchor starting with the letter T. |
+| `ClipType` | 1 | Required | [ClipType](/reference/ern-432/clip-type) | A Type of clip. |
+| `Timing` | 0–n | Optional, repeatable | [Timing](/reference/ern-432/timing) | A Composite containing details of a StartTime, EndTime and a Duration of the clip. |
+| `ExpressionType` | 1 | Required | [ExpressionType](/reference/allowed-values/expression-type) (allowed values) | A Type of expression indicating how this should be perceived, e.g. as instruction (meaning that this has to be done to create the clip) or as information (meaning that this has been done to craete the clip). |
+| `DeliveryFile` | 0–n | Optional, repeatable | [AudioDeliveryFile](/reference/ern-432/audio-delivery-file) | A Composite containing details of a delivery File. |
+
+## Used in
+
+- [TechnicalSoundRecordingDetails](/reference/ern-432/technical-sound-recording-details) → `ClipDetails`

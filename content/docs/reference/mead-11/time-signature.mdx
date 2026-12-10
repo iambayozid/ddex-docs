@@ -1,0 +1,28 @@
+---
+title: "TimeSignature"
+description: "A Composite containing details of a time signature."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a time signature.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `Meter` | 1 | Required | [Meter](/reference/mead-11/meter) | A Composite containing details of a meter. |
+| ↳ `NoMeterAvailable` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a meter was not available (=true) or whether it was (=false). |
+| ↳ `TooManyTempi` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether there are too many tempi to provide any information (=true) or not (=false). |
+| `Modulation` | 0–n | Optional, repeatable | [TimeSignatureModulation](/reference/mead-11/time-signature-modulation) | A Composite containing details of a time signature modulation. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `TimeSignature`
+- [WorkInformation](/reference/mead-11/work-information) → `TimeSignature`

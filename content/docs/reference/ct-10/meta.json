@@ -1,0 +1,9 @@
+{
+  "title": "Catalogue Transfer 1.0",
+  "pages": [
+    "index",
+    "CatalogTransferMessage",
+    "CatalogTransferConfirmation",
+    "AcknowledgementMessage"
+  ]
+}

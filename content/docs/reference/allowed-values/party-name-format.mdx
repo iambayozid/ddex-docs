@@ -1,0 +1,31 @@
+---
+title: "PartyNameFormat"
+description: "A Type of PartyName according to its representation."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of PartyName according to its representation.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Abbreviation` | A short version of a Name (e.g. for use on devices with a small display). <br/>*Note:* Deprecation: This allowed value has been deprecated in 2021-04. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `AsciiTranscribed` | A FullName transcribed using 7-bit ASCII code. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2021-04. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `MisspelledName` | A Name that contains common typographic errors. |
+| `NameIndexed` | A Name in a form used to index it in an alphabetical list. |
+| `TranslatedName` | A translation of a Name into a different Language. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [PartyNameFormat](/reference/pie-10/party-name-format) | `(value)` |

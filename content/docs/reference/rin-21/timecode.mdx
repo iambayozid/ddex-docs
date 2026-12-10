@@ -1,0 +1,25 @@
+---
+title: "Timecode"
+description: "A Composite containing details of an SMPTE FrameRate."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an SMPTE FrameRate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TimecodeType` | 1 | Required | [TimecodeType](/reference/allowed-values/timecode-type) (allowed values) | The time code type. |
+| `FrameRate` | 1 | Required | [FrameRate](/reference/allowed-values/frame-rate) (allowed values) | The FrameRate according to the TimecodeType. |
+| `IsDropFrame` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the frame rate is drop frame (=true) or not (=false). |
+
+## Used in
+
+- [Element](/reference/rin-21/element) → `Timecode`
+- [Session](/reference/rin-21/session) → `Timecode`

@@ -1,0 +1,9 @@
+{
+  "title": "ERN 3.8.3",
+  "pages": [
+    "index",
+    "NewReleaseMessage",
+    "CatalogListMessage",
+    "PurgeReleaseMessage"
+  ]
+}

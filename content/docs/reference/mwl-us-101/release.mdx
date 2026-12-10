@@ -1,0 +1,33 @@
+---
+title: "Release"
+description: "A Composite containing details of a DDEX Release."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a DDEX Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseReference` | 1 | Required | ID matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R. |
+| `ReleaseType` | 1 | Required | [ReleaseType](/reference/mwl-us-101/release-type) | A Composite containing details of the form in which a ReleaseCreator anticipates offering the Release to Consumers. This may be overridden by the ReleaseType for specific Territories as specified in the ReleaseDetailsByTerritory Composite. |
+| `ReleaseId` | 1 | Required | [ReleaseIdForNotification](/reference/mwl-us-101/release-id-for-notification) | A Composite containing details of ReleaseIds. If available, a GRid shall always to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. More than one of these identifiers may be provided. |
+| `Title` | 1 | Required | [ReferenceTitle](/reference/mwl-us-101/reference-title) | A Composite containing details of the ReferenceTitle of the Release. |
+| `DisambiguationDescription` | 0–1 | Optional | string | A Description that contains information for disambiguating Releases. |
+| `ReleaseResourceReferenceList` | 1 | Required | [ReleaseResourceReferenceList](/reference/mwl-us-101/release-resource-reference-list) | A Composite containing details of one or more Resources contained in the Release. This list may not contain all the Resources that make up the Release but may, at the discretion of the MessageSender, only contain the Resources for whose Works a License is sought. |
+| `DisplayArtistName` | 1 | Required | [DisplayArtistName](/reference/mwl-us-101/display-artist-name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `Label` | 0–n | Optional, repeatable | [Label](/reference/mwl-us-101/label) | A Composite containing a Label for the Release. |
+| `PLine` | 0–1 | Optional | [PLine](/reference/mwl-us-101/p-line) | A Composite containing details of the PLine for the Release. |
+| `CLine` | 0–1 | Optional | [CLine](/reference/mwl-us-101/c-line) | A Composite containing details of the CLine for the Release. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The sum of the total Durations of all linear media assets contained in the Release (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). Note that this Duration may differ from the Duration of the Resources included in the Message. |
+| `ReleaseDate` | 0–1 | Optional | [EventDate](/reference/mwl-us-101/event-date) | A Composite containing details of the Date and Place of the Event in which the Release was or will be first made available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY\[-MM\[-DD\]\]). |
+
+## Used in
+
+- [ReleaseList](/reference/mwl-us-101/release-list) → `Release`

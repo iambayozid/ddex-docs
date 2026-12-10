@@ -1,0 +1,97 @@
+---
+title: Deals, the basics
+description: How ERN deals work, the golden rules, and the common patterns for downloads, streaming, territories and dates.
+---
+
+A **deal** is the permission a DSP needs to offer a release. No deal means no availability. Everything in the `DealList` exists to answer one question: **may this release be offered here, now, in this way, and at what price?**
+
+## The golden rules
+
+1. **Every message carries every active and future deal.** A new `NewReleaseMessage` replaces **all** deals for the release from the moment it is created. A deal you leave out is gone. See [Statements of truth](/guide/concepts/statements-of-truth).
+2. **No deal means no deal.** If no valid deal covers a territory and a use, the DSP must not offer the release there. DSPs must not infer deals.
+3. **Streaming deals go on track releases.** You cannot stream an album as one unit.
+4. **Album downloads go on the main release. Track downloads go on track releases.**
+5. **Always send a start.** `StartDateTime` (preferred) or `StartDate` is mandatory from ERN 4.2. For "available now", use a start in the past.
+6. **Keep deals simple.** Use as few deals as possible. Put deals that share releases into **one `ReleaseDeal`**.
+7. **Do not send a takedown as the first message.** If you have nothing to offer yet, send no `DealList` (or wait).
+
+## Anatomy
+
+```xml
+<ReleaseDeal>
+  <DealReleaseReference>R1</DealReleaseReference>
+  <DealReleaseReference>R2</DealReleaseReference>
+  <Deal>
+    <DealTerms>
+      <TerritoryCode>Worldwide</TerritoryCode>                       <!-- WHERE -->
+      <ValidityPeriod>
+        <StartDateTime>2025-03-07T00:00:00</StartDateTime>          <!-- WHEN -->
+      </ValidityPeriod>
+      <CommercialModelType>SubscriptionModel</CommercialModelType>   <!-- HOW THE USER PAYS -->
+      <CommercialModelType>AdvertisementSupportedModel</CommercialModelType>
+      <UseType>OnDemandStream</UseType>                             <!-- WHAT THE USER MAY DO -->
+      <UseType>NonInteractiveStream</UseType>
+    </DealTerms>
+  </Deal>
+</ReleaseDeal>
+```
+
+Repeated values are an **OR**. The deal above allows on-demand **or** non-interactive streams, in subscription **or** ad-funded tiers. If any part needs different territories, dates or prices, split it into separate `Deal`s.
+
+## Common patterns
+
+<Tabs items={["Standard digital release", "Territorial differences", "Window (streaming later)", "Time-limited"]}>
+<Tab value="Standard digital release">
+- **Main release** `R0`: `PayAsYouGoModel` + `PermanentDownload`, with a price code.
+- **Track releases** `R1…Rn`:
+  - Deal 1: `SubscriptionModel` + `AdvertisementSupportedModel` × `OnDemandStream` + `NonInteractiveStream`.
+  - Deal 2: `PayAsYouGoModel` + `PermanentDownload` with a track price code.
+- All `Worldwide`, all starting on the street date.
+</Tab>
+<Tab value="Territorial differences">
+Different territories need **different deals**:
+
+- Deal A: `ExcludedTerritoryCode` `US` → street date 2025-03-07.
+- Deal B: `TerritoryCode` `US` → street date 2025-04-04.
+
+Make sure every territory is covered exactly once per use. Overlaps are ambiguous. Gaps mean the release is not available there.
+</Tab>
+<Tab value="Window (streaming later)">
+A download-first window:
+
+- Track releases, download deal: starts 2025-03-07.
+- Track releases, streaming deal: starts 2025-03-21.
+- Main release, album download: starts 2025-03-07.
+
+Send all three in the first message. The future start date handles the window. You do not need another message on 21 March.
+</Tab>
+<Tab value="Time-limited">
+Add an `EndDateTime`. The release is withdrawn at that moment automatically. To extend it, resend the deal with a later end, or with no end.
+</Tab>
+</Tabs>
+
+## Dates in deals
+
+- **Prefer `StartDateTime`/`EndDateTime`**. The date-only forms are deprecated in 4.3.
+- No time zone means local time in **each territory**. With a time zone, it is one global instant. See [Dates & time zones](/guide/dates-and-times#time-zones-important).
+- **No end** means valid until a later message removes the deal.
+- Consecutive deals (for example a price change): with date-times, end the old deal and start the new one at the **same** value. With dates, end the old one the **day before**.
+- **Repeat active deals with their original past start dates.** If you "restart" them today, time zones can cause a short outage.
+- **Start date "now":** use a date a couple of days in the past.
+
+## What happens downstream
+
+| Your deal… | The DSP… |
+| --- | --- |
+| Starts in the future | Ingests the release, can show it per [visibility](/ern/deals/pre-orders-and-visibility), makes it available at the start |
+| Has a start in the past and no end | Makes it available right away |
+| Has an end in the past | Treats it as expired, so the release is unavailable for that use or territory |
+| Is missing from an update | **Removes it**, from the update's creation date |
+| Uses a CMT/UseType pair the DSP doesn't offer | Ignores it. The release may end up with no usable deal. |
+
+## Next
+
+- [Commercial models & use types](/ern/deals/commercial-models): the pairs DDEX recommends.
+- [Prices](/ern/deals/prices): price codes vs. wholesale prices.
+- [Pre-orders, instant gratification & visibility](/ern/deals/pre-orders-and-visibility)
+- [Takedowns](/ern/lifecycle/takedowns): removing deals safely.

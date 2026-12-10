@@ -1,0 +1,23 @@
+---
+title: "ResourceContainedResourceReferenceList"
+description: "A Composite containing details of one or more ResourceContainedResourceReferences."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of one or more ResourceContainedResourceReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceContainedResourceReference` | 1–n | Required, repeatable | [ResourceContainedResourceReference](/reference/mlc-141/resource-contained-resource-reference) | A Composite containing details of a ResourceContainedResourceReference. |
+
+## Used in
+
+- [SoundRecording](/reference/mlc-141/sound-recording) → `ResourceContainedResourceReferenceList`
+- [Video](/reference/mlc-141/video) → `ResourceContainedResourceReferenceList`

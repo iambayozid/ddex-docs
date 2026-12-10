@@ -1,0 +1,22 @@
+---
+title: "LicenseRequestList"
+description: "A Composite containing details of one or more Requests for a License."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more Requests for a License.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseRequest` | 1–n | Required, repeatable | [LicenseRequest](/reference/mwl-us-101/license-request) | A Composite containing details of a License Request. |
+
+## Used in
+
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `LicenseRequestList`

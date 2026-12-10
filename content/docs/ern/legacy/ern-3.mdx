@@ -1,0 +1,61 @@
+---
+title: ERN 3 (3.8.x)
+description: What ERN 3 looks like, how it differs from ERN 4, how to read ERN 3 messages you receive, and how to migrate.
+---
+
+ERN 3 (most commonly 3.8.2, last version 3.8.3) is still widely used by older systems. Namespace: `http://ddex.net/xml/ern/383` (or `/382`). **For new implementations, use ERN 4.** Use ERN 3 only if a partner still requires it. The full schema is in the [ERN 3.8.3 reference](/reference/ern-383).
+
+## Side by side
+
+| Topic | ERN 3 | ERN 4 |
+| --- | --- | --- |
+| Parties | Names repeated wherever used | One `PartyList`, referenced by `P…` |
+| Territorial data | `…DetailsByTerritory` composites repeating **all** fields per territory | Attributes (`ApplicableTerritoryCode`, `LanguageAndScriptCode`) on just the fields that differ |
+| Track releases | Full `Release` composites | Slim `TrackRelease` composites |
+| Artists | `DisplayArtist` with mixed roles, often misused | `DisplayArtistName` (string) + `DisplayArtist` (parties) + `Contributor` (credits) kept apart |
+| Writers | `IndirectResourceContributor` | `Contributor` on the recording |
+| Resource IDs | `SoundRecordingId`, `IndirectResourceId` | `ResourceId`, `WorkId` |
+| Type element | `SoundRecordingType` | `Type` |
+| Release ↔ resources | `ReleaseResourceReferenceList` + `ResourceGroup` | `ResourceGroup` only |
+| Chapters | `CollectionList` | `ChapterList` |
+| Takedown | `<TakeDown>true</TakeDown>` in `DealTerms`, or a message with no deals | No deals (or an end in the past). `TakeDown` is gone. |
+| Insert vs update | `UpdateIndicator` (`OriginalMessage` / `UpdateMessage`) | Gone. Messages are always full statements. |
+| Backfill | `IsBackfill` | Gone |
+| Catalogue list | `CatalogListMessage` | Gone |
+| Root attributes | `MessageSchemaVersionId`, `BusinessProfileVersionId`, `ReleaseProfileVersionId` | `AvsVersionId` (required), `ReleaseProfileVersionId`, `LanguageAndScriptCode` |
+| Allowed values | Embedded in the schema | Separate AVS schema, versioned by `AvsVersionId` |
+| Visibility dates | Inside `DealTerms` | `ReleaseVisibility` / `TrackReleaseVisibility` (4.2+) |
+
+## Things that work the same
+
+- The **statement-of-truth** rule for deals: each message replaces all deals.
+- The "no deal = no deal" rule.
+- Territory, date and identifier formats.
+- `CommercialModelType` × `UseType` semantics (some values were renamed or added).
+- Delivery choreographies (ERN-C SFTP and web services) carry ERN 3 or ERN 4.
+- `RightsClaimPolicy` (from 3.8.2 the same structure as ERN 4).
+
+## Migrating from 3 to 4
+
+<Steps>
+<Step>
+**Build the PartyList.** Collect every artist, writer, label and contributor. Deduplicate by ID, or by name plus role context, and assign `P…` references.
+</Step>
+<Step>
+**Collapse territorial composites.** Take the `Worldwide` `…DetailsByTerritory` as the default. For each other territory, emit **only the fields that differ**, with `ApplicableTerritoryCode`.
+</Step>
+<Step>
+**Split artists.** Turn ERN 3 display artist strings into `DisplayArtistName` + `DisplayArtist` (`MainArtist` / `FeaturedArtist`). Move producers, engineers and writers to `Contributor`. Fix role codes that do not exist in ERN 4 (for example "Producer" becomes `StudioProducer`).
+</Step>
+<Step>
+**Track releases.** Convert ERN 3 track-level `Release`s into `TrackRelease`s.
+</Step>
+<Step>
+**Deals.** Drop `TakeDown`. Express takedowns by leaving deals out, or by ending them. Move preview dates into visibility composites. Prefer `StartDateTime`.
+</Step>
+<Step>
+**Validate** against the ERN 4 XSD **and** the [release profile](/ern/release-profiles), then compare the DSP-facing output with the ERN 3 version.
+</Step>
+</Steps>
+
+Many DSPs accept both versions during migration. Agree with each partner which version applies from which date. Do not switch a release back and forth between versions.

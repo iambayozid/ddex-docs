@@ -1,0 +1,24 @@
+---
+title: "AvRating"
+description: "A Composite containing details of a rating for an audio-visual Creation."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a rating for an audio-visual Creation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RatingText` | 1 | Required | string | The text of the AvRating. |
+| `RatingAgency` | 1 | Required | [RatingAgency](/reference/mlc-141/rating-agency) | A Composite containing details of an Organization that issues the AvRating. |
+| `RatingSchemeDescription` | 0–n | Optional, repeatable | [Description](/reference/mlc-141/description) | A Composite containing details of a Description of the RatingText. |
+
+## Used in
+
+- [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) → `AvRating`

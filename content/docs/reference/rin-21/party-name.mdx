@@ -1,0 +1,36 @@
+---
+title: "PartyName"
+description: "A Composite containing details of a PartyName."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.
+>
+> — official DDEX definition
+
+**Note from the schema:** Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names) Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers)
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FullName` | 1 | Required | [Name](/reference/rin-21/name) | A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles). |
+| `FullNameAsciiTranscribed` | 0–1 | Optional | string | The FullName transcribed using 7-bit ASCII code. |
+| `FullNameIndexed` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The). |
+| `NamesBeforeKeyName` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc). |
+| `KeyName` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName. |
+| `NamesAfterKeyName` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names. |
+| `AbbreviatedName` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing a short version of the PartyName (e.g. for use on devices with a small display). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MessagingParty](/reference/rin-21/messaging-party) → `PartyName`

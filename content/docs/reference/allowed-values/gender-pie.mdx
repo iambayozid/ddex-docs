@@ -1,0 +1,33 @@
+---
+title: "Gender_PIE"
+description: "The Gender of a Party."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Gender of a Party.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Female` | The Gender of a Party who self-identifies as female. |
+| `Male` | The Gender of a Party who self-identifies as male. |
+| `NotApplicable` | The value to be used when a gender classification does not apply, i.e. it is impossible to assign a value, e.g. because the Party is a genderless cartoon character. |
+| `NonBinary` | The Gender of a Party who does not self-identify as either exclusively male or exclusively female. |
+| `NotStated` | The value to be used when the MessageSender wishes to indicate that it does not want to communicate gender information (whether or not the data is available to the MessageSender). |
+| `PreferNotToSay` | The value to be used when the MessageSender wishes to communicate that it is aware that the Party described herein does not wish to communicate gender information. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [GenderValue](/reference/pie-10/gender-value) | `(value)` |

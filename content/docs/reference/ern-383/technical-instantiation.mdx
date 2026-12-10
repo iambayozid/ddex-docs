@@ -1,0 +1,25 @@
+---
+title: "TechnicalInstantiation"
+description: "A Composite containing technical details of a Release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing technical details of a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DrmEnforcementType` | 0–1 | Optional | [DrmEnforcementType](/reference/allowed-values/drm-enforcement-type) (allowed values) | A Type of DRM enforcement. |
+| `VideoDefinitionType` | 0–1 | Optional | [VideoDefinitionType](/reference/allowed-values/video-definition-type) (allowed values) | A Type of resolution (or definition) in which a Video is provided. |
+| `CodingType` | 0–1 | Optional | [CodingType](/reference/allowed-values/coding-type) (allowed values) | A Type of coding used to encode a Resource. |
+| `BitRate` | 0–1 | Optional | [BitRate](/reference/ern-383/bit-rate) | A Composite containing the BitRate for the audio data and a UnitOfMeasure (the default is kbps). |
+
+## Used in
+
+- [Usage](/reference/ern-383/usage) → `TechnicalInstantiation`

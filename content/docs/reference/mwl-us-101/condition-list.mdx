@@ -1,0 +1,22 @@
+---
+title: "ConditionList"
+description: "A Composite containing details of a list of conditions and/or limitations for Usages."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a list of conditions and/or limitations for Usages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Condition` | 1–n | Required, repeatable | [LicenseCondition](/reference/mwl-us-101/license-condition) | A Composite containing details of conditions and/or limitations for Usages. |
+
+## Used in
+
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `ConditionList`

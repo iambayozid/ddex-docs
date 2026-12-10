@@ -1,0 +1,55 @@
+---
+title: "ERN Choreography (cloud/SFTP) 1.8.1 reference"
+description: "Batch manifests and acknowledgements for file-drop (SFTP / cloud bucket) ERN delivery."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/ern-c-sftp/181` |
+| Schema (XSD) | [ern-choreography-sftp.xsd](https://service.ddex.net/xml/ern-c-sftp/181/ern-choreography-sftp.xsd) |
+| Plain-language guide | [/ern/delivery/cloud-and-sftp](/ern/delivery/cloud-and-sftp) |
+| Composites | 34 |
+
+## Messages (root elements)
+
+- [ManifestMessage](/reference/ern-c-sftp-181/manifest-message): A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage) that is sent to document the cloud-based file transfer of a batch of Release Notification Messages,…
+- [AcknowledgementMessage](/reference/ern-c-sftp-181/acknowledgement-message): A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage).
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [Acknowledgement](/reference/ern-c-sftp-181/acknowledgement) | A Composite containing details of an acknowledgement. |
+| [CatalogNumber](/reference/ern-c-sftp-181/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [DdexDigitalSignature](/reference/ern-c-sftp-181/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [DetailedPartyId](/reference/ern-c-sftp-181/detailed-party-id) | A Composite containing details of a PartyId. |
+| [ErnMessageInBatch](/reference/ern-c-sftp-181/ern-message-in-batch) | A Composite containing details of a Release Notification Message in a Batch. |
+| [FormalIdentifier](/reference/ern-c-sftp-181/formal-identifier) | A Composite containing details of an Identifier that is formally used. |
+| [FtpMessageHeader](/reference/ern-c-sftp-181/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [HashSum](/reference/ern-c-sftp-181/hash-sum) | A Composite containing details of a hash sum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/ern-c-sftp-181/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [KeyInfo](/reference/ern-c-sftp-181/key-info) | A KeyInfo Composite. |
+| [MessageActionType](/reference/ern-c-sftp-181/message-action-type) | A Composite containing details of a MessageActionType. |
+| [MessageAuditTrail](/reference/ern-c-sftp-181/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/ern-c-sftp-181/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/ern-c-sftp-181/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageStatus](/reference/ern-c-sftp-181/message-status) | A Composite containing details of a Message Status. |
+| [MessagingParty](/reference/ern-c-sftp-181/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/ern-c-sftp-181/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [MusicalWorkId](/reference/ern-c-sftp-181/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [Name](/reference/ern-c-sftp-181/name) | A Composite containing details of a Name. |
+| [PartyDescriptor](/reference/ern-c-sftp-181/party-descriptor) | A Composite containing details of a Party. |
+| [PartyId](/reference/ern-c-sftp-181/party-id) | A Composite containing details of a PartyId. |
+| [PartyName](/reference/ern-c-sftp-181/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/ern-c-sftp-181/party-name-without-code) | A Composite containing details of a PartyName. |
+| [ProductType](/reference/ern-c-sftp-181/product-type) | A Composite containing details of a ProductType. |
+| [ProposedActionType](/reference/ern-c-sftp-181/proposed-action-type) | A Composite containing details of a ProposedActionType. |
+| [ProprietaryId](/reference/ern-c-sftp-181/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [ProprietaryIdMapping](/reference/ern-c-sftp-181/proprietary-id-mapping) | A Composite containing details of a ProprietaryIdentifier mapping. |
+| [ProprietaryIdWithOptionalAttribute](/reference/ern-c-sftp-181/proprietary-id-with-optional-attribute) | A Composite containing details of a ProprietaryIdentifier. |
+| [ReleaseId](/reference/ern-c-sftp-181/release-id) | A Composite containing details of a ReleaseId. |
+| [ReleaseStatus](/reference/ern-c-sftp-181/release-status) | A Composite containing details of a Release status. |
+| [ResourceId](/reference/ern-c-sftp-181/resource-id) | A Composite containing details of ResourceIds. |
+| [Status](/reference/ern-c-sftp-181/status) | A Composite containing details of a Message Status. |
+| [SupplyChainStatus](/reference/ern-c-sftp-181/supply-chain-status) | A Composite containing details of a SupplyChainStatus. |
+| [X509Data](/reference/ern-c-sftp-181/x509-data) | An X509Data Composite. |

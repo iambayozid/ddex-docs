@@ -1,0 +1,23 @@
+---
+title: "TransferSource"
+description: "A Composite containing details of a source of a Transfer."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a source of a Transfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TransferDataCarrierReference` | 1–n | Required, repeatable | ID reference matching `D[\d\-_a-zA-Z]+` | A Reference for a DataCarrier used as a source for the Transfer (specific to this File). This is a LocalDataCarrierAnchorReference starting with the letter D. |
+| `Details` | 0–n | Optional, repeatable | [Details](/reference/rin-21/details) | A Composite containing further details of the Transfer. |
+
+## Used in
+
+- [Transfer](/reference/rin-21/transfer) → `TransferSource`

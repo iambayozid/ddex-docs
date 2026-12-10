@@ -1,0 +1,24 @@
+---
+title: "RequestedSoundRecording"
+description: "A Composite containing details of a requested SoundRecording."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a requested SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecordingId` | 0–1 | Optional | [SoundRecordingId](/reference/mlc-141/sound-recording-id) | A Composite containing details of a SoundRecordingId. |
+| `ReferenceTitle` | 0–1 | Optional | [ReferenceTitle](/reference/mlc-141/reference-title) | A Composite containing details of the ReferenceTitle of the SoundRecording. |
+| `ResourceContributor` | 0–n | Optional, repeatable | [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Composite containing details of a Contributor to the SoundRecording. |
+
+## Used in
+
+- [RequestSoundRecordingInformationMessage](/reference/mlc-141/request-sound-recording-information-message) → `RequestedSoundRecording`

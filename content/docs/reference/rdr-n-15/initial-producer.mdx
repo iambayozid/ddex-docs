@@ -1,0 +1,27 @@
+---
+title: "InitialProducer"
+description: "A Composite containing details of a Party that is an InitialProducer."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Party that is an InitialProducer. A Party may be described through Name and Identifier.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `TerritoryCode` | 0–n | Optional, repeatable | [AllTerritoryCodeNoWorldwide](/reference/rdr-n-15/all-territory-code-no-worldwide) | A Territory of the Party. The use of ISO TerritoryCodes is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `InitialProducer`
+- [Video](/reference/rdr-n-15/video) → `InitialProducer`

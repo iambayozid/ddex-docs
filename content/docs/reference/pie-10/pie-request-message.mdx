@@ -1,0 +1,26 @@
+---
+title: "PieRequestMessage"
+description: "A File in the DDEX Party Standard, containing a request for information about one or more Parties."
+---
+
+**PIE 1.0** · Message · namespace `http://ddex.net/xml/pie/10`
+
+> A File in the DDEX Party Standard, containing a request for information about one or more Parties.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/pie-10/message-header) | The MessageHeader for the PieRequestMessage. |
+| `RequestedParty` | 1–n | Required, repeatable | [RequestedParty](/reference/pie-10/requested-party) | A Composite containing details of a Party for which information is requested. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this File as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

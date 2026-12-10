@@ -1,0 +1,40 @@
+---
+title: "EventDateWithoutFlags"
+description: "A Composite containing details of the Date and Place of an Event."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the Date and Place of an Event.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named EventDateWithoutFlags to disambiguate it from the basic EventDate Composite.
+
+## Value
+
+The element's text content is: string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsApproximate` | Optional | boolean (`true` / `false`) | The Flag indicating whether the reported Date is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | The main Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LocationDescription` | Optional | string | A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode, e.g. by indicating the name of a region or a city. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Image](/reference/ern-432/image) → `CreationDate`
+- [RelatedRelease](/reference/ern-432/related-release) → `OriginalReleaseDate`
+- [RelatedRelease](/reference/ern-432/related-release) → `ReleaseDate`
+- [SheetMusic](/reference/ern-432/sheet-music) → `CreationDate`
+- [Software](/reference/ern-432/software) → `CreationDate`
+- [SoundRecording](/reference/ern-432/sound-recording) → `CreationDate`
+- [SoundRecording](/reference/ern-432/sound-recording) → `MasteredDate`
+- [SoundRecording](/reference/ern-432/sound-recording) → `RemasteredDate`
+- [Text](/reference/ern-432/text) → `CreationDate`
+- [Video](/reference/ern-432/video) → `CreationDate`
+- [Video](/reference/ern-432/video) → `MasteredDate`
+- [Video](/reference/ern-432/video) → `RemasteredDate`

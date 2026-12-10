@@ -1,0 +1,28 @@
+---
+title: "LicenseRevocationMessage"
+description: "A Message in the Musical Works Notification and Licensing Message Suite Standard, which conveys information about a License or Claim being invalidated."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Message · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Message in the Musical Works Notification and Licensing Message Suite Standard, which conveys information about a License or Claim being invalidated.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/mwl-us-101/message-header) | The MessageHeader for the LicenseRevocationMessage. |
+| `LicenseRevocationItem` | 1–n | Required, repeatable | [LicenseRevocationItem](/reference/mwl-us-101/license-revocation-item) | A Composite containing details of the License or Claim that is being revoked. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@BusinessProfileVersionId` | Optional | string | The Identifier of the Version of the business profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The Identifier of the Version of the release profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Optional | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,31 @@
+---
+title: "ErncProposedActionType"
+description: "A Type of action that is proposed."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of action that is proposed.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DoNotResendAffectedResource` | A request to not resend the relevant Resource unless the underlying issues have been resolved. This does not affect the other Resources in the relevant Release. |
+| `DoNotResendRelease` | A request to not resend the relevant Release unless the underlying issues have been resolved. |
+| `ResendXmlOnly` | A request to resend the acknowledged Message, but not any referenced Files. |
+| `ResendXmlAndResources` | A request to resend the acknowledged Message including all Resources. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [ProposedActionType](/reference/ern-c-sftp-181/proposed-action-type) | `(value)` |
+| ERN Choreography (web services) 1.8 | [ProposedActionType](/reference/ern-c-ws-18/proposed-action-type) | `(value)` |

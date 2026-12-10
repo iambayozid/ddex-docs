@@ -1,0 +1,22 @@
+---
+title: "SubGenreCategory"
+description: "A Composite containing details of a sub-genre within the classical genre."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a sub-genre within the classical genre.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Value` | 1–n | Required, repeatable | [SubGenreCategoryValue](/reference/rin-21/sub-genre-category-value) | The text of the sub-genre. |
+
+## Used in
+
+- [GenreWithTerritory](/reference/rin-21/genre-with-territory) → `SubGenreCategory`

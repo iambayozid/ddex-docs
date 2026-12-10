@@ -1,0 +1,62 @@
+---
+title: Clips & previews
+description: Preview clips (sampled by the DSP or supplied by you), standalone clips for shorts and UGC, ClipRelease, and preview dates.
+---
+
+ERN 4.3 distinguishes two kinds of clip:
+
+| | Preview | Standalone clip |
+| --- | --- | --- |
+| Purpose | Let people **sample** before buying or streaming | Use the excerpt **on its own** (shorts, UGC sound libraries, ringtones…) |
+| `ClipType` | `Preview` | `StandaloneClip` |
+| Needs its own deal? | No. Covered by the release's deals plus visibility. | **Yes** |
+
+## Case 1: preview the DSP cuts itself (most common)
+
+Tell the DSP where to cut. No extra file:
+
+```xml
+<SoundRecordingEdition>
+  …
+  <TechnicalDetails>
+    <TechnicalResourceDetailsReference>T1</TechnicalResourceDetailsReference>
+    <DeliveryFile>… the full track …</DeliveryFile>
+    <ClipDetails>
+      <TechnicalResourceDetailsReference>T1C</TechnicalResourceDetailsReference>
+      <ClipType>Preview</ClipType>
+      <Timing>
+        <StartPoint>PT45S</StartPoint>
+        <DurationUsed>PT30S</DurationUsed>
+      </Timing>
+      <ExpressionType>Instructive</ExpressionType>   <!-- "please cut it like this" -->
+    </ClipDetails>
+  </TechnicalDetails>
+</SoundRecordingEdition>
+```
+
+## Case 2: preview file supplied by you
+
+The same, but with `ExpressionType` **`Informative`** ("this is how I cut it") and a `DeliveryFile` inside `ClipDetails`.
+
+## When previews may be played
+
+Previews follow the **visibility** dates: `ClipPreviewStartDateTime` in `ReleaseVisibility` / `TrackReleaseVisibility`. Without them, previews are allowed from the earliest deal start. See [Pre-orders & visibility](/ern/deals/pre-orders-and-visibility).
+
+## Case 3: standalone clip, same metadata as the host
+
+Use `ClipType` `StandaloneClip` in the host recording's `ClipDetails`, and send a **deal pointing to the clip's technical reference** (`DealTechnicalResourceDetailsReferenceList` → `T1C`). For example, a `RightsClaimModel` deal for a short-video platform.
+
+Several clips from one recording: add several `ClipDetails`.
+
+## Case 4: clip with different metadata ("Song (Chorus Clip)")
+
+Once the title changes, the clip is a **new recording**:
+
+- Its own `SoundRecording` of `Type` `Clip`, its own **ISRC** and `ResourceReference`.
+- `RelatedResource` `IsClipFrom` (clip → host) and `HasClip` (host → clip).
+- Referenced from a **`ClipRelease`** in the `ReleaseList`, with its own deals and `DisplayGenre`.
+- A `ClipRelease` contains **exactly one** clip resource, of clip type `StandaloneClip`.
+
+## ERN 4.2 and earlier
+
+Clip information lived in `SoundRecording/TechnicalDetails/PreviewDetails`, and preview files were flagged with `IsPreview`. The visibility composites existed from 4.2. In 4.1 and earlier, preview dates were inside `DealTerms`.

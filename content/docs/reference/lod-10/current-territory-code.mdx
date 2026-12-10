@@ -1,0 +1,28 @@
+---
+title: "CurrentTerritoryCode"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IdentifierType` | Optional | [TerritoryCodeType](/reference/allowed-values/territory-code-type) (allowed values) | A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 or 3166-2 standard (or Worldwide). |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `TerritoryCode`
+- [RightShare](/reference/lod-10/right-share) → `TerritoryCode`
+- [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) → `TerritoryCode`
+- [SocietyAffiliation](/reference/lod-10/society-affiliation) → `ExcludedTerritoryCode`
+- [SocietyAffiliation](/reference/lod-10/society-affiliation) → `TerritoryCode`

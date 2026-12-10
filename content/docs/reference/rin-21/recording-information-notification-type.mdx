@@ -1,0 +1,43 @@
+---
+title: "RecordingInformationNotificationType"
+description: "A Message in the DDEX Recording Information Notification standard, containing information about one or more RecordingComponents or Recordings as well as related entities such as…"
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Message in the DDEX Recording Information Notification standard, containing information about one or more RecordingComponents or Recordings as well as related entities such as Projects, Parties, Sessions and MusicalWorks. The RecordingComponents or Recordings described in a RecordingInformationNotification belong, typically, to the same Project.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rin-21/message-header) | The MessageHeader for the RecordingInformationNotification. |
+| `Comment` | 0–n | Optional, repeatable | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Message. |
+| `PartyList` | 0–1 | Optional | [PartyList](/reference/rin-21/party-list) | A Composite containing details of one or more Parties relating to the reported MusicalWorks. |
+| `MusicalWorkList` | 0–1 | Optional | [MusicalWorkList](/reference/rin-21/musical-work-list) | A Composite containing details of one or more MusicalWorks. |
+| `ResourceList` | 0–1 | Optional | [ResourceList](/reference/rin-21/resource-list) | A Composite containing details of one or more Resources. |
+| `RecordingComponentList` | 0–1 | Optional | [RecordingComponentList](/reference/rin-21/recording-component-list) | A Composite containing details of one or more RecordingComponents. |
+| `ProjectList` | 0–1 | Optional | [ProjectList](/reference/rin-21/project-list) | A Composite containing details of one or more Projects. |
+| `SessionList` | 0–1 | Optional | [SessionList](/reference/rin-21/session-list) | A Composite containing details of one or more Sessions. |
+| `EquipmentList` | 0–1 | Optional | [EquipmentList](/reference/rin-21/equipment-list) | A Composite containing details of Equipment. |
+| `DataCarrierList` | 0–1 | Optional | [DataCarrierList](/reference/rin-21/data-carrier-list) | A Composite containing details of one or more DataCarriers. |
+| `ElementList` | 0–1 | Optional | [ElementList](/reference/rin-21/element-list) | A Composite containing details of one or more Elements. |
+| `FileList` | 0–1 | Optional | [FileList](/reference/rin-21/file-list) | A Composite containing details of one or more Files. |
+| `TransferList` | 0–1 | Optional | [TransferList](/reference/rin-21/transfer-list) | A Composite containing details of one or more Transfers. |
+| `ImportedRinFiles` | 0–1 | Optional | [ImportedRinFiles](/reference/rin-21/imported-rin-files) | A Composite containing details of one or more Files incorporated into the RecordingInformationNotification. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SchemaVersionId` | Required | string | The Identifier of the Version of the XML schema used for the File. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of the RecordingInformationNotification as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ImportedRinFiles](/reference/rin-21/imported-rin-files) → `IncorporatedRecordingInformationNotificationFile`

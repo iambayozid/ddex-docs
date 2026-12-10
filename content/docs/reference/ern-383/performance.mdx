@@ -1,0 +1,23 @@
+---
+title: "Performance"
+description: "A Composite containing details of a Performance."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Performance.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Territory` | 0–1 | Optional | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The territory of the Performance. |
+| `Date` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date of the Performance. This is a string with the syntax YYYY\[-MM\[-DD\]\]. The Place of the Performance should not be specified in the TerritoryCode and LocationDescription attributes. Instead, the sibling Territory element should be used. |
+
+## Used in
+
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `Performance`

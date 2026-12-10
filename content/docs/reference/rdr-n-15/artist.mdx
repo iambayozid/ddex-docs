@@ -1,0 +1,38 @@
+---
+title: "Artist"
+description: "A Composite containing details of an Artist."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of an Artist. An Artist may be described through Name, Identifier and Roles.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `DisplayArtistRole` | 1–n | Required, repeatable | [DisplayArtistRole](/reference/rdr-n-15/display-artist-role) | A Composite containing details of a ContributorRole played by the DisplayArtist. |
+| `Nationality` | 0–n | Optional, repeatable | [AllTerritoryCodeNoWorldwide](/reference/rdr-n-15/all-territory-code-no-worldwide) | The nationality of the Artist. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Artist in a group of Artists. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [HostSoundCarrier](/reference/rdr-n-15/host-sound-carrier) → `DisplayArtist`
+- [RequestedSoundRecording](/reference/rdr-n-15/requested-sound-recording) → `DisplayArtist`
+- [RequestedVideo](/reference/rdr-n-15/requested-video) → `DisplayArtist`
+- [SampledSoundRecording](/reference/rdr-n-15/sampled-sound-recording) → `DisplayArtist`
+- [SimpleHostSoundCarrier](/reference/rdr-n-15/simple-host-sound-carrier) → `DisplayArtist`
+- [SoundRecordingDetailsByTerritory](/reference/rdr-n-15/sound-recording-details-by-territory) → `DisplayArtist`

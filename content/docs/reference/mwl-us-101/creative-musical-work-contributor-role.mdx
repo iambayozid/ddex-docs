@@ -1,0 +1,26 @@
+---
+title: "CreativeMusicalWorkContributorRole"
+description: "A Composite containing details of a CreativeMusicalWorkContributorRole."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a CreativeMusicalWorkContributorRole. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [CreativeMusicalWorkContributorRole](/reference/allowed-values/creative-musical-work-contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the CreativeMusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the CreativeMusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [AtomWriter](/reference/mwl-us-101/atom-writer) → `Role`
+- [Writer](/reference/mwl-us-101/writer) → `Role`

@@ -1,0 +1,28 @@
+---
+title: "LicensingProcessStatusRequestMessage"
+description: "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys a request for information about the status within the licensing process that a ddex:License or…"
+---
+
+**MWL 2.1.2** · Message · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys a request for information about the status within the licensing process that a ddex:License or ddex:Claim request has reached.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | MessageHeader | The MessageHeader for the mwl:LicensingProcessStatusRequestMessage. |
+| `LicenseOrClaimRequestId` | 1–n | Required, repeatable | ProprietaryId | A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request whose licensing process status is requested. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@BusinessProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:LicensingProcessStatusRequestMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |

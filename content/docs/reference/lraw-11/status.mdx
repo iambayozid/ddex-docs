@@ -1,0 +1,25 @@
+---
+title: "Status"
+description: "A Composite containing details of a Status."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of a Status.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [LinkAcknowledgementStatus](/reference/allowed-values/link-acknowledgement-status) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the detailed Status. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A user-defined detailed Status that is acknowledged. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [LinkAcknowledgementMessage](/reference/lraw-11/link-acknowledgement-message) → `Status`

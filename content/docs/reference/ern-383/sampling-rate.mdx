@@ -1,0 +1,25 @@
+---
+title: "SamplingRate"
+description: "A Composite containing a SamplingRate and a UnitOfMeasure."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a SamplingRate and a UnitOfMeasure.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfMeasure` | Optional | [UnitOfFrequency](/reference/allowed-values/unit-of-frequency) (allowed values) | The UnitOfMeasure of the SamplingRate. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `SamplingRate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `AudioSamplingRate`

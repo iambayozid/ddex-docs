@@ -1,0 +1,23 @@
+---
+title: "Intensity"
+description: "A Composite containing details of an intensity."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an intensity.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Value` | 1 | Required | [IntensityValue](/reference/mead-11/intensity-value) | The value of the intensity. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `Intensity`

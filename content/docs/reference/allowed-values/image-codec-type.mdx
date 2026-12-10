@@ -1,0 +1,33 @@
+---
+title: "ImageCodecType"
+description: "A Type of ImageCodec."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of ImageCodec.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `GIF` | Grafics Interchange Format as specified by W3C. |
+| `JPEG` | An ImageCodec defined by the Joint Photographic Expert Group and specified in ISO/IEC 10918. |
+| `JPEG2000` | An ImageCodec defined by the Joint Photographic Expert Group and specified in ISO/IEC 15444. |
+| `PNG` | Portable Network Graphics, a bitmapped image format that employs lossless data compression, as specified in ISO/IEC 15948:2003. |
+| `TIFF` | Tagged Image File Format as specified by Adobe. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ImageCodecType](/reference/ern-383/image-codec-type) | `(value)` |
+| ERN 4.3.2 | [ImageCodecType](/reference/ern-432/image-codec-type) | `(value)` |

@@ -1,0 +1,33 @@
+---
+title: "RightsControllerRole"
+description: "A Role of a RightsController."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Role of a RightsController.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AdministratingRecordCompany` | A RecordCompany responsible for administering Rights in a Resource or a Release. This role does not entail any ownership or control of the exploitation of Rights, although the same Party may also be a RightsController, a RightsAdministrator, a LicensingAgent or a RightsHolder. |
+| `LocalPayee` | A company that is to be payed for the scope of rights (i.e. Period(s), Territory(/ies), and UseType(s)) defined in the accompanying RightsStatement(s). |
+| `RightsAdministrator` | A Party that administers Rights on behalf of one or more RightsControllers. |
+| `RightsController` | A Party that controls rights in one or more Creations in respect of some or all rights for specific territories, time periods, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all rights for the world, in perpetuity, for all types of Usage and for all types of CommercialModels). Creations include MusicalWorks, SoundRecordings and other Resources as well as Releases. The RightsController is in many cases is indeed also the Licensor. The RightsController may be a human being or other legal person or corporate entity. The RightsController may or may not also be the RightsAdministrator, the LicensingAgent or the RightsHolder. The RightsController may or may not be the MessageSender or MessageRecipient of a message in a specific information exchange defined by a DDEX Standard. |
+| `RightsHolder` | A Party that holds the rights in respect of some or all rights in one or more Creations for specific territories, time periods, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all rights for the world, in perpetuity, for all types of Usage and for all types of CommercialModels). The RightsHolder may be a human being or other legal person or corporate entity. The RightsHolder may or may not also be a Licensor and/or a RightsAdministrator and/or a LicensingAgent and may authorise other parties to fulfil those roles. The RightsHolder may or may not be the MessageSender or MessageRecipient of a message in a specific information exchange defined by a DDEX Standard. A Rights Holder is sometimes be referred to as a RightsOwner. |
+| `RoyaltyAdministrator` | A Party that collects and distributes royalties on behalf of one or more RightsControllers. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [RightsController](/reference/ern-383/rights-controller) | `RightsControllerRole` |
+| ERN 3.8.3 | [TypedRightsController](/reference/ern-383/typed-rights-controller) | `RightsControllerRole` |
+| ERN 4.3.2 | [ResourceRightsController](/reference/ern-432/resource-rights-controller) | `RightsControlType` |
+| ERN 4.3.2 | [WorkRightsController](/reference/ern-432/work-rights-controller) | `RightsControlType` |
+| MLC 1.4.1 | [RightsController](/reference/mlc-141/rights-controller) | `RightsControllerRole` |
+| RIN 2.1 | [RightsController](/reference/rin-21/rights-controller) | `RightsControllerRole` |

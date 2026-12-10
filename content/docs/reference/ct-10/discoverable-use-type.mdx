@@ -1,0 +1,26 @@
+---
+title: "DiscoverableUseType"
+description: "A Composite containing details of a UseType."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a UseType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [UseType_ERN](/reference/allowed-values/use-type-ern) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UseType. This is represented in an XML schema as an XML Attribute. |
+| `@IsDiscoverable` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Deal allows the ReleaseDistributor to include the release(s) referenced in the Deal to be indexed and searchable by Consumers on the ReleaseDistributor’s platform (=true) or not (=false). If this Attribute is not provided, it is assumed that this is True. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UseType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ct-10/deal-terms) → `UseType`

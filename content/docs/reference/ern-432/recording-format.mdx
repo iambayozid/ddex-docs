@@ -1,0 +1,26 @@
+---
+title: "RecordingFormat"
+description: "A Composite containing details of a Type of Resource based on its content, intended audience, format or technical characteristics."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Type of Resource based on its content, intended audience, format or technical characteristics.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RecordingFormat](/reference/allowed-values/recording-format) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the recording format. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the recording format. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/ern-432/sound-recording) → `RecordingFormat`
+- [Video](/reference/ern-432/video) → `RecordingFormat`

@@ -1,0 +1,28 @@
+---
+title: "RegistrationStatus"
+description: "A registration Status of a Resource."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A registration Status of a Resource.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ClaimMeetsCoreDataProfile` | The elements noted as to be included in the core profile are all present in the claim data provided in the message and considered processable by the MessageSender. Some of the elements noted as to be included in the recommended profile are not present, or are not considered processable by the MessageSender. The bilateral agreement between MessageSender and MessageRecipient defines what such a registration entails and whether the MessageSender will be able to pay out any revenue generated based on that claim. This implies that the ResourceRegisteredValid status also applies to the claim. |
+| `ClaimMeetsRecommendedProfile` | The elements noted as to be included in the recommended profile are all present in the claim data provided in the message and considered processable by the MessageSender. This implies that the claim also meets the core profile. |
+| `PendingReview` | A State in which a Resource is pending review. |
+| `ResourceRegisteredInvalid` | A State in which a Resource has been registered as being invalid due to errors, and is not payable. |
+| `ResourceRegisteredValid` | The message is a valid MLC message and the MessageSender was able to register the claim based on the claim data provided in the message. However, not all of the fields noted as to be included in the core profile are available to the MessageSender. The bilateral agreement between MessageSender and MessageRecipient defines what such a registration entails and whether the MessageSender will be able to pay out any revenue generated based on that claim. |
+| `RegistrationRejected` | A State in which the registration of a Resource has been rejected due to errors. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MLC 1.4.1 | [RightsClaim](/reference/mlc-141/rights-claim) | `RegistrationStatus` |
+| RDR-N 1.5 | [RightsClaim](/reference/rdr-n-15/rights-claim) | `RegistrationStatus` |

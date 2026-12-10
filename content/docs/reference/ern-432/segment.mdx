@@ -1,0 +1,25 @@
+---
+title: "Segment"
+description: "A Composite containing details of a segment of a Resource."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a segment of a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartTime` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The start time of the segment, measured from the start of the Resource (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `Duration` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the segment (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| ↳ `EndTime` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The end time of the segment, measured from the start of the Resource (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [ConditionForRightsClaimPolicy](/reference/ern-432/condition-for-rights-claim-policy) → `Segment`

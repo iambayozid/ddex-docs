@@ -1,0 +1,25 @@
+---
+title: "HashSum"
+description: "A Composite containing details of a hash sum and its governing Algorithm."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a hash sum and its governing Algorithm.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `HashSumValue` | 1 | Required | string | The value of the hash sum. |
+| `HashSumAlgorithmType` | 1 | Required | [HashSumAlgorithmType](/reference/ern-c-sftp-181/hash-sum-algorithm-type) | A Composite containing details of the Type of HashSumAlgorithm governing the hash sum. |
+| `HashSumDataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the hash sum. |
+
+## Used in
+
+- [ErnMessageInBatch](/reference/ern-c-sftp-181/ern-message-in-batch) → `HashSum`
+- [FtpMessageHeader](/reference/ern-c-sftp-181/ftp-message-header) → `HashSum`

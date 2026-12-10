@@ -1,0 +1,43 @@
+---
+title: "MetadataSourceReference"
+description: "A Composite containing details of a claim made by a metadata provider."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a claim made by a metadata provider.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `U[\d\-_a-zA-Z]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AssertionDateTime` | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime of the Assertion made by the metadata provider, in ISO 8601 format: YYYY-MM-DDThh:mm:ssTZD. |
+| `@Status` | Optional | [AssertionStatus](/reference/allowed-values/assertion-status) (allowed values) | A Status of the Assertion made by the metadata provider. This attribute allows to say if the Assertion has been proactively verified (as opposed to ingested from a data source that may not be 100% reliable). Absence of a Status means that no specific status is asserted. |
+| `@Weight` | Optional | decimal number | A weighting factor for the asserted metadata computed by an AI algorithm. The Weight shall be provided as a Decimal between 0 and 100. |
+
+## Used in
+
+- [ArtistType](/reference/pie-10/artist-type) → `MetadataSourceReference`
+- [ArtisticInfluence](/reference/pie-10/artistic-influence) → `MetadataSourceReference`
+- [Award](/reference/pie-10/award) → `MetadataSourceReference`
+- [Biography](/reference/pie-10/biography) → `MetadataSourceReference`
+- [ClassicalPeriod](/reference/pie-10/classical-period) → `MetadataSourceReference`
+- [CommentaryNote](/reference/pie-10/commentary-note) → `MetadataSourceReference`
+- [Epoch](/reference/pie-10/epoch) → `MetadataSourceReference`
+- [Event](/reference/pie-10/event) → `MetadataSourceReference`
+- [Focus](/reference/pie-10/focus) → `MetadataSourceReference`
+- [Gender](/reference/pie-10/gender) → `MetadataSourceReference`
+- [Image](/reference/pie-10/image) → `MetadataSourceReference`
+- [Nationality](/reference/pie-10/nationality) → `MetadataSourceReference`
+- [PartyName](/reference/pie-10/party-name) → `MetadataSourceReference`
+- [PartyType](/reference/pie-10/party-type) → `MetadataSourceReference`
+- [PrimaryRole](/reference/pie-10/primary-role) → `MetadataSourceReference`
+- [RelatedCreationForParty](/reference/pie-10/related-creation-for-party) → `MetadataSourceReference`
+- [RelatedParty](/reference/pie-10/related-party) → `MetadataSourceReference`
+- [VocalRegister](/reference/pie-10/vocal-register) → `MetadataSourceReference`

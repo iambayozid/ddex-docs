@@ -1,0 +1,25 @@
+---
+title: "Category"
+description: "A Composite containing details of a category."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a category. The Atom cagegory construct is defined in section 4.2.2 of the format spec.
+>
+> — official DDEX definition
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@term` | Required | string | The term. This is represented in an XML schema as an XML Attribute. |
+| `@scheme` | Optional | URI | The scheme. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+| `@label` | Optional | string | The label. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/mwl-us-101/entry) → `category`
+- [EntryType](/reference/mwl-us-101/entry-type) → `category`
+- [Feed](/reference/mwl-us-101/feed) → `category`
+- [Source](/reference/mwl-us-101/source) → `category`

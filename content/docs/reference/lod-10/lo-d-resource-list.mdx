@@ -1,0 +1,23 @@
+---
+title: "LoDResourceList"
+description: "A Composite containing a list of CatalogResourceReferences for Resources included in a CatalogTransfer."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing a list of CatalogResourceReferences for Resources included in a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogResourceReference` | 1–n | Required, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a Resource (specific to this Message) that is part of the catalog. This is a LocalResourceAnchorReference starting with the letter A. |
+
+## Used in
+
+- [CatalogTransfer](/reference/lod-10/catalog-transfer) → `RestrictingResourceList`
+- [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) → `ResourceList`

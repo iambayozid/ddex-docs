@@ -1,0 +1,31 @@
+---
+title: "TextId"
+description: "A Composite containing details of Identifiers of a Text."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of Identifiers of a Text.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISBN` | 0–1 | Optional | string | The ISBN (International Standard Book Number defined in ISO 2108) for the Text. An ISBN is a 13-digit number. Pre-2007, ISBNs, which had 10-digits and are now deprecated, are converted by adding the prefix '978' and re-calculating the check character. DDEX will enforce the syntax 97\[8-9\]\[0-9\]\{9\}\[X0-9\] in the future. |
+| `ISSN` | 0–1 | Optional | string | The ISSN (International Standard Serial Number defined in ISO 3297) identifying the Text. An ISSN comprises two groups of four digits, separated by a hyphen and a control digit. DDEX will enforce the syntax \[0-9\]\{4\}-\[0-9\]\{3\}\[X0-9\] in the future. |
+| `SICI` | 0–1 | Optional | string | The SICI (Serial Item and Contribution Identifier defined in ANSI/NISO Z39.56-199) for the Text. DDEX will enforce the syntax \[0-9\]\{4\}-\[0-9\]\{3\}\[X0-9\].+ in the future. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Text (usually one per society involved in the messaging). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsReplaced` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Text](/reference/ern-432/text) → `ResourceId`

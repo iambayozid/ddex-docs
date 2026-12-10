@@ -1,0 +1,30 @@
+---
+title: PIE (Party Identification and Enrichment)
+description: Rich metadata about artists, writers, labels and other parties, such as biographies, images, focus tracks, awards and social links.
+---
+
+**PIE** is MEAD's sibling for **parties**: artists, writers, producers, labels. Use it for biographies, photos, nicknames and **focus tracks**.
+
+- Namespace `http://ddex.net/xml/pie/10`. Schema: [PIE reference](/reference/pie-10).
+- Messages: **`PieMessage`** (push data) and **`PieRequestMessage`** (ask a provider for data about specific parties).
+
+## What a Party can carry
+
+| Element | Use |
+| --- | --- |
+| `PartyId`, `PartyName` (incl. nicknames, transliterations) | Identification and search |
+| `PartyType`, `ArtistType`, `Gender`, `Nationality`, `PrimaryRole` | Classification |
+| `Biography`, `CommentaryNote` | Text for artist pages |
+| `Image` | Press photos and portraits |
+| `Event` | Birth, death, formation, break-up… |
+| `RelatedParty` | Band members, aliases, labels |
+| `RelatedCreation` | Signature works or recordings |
+| `Focus` | **Focus track**: "the latest George Ezra track" may not be the most recently released one |
+| `Award`, `ArtisticInfluence`, `Epoch`, `ClassicalPeriod`, `VocalRegister` | Enrichment |
+| `SocialMediaURL` | Official profiles |
+
+## Rules
+
+- Like MEAD: **each provider's latest message is its statement of truth** for that party. Omit a fact to retract it.
+- Identify parties with strong IDs (ISNI, IPI, DSP artist IDs) so the DSP can match them to its artist pages.
+- Rights in photos and biographies must be cleared for the DSP's use.

@@ -1,0 +1,42 @@
+---
+title: "RecordingPartType"
+description: "A Type of recording part."
+---
+
+**Allowed value set** · 17 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of recording part.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Breakdown` | \[missing definition\] |
+| `Bridge` | A Part that connects other Parts of words and/or music in a Recording. |
+| `Chorus` | A Part of the Lyrics that is repeated after each Verse. |
+| `Coda` | \[missing definition\] |
+| `Drop` | A Part characterized by the point in time a build-up and/or Intro, after reaching its climactic point, switches to the (often) bass-driven body of a Recording. There can be more than one of these points in time within the same Recording. Drops are found in genres such as dubstep and drum & bass. |
+| `Head` | \[missing definition\] |
+| `Hook` | A Part of a Track that is most memorable. |
+| `Intro` | A Part of a Recording that a DJ can talk over without obscuring the vocals or lead melody. |
+| `KeyChange` | A Part of a Recording characterized by a musical key change. |
+| `MiddleEighth` | A Part of a Recording with a significantly different melody and lyrics, which helps a song develop itself by creating a contrast to the previously played part. A MiddleEighth is usually placed after the second Chorus. |
+| `Outro` | A Part of a Recording with a concluding section comprising music and/or words which is neither a Verse or a Chorus. |
+| `PreChorus` | \[missing definition\] |
+| `Preview` | A Part of a Recording that a Service is recommended to use when preparing a preview. |
+| `SoloSection` | \[missing definition\] |
+| `Used` | A Part of a Recording that has been used for some particular purpose which is given in the Comment element. Further information on the usage is given in the UsageInformation element. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Verse` | A group of lines in the Lyrics that form a unit. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [RecordingPartType](/reference/mead-11/recording-part-type) | `(value)` |

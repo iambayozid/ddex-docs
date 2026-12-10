@@ -1,0 +1,22 @@
+---
+title: "ReleaseList"
+description: "A Composite containing details of one or more Releases."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Release` | 1–n | Required, repeatable | [Release](/reference/mwl-us-101/release) | A Composite containing details of a DDEX Release. |
+
+## Used in
+
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `ReleaseList`

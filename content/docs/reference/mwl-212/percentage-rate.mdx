@@ -1,0 +1,26 @@
+---
+title: "PercentageRate"
+description: "A ddex:Composite containing details of a ddex:PercentageRate."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:PercentageRate.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@PercentageType` | Required | PercentageType | A ddex:Type of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@Namespace` | Optional | string | The ddex:Namespace of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@UserDefinedValue` | Optional | string | A ddex:UserDefined value of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) → `PercentageRate`

@@ -1,0 +1,9 @@
+{
+  "title": "LRAW 1.1",
+  "pages": [
+    "index",
+    "LinkResourceAndWorkMessage",
+    "LinkAcknowledgementMessage",
+    "LinkRequestMessage"
+  ]
+}

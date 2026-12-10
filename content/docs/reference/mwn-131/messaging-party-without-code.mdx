@@ -1,0 +1,31 @@
+---
+title: "MessagingPartyWithoutCode"
+description: "A Composite containing details of a MessagingParty."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a MessagingParty.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named MessagingPartyWithoutCode to disambiguate it from the basic MessagingParty Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 1 | Required | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Party according to the DdexPartyId standard DDEX-DPID. |
+| `PartyName` | 0–1 | Optional | [PartyNameWithoutCode](/reference/mwn-131/party-name-without-code) | A Composite containing details of the PartyNames for the Party handling the Message. |
+| `TradingName` | 0–1 | Optional | string | A Composite containing a TradingName for the Party handling the Message. |
+
+## Used in
+
+- [MessageAuditTrailEvent](/reference/mwn-131/message-audit-trail-event) → `MessagingPartyDescriptor`
+- [MessageHeader](/reference/mwn-131/message-header) → `MessageRecipient`
+- [MessageHeader](/reference/mwn-131/message-header) → `MessageSender`
+- [MessageHeader](/reference/mwn-131/message-header) → `ReceivedOnBehalfOf`
+- [MessageHeader](/reference/mwn-131/message-header) → `SentAsRequestedBy`
+- [MessageHeader](/reference/mwn-131/message-header) → `SentOnBehalfOf`

@@ -1,0 +1,24 @@
+---
+title: "BitRate"
+description: "A Composite containing a BitRate and a UnitOfMeasure."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing a BitRate and a UnitOfMeasure.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfMeasure` | Optional | [UnitOfBitRate](/reference/allowed-values/unit-of-bit-rate) (allowed values) | The UnitOfMeasure of the BitRate. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTermsTechnicalInstantiation](/reference/ct-10/deal-terms-technical-instantiation) → `BitRate`

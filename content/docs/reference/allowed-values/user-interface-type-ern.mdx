@@ -1,0 +1,38 @@
+---
+title: "UserInterfaceType_ERN"
+description: "A Type of physical interface by which a Consumer uses a Service or Release."
+---
+
+**Allowed value set** · 12 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of physical interface by which a Consumer uses a Service or Release.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ConnectedDevice` | A device for interacting with Releases that is directly connected to the Internet. This includes set-top boxes. |
+| `GameConsole` | An interactive entertainment Computer or electronic device with the primary function to manipulate the video display signal of a display device (a television, monitor, etc.) to display a Game. |
+| `Jukebox` | A device for playing back audio and/or audio-visual Resources in a defined public location on demand by an individual Consumer usually following payment. |
+| `KaraokeMachine` | A device for Karaoke applications. |
+| `Kiosk` | A device in a fixed physical location for vending Resources chosen by an individual Consumer usually upon payment onto a physical Carrier. |
+| `LocalStorageJukebox` | A Jukebox where the Releases are stored locally. |
+| `PersonalComputer` | A small Computer based on a microprocessor. In addition to the microprocessor, a PersonalComputer has a keyboard for entering data, a monitor for displaying information, speakers for producing sound and a storage device for saving data. A PersonalComputer may be a desktop or laptop, and it may run a variety of OperatingSystems. |
+| `PhysicalMediaWriter` | A device that can be used to transfer Resources to physical media such as CD-ROMs, DVDs or flash memory. |
+| `PortableDevice` | A small, portable device with many of the features of a laptop PersonalComputer, which is also or primarily designed for storing, organizing and playing Resources. |
+| `RemoteStorageJukebox` | A Jukebox where the Releases are stored remotely and are accessed during play-back. |
+| `SmartSpeakers` | Smart Loudspeakers. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [UserInterfaceType](/reference/ct-10/user-interface-type) | `(value)` |
+| ERN 4.3.2 | [UserInterfaceType](/reference/ern-432/user-interface-type) | `(value)` |

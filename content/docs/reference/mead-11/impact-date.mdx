@@ -1,0 +1,23 @@
+---
+title: "ImpactDate"
+description: "A Composite containing details of a Date when a track started to receive a significant amount of airplay."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Date when a track started to receive a significant amount of airplay.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Date` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The impact Date (in ISO 8601 format: YYYY-MM-DD). |
+| `TerritoryCode` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/mead-11/current-territory-code) | A Territory in which the impact Date applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `ImpactDate`

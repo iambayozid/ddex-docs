@@ -1,0 +1,24 @@
+---
+title: "HashSum"
+description: "A Composite containing details of a HashSum and its governing algorithm."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a HashSum and its governing algorithm.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `HashSum` | 1 | Required | string | The value of the HashSum. |
+| `HashSumAlgorithmType` | 1 | Required | [HashSumAlgorithmType](/reference/ern-383/hash-sum-algorithm-type) | A Composite containing details of the Type of HashSumAlgorithm governing the HashSum. |
+| `HashSumDataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the HashSum. |
+
+## Used in
+
+- [File](/reference/ern-383/file) → `HashSum`

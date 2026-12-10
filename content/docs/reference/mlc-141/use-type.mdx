@@ -1,0 +1,28 @@
+---
+title: "UseType"
+description: "A Composite containing details of a UseType."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a UseType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [UseType](/reference/allowed-values/use-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UseType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UseType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ArtistDelegatedUsageRights](/reference/mlc-141/artist-delegated-usage-rights) → `UseType`
+- [DelegatedUsageRights](/reference/mlc-141/delegated-usage-rights) → `UseType`
+- [RevenueByUsage](/reference/mlc-141/revenue-by-usage) → `UseType`
+- [RightsConflict](/reference/mlc-141/rights-conflict) → `UseType`

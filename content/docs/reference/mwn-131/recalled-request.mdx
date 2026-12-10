@@ -1,0 +1,23 @@
+---
+title: "RecalledRequest"
+description: "A Composite containing details of a recalled Request for a claim for RightShares."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a recalled Request for a claim for RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RequestId` | 1 | Required | [ProprietaryId](/reference/mwn-131/proprietary-id) | A Composite containing details of an Identifier of the recalled Request. |
+| `Reason` | 0–1 | Optional | [Reason](/reference/mwn-131/reason) | A Composite containing details of the Reason for the recalled Request. |
+
+## Used in
+
+- [RecalledRequestMessage](/reference/mwn-131/recalled-request-message) → `RecalledRequest`

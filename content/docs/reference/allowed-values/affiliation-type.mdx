@@ -1,0 +1,31 @@
+---
+title: "AffiliationType"
+description: "A Type of an affiliated Party."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of an affiliated Party.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `MusicLicensingCompany` | An Organization that is duly authorised to issue Licenses and collect and distribute royalties for the use of SoundRecordings and music Videos on behalf of the owners of the SoundRecordings and music Videos (usually a RecordCompany) and/or Performers. MusicLicensingCompanies may issue Licenses on behalf of phonogram producers, Performers or both. Note: MusicLicensingCompanies were previously referred to as Producers (and/or Performers) Collection Societies (PCSs). |
+| `MusicPublisher` | A Party that enters into contracts and/or assignments with composer(s) in respect of their copyright MusicalWorks and in return for a proportion of the royalties generated from their use, undertakes work on behalf of the composer(s) including but not limited to promoting the usage of the Works, licensing their use, collecting and distributing royalties and developing writing partnerships with other composer(s). This term includes OriginalPublisher and SubPublisher. |
+| `MusicRightsSociety` | An Organization for the collective management and licensing of Rights in MusicalWorks. |
+| `RecordCompany` | An Organization that enters into contracts and/or assignments with Artist(s) in respect of their Performances on SoundRecordings and in return for a proportion of the royalties generated from their use, undertakes work on behalf of the composer(s) including but not limited to financing, online and physical distribution and licensing of the SoundRecordings. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [Affiliation](/reference/ern-432/affiliation) | `Type` |
+| RIN 2.1 | [Affiliation](/reference/rin-21/affiliation) | `Type` |

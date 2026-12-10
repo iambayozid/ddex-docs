@@ -1,0 +1,35 @@
+---
+title: "LicenseRequestMessage"
+description: "A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a Request for a License for a MusicalWork or RightShare…"
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Message · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a Request for a License for a MusicalWork or RightShare thereof. The message can also be used to convey intentions to use under an existing License (e.g. when controlled composition clauses apply or when a statutory License applies). This message has been developed specifically for the US market.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/mwl-us-101/message-header) | The MessageHeader for the LicenseRequestMessage. |
+| `MessagePurpose` | 1 | Required | [RequestMessagePurpose](/reference/allowed-values/request-message-purpose) (allowed values) | The purpose of the LicenseRequestMessage, which can be used to request a License or to notify the MessageRecipient of the intent to use a Work. |
+| `PartyList` | 1 | Required | [PartyList](/reference/mwl-us-101/party-list) | A Composite containing details of one or more Parties relating to the reported MusicalWorks. |
+| `WorkList` | 1 | Required | [WorkList](/reference/mwl-us-101/work-list) | A Composite containing details of one or more MusicalWorks reported in this Message. |
+| `ResourceList` | 0–1 | Optional | [ResourceList](/reference/mwl-us-101/resource-list) | A Composite containing details of one or more Resources for the reported MusicalWorks. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseList](/reference/mwl-us-101/release-list) | A Composite containing details of one or more Releases relating to the requests. |
+| `RightShareList` | 1 | Required | [RightShareList](/reference/mwl-us-101/right-share-list) | A Composite containing details of RightShares for the reported MusicalWorks. |
+| `ConditionList` | 1 | Required | [ConditionList](/reference/mwl-us-101/condition-list) | A Composite containing details of a list of conditions and/or limitations for Usages. |
+| `LicenseRequestList` | 1 | Required | [LicenseRequestList](/reference/mwl-us-101/license-request-list) | A Composite containing details of one or more Requests for a License. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@BusinessProfileVersionId` | Optional | string | The Identifier of the Version of the business profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The Identifier of the Version of the release profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Optional | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

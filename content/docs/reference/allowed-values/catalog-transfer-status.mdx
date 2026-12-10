@@ -1,0 +1,24 @@
+---
+title: "CatalogTransferStatus"
+description: "A Status of a CatalogTransfer."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status of a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Confirmed` | A State in which a CatalogTransfer is confirmed for all Releases. |
+| `Pending` | A State in which a CatalogTransfer is pending for all Releases. |
+| `Rejected` | A State in which a CatalogTransfer is rejected for all Releases. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [CatalogTransferConfirmation](/reference/ct-10/catalog-transfer-confirmation) | `CatalogTransferStatus` |

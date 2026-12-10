@@ -1,0 +1,28 @@
+---
+title: "RevenueByTerritory"
+description: "A Composite containing details of a Revenue specified for a Territory."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Revenue specified for a Territory.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryCode` | 1 | Required | [AllTerritoryCode](/reference/rdr-n-15/all-territory-code) | A Territory for which Revenue is reported. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `UserName` | 1 | Required | string | An Identifier of a user. |
+| `UserRole` | 1 | Required | string | A Description providing information about the role the user of the SoundRecording. This Comment is used to further detail the UserName. |
+| `DurationUsed` | 0–n | Optional, repeatable | duration (ISO 8601, e.g. `PT3M25S`) | A Duration of the SoundRecording that has been used in a specified context (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `NumberOfUsages` | 0–n | Optional, repeatable | integer | A number of times a SoundRecording has been used. |
+| `IsCredit` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Revenue is a credit (=true) or a debit (=false). |
+| `Revenue` | 1 | Required | [Revenue](/reference/rdr-n-15/revenue) | A Composite containing details of a Revenue. |
+
+## Used in
+
+- [RevenueByUsage](/reference/rdr-n-15/revenue-by-usage) → `RevenueByTerritory`

@@ -1,0 +1,45 @@
+---
+title: ℗ and © lines
+description: PLine and CLine, what each means legally, where to send them, and how to format them.
+---
+
+| | ℗ `PLine` | © `CLine` |
+| --- | --- | --- |
+| Protects | The **sound recording** (phonogram) | Everything else: **artwork**, booklet, packaging, text |
+| Says | Year of first release + owner of the recording rights | Year + owner of the copyright in the artwork and packaging |
+| Example | ℗ 2025 Example Records Ltd | © 2025 Example Records Ltd |
+| In ERN 4.3 | On `SoundRecordingEdition` (and `Release`) | On `Release` (and images or text) |
+
+```xml
+<PLine>
+  <Year>2025</Year>
+  <PLineCompany>Example Records Ltd</PLineCompany>
+  <PLineText>℗ 2025 Example Records Ltd</PLineText>
+</PLine>
+<CLine>
+  <Year>2025</Year>
+  <CLineCompany>Example Records Ltd</CLineCompany>
+  <CLineText>© 2025 Example Records Ltd</CLineText>
+</CLine>
+```
+
+| Element | Card. | Notes |
+| --- | --- | --- |
+| `Year` | 0–1 | The ℗ year is the year the recording was **first released anywhere**, not the reissue year |
+| `PLineCompany` / `CLineCompany` | 0–1 | The current rights owner |
+| `PLineText` / `CLineText` | 1 | The full line as it should be displayed |
+| Attributes | | `ApplicableTerritoryCode` (different owners per territory), `LanguageAndScriptCode`, `IsDefault` |
+
+## Why it matters
+
+- ℗ notices tell broadcasters and CMOs **who to pay** for the recording. In many countries they also simplify proving ownership in infringement cases.
+- DSPs show them on the album page. If you send a `CLine`, the profiles say the DSP **must** ingest it.
+
+## Rules of thumb
+
+- Send a ℗ line on **every recording** (it lives in the edition in 4.3) and on the release.
+- Send a © line on the release.
+- **Reissues:** keep the original ℗ year for old recordings. The release ℗ may list several years if recordings come from different years.
+- **Immersive editions** can carry their own ℗ (new mix, new year). See [Immersive audio](/ern/special/immersive-audio).
+- Write the symbol in the text (℗ / ©), or "(P)" / "(C)" if your system cannot handle the symbols. DSPs normalise these.
+- Avoid putting the label's marketing slogan or URLs in the text.

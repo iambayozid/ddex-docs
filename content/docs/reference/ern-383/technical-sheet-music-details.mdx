@@ -1,0 +1,39 @@
+---
+title: "TechnicalSheetMusicDetails"
+description: "A Composite containing technical details of a SheetMusic."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing technical details of a SheetMusic.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TechnicalResourceDetailsReference` | 1 | Required | ID matching `T[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the TechnicalSheetMusicDetails within the Release which contains it. This is a LocalTechnicalResourceDetailsAnchor starting with the letter T. |
+| `DrmPlatformType` | 0–1 | Optional | [DrmPlatformType](/reference/ern-383/drm-platform-type) | A Composite containing details of a Type of DrmPlatform. |
+| `ContainerFormat` | 0–1 | Optional | [ContainerFormat](/reference/ern-383/container-format) | A Composite containing details of a ContainerFormat. |
+| `SheetMusicCodecType` | 0–1 | Optional | [SheetMusicCodecType](/reference/ern-383/sheet-music-codec-type) | A Composite containing details of a Type of SheetMusicCodec. |
+| `IsPreview` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SheetMusic is technically a preview of the parent Resource (=true) or not (=false). Note that nothing can be implied from this element as to the conditions under which the preview can be made available. |
+| `PreviewDetails` | 0–1 | Optional | [PreviewDetails](/reference/ern-383/preview-details) | A Composite containing details of a preview. |
+| `FulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| `ConsumerFulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of when a consumer is able to get hold of the SheetMusic. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `FileAvailabilityDescription` | 1–n | Required, repeatable | [Description](/reference/ern-383/description) | A Composite containing a Description providing details of how a DSP can obtain a File that contains the SheetMusic. |
+| ↳ `File` | 1–n | Required, repeatable | [File](/reference/ern-383/file) | A Composite containing details of a File containing the SheetMusic that a DSP can obtain. |
+| `Fingerprint` | 0–n | Optional, repeatable | [Fingerprint](/reference/ern-383/fingerprint) | A Composite containing details of a Fingerprint and its governing algorithm. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the TechnicalSheetMusicDetails as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `TechnicalSheetMusicDetails`

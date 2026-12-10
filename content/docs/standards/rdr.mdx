@@ -1,0 +1,45 @@
+---
+title: RDR (Recording Data and Rights)
+description: Neighbouring rights. Labels and performers declare recordings and claims to music licensing companies, which report revenue and resolve conflicts.
+---
+
+**RDR** covers rights in **sound recordings and music videos** collected by **music licensing companies** (MLCs: PPL, SoundExchange, GVL, SCPP and others). Labels and performers tell MLCs what they own, MLCs exchange data among themselves, and MLCs report revenue back.
+
+| Part | Name | Purpose |
+| --- | --- | --- |
+| 1 | **RDR-C**: choreography | Cloud-storage transport: batches, `ManifestMessage`, `RdrAcknowledgementMessage` |
+| 2 | **RDR-N**: notification | Claims, requests, sales reports, collection mandates |
+| 3 | **RDR-R**: revenue reporting | MLC → rights holders: revenue reports |
+| 4 | **RCC**: rights claim conflicts | MLC → claimants when claims exceed 100%, plus their responses |
+
+## RDR-N (v1.5) messages
+
+Namespace `http://ddex.net/xml/rdr-n/15`. [Reference](/reference/rdr-n-15).
+
+| Message | Meaning |
+| --- | --- |
+| `DeclarationOfSoundRecordingRightsClaimMessage` | "I own or control these recordings (and these performers played on them)" |
+| `RequestSoundRecordingRightsClaimMessage` | MLC asks for claims on recordings or videos |
+| `RevokeSoundRecordingRightsClaimMessage` | Withdraw a claim |
+| `RightsClaimStatusUpdateMessage` | MLC reports the status of claims |
+| `SalesReportMessage`, `DeclarationOfRevenueMessage` | Sales and revenue data between MLCs |
+| `AssertionOfCollectionMandateMessage` (+ status update, revoke) | "I collect on behalf of X in territory Y" |
+
+The older **MLC 1.4.1** schema ([reference](/reference/mlc-141)) is RDR-N's predecessor.
+
+## RDR-C acknowledgements
+
+`RdrAcknowledgementMessage` with batch and message acknowledgements. Statuses: `FileReceived`, `FileValid`, `Error`.
+
+## RDR-R revenue reports
+
+Flat records: `RHEA` (header), `RS01` (summary), `RD01`–`RD03` (revenue details), `SRS1`/`SRD1` (single-record variants). Report as `RevenueReport`, or as `RevenueSummary` + `RevenueDetails`.
+
+## Conflicts (RCC)
+
+When the claims on a recording total **more than 100%**, the MLC notifies every claimant. Each responds that it **maintains**, **updates** or **revokes** its claim.
+
+## Tips
+
+- Classical and compilation recordings have special guidance (register each recording; compilations need care with the original release).
+- Use ISRCs and performer IDs (ISNI, IPN) consistently with your ERN data.

@@ -1,0 +1,24 @@
+---
+title: "DataCarrierContentItem"
+description: "A Composite containing details of an item located on a DataCarrier."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an item located on a DataCarrier.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SequenceNumber` | 1 | Required | integer | The number indicating the order of the ContentItem in a group of ContentItems within a DataCarrier. |
+| `Description` | 1 | Required | string | A textual Description of the ContentItem. |
+| `Comment` | 0–1 | Optional | string | An additional Comment about the ContentItem. |
+
+## Used in
+
+- [DataCarrierContent](/reference/rin-21/data-carrier-content) → `DataCarrierContentItem`

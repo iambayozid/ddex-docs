@@ -1,0 +1,56 @@
+---
+title: "VideoDetailsByTerritory"
+description: "A Composite containing details of Descriptors and other attributes of a Video which may vary according to Territory of release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of Descriptors and other attributes of a Video which may vary according to Territory of release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the SoundRecording details apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the SoundRecording details do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the SoundRecording. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of the DisplayArtist for the SoundRecording. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `DisplayConductor` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of a DisplayConductor for the Video. A DisplayConductor may be described through Name, Identifier and Roles. |
+| `ResourceContributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details of a Contributor to the Video. |
+| `IndirectResourceContributor` | 0–n | Optional, repeatable | [IndirectResourceContributor](/reference/ern-383/indirect-resource-contributor) | A Composite containing details of an indirect Contributor to the SoundRecording. |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) used in the SoundRecording. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [Name](/reference/ern-383/name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `LabelName` | 0–n | Optional, repeatable | [LabelName](/reference/ern-383/label-name) | A Composite containing the Name of the Label under which the Release is to be marketed. The use of multiple LabelNames is discouraged unless used to communicate label names in different languages and/or scripts. |
+| `RightsController` | 0–n | Optional, repeatable | [TypedRightsController](/reference/ern-383/typed-rights-controller) | A Composite containing details of RightsController of Rights in the Video. |
+| `RemasteredDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was re-mastered (usually digitally). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `ResourceReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `OriginalResourceReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was originally published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-383/p-line) | A Composite containing details of the PLine for the SoundRecording. |
+| `CourtesyLine` | 0–1 | Optional | [CourtesyLine](/reference/ern-383/courtesy-line) | A Composite containing an Annotation Annotation which acknowledges record companies and/or other Parties giving permission for guests Artists or others featured on the Video. |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the Video in a group of Videos in a Release. |
+| `HostSoundCarrier` | 0–n | Optional, repeatable | [HostSoundCarrier](/reference/ern-383/host-sound-carrier) | A Composite containing details of a HostSoundCarrier on which the Video appears (e.g., the CD on which it was originally released). This Composite exists in the Release Notification Message Suite Standard, to support the identification and matching of Video information. |
+| `MarketingComment` | 0–1 | Optional | [Comment](/reference/ern-383/comment) | A Composite containing a Comment about the promotion and marketing of the Video. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/ern-383/genre) | A Composite containing details of a Genre to which the Video belongs. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningType](/reference/ern-383/parental-warning-type) | A Composite containing details of the classification of the Video according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `AvRating` | 0–n | Optional, repeatable | [AvRating](/reference/ern-383/av-rating) | A Composite containing details of a rating for the Video. |
+| `FulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| `Keywords` | 0–n | Optional, repeatable | [Keywords](/reference/ern-383/keywords) | A Composite containing details of a Description of the Video containing Keywords. |
+| `Synopsis` | 0–1 | Optional | [Synopsis](/reference/ern-383/synopsis) | A Composite containing details of a Synopsis of the Video. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-383/c-line) | A Composite containing details of the CLine for the Video. |
+| `TechnicalVideoDetails` | 0–n | Optional, repeatable | [TechnicalVideoDetails](/reference/ern-383/technical-video-details) | A Composite containing technical details of the Video. |
+| `Character` | 0–n | Optional, repeatable | [Character](/reference/ern-383/character) | A Composite containing details of a Character in the Video. A Character may be described through Name, Identifier and Roles. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SoundRecordingDetailsByTerritory as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Video](/reference/ern-383/video) → `VideoDetailsByTerritory`

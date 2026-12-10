@@ -1,0 +1,35 @@
+---
+title: "LyricsType"
+description: "The Type of Lyrics."
+---
+
+**Allowed value set** · 10 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Type of Lyrics.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Chorus` | A Part of the Lyrics that is repeated after each Verse. |
+| `ChorusAndVerse` | A group of lines in the Lyrics that is both a Chorus and a Verse. |
+| `Complete` | Lyrics that are complete. |
+| `FirstLineOfText` | The first line of a Text. |
+| `Hook` | A Part of a Track that is most memorable. |
+| `JazzScats` | Wordless vocables or nonsense syllables as used in Vocal Jazz. |
+| `Stanza` | A Part of the Lyrics consisting of two or more lines characterized by a common pattern. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Verse` | A group of lines in the Lyrics that form a unit. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [Lyrics](/reference/mead-11/lyrics) | `@LyricsType` |

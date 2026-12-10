@@ -1,0 +1,24 @@
+---
+title: "Reason"
+description: "A Composite containing details of a Reason."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Reason.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Reason as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Video](/reference/ern-432/video) → `ReasonForCueSheetAbsence`

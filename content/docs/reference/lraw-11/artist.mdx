@@ -1,0 +1,25 @@
+---
+title: "Artist"
+description: "A Composite containing details of an Artist."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of an Artist. An Artist may be described through Name, Identifier and Roles.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `P[\d\-_a-zA-Z]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Artist in a group of Artists. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/lraw-11/sound-recording) → `DisplayArtist`
+- [Video](/reference/lraw-11/video) → `DisplayArtist`

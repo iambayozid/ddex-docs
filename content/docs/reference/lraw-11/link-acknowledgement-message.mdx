@@ -1,0 +1,20 @@
+---
+title: "LinkAcknowledgementMessage"
+description: "A Message in the LRAW Standard that is sent to acknowledge a LinkResourceAndWorkMessage."
+---
+
+**LRAW 1.1** · Message · namespace `http://ddex.net/xml/lraw/11`
+
+> A Message in the LRAW Standard that is sent to acknowledge a LinkResourceAndWorkMessage.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/lraw-11/message-header) | The MessageHeader for the LinkAcknowledgementMessage. |
+| `LinkId` | 1–n | Required, repeatable | [LinkId](/reference/lraw-11/link-id) | A Composite containing details of Identifiers of the link that is acknowledged. |
+| `Status` | 1 | Required | [Status](/reference/lraw-11/status) | A Status that is acknowledged. |

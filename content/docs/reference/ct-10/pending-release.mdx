@@ -1,0 +1,24 @@
+---
+title: "PendingRelease"
+description: "A Composite containing details of a DDEX Release that is still being processed."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a DDEX Release that is still being processed.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ct-10/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `PendingReason` | 1 | Required | [PendingReason](/reference/ct-10/pending-reason) | A Reason for which the Release is pending. |
+| `ProposedActionType` | 0–1 | Optional | [CtProposedActionType](/reference/allowed-values/ct-proposed-action-type) (allowed values) | A Type of action proposed to the MessageRecipient. |
+
+## Used in
+
+- [PendingReleaseList](/reference/ct-10/pending-release-list) → `PendingRelease`

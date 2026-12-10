@@ -1,0 +1,28 @@
+---
+title: "BitRate"
+description: "A Composite containing a BitRate and a UnitOfMeasure."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a BitRate and a UnitOfMeasure.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfMeasure` | Optional | [UnitOfBitRate](/reference/allowed-values/unit-of-bit-rate) (allowed values) | The UnitOfMeasure of the BitRate. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalInstantiation](/reference/ern-383/technical-instantiation) → `BitRate`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `BitRate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `AudioBitRate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `OverallBitRate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `VideoBitRate`

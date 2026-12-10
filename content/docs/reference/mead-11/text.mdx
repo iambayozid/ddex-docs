@@ -1,0 +1,36 @@
+---
+title: "Text"
+description: "A Composite containing details of a text."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a text. The Atom text construct is defined in section 3.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–1 | Optional | from namespace `http://www.w3.org/1999/xhtml` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | [TextType_ATOM](/reference/allowed-values/text-type-atom) (allowed values) | The type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/mead-11/entry) → `rights`
+- [Entry](/reference/mead-11/entry) → `summary`
+- [Entry](/reference/mead-11/entry) → `title`
+- [Feed](/reference/mead-11/feed) → `rights`
+- [Feed](/reference/mead-11/feed) → `subtitle`
+- [Feed](/reference/mead-11/feed) → `title`
+- [Source](/reference/mead-11/source) → `rights`
+- [Source](/reference/mead-11/source) → `subtitle`
+- [Source](/reference/mead-11/source) → `title`

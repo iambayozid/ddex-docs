@@ -1,0 +1,67 @@
+---
+title: Delivery by web services (ERN-C WS)
+description: ERN Part 4. The label publishes an Atom feed and the DSP pulls messages and files, then posts the release status back.
+---
+
+ERN Part 4 is a **pull** model. The label or distributor runs a web service. The DSP polls it whenever it is ready. The DSP controls timing; the label has to handle capacity, because several DSPs may call at once.
+
+Schema namespace: `http://ddex.net/xml/ern-c-ws/18`.
+
+## The flow
+
+<Steps>
+<Step>
+**DSP → `GET ERN Feed`** at the agreed base URL. The label returns an **Atom feed** with one entry per release that has a message ready **for that DSP**.
+</Step>
+<Step>
+**DSP → `GET ERN Message`** using the entry's `alternate` link. The response is the `NewReleaseMessage` (or `PurgeReleaseMessage`).
+</Step>
+<Step>
+**DSP → `GET ERN Resource`** for each file URI in the message (if they are HTTP links). Files can also come via [cloud storage](/ern/delivery/cloud-and-sftp) instead.
+</Step>
+<Step>
+**DSP → `DELETE ERN Message`** (the entry's `delete` link). "I have everything. Remove it from my feed." This means ingested, not necessarily processed.
+</Step>
+<Step>
+**DSP → `POST Release Status`** (the entry's `status` link) with an `AcknowledgementMessage` once processed.
+</Step>
+</Steps>
+
+## Commands and status codes
+
+| Command | Purpose | Success | Other codes |
+| --- | --- | --- | --- |
+| `GET ERN Feed` | List messages ready for this DSP | 200 + Atom feed | 400, 401, 404, 500, 503 |
+| `GET ERN Message` | Fetch one message | 200 + XML; **301** + new URL | 400, 401, 404, 500, 503 |
+| `DELETE ERN Message` | Confirm receipt | **204**; 208 (already reported) | 400 (no longer a message there), 401, 404, 500, 503 |
+| `GET ERN Resource` | Fetch a file | 200 + file; 301 + new URL | 400, 401, 404, 500, 503 |
+| `POST Release Status` | Send the acknowledgement | 204 | 400, 401, 404, 500, 503 |
+| `GET ERN URL` | Ask for a feed entry for a known `ReleaseId` (for example `base.url/?releaseid=…` or `base.url/releaseid/…`, syntax not fixed) | 200 + entry; **202** = will be added to the feed soon | 400, 401, 404, 500, 503 |
+
+If a file **and** its URL change (301 on a resource), the label must publish a **new** message in the feed. The DSP treats the old message as invalid.
+
+## The Atom feed
+
+- Entries are in order: **oldest first**, newest at the bottom.
+- Paging uses feed links `rel="self"`, `rel="next"` and `rel="previous"`.
+- Each entry has the links `alternate` (GET message), `delete` (DELETE) and `status` (POST status).
+- **Only one message per release** may be in the feed. Remove the old entry before adding an update, and return **404** for the old URLs.
+- Optional entry `category` values describe the update: `MetadataUpdate`, `ResourceUpdate`, `DealUpdate`, `Takedown`. Use one element per category.
+
+## Authentication and personalisation
+
+Not defined by the standard. Use any HTTPS-based method: Basic Auth, HTTP Digest, client certificates (mutual TLS) or OAuth. Authentication also lets the label **personalise** the feed, so each DSP only sees its own releases and deals.
+
+## Priority and takedowns
+
+Because the DSP decides when to poll, agree **polling frequency** and how fast urgent items (takedowns, corrections) must be picked up. A common pattern is a separate high-priority feed that is polled more often.
+
+## SFTP or web services?
+
+| | SFTP / cloud (Part 3) | Web services (Part 4) |
+| --- | --- | --- |
+| Who pushes | The label uploads | The DSP pulls |
+| Who hosts | Either side | The label |
+| Timing control | Label | DSP |
+| Large files | Natural | Use HTTP downloads, or combine with Part 3 for files |
+| Adoption | Very common | Less common |

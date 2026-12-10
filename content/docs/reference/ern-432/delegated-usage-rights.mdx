@@ -1,0 +1,24 @@
+---
+title: "DelegatedUsageRights"
+description: "A Composite containing details of the kinds of usage for which Rights have been delegated."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the kinds of usage for which Rights have been delegated.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/ern-432/use-type) | A Composite containing details of the use for which Rights are delegated. |
+| `PeriodOfRightsDelegation` | 0–1 | Optional | [Period](/reference/ern-432/period) | A Composite containing details about a Period of Time for which the delegation of usage Rights applies. Periods are typically described by at least a StartDate or EndDate. |
+| `TerritoryOfRightsDelegation` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/ern-432/all-territory-code) | A Territory for which the delegation of usage rights applies. |
+
+## Used in
+
+- [ResourceRightsController](/reference/ern-432/resource-rights-controller) → `DelegatedUsageRights`

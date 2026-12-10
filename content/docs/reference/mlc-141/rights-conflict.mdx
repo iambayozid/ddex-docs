@@ -1,0 +1,26 @@
+---
+title: "RightsConflict"
+description: "A Composite containing details of an Error."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of an Error.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ConflictingParty` | 0–n | Optional, repeatable | [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Party involved in the Conflict. |
+| `UseType` | 0–n | Optional, repeatable | [UseType](/reference/mlc-141/use-type) | A Composite containing details of a nature of a usage for which the Conflict is reported. |
+| `TerritoryCode` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/mlc-141/all-territory-code) | A Territory for which Conflict is reported. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Period` | 0–n | Optional, repeatable | [Period](/reference/mlc-141/period) | A Composite containing details about the Period of Time for which the Conflict is reported. |
+| `IsInternalConflictOnly` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Conflict is internal only (=true) or not (=false). |
+
+## Used in
+
+- [RightsClaim](/reference/mlc-141/rights-claim) → `RightsConflict`

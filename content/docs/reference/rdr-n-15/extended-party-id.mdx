@@ -1,0 +1,40 @@
+---
+title: "ExtendedPartyId"
+description: "A Composite containing details of a PartyId."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a PartyId.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ExtendedPartyId to disambiguate it from the basic PartyId Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISNI` | 0–1 | Optional | string | An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax \[0-9\]\{15\}\[X0-9\] using XML Schema in the future. |
+| `DPID` | 0–1 | Optional | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Party according to the DdexPartyId standard DDEX-DPID. |
+| `IpiNameNumber` | 0–1 | Optional | string matching `[0-9]{11}` | An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits. |
+| `IPN` | 0–1 | Optional | string | An International Performer Number, an IPDA Identifier. |
+| `CisacSocietyId` | 0–1 | Optional | string | A CISAC Society Identifier, a CISAC standard Identifier for music rights societies. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/rdr-n-15/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Party. |
+
+## Used in
+
+- [AdministratingRecordCompany](/reference/rdr-n-15/administrating-record-company) → `PartyId`
+- [Artist](/reference/rdr-n-15/artist) → `PartyId`
+- [CollectionMandateAssignee](/reference/rdr-n-15/collection-mandate-assignee) → `PartyId`
+- [CollectionMandateAssigner](/reference/rdr-n-15/collection-mandate-assigner) → `PartyId`
+- [ConflictingParty](/reference/rdr-n-15/conflicting-party) → `PartyId`
+- [DetailedArtist](/reference/rdr-n-15/detailed-artist) → `PartyId`
+- [DisplayCreditParty](/reference/rdr-n-15/display-credit-party) → `PartyId`
+- [InitialProducer](/reference/rdr-n-15/initial-producer) → `PartyId`
+- [OtherContributor](/reference/rdr-n-15/other-contributor) → `PartyId`
+- [PartyDescriptor](/reference/rdr-n-15/party-descriptor) → `PartyId`
+- [PerformingContributor](/reference/rdr-n-15/performing-contributor) → `PartyId`
+- [RightsController](/reference/rdr-n-15/rights-controller) → `PartyId`

@@ -1,0 +1,30 @@
+---
+title: "DdexDigitalSignature"
+description: "A Composite containing a digital signature of the File in accordance with DDEX-DSIG."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing a digital signature of the File in accordance with DDEX-DSIG.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SignedInfo` | 1 | Required | XML signature | An Element of type SignedInfoType. |
+| `SignatureValue` | 1 | Required | XML signature | An Element of type SignatureValueType. |
+| `KeyInfo` | 1 | Required | [KeyInfo](/reference/mwl-us-101/key-info) | A KeyInfo Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. |
+
+## Used in
+
+- [FtpMessageHeader](/reference/mwl-us-101/ftp-message-header) → `Signature`

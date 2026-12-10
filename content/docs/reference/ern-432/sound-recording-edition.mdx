@@ -1,0 +1,27 @@
+---
+title: "SoundRecordingEdition"
+description: "A Composite containing details of a SoundRecordingEdition that has been created based on the same content as the 'main' SoundRecording but specifically for a different encoding…"
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a SoundRecordingEdition that has been created based on the same content as the 'main' SoundRecording but specifically for a different encoding such as immersive audio.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Type` | 0–1 | Optional | [EditionType](/reference/allowed-values/edition-type) (allowed values) | A Type of edition. The Type has to be provided if two SoundRecordingEditions are provided for the same SoundRecording. |
+| `ResourceId` | 1–n | Required, repeatable | [SoundRecordingId](/reference/ern-432/sound-recording-id) | A Composite containing details of a SoundRecordingId. |
+| `EditionContributor` | 0–n | Optional, repeatable | [EditionContributor](/reference/ern-432/edition-contributor) | A Composite containing details of a Contributor to the SoundRecordingEdition (but not all other editions). |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-432/p-line) | A Composite containing details of the PLine for the SoundRecordingEdition. |
+| `RecordingMode` | 0–1 | Optional | [RecordingMode](/reference/allowed-values/recording-mode) (allowed values) | A mode in which the SoundRecordingEdition is made, which includes audio channel configurations (mainly for stereo and surround sound) and audio object configurations (mainly for immersive audio). |
+| `TechnicalDetails` | 0–n | Optional, repeatable | [TechnicalSoundRecordingDetails](/reference/ern-432/technical-sound-recording-details) | A Composite containing technical details of the SoundRecordingEdition. |
+
+## Used in
+
+- [SoundRecording](/reference/ern-432/sound-recording) → `SoundRecordingEdition`

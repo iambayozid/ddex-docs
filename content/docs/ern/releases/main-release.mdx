@@ -1,0 +1,73 @@
+---
+title: The main release
+description: Every element of the ERN 4.3.2 Release composite, what it does, when to send it, and how it affects the store page.
+---
+
+The `Release` composite describes the product the customer sees: the album or single page. In ERN 4.3.2 it has 40 elements. Here is what each one does, grouped by purpose.
+
+## Identity
+
+| Element | Card. | What it means | Send it… | Impact |
+| --- | --- | --- | --- | --- |
+| `ReleaseReference` | 1 | Local anchor `R…` | Always | Links deals to the release |
+| `ReleaseType` | 1–n | Album, EP, Single, VideoSingle… | Always. Normally one value. | Store shelving and labelling ("Single", "EP"). Must match the [profile](/ern/release-profiles). See [Release types](/ern/releases/release-types). |
+| `ReleaseId` | 1 | `GRid`, `ICPN`, `CatalogNumber`, `ProprietaryId` | Always: ICPN (UPC/EAN) or GRid | **The key the DSP uses to match updates.** Changing it creates a *new* release. |
+
+## Display data
+
+| Element | Card. | What it means | Send it… | Impact |
+| --- | --- | --- | --- | --- |
+| `DisplayTitleText` | 1–n | The full title string to show | Always | What users see |
+| `DisplayTitle` | 1–n | The title split into `TitleText` + `SubTitle` | Always | Lets DSPs build shorter titles for small screens |
+| `FormalTitle`, `GroupingTitle` | 0–n | Formal and parent-work titles | Classical / hierarchical works | Classical display |
+| `VersionType` | 0–n | `RemixVersion`, `LiveVersion`, `CleanVersion`… | When the release is a version | Search filters, version badges |
+| `DisplayArtistName` | 1–n | The artist string, for example "Simon & Garfunkel" | Always | The headline artist on the page |
+| `DisplayArtist` | 1–n | Each display artist: party reference + role + sequence | Always, one per artist in the name | Which **artist pages** the release appears on |
+| `ReleaseLabelReference` | 1–n | Points to the label `Party`. Attribute `LabelType` (`DisplayLabel`), plus `ApplicableTerritoryCode` | Always. **One per territory with a deal** if the label differs by territory. | The "℗ Label" shown on the page; label filters |
+| `AdministratingRecordCompany` | 0–n | The company administering the release, if different from the label | Distribution or licensing setups | Back-office reporting |
+| `PLine`, `CLine` | 0–n | ℗ and © lines | Always. See [Copyright lines](/ern/metadata/copyright-lines). | Shown on the album page |
+| `CourtesyLine` | 0–n | "Artist appears courtesy of …" | When contractually required | Credit display |
+| `Duration` | 0–1 | Total running time | Recommended | Displayed |
+| `DisplayGenre` | **1–n** | The marketing genre (`GenreText`, optional `SubGenre`) | Always | Genre browsing. See [Genres](/ern/metadata/genres). |
+| `ParentalWarningType` | 0–n | `Explicit`, `NotExplicit`, `ExplicitContentEdited`, `Unknown` | **Always** | The **E** badge and parental-control filtering |
+| `AvRating` | 0–n | Film or TV age ratings (for example FSK 12) | Video releases | Age gates |
+| `Keywords` | 0–n | Search keywords, **one per element** | Optional | Search |
+| `Synopsis` | 0–n | Description or summary text | Optional, mostly video and audiobooks | Shown on some services |
+| `MarketingComment` | 0–n | A note to the DSP's editors (4.3.2) | Optional | Editorial, not shown to consumers |
+
+## Dates and visibility
+
+| Element | Card. | What it means | Send it… |
+| --- | --- | --- | --- |
+| `ReleaseDate` | 0–n | When **this** release is (or was) first made available in its current form | **Recommended.** Profiles prefer it over `OriginalReleaseDate`. |
+| `OriginalReleaseDate` | 0–n | When the content was first released in any form (for example the original vinyl of a reissue) | Reissues and remasters |
+| `ReleaseVisibilityReference` | 0–n | Points to a `ReleaseVisibility` in the DealList | Pre-orders and teasers. See [Visibility](/ern/deals/pre-orders-and-visibility). |
+
+⚠️ `ReleaseDate` is **informational**. When the release actually goes live is controlled by the **deal start dates**. See [Dates](/ern/metadata/dates).
+
+## Structure
+
+| Element | Card. | What it means |
+| --- | --- | --- |
+| `ResourceGroup` | **1** | The track list and the artwork. See [Resource groups](/ern/releases/resource-groups). |
+| `RelatedRelease` | 0–n | Links to other releases: `IsDigitalEquivalentToPhysical`, `IsImmersiveEditionOf`, `IsReleaseFromRelease`, `IsShortenedFromAlbum`… |
+| `RelatedResource` | 0–n | Links to resources outside this release |
+| `IsSingleArtistCompilation` / `IsMultiArtistCompilation` | 0–1 (choice) | Marks compilations ("Greatest Hits" vs. "Now That's What I Call Music") |
+| `ExternalResourceLink` | 0–n | Links to resources hosted outside the delivery |
+| `TargetURL` | 0–1 | A sub-site or channel in the DSP where the release should appear (agreed in advance) |
+
+## Flags and special data (ERN 4.3.x)
+
+| Element | What it means | Send it… |
+| --- | --- | --- |
+| `IsSoundtrack` | The release is a soundtrack | When true |
+| `IsHiResMusic` + `HiResMusicDescription` | The release qualifies for the Hi-Res Music logo | When it qualifies and the DSP supports it |
+| `ContainsAI` | `None` / `Partly` / `All` generative-AI content | Increasingly required by DSP policies |
+| `Raga`, `Tala`, `Deity` | Indian classical and devotional music metadata | For those repertoires |
+
+## Common mistakes
+
+- ⚠️ **Different `ReleaseId` in an update.** The DSP creates a duplicate release instead of updating the existing one.
+- ⚠️ **Release-level `DisplayArtist` missing a party the name mentions.** For example the name is "A & B" but only A is a `DisplayArtist`. The release then never appears on B's page.
+- ⚠️ **Putting "Explicit", "feat. X" or "Deluxe Edition" into `TitleText`.** Use `SubTitle` (version) and `DisplayArtist` (featured artists) instead. See [Titles](/ern/metadata/titles).
+- ⚠️ **One label reference while deals cover several territories with different labels.** Add one `ReleaseLabelReference` per territory.

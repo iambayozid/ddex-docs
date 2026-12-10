@@ -1,0 +1,27 @@
+---
+title: "ArtistRole"
+description: "A Composite containing details of an ArtistRole."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of an ArtistRole. Note: This can be used in a DdexMessage in relation to any Performance or Fixation either of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a Performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ArtistRole](/reference/allowed-values/artist-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ArtistRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ArtistRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Artist](/reference/ern-383/artist) → `ArtistRole`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `AdditionalRoles`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `PrimaryRole`

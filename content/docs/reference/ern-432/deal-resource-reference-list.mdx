@@ -1,0 +1,22 @@
+---
+title: "DealResourceReferenceList"
+description: "A Composite containing details of one or more Resources relating to a Deal."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more Resources relating to a Deal.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DealResourceReference` | 1–n | Required, repeatable | ID reference matching `A[_0-9a-zA-Z-]+` | A Reference for a Resource (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+
+## Used in
+
+- [DealTerms](/reference/ern-432/deal-terms) → `InstantGratificationResourceList`

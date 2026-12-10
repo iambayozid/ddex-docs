@@ -1,0 +1,26 @@
+---
+title: "MeasurementType"
+description: "A Type of Measurement according to the entity to which it applies."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Measurement according to the entity to which it applies.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BothAudioAndVideo` | The Measurement should be made on both the audio and the video. |
+| `EitherAudioOrVideo` | The Measurement should be made on either the audio or the video. |
+| `Audio` | The Measurement should be made on the audio. |
+| `Video` | The Measurement should be made on the video. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [ConditionForRightsClaimPolicy](/reference/ct-10/condition-for-rights-claim-policy) | `MeasurementType` |
+| ERN 4.3.2 | [ConditionForRightsClaimPolicy](/reference/ern-432/condition-for-rights-claim-policy) | `MeasurementType` |

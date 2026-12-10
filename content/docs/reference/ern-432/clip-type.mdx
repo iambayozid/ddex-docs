@@ -1,0 +1,27 @@
+---
+title: "ClipType"
+description: "A Composite containing details of a ClipType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a ClipType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ClipType](/reference/allowed-values/clip-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ClipType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ClipType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ClipDetails](/reference/ern-432/clip-details) → `ClipType`
+- [SoundRecordingClipDetails](/reference/ern-432/sound-recording-clip-details) → `ClipType`
+- [VideoClipDetails](/reference/ern-432/video-clip-details) → `ClipType`

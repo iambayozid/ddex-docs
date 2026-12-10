@@ -1,0 +1,25 @@
+---
+title: "ChartEntry"
+description: "A Composite containing details of an entry in the charts."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an entry in the charts.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Position` | 0–1 | Optional | integer | The position in the charts. |
+| `Date` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date of the chart entry (in ISO 8601 format: YYYY-MM-DD). |
+| `Duration` | 0–1 | Optional | [Duration](/reference/mead-11/duration) | The Duration for which the Creation or the Party was in this position in the charts. |
+| `Comment` | 0–n | Optional, repeatable | [TextWithFormat](/reference/mead-11/text-with-format) | A Comment regarding the charts. |
+
+## Used in
+
+- [HistoricChartingInformation](/reference/mead-11/historic-charting-information) → `ChartEntry`

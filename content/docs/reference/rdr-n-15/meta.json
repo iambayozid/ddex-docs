@@ -1,0 +1,15 @@
+{
+  "title": "RDR-N 1.5",
+  "pages": [
+    "index",
+    "DeclarationOfSoundRecordingRightsClaimMessage",
+    "RequestSoundRecordingRightsClaimMessage",
+    "RevokeSoundRecordingRightsClaimMessage",
+    "SalesReportMessage",
+    "DeclarationOfRevenueMessage",
+    "RightsClaimStatusUpdateMessage",
+    "AssertionOfCollectionMandateMessage",
+    "AssertionOfCollectionMandateStatusUpdateMessage",
+    "RevokeCollectionMandateMessage"
+  ]
+}

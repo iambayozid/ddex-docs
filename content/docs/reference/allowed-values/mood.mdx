@@ -1,0 +1,80 @@
+---
+title: "Mood"
+description: "A mood."
+---
+
+**Allowed value set** · 55 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A mood.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Afraid` | A scary, frightening mood. |
+| `Aggressive` | A hostile mood characterized by violence. |
+| `Angry` | A mood expressing strong annoyance, resentment or displeasure, primarily for the classification of lyrics. |
+| `Anticipating` | Music creating forward-looking feelings and thoughts about the future. |
+| `Bitter` | A mood characterized by resentful, disenchanted, embittered feelings. |
+| `Calm` | A peaceful, quiet or atmospheric mood, which can also be described as aerial, ethereal or light. |
+| `Cerebral` | A mood characterized by inner sophistication and intricate thinking. |
+| `Chill` | A soft and gentle mood, which can also be described as cool or mellow, depending on the genre. |
+| `Confident` | \[missing definition\] |
+| `Dark` | A mood characterized by great unhappiness or unpleasantness. |
+| `Depressed` | A mood characterized by being depressed and not seeing a way out of a situation. This replaces the deprecated value FeelingDown. |
+| `Disgusting` | A mood caused by something revolting, characterized by rejection and not feeling well. |
+| `Dramatic` | A mood which can be described as negative, emotive, intense and oppressing. |
+| `Dreaming` | A thoughtful, floating mood. |
+| `Empowered` | A mood expressing omnipotence and vigorousness. |
+| `Energized` | A mood characterized by internal energy, alive and kicking. |
+| `Evil` | \[missing definition\] |
+| `FeelingDown` | This value is deprecated and the value Depressed should be used instead. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `FeelingGood` | A mood characterized by friendly, warm-hearted, good vibrations (not quite happy). |
+| `Fragile` | A mood expressing subtle, soft or sophisticated beauty. |
+| `Free` | A mood characterized by an instinctive way of acting out of any conventions. |
+| `Friendly` | A reassuring, confident and benevolent mood. |
+| `Funny` | A mood expressing pleasant, carefree feelings. |
+| `Glamorous` | A mood which can be described as alluring and fascinating in a showy way. |
+| `Happy` | A joyful mood expressing the good side of life, characterized by well-being, pleasure or contentment. |
+| `Heroic` | A mood expressing intrepidity and desperate courage. |
+| `Humorous` | A mood expressing smiles and laughs. |
+| `Hungover` | \[missing definition\] <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Impulsive` | A mood characterized sudden desires rather than careful thoughts. |
+| `Innocent` | A mood characterized by a naïve and positive way of facing life with minimum fuss. |
+| `Inspiring` | A mood expressing feelings based on external factors, which can be mystic, religious, or a person. |
+| `Lively` | A vivacious mood full of life. |
+| `LowKey` | \[missing definition\] <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Meditative` | A mood expressing calming the mind and inward reflection. |
+| `Mellow` | This value is deprecated and the value Chill should be used instead. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Melodramatic` | A mood characterized by an overacted climax, which can be positive or negative. |
+| `Motivating` | A mood expressing freedom, determination and energy leading to surpass oneself. |
+| `Nourishing` | A mood expressing self-care and self-growth and providing safe and comfy feelings. |
+| `Passionate` | A mood expressing the intense feelings of a passionate love affair. |
+| `Playful` | A joyous and performant mood. |
+| `Peaceful` | \[missing definition\] |
+| `Quiet` | \[missing definition\] <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `RainyDay` | \[missing definition\] <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Rebellious` | A mood expressing extroversion, complaint or dissent. |
+| `Revitalizing` | A mood characterized by external, positive driving energy. |
+| `Romantic` | A sentimental and melancholic, possibly also nostalgic mood. |
+| `Sad` | A mood characterized by grief or unhappiness. |
+| `Sensual` | A mood characterized by physical desire and attractiveness. |
+| `Shy` | A mood expressing inhibition, introversion or timidity. |
+| `Soulful` | A mood expressing deep feelings and emotions. |
+| `Surprise` | An Event in which something unexpected happens. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2025-10. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Suspenseful` | A tense mood expressing excitement, anxiety or nervousness about something that is going to happen. |
+| `Swaggering` | A mood characterized by positive self-esteem. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WarmHearted` | A positive and warmful mood. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [MoodValue](/reference/mead-11/mood-value) | `(value)` |

@@ -1,0 +1,43 @@
+---
+title: "ResourceRelationshipType"
+description: "A Type of relationship between two Resources."
+---
+
+**Allowed value set** · 17 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Resources.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ContainsSamplesFrom` | A ResourceRelationshipType of a Resource that is closely related to another Resource because some samples have been taken from it. |
+| `HasClip` | A ReleaseRelationshipType of a Resource that is the source for a Resource that is a clip. |
+| `HasContentFrom` | A ResourceRelationshipType of a Resource that is closely related to another Resource because some content (e.g. a song) has been taken from it. |
+| `HasPart` | A ResourceRelationshipType of a Resource that contains the primary Resource. |
+| `IsClipFrom` | A ReleaseRelationshipType of a Resource that is a clip made from another Resource. |
+| `IsCoveredBy` | A ReleaseRelationshipType of a Resource that is the original for a Resource that is a Cover. |
+| `IsCoverOf` | A ReleaseRelationshipType of a Resource that is a Cover of another Resource. |
+| `IsDifferentEncoding` | A ResourceRelationshipType of a Resource that has a different encoding than a related Resource. Typical uses would be AAC vs MP3. |
+| `IsEditedVersionOf` | A relationship Type of a Resource that is an edited version of a related Resource. |
+| `IsImmersiveEditionOf` | A relationship Type of a Resource that is an immersive edition of a related non-immersive Resource. |
+| `IsNonImmersiveEditionOf` | A relationship Type of a Resource that is an non-immersive edition of a related immersive Resource. |
+| `IsPartOf` | A ResourceRelationshipType of a Resource that is contained in the primary Resource. |
+| `IsSampledBy` | A ResourceRelationshipType of a Resource of which samples have been taken for another Resource. |
+| `IsSlowedDownOf` | A relationship Type of a Resource that is a slowed down version of a related Resource. |
+| `IsSourceOfEditedVersion` | A relationship Type of a Resource that is the source of an edited version. |
+| `IsSpedUpOf` | A relationship Type of a Resource that is a sped up version of a related Resource. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [RelatedResource](/reference/ern-432/related-resource) | `ResourceRelationshipType` |
+| MEAD 1.1 | [ResourceRelationshipType](/reference/mead-11/resource-relationship-type) | `(value)` |

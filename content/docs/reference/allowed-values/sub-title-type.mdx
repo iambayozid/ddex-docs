@@ -1,0 +1,24 @@
+---
+title: "SubTitleType"
+description: "A Type of SubTitle which defines its origin, form or the function."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of SubTitle which defines its origin, form or the function.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Location` | A SubTitle that provides details about a location associated with a Resource. |
+| `Version` | A SubTitle that allows differentiating different versions of the same Resource in accordance with the ISRC standard. This value is only to be used if no other SubTitleType value is applicable. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [DisplaySubTitle](/reference/ct-10/display-sub-title) | `@SubTitleType` |
+| ERN 4.3.2 | [DisplaySubTitle](/reference/ern-432/display-sub-title) | `@SubTitleType` |

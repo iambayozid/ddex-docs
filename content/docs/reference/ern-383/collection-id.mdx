@@ -1,0 +1,34 @@
+---
+title: "CollectionId"
+description: "A Composite containing details of a CollectionId."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a CollectionId.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GRid` | 0–1 | Optional | string | The GRid identifying the Collection. This is the preferred Element and is mandatory if a GRid is available. A GRid comprises four parts: the xs:string 'A1', followed by five alphanumeric characters, ten alphanumeric characters and and one alphanumeric character. DDEX will enforce the syntax \[a-zA-Z0-9\]\{18\} using XML Schema in the future. |
+| `ISRC` | 0–1 | Optional | string | The ISRC (International Standard Recording Code as defined in ISO 3901) for the Collection. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax \[a-zA-Z\]\{2\}\[a-zA-Z0-9\]\{3\}\[0-9\]\{7\} using XML Schema in the future. |
+| `ISAN` | 0–1 | Optional | string | The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Collection. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax \[A-F0-9\]\{12\} using XML Schema in the future. |
+| `VISAN` | 0–1 | Optional | string | The V-ISAN (Version Identifier of a International Standard Audiovisual Number as defined in ISO 15706-2) for the Collection. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax \[A-F0-9\]\{24\} using XML Schema in the future. |
+| `ICPN` | 0–1 | Optional | [ICPN](/reference/ern-383/icpn) | A Composite containing details of the ICPN used as proxy for identification of the Collection. Only applicable when the Collection is an abstraction of a complete PhysicalProduct. An ICPN comprises 12 or 13 digits, depending whether it is an EAN (13) or a UPC (12). DDEX will enforce the syntax \[0-9\]\{12,13\} using XML Schema in the future. |
+| `CatalogNumber` | 0–1 | Optional | [CatalogNumber](/reference/ern-383/catalog-number) | A Composite containing details of the CatalogNumber of the Collection. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-383/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Collection (usually one per society involved in the messaging). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsReplaced` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one. |
+
+## Used in
+
+- [Collection](/reference/ern-383/collection) → `CollectionId`

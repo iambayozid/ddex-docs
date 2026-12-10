@@ -1,0 +1,22 @@
+---
+title: "MessageAuditTrail"
+description: "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageAuditTrailEvent` | 1–n | Required, repeatable | [MessageAuditTrailEvent](/reference/rdr-c-11/message-audit-trail-event) | A Composite containing details of a Party handling the Message and the Time at which the handling took place. |
+
+## Used in
+
+- [MessageHeader](/reference/rdr-c-11/message-header) → `MessageAuditTrail`

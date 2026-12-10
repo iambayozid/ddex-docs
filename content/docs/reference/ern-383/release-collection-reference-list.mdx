@@ -1,0 +1,23 @@
+---
+title: "ReleaseCollectionReferenceList"
+description: "A Composite containing a list of ReleaseCollectionReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of ReleaseCollectionReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `NumberOfCollections` | 0–1 | Optional | integer | The number of referenced Collections (typically Chapters). |
+| `ReleaseCollectionReference` | 1–n | Required, repeatable | [ReleaseCollectionReference](/reference/ern-383/release-collection-reference) | A Composite containing a ReleaseCollectionReference for a Collection (specific to this Message). The referenced Collection has to be of CollectionType Series, Season or Episode. |
+
+## Used in
+
+- [Release](/reference/ern-383/release) → `ReleaseCollectionReferenceList`

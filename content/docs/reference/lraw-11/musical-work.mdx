@@ -1,0 +1,26 @@
+---
+title: "MusicalWork"
+description: "A Composite containing details of a MusicalWork."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of a MusicalWork.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWorkId` | 1–n | Required, repeatable | [MusicalWorkId](/reference/lraw-11/musical-work-id) | A Composite containing details of a MusicalWorkId of the MusicalWork. |
+| `ReferenceTitleText` | 1–n | Required, repeatable | [ReferenceTitleText](/reference/lraw-11/reference-title-text) | A Composite containing details of the Title of the MusicalWork. |
+| `ReferenceTitle` | 0–n | Optional, repeatable | [ReferenceTitle](/reference/lraw-11/reference-title) | A Composite containing details of a structured Title of the MusicalWork. |
+| `Writer` | 0–1 | Optional | [MusicalWorkContributor](/reference/lraw-11/musical-work-contributor) | A Composite containing details of a MusicalWorkContributor to the MusicalWork. |
+
+## Used in
+
+- [AssertedLink](/reference/lraw-11/asserted-link) → `MusicalWork`
+- [LinkRequest](/reference/lraw-11/link-request) → `MusicalWork`

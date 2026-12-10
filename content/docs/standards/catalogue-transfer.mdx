@@ -1,0 +1,47 @@
+---
+title: Catalogue Transfer
+description: Moving releases between labels or distributors without outages, lost playlists or lost play counts, using the standard and DDEX's best practices.
+---
+
+When a catalogue moves from one label or distributor (**relinquishing**) to another (**acquiring**), the naive approach (take down, then redeliver) causes **outages**, and loses **playlists, play counts and comments**. DDEX's Catalogue Transfer standard instead **reassigns the rights-controller information** on the DSP's existing releases.
+
+- Version 1.0. Namespace `http://ddex.net/xml/ct/10`. [Reference](/reference/ct-10).
+- A **2021 best-practice document** describes the full procedure.
+
+## Messages
+
+| Message | Content |
+| --- | --- |
+| `CatalogTransferMessage` | `CatalogTransferId`, relinquishing and acquiring companies, territories (or exclusions), `EffectiveTransferDate`, the list of releases (and deals) |
+| `CatalogTransferConfirmation` | `CatalogTransferStatus` plus `ConfirmedReleaseList`, `RejectedReleaseList`, `PendingReleaseList` |
+| `AcknowledgementMessage` | File received or error |
+
+## Main cycle (acquiring label ↔ DSP)
+
+<Steps>
+<Step>
+The **acquiring** company sends a `CatalogTransferMessage` with the releases (and their primary resources), the effective date, the territories and the relinquishing company. It can omit the release list if the **whole** catalogue moves.
+</Step>
+<Step>
+After checking with the relinquishing company, the DSP reassigns the releases on the effective date and replies with a `CatalogTransferConfirmation`. **Every release** appears in exactly one of the confirmed, rejected or pending lists. The DSP keeps updating until nothing is pending.
+</Step>
+<Step>
+If the DSP couldn't identify some releases, the acquirer sends an **updated** message with the same `CatalogTransferId`, flagging the changed releases with `IsUpdated`.
+</Step>
+<Step>
+Once done, the acquirer sends normal `NewReleaseMessage`s with its own metadata and deals. **Include old identifiers alongside any new ones**, so the DSP keeps the history.
+</Step>
+</Steps>
+
+## Confirmation cycle (DSP ↔ relinquishing label)
+
+1. The DSP forwards the `CatalogTransferMessage` (possibly with its own IDs) to the **relinquishing** company.
+2. The relinquishing company replies with a `CatalogTransferConfirmation`: confirmed, rejected or pending per release. A release is confirmed or rejected **as a whole**, never just some of its tracks.
+3. It keeps sending updates until nothing is pending.
+
+## Best practices
+
+- **Keep UPCs and ISRCs.** New IDs break history.
+- The relinquishing party **must not take releases down** before the transfer completes. Coordinate any takedown with the effective date.
+- Agree the effective date with time zones in mind, and keep deals active across the switch, so the transfer never leaves a gap.
+- If a DSP doesn't support the standard, the fallback is a coordinated takedown and redelivery on the same day.

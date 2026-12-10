@@ -1,0 +1,54 @@
+---
+title: ResourceList
+description: The six resource types, their order, and the elements every resource shares.
+---
+
+The `ResourceList` holds every *creation* in the message: each track, video, image and document. Each resource has a `ResourceReference` (`A…`) that releases point to.
+
+```text
+ResourceList
+├── SoundRecording 0–n   (all of them first)
+├── Video          0–n
+├── Image          0–n
+├── Text           0–n
+├── SheetMusic     0–n
+└── Software       0–n
+```
+
+<Callout type="warn" title="⚠️ The order here is not the track order">
+The schema forces the order above. Track 1 is whatever `ResourceGroup` says is sequence 1. Never derive the track list from the `ResourceList`.
+</Callout>
+
+## Elements shared by most resources
+
+| Element | SR | Video | Image | Text | What / when |
+| --- | :-: | :-: | :-: | :-: | --- |
+| `ResourceReference` | 1 | 1 | 1 | 1 | Local anchor `A…` |
+| `Type` | 1 | 1 | 1 | 1 | What kind of resource: `MusicalWorkSoundRecording`, `FrontCoverImage`, `ShortFormMusicalWorkVideo`… It decides how the DSP treats the resource. |
+| Edition / `ResourceId` | Edition 1–n | Edition 1–n | `ResourceId` 1–n | `ResourceId` 0–n | Identifiers and files. Recordings and videos group these in `SoundRecordingEdition` / `VideoEdition`. |
+| `WorkId` | 0–n | 0–n | | 0–n | The underlying musical work (ISWC, opus number). **Send it when you have it.** Publishers get paid based on it. |
+| `DisplayTitleText` + `DisplayTitle` | 1–n each | 1–n each | 0–n | 0–n | See [Titles](/ern/metadata/titles) |
+| `FormalTitle`, `GroupingTitle` | 0–n | 0–n | 0–n | 0–n | Classical and hierarchical works. See [Classical](/ern/special/classical). |
+| `VersionType` | 0–n | 0–n | 0–n | 0–n | `LiveVersion`, `RemixVersion`, `RadioVersion`… |
+| `DisplayArtistName` + `DisplayArtist` | 1–n each | 1–n each | 0–n | 0–n | See [Artists](/ern/metadata/artists-and-contributors) |
+| `Contributor` | 0–n | 0–n | 0–n | 0–n | Performers, producers, engineers **and writers** |
+| `ResourceRightsController`, `WorkRightsController` | 0–n | 0–n | 0–n | 0–n | Who controls the rights. Used mainly for UGC and fingerprinting. See [UGC](/ern/deals/ugc-and-identification). |
+| `CourtesyLine` | 0–n | 0–n | 0–n | 0–n | "Courtesy of …" credits |
+| `Duration` | **1** | **1** | | | ISO 8601 duration, for example `PT3M27S` |
+| `CreationDate`, `MasteredDate`, `RemasteredDate`, `FirstPublicationDate` | 0–1 / 0–n | ✓ | ✓ | ✓ | See [Dates](/ern/metadata/dates) |
+| `ParentalWarningType` | 0–n | 0–n | 0–n | 0–n | See [Parental advisory](/ern/metadata/parental-advisory) |
+| `RelatedRelease`, `RelatedResource` | 0–n | 0–n | 0–n | 0–n | Links: "is a remix of", "is the immersive edition of", "has content from"… |
+| `ContainsAI` | 0–1 | 0–1 | 0–1 | 0–1 | `None`, `Partly` or `All` (generative AI). See [Other flags](/ern/metadata/other-flags). |
+| `TechnicalDetails` | (in edition) | (in edition) | 0–n | 0–n | The files. See [Resource files](/ern/resources/files). |
+
+## Attributes on resources
+
+- `IsSupplemental="true"` marks a resource that is included **only to describe something else** and is not itself distributed. Examples are DJ-mix components and the "original" in a remix chain.
+- `ApplyClassicalProfileVariant="true"` (SR and Video) applies the [Classical](/ern/special/classical) display rules.
+- `LanguageAndScriptCode` overrides the message language for this resource.
+
+## The resource types in detail
+
+- [Sound recordings](/ern/resources/sound-recordings)
+- [Videos, images & text](/ern/resources/videos-images-text)
+- [Resource files (TechnicalDetails)](/ern/resources/files)

@@ -1,0 +1,64 @@
+---
+title: "UseType_RDR"
+description: "A Type of a nature of a Service as used for a Resource."
+---
+
+**Allowed value set** · 39 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a nature of a Service as used for a Resource.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `All` | A value that describes all usages, including future usages not envisaged yet. |
+| `Broadcast` | To linearly Deliver a Resource using radio waves on the radio frequency portion of the electromagnetic spectrum. |
+| `BroadcastRadio` | To Broadcast Resources for radio programs. |
+| `BroadcastTV` | To Broadcast Resources for TV programs. |
+| `CableRetransmission` | To re-transmit a Resource via a Cable network as used by, e.g., cable TV providers. |
+| `CableRetransmissionRadio` | To re-transmit a Resource for a radio program via a Cable network. |
+| `CableRetransmissionTV` | To re-transmit a Resource for a TV program via a Cable network. |
+| `CatchUp` | To provide on-demand offering of a previously broadcast Resource to allow the audience access it for a limited Period after it was broadcasted. |
+| `CatchUpRadio` | To provide on-demand offering of a Resource in a previously broadcast radio program to allow the audience access it for a limited Period after it was broadcasted. |
+| `CatchUpTV` | To provide on-demand offering of a Resource in a previously broadcast TV program to allow the audience access it for a limited Period after it was broadcasted. |
+| `CommercialRent` | To allow access to a Resource for a limited Period of Time and for direct or indirect economic or commercial advantage. |
+| `ConditionalDownload` | To Download a Resource under a condition (e.g. tethered to a Service or device). |
+| `Download` | To transfer a Resource from a service's Computer to a consumer's Computer for later consumption (e.g. ConditionalDownload, PermanentDownload). |
+| `Dub` | To Copy an AudioResource onto a film. |
+| `DubForDistribution` | To Copy an AudioResource for onward distribution of a PhysicalProduct. |
+| `DubForOnDemandStreaming` | To Copy an AudioResource for on-demand streaming. |
+| `DubForPublicPerformance` | To reproduce an AudioResource to enable a public Performance. Note: this use does not include the public Performance of the included Resource. |
+| `DubForRadio` | To reproduce an AudioResource to enable any form of radio transmission. Note: this use does not include the public Performance of the included Resource. |
+| `DubForTV` | To reproduce an AudioResource to enable any form of television transmission. Note: this use does not include the public Performance of the included Resource. |
+| `Lend` | To allow access to a Resource for a limited Period of Time through Organizations accessible to the public, but not for direct or indirect economic or commercial advantage. |
+| `NonInteractiveStream` | To Stream a Resource as part of a scheduled program that has been a-priori arranged. Consumers cannot directly influence the content or order of a NonInteractiveStream but slight interactivity may be permitted, e.g., in the form of skipping forward in a set playlist during a streaming event. While NonInteractiveStreams are often referred to as web casts or pre-programmed Streams, users of the RDR standard are advised to use the value Webcast for such services in an RDR message. |
+| `OnDemandStream` | To Stream a Resource with full interactivity. |
+| `PerformInPublic` | To Perform a Resource publicly. |
+| `PermanentDownload` | To Download a Resource for permanent storage and subsequent consumption by the Consumer. |
+| `Podcast` | To Deliver a series of Resources as a download via web syndication. |
+| `PrivateCopy` | To Copy a Resource for private use. This UseType is typically used when reporting revenues related to private copying levies. |
+| `Retransmission` | To re-transmit an audio or audio-visual Resource to Consumers in a simultaneous, unaltered, unabridged form, not done by the Party responsible for the original transmission. |
+| `RingbackTone` | To Use a Resource as the audible ringing that is heard primarily on a MobileTelephone by the calling party after dialing and prior to the call being answered at the receiving end. |
+| `Simulcast` | To Stream a Resource simultaneously over two or more different media systems or channels. |
+| `SimulcastRadio` | To Simulcast a Resource for a radio program. |
+| `SimulcastTV` | To Simulcast a Resource for a TV program. |
+| `Stream` | To stream a Resource (e.g. NonInteractiveStream, OnDemandStream, Simulcast). |
+| `UseForDataMining` | To use for the purpose of data mining. The RightsController of the rights in the recording authorises the use of the Resource for data mining subject to the bilateral agreement between the sender and the recipient. When the sender is a RecordCompany or distributor, this does not typically apply to the rights in the underlying MusicalWork; such permissions should be sought from the relevant RightsController of the MusicalWork. |
+| `UseForEducationAndOrSocialPurposes` | To use a Resource by educational Organizations (schools, universities etc.) for teaching, research, and social purposes (not for economic or commercial purposes). |
+| `UseForTrainingGenerativeAI` | To use for the purpose of training GenerativeAI. The RightsController of the rights in the recording authorises the use of the Resource for generative AI training subject to the bilateral agreement between the sender and the recipient. When the sender is a RecordCompany or distributor, this does not typically apply to the rights in the underlying MusicalWork; such permissions should be sought from the relevant RightsController of the MusicalWork. |
+| `UseForIdentification` | To use a Resource in a Release to aid identification processes (e.g. to support rights management operations where a record company provides sound recordings to a service provider for fingerprinting or watermarking). For the avoidance of doubt: this UseType does not include making the Release available to Consumers. |
+| `UseForTrainingNonGenerativeAI` | To use for the purpose of training non-generative ArtificialIntelligence. The RightsController of the rights in the recording authorises the use of the Resource for non-generative AI training subject to the bilateral agreement between the sender and the recipient. When the sender is a RecordCompany or distributor, this does not typically apply to the rights in the underlying MusicalWork; such permissions should be sought from the relevant RightsController of the MusicalWork. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Webcast` | To Deliver a Resource over the Internet using streaming technology. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-N 1.5 | [UseType](/reference/rdr-n-15/use-type) | `(value)` |

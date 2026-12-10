@@ -1,0 +1,26 @@
+---
+title: "ResourceContributorRole"
+description: "A Composite containing details of a StudioRole."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a StudioRole.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ResourceContributorRole](/reference/allowed-values/resource-contributor-role) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the StudioRole. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the StudioRole. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ProjectContributorReference](/reference/rin-21/project-contributor-reference) → `Role`
+- [SessionContributorReference](/reference/rin-21/session-contributor-reference) → `Role`

@@ -1,0 +1,37 @@
+---
+title: "PartyType"
+description: "A Type of Party."
+---
+
+**Allowed value set** · 12 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Party.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Anthropomorph` | An Person which is not a human being, but which is attributed with a role normally played by a human being (for example, a performing animal or animated figure credited as a contributor). |
+| `AuthorPersona` | A Character represented by a Party when writing. |
+| `Brand` | A conceptual Creation under whose name(s) and image(s) goods and Services are provided. |
+| `Character` | A Party which plays a role in a Creation. |
+| `ComposingPersona` | A Character represented by a Party when composing. |
+| `Department` | A part of an Organization that is not a legal entity. |
+| `Group` | A Set of two or more Persons. |
+| `LegalOrganization` | A LegalPerson which is an Organization. |
+| `NaturalPerson` | A LegalPerson which is a human being. |
+| `Persona` | A Character represented by a Party when involved in a specifc activity. |
+| `StagePersona` | A Character represented on stage. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [PartyTypeValue](/reference/pie-10/party-type-value) | `(value)` |

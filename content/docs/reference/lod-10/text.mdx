@@ -1,0 +1,39 @@
+---
+title: "Text"
+description: "A Composite containing details of a text."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a text. The Atom text construct is defined in section 3.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–1 | Optional | from namespace `http://www.w3.org/1999/xhtml` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | [TextType_ATOM](/reference/allowed-values/text-type-atom) (allowed values) | The type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/lod-10/entry) → `rights`
+- [Entry](/reference/lod-10/entry) → `summary`
+- [Entry](/reference/lod-10/entry) → `title`
+- [EntryType](/reference/lod-10/entry-type) → `rights`
+- [EntryType](/reference/lod-10/entry-type) → `summary`
+- [EntryType](/reference/lod-10/entry-type) → `title`
+- [Feed](/reference/lod-10/feed) → `rights`
+- [Feed](/reference/lod-10/feed) → `subtitle`
+- [Feed](/reference/lod-10/feed) → `title`
+- [Source](/reference/lod-10/source) → `rights`
+- [Source](/reference/lod-10/source) → `subtitle`
+- [Source](/reference/lod-10/source) → `title`

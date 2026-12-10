@@ -1,0 +1,27 @@
+---
+title: "MetadataSource"
+description: "A Composite containing details of a Party that created metadata."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Party that created metadata.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SourceReference` | 1 | Required | ID matching `U[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the metadata source. This is a LocalMetadataSourceAnchor starting with the letter U. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of the PartyId for the metadata source. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyNameWithPronunciation](/reference/pie-10/party-name-with-pronunciation) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/pie-10/detailed-party-id) | A Composite containing details of the PartyId for the metadata source. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `MetadataSourceType` | 1 | Required | [MetadataSourceType](/reference/pie-10/metadata-source-type) | The Type of the metadata source. |
+
+## Used in
+
+- [MetadataSourceList](/reference/pie-10/metadata-source-list) → `MetadataSource`

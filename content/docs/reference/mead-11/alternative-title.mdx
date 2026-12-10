@@ -1,0 +1,35 @@
+---
+title: "AlternativeTitle"
+description: "A Composite containing details of an AlternativeTitle."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an AlternativeTitle.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `TitleText` | 1 | Required | [TitleText](/reference/mead-11/title-text) | The text of the Title. |
+| `SubTitle` | 0–1 | Optional | [TitleText](/reference/mead-11/title-text) | A SubTitle of the Title, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets. |
+| `LanguageAndScriptOfTitle` | 0–n | Optional, repeatable | string | A Language and script of the Title as defined in IETF RfC 5646, provided as lang\[-script\]\[-region\]\[-variant\]. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@TitleType` | Optional | [TitleType](/reference/allowed-values/title-type) (allowed values) | A Type of the Title which defines its origin or the function it fulfils in relation to a Creation. Note: A Title may fulfil more than one role. Example: 'Help' may be both the OriginalTitle and the DisplayTitle for the well-known Beatles song. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the TitleType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the TitleType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseInformation](/reference/mead-11/release-information) → `AlternativeTitle`
+- [ResourceInformation](/reference/mead-11/resource-information) → `AlternativeTitle`
+- [WorkInformation](/reference/mead-11/work-information) → `AlternativeTitle`

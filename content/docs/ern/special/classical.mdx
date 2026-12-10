@@ -1,0 +1,66 @@
+---
+title: Classical music
+description: The classical profile variant, with display titles, formal and grouping titles, opus and catalogue numbers, composers, performers and resource-group levels.
+---
+
+Classical recordings are hard to identify by title alone: "Violin Concerto in D major" exists by Beethoven (Op. 61), Brahms (Op. 77) and Tchaikovsky (Op. 35). Movements ("1. Allegro") mean nothing without the work they belong to. ERN's **classical profile variant** fixes this with extra structure.
+
+## Switching it on
+
+| ERN version | How |
+| --- | --- |
+| 4.3+ | Root `ReleaseProfileVariantVersionId="Classical"` (or `"BoxedSet Classical"`) **and** `ApplyClassicalProfileVariant="true"` on each classical `SoundRecording` / `Video` |
+| 4.0–4.2 | Profile variant `Classical`, plus a genre of `Classical` on each classical resource |
+
+You can mix classical and non-classical tracks on one release: only flag the classical ones. The flag also suits other music with complex title structures.
+
+## What each classical recording carries
+
+Example: the first movement of Vivaldi's "Spring" (Berliner Philharmoniker, Karajan, Mutter).
+
+| Element | Value | Rule |
+| --- | --- | --- |
+| `DisplayTitleText` / `DisplayTitle` | Vivaldi: Concerto No. 1 in E major, Op. 8, RV 269, Spring: 1. Allegro | Required. Suggested pattern: **Composer: Work: Movement**. Informal forms are allowed. |
+| `FormalTitle` | 1. Allegro | Required. The movement (or the whole work if it has no movements). |
+| `GroupingTitle` | Concerto No. 1 in E major, Op. 8, RV 269, Spring | Required for hierarchical works. The parent work. |
+| `WorkId/OpusNumber` | Op. 8 | When available. Also `WoO 59` for works without an opus number. |
+| `WorkId/ComposerCatalogNumber` | RV 269 | When available (BWV, K., RV, Hob.…) |
+| `DisplayArtistName` | Anne-Sophie Mutter, Berliner Philharmoniker, Herbert von Karajan | Performers: soloists, orchestra, conductor, choir. **Usually not the composer.** |
+| `DisplayArtist` | Each performer (`MainArtist`), **and the composer** with a composer role | The spec text says `DisplayComposer`; the AVS value is `Composer`. Set `IsDisplayedInTitle` via `TitleDisplayInformation` if the composer should appear in the title. |
+| `Contributor` | Everyone in `DisplayArtist`, with roles (`Composer`, `Conductor`, `Orchestra`, `Soloist`…) | Required |
+| `Party/PartyName` | `FullName` "Antonio Vivaldi", `KeyName` "Vivaldi" | Lets DSPs build short titles |
+
+Write key names in the **audience's** language: "E major" (English), "E-Dur" (German), "Mi maggiore" (Italian). Use `LanguageAndScriptCode` for each title.
+
+## How DSPs display it
+
+They should use your `DisplayTitleText`. On small screens, they may build a title from the composer `KeyName` + `GroupingTitle` + `FormalTitle`, separated by colons. That only works if you send all three.
+
+## Resource groups: three levels
+
+A classical album's `ResourceGroup` has three levels: **release → disc → work**:
+
+```xml
+<ResourceGroup>                                          <!-- release -->
+  <ResourceGroup ResourceGroupType="Component">          <!-- disc 1 -->
+    <SequenceNumber>1</SequenceNumber>
+    <ResourceGroup ResourceGroupType="MultiWorkPart">    <!-- the concerto -->
+      <DisplayTitleText>Concerto No. 1 in E major, Op. 8, RV 269, Spring</DisplayTitleText>
+      <ResourceGroupContentItem>… A1 (1. Allegro) …</ResourceGroupContentItem>
+      <ResourceGroupContentItem>… A2 (2. Largo) …</ResourceGroupContentItem>
+      <ResourceGroupContentItem>… A3 (3. Allegro) …</ResourceGroupContentItem>
+    </ResourceGroup>
+  </ResourceGroup>
+</ResourceGroup>
+```
+
+A mainly non-classical album with a few classical tracks only needs two levels (release → disc).
+
+## Checklist
+
+- ✅ Profile variant set; flag on each classical resource.
+- ✅ Display title, formal title, grouping title.
+- ✅ Opus and catalogue numbers where they exist.
+- ✅ Composer as a display artist (composer role) **and** contributor; performers as display artists.
+- ✅ Key names for all parties.
+- ⚠️ Confirm your DSPs ingest the classical variant. Some have their own classical apps and style guides.

@@ -1,0 +1,49 @@
+---
+title: "PartyName"
+description: "A Composite containing details of a PartyName."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a PartyName.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `NameId` | 0–n | Optional, repeatable | [NameId](/reference/pie-10/name-id) | A Composite containing details of an Identifier for the Name. |
+| `PartyNameType` | 1–n | Required, repeatable | [PartyNameType](/reference/pie-10/party-name-type) | A Type of PartyName according to its semantics. |
+| `ReasonForNameChange` | 0–1 | Optional | [ReasonForNameChange](/reference/pie-10/reason-for-name-change) | A Reason for the name change (only applicable if the name replaces a previously valid name). |
+| `PartyNamePurpose` | 0–n | Optional, repeatable | [PartyNamePurpose](/reference/pie-10/party-name-purpose) | A Purpose for which the PartyName is used. |
+| `PartyNameFormat` | 0–n | Optional, repeatable | [PartyNameFormat](/reference/pie-10/party-name-format) | A Type of PartyName according to its representation. |
+| `FullName` | 0–1 | Optional | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles). |
+| `FullNameAsciiTranscribed` | 0–1 | Optional | [NameWithPronunciation](/reference/pie-10/name-with-pronunciation) | The FullName transcribed using 7-bit ASCII code. |
+| `FullNameIndexed` | 0–1 | Optional | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The). |
+| `TitlesBeforeNames` | 0–1 | Optional | string | A NamePart that consists of qualifications and/or titles at the beginning of a PartyName. |
+| `NamesBeforeKeyName` | 0–1 | Optional | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc). |
+| `KeyName` | 0–1 | Optional | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName. |
+| `NamesAfterKeyName` | 0–1 | Optional | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names. |
+| `TitlesAfterNames` | 0–1 | Optional | string | A NamePart that consists of qualifications and/or titles at the end of a PartyName. |
+| `ShortName` | 0–n | Optional, repeatable | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing an incomplete Name of the Party, in its normal form of presentation. |
+| `AbbreviatedName` | 0–n | Optional, repeatable | [NameWithScriptCode](/reference/pie-10/name-with-script-code) | A Composite containing a short version of the PartyName (e.g. for use on devices with a small display). |
+| `ValidityPeriod` | 0–n | Optional, repeatable | [ValidityPeriod](/reference/pie-10/validity-period) | A Composite containing details about the Period of Time for which the PartyName is valid. |
+| `RelatedCreation` | 0–n | Optional, repeatable | [RelatedCreationForParty](/reference/pie-10/related-creation-for-party) | A Composite containing details of a Creation (a Work, a Release or a Resource) where the relationship is valid. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the PartyName applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+| `@IsCanonical` | Optional | boolean (`true` / `false`) | A Flag indicating whether the PartyName is canonical (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `PartyName`
+- [RelatedParty](/reference/pie-10/related-party) → `PartyName`

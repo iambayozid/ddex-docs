@@ -1,0 +1,39 @@
+---
+title: "LicenseCondition"
+description: "A Composite containing details of conditions and/or limitations for Usages."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of conditions and/or limitations for Usages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseConditionReference` | 1 | Required | ID matching `E[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the LicenseCondition within the Release or Creation which contains it. This is a LocalLicenseConditionAnchor starting with the letter E. |
+| `RightsType` | 1–n | Required, repeatable | RightsCoverage_MWNL (allowed values) | A Type of Right which is covered. |
+| `Usage` | 1–n | Required, repeatable | [Usage](/reference/mwl-us-101/usage) | A Composite containing Types and number of Usages of the Release. |
+| `RoyaltyRate` | 1–n | Required, repeatable | [RoyaltyRate](/reference/mwl-us-101/royalty-rate) | A Composite containing details of a RoyaltyRate. |
+| `AdvanceAmount` | 0–1 | Optional | [RoyaltyAmount](/reference/mwl-us-101/royalty-amount) | An Amount which is paid in advance. |
+| `GuaranteedAmount` | 0–1 | Optional | [GuaranteedAmount](/reference/mwl-us-101/guaranteed-amount) | An Amount which is guaranteed, |
+| `MinimumFeePerUse` | 0–1 | Optional | decimal number | A minimum fee to be paid per use. |
+| `IsPdArrangement` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the MusicalWork is an Arrangement of a Work in the PublicDomain (=true) or not (=false). |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsControlledCompositionClause` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a clause is a controlled composition clause (=true) or not (=false). |
+| ↳ `IsNdmaClause` | 1 | Required | boolean (`true` / `false`) | A Composite containing details of a 'New Digital Media Agreement' clause. |
+| `IsPerUseRoyaltyPayment` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether all the rate fields are to be paid per use (=true) or as a one-off payment (=false). |
+| `IsFavoredNationClause` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating that the royalty rate terms will be overridden if someone else is paid more (=true) or not (=false). |
+| `SupplementalDocument` | 0–n | Optional, repeatable | [SupplementalDocument](/reference/mwl-us-101/supplemental-document) | A Composite containing details of a document that contains information to support the LicenseRequest. |
+| `RateValidity` | 0–1 | Optional | [RateValidity](/reference/mwl-us-101/rate-validity) | A Composite containing details of the context (such as Dates, number of uses) in which the Rate is valid. The default is that the Rate applies indefinitely from the xs:date of issue of the Licence. |
+| `TariffReference` | 0–1 | Optional | [TariffReference](/reference/mwl-us-101/tariff-reference) | A Composite containing details of a Reference to a TextDocument containing details of a Tariff (in the form of an Identifier, Name or Description) regarding the Usage. |
+| `PriceInformation` | 0–1 | Optional | [PriceInformation](/reference/mwl-us-101/price-information) | A Composite containing details of a Price at which the Release is to be offered. |
+| `TechnicalInstantiation` | 0–1 | Optional | [TechnicalInstantiation](/reference/mwl-us-101/technical-instantiation) | A Composite containing technical details of the Release. |
+
+## Used in
+
+- [ConditionList](/reference/mwl-us-101/condition-list) → `Condition`

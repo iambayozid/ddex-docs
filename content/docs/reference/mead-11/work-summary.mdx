@@ -1,0 +1,24 @@
+---
+title: "WorkSummary"
+description: "A Composite containing summary details of a Work."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing summary details of a Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWorkId` | 1 | Required | [MusicalWorkIdWithoutFlag](/reference/mead-11/musical-work-id-without-flag) | A Composite containing details of a MusicalWorkId. |
+| `WorkTitle` | 0–n | Optional, repeatable | [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) | A Composite containing details of a Title of the Work as the MessageSender suggests it should be shown to the Consumer. |
+| `Writer` | 1–n | Required, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of the PartyName(s). |
+
+## Used in
+
+- [WorkInformation](/reference/mead-11/work-information) → `WorkSummary`

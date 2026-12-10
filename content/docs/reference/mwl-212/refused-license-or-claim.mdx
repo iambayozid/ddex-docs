@@ -1,0 +1,39 @@
+---
+title: "RefusedLicenseOrClaim"
+description: "A ddex:Composite containing details of a ddex:License or ddex:Claim that is refused."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:License or ddex:Claim that is refused.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddex:License or ddex:Claim details apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddex:License or ddex:Claim details do not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both. |
+| `LicenseOrClaimId` | 1 | Required | RightsAgreementId | A ddex:Composite containing details of an ddex:Identifier of the refused ddex:License or ddex:Claim. |
+| `RelatedLicenseOrClaimId` | 0–n | Optional, repeatable | RelatedLicenseOrClaimId | A ddex:Composite containing details of an ddex:Identifier of a ddex:License or ddex:Claim replaced or updated by the present request. |
+| `LicenseOrClaimRequestId` | 0–n | Optional, repeatable | ProprietaryId | A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is referred to. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `RefusalWorkReference` | 1–n | Required, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Work (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W. |
+| ↳ `MusicalWorkId` | 1–n | Required, repeatable | MusicalWorkId | A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork that is part of the Release(s) referred to in the ddex:License or ddex:Claim. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `RefusalResourceReference` | 1–n | Required, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Resource (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalResourceAnchorReference starting with the letter A. |
+| ↳ `ResourceId` | 1–n | Required, repeatable | ResourceId | A ddex:Composite containing details of ddex:ResourceIds of a ddex:Resource that is part of the Release(s) referred to in the ddex:License or ddex:Claim. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `RefusalReleaseReference` | 1–n | Required, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Release (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalReleaseAnchorReference starting with the letter R. |
+| ↳ `ReleaseId` | 1–n | Required, repeatable | ReleaseId | A ddex:Composite containing details of ddex:ReleaseIds of a ddex:Release that is referred to in the ddex:License or ddex:Claim. If available, a ddex:GRid should always to be used. If the ddex:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddex:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead. |
+| `RefusalRightShareReference` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+| `RefusalConditionReference` | 0–n | Optional, repeatable | ID reference matching `E[\d\-_a-zA-Z]+` | A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message) that is part of the ddex:License or ddex:Claim. This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E. |
+| `Reason` | 1 | Required | LicenseOrClaimRefusalReason | A ddex:Composite containing details of the reason for the refusal. |
+
+## Used in
+
+- [RefusedLicenseOrClaimList](/reference/mwl-212/refused-license-or-claim-list) → `RefusedLicenseOrClaim`

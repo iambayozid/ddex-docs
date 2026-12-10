@@ -1,0 +1,33 @@
+---
+title: "ReleaseSummaryDetailsByTerritory"
+description: "A Composite containing summary details of Descriptors and other attributes of a Release which may vary according to Territory of Release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing summary details of Descriptors and other attributes of a Release which may vary according to Territory of Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the ReleaseSummaryDetailsByTerritory apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the ReleaseSummaryDetailsByTerritory do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [Name](/reference/ern-383/name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `LabelName` | 0–n | Optional, repeatable | [LabelName](/reference/ern-383/label-name) | A Composite containing the Name of the Label for the Release. The use of multiple LabelNames is discouraged unless used to communicate label names in different languages and/or scripts. |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) used in the Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the ReleaseSummaryDetailsByTerritory as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RelatedRelease](/reference/ern-383/related-release) → `ReleaseSummaryDetailsByTerritory`

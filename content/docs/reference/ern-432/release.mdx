@@ -1,0 +1,67 @@
+---
+title: "Release"
+description: "A Composite containing details of a DDEX Release."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a DDEX Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseReference` | 1 | Required | ID matching `R[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R. |
+| `ReleaseType` | 1–n | Required, repeatable | [ReleaseTypeForReleaseNotification](/reference/ern-432/release-type-for-release-notification) | A Composite containing details of the form in which a ReleaseCreator anticipates offering the Release to Consumers. The RelaseType is a marketing term and more than one value may be provided. |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-432/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `DisplayTitleText` | 1–n | Required, repeatable | [DisplayTitleText](/reference/ern-432/display-title-text) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. One such element is required for each DisplayTitle element and its content typically provides the same information as the concatenation of the DisplayTitle's sub-elements. |
+| `DisplayTitle` | 1–n | Required, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `FormalTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a FormalTitle of the Release. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `GroupingTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a GroupingTitle of the Release. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType](/reference/ern-432/version-type) | A Composite containing details of a Type of Version given by the releasing party to characterise and differentiate one Release from another with identical or similar Title metadata. VersionTypes may be used for disambiguating a Release that has been derived from another Release by using the value EditedVersion. EditedVersion value is often combined with another VersionType such as RadioVersion. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithOriginalLanguage](/reference/ern-432/display-artist-name-with-original-language) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `DisplayArtist` | 1–n | Required, repeatable | [DisplayArtist](/reference/ern-432/display-artist) | A Composite containing details of the DisplayArtist for the Release. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `ReleaseLabelReference` | 1–n | Required, repeatable | [ReleaseLabelReferenceWithParty](/reference/ern-432/release-label-reference-with-party) | A Reference for a label of the Release (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `AdministratingRecordCompany` | 0–n | Optional, repeatable | [AdministratingRecordCompany](/reference/ern-432/administrating-record-company) | A Composite containing details of the AdministratingRecordCompany for the Release. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-432/p-line) | A Composite containing details of the PLine for the Release. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-432/c-line) | A Composite containing details of the CLine for the Release. |
+| `CourtesyLine` | 0–n | Optional, repeatable | [CourtesyLine](/reference/ern-432/courtesy-line) | A Composite containing an Annotation which acknowledges record companies and/or other Parties giving permission for guests Artists or others featured on the Release. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The sum of the Durations of all Resources contained in the Release (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `DisplayGenre` | 1–n | Required, repeatable | [GenreWithTerritory](/reference/ern-432/genre-with-territory) | A Composite containing details of a Genre considered appropriate for marketing the Release by the publishing record company often in conjunction with the display artist(s). |
+| `ReleaseDate` | 0–n | Optional, repeatable | [EventDateWithDefault](/reference/ern-432/event-date-with-default) | A Composite containing details of the Date and Place of the Event in which the Release was or will be first made available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601 format: YYYY\[-MM\[-DD\]\]). This Element is for display and cataloguing purposes only. |
+| `OriginalReleaseDate` | 0–n | Optional, repeatable | [EventDateWithDefault](/reference/ern-432/event-date-with-default) | A Composite containing details of the Date and Place of the Event in which the collection of tracks for the Release (e.g. the equivalent physical album on vinyl) was or will be first made available for Usage, whether for physical or electronic/online distribution (in ISO 8601 format: YYYY\[-MM\[-DD\]\]). This Element is for display and cataloguing purposes only. |
+| `ReleaseVisibilityReference` | 0–n | Optional, repeatable | ID reference matching `V[_0-9a-zA-Z-]+` | A Reference for a set of visibility dates (specific to this Message) that applies to this Release. This defines when the Release can be shown to Consumers, not when a Consumer can get access to the Release. This is a LocalVisibilityAnchorReference starting with the letter V. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningTypeWithStandard](/reference/ern-432/parental-warning-type-with-standard) | A Composite containing details of the classification of the Release according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `AvRating` | 0–n | Optional, repeatable | [AvRating](/reference/ern-432/av-rating) | A Composite containing details of a rating for the Release. |
+| `RelatedRelease` | 0–n | Optional, repeatable | [RelatedRelease](/reference/ern-432/related-release) | A Composite containing details of a Release (or a PhysicalProduct or a DigitalProduct derived from such a Release) which is related to this Release. |
+| `RelatedResource` | 0–n | Optional, repeatable | [RelatedResource](/reference/ern-432/related-resource) | A Composite containing details of a Resource which is related to this Release. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsSingleArtistCompilation` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the Release is a single-artist Compilation (=true) or not (=false). If this flag is set, the Release would typically be expected to be part of the discography of the main artist of the Release. |
+| ↳ `IsMultiArtistCompilation` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Release is a multiartist Compilation (=true) or not (=false). |
+| `ResourceGroup` | 1 | Required | [ResourceGroup](/reference/ern-432/resource-group) | A Composite containing details of a group of some or all of the Resources in the Release. ResourceGroups are used to signal groupings or sequences of Resources within a Release. Examples include individual carriers in a multi-carrier Release or classical Work groupings as well as the default order of Resources within a Release. ResourceGroups are typically not used with Releases that contain only one primary Resource such as TrackReleases. |
+| `ExternalResourceLink` | 0–n | Optional, repeatable | [ExternalResourceLink](/reference/ern-432/external-resource-link) | A Composite containing details of promotional or other material related to the Release. |
+| `TargetURL` | 0–1 | Optional | string | A URL of a sub-site or channel in the DSP’s system, where the Release should be made available to Consumers. |
+| `Keywords` | 0–n | Optional, repeatable | [KeywordsWithTerritory](/reference/ern-432/keywords-with-territory) | A Composite containing details of a Description of the Release containing Keywords. |
+| `Synopsis` | 0–n | Optional, repeatable | [SynopsisWithTerritory](/reference/ern-432/synopsis-with-territory) | A Composite containing details of a Synopsis of the Release. |
+| `Raga` | 0–n | Optional, repeatable | [Raga](/reference/ern-432/raga) | A Description of the melodic mode of a MusicalWork in the Release. |
+| `Tala` | 0–n | Optional, repeatable | [Tala](/reference/ern-432/tala) | A Description of the rhythmic pattern of a MusicalWork in the Release. |
+| `Deity` | 0–n | Optional, repeatable | [Deity](/reference/ern-432/deity) | A deity name relating to the Release. |
+| `HiResMusicDescription` | 0–1 | Optional | string | A Description containing an explanation that is required if not all the Tracks are eligible for HiResMusic (e.g. if some tracks were up-sampled to 96 kHz/24 bit from a 44.1 kHz/24 bit source during mastering). |
+| `ContainsAI` | 0–1 | Optional | [ContainsAI](/reference/allowed-values/contains-ai) (allowed values) | A Type of the Release indicating the contribution of GenerativeAI. |
+| `IsSoundtrack` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Release is a Soundtrack (=true) or not (=false). |
+| `IsHiResMusic` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Release meets the criteria to carry the HiResMusic logo, provided the MessageRecipient meets all the other requirements to use it (note that an album with a majority of tracks being eligible but the remainder not being eligible can still carry the logo) (=true) or not (=false). |
+| `MarketingComment` | 0–n | Optional, repeatable | [MarketingComment](/reference/ern-432/marketing-comment) | A Composite containing a Comment about the promotion and marketing of the Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Release as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseList](/reference/ern-432/release-list) → `Release`

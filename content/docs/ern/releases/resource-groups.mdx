@@ -1,0 +1,135 @@
+---
+title: Resource groups (track lists)
+description: How ResourceGroup builds track lists, discs, sides, box sets, bonus tracks and pre-order flags.
+---
+
+`ResourceGroup` is the **only** place where track order is defined. It is a tree. Groups can contain groups (discs, components), and the leaves are `ResourceGroupContentItem`s pointing at resources.
+
+## Patterns
+
+<Tabs items={["Single disc", "Multi-disc", "Box set", "Simple single"]}>
+<Tab value="Single disc">
+
+```xml
+<ResourceGroup>
+  <ResourceGroup ResourceGroupType="Component">        <!-- disc 1 -->
+    <SequenceNumber>1</SequenceNumber>
+    <ResourceGroupContentItem>
+      <SequenceNumber>1</SequenceNumber>
+      <ReleaseResourceReference>A1</ReleaseResourceReference>
+    </ResourceGroupContentItem>
+    <ResourceGroupContentItem>
+      <SequenceNumber>2</SequenceNumber>
+      <ReleaseResourceReference>A2</ReleaseResourceReference>
+    </ResourceGroupContentItem>
+  </ResourceGroup>
+  <ResourceGroupContentItem>                           <!-- cover art: secondary -->
+    <ReleaseResourceReference>A9</ReleaseResourceReference>
+  </ResourceGroupContentItem>
+</ResourceGroup>
+```
+
+</Tab>
+<Tab value="Multi-disc">
+
+```xml
+<ResourceGroup>
+  <ResourceGroup ResourceGroupType="Component">
+    <DisplayTitleText>Disc 1</DisplayTitleText>
+    <SequenceNumber>1</SequenceNumber>
+    <ResourceGroupContentItem>…A1…</ResourceGroupContentItem>
+    …
+  </ResourceGroup>
+  <ResourceGroup ResourceGroupType="Component">
+    <DisplayTitleText>Disc 2 – Live at Wembley</DisplayTitleText>
+    <SequenceNumber>2</SequenceNumber>
+    <ResourceGroupContentItem><SequenceNumber>1</SequenceNumber>…A13…</ResourceGroupContentItem>
+    …
+  </ResourceGroup>
+  <ResourceGroupContentItem>…cover…</ResourceGroupContentItem>
+</ResourceGroup>
+```
+
+Sequence numbers restart at 1 inside each disc.
+
+</Tab>
+<Tab value="Box set">
+
+```xml
+<ResourceGroup>                                         <!-- top level: no type allowed -->
+  <ResourceGroup ResourceGroupType="ComponentRelease">  <!-- needs ReleaseProfileVariantVersionId="BoxedSet" -->
+    <ResourceGroup ResourceGroupType="ReleaseComponent">
+      <DisplayTitleText>First Album</DisplayTitleText>
+      <SequenceNumber>1</SequenceNumber>
+      <ReleaseId><ICPN>5012345678917</ICPN></ReleaseId>  <!-- the component's own ID -->
+      <ResourceGroupContentItem>…</ResourceGroupContentItem>
+    </ResourceGroup>
+    <ResourceGroup ResourceGroupType="ReleaseComponent">
+      <DisplayTitleText>Second Album</DisplayTitleText>
+      <SequenceNumber>2</SequenceNumber>
+      <ReleaseId><ICPN>5012345678924</ICPN></ReleaseId>
+      …
+    </ResourceGroup>
+  </ResourceGroup>
+  <ResourceGroupContentItem>…box cover…</ResourceGroupContentItem>
+</ResourceGroup>
+```
+
+A box set needs at least **two** `ReleaseComponent` groups. See [BoxedSet variant](/ern/release-profiles#boxedset).
+
+</Tab>
+<Tab value="Simple single">
+
+```xml
+<!-- SimpleAudioSingle: exactly one group, exactly one item, cover as linked resource -->
+<ResourceGroup>
+  <ResourceGroupContentItem>
+    <ReleaseResourceReference>A1</ReleaseResourceReference>
+    <LinkedReleaseResourceReference>A2</LinkedReleaseResourceReference>
+  </ResourceGroupContentItem>
+</ResourceGroup>
+```
+
+</Tab>
+</Tabs>
+
+`ResourceGroupType` is **required on every nested group** and **not allowed on the top-level group**: `Component` (discs or volumes), `Side` (physical sides only), `ComponentRelease` / `ReleaseComponent` (box sets), `MultiWorkPart` (movements of one classical work).
+
+## ResourceGroup elements
+
+| Element | Card. | Purpose |
+| --- | --- | --- |
+| `DisplayTitleText`, `DisplayTitle`, `FormalTitle`, `GroupingTitle` | 0–n | Disc titles, or the parent work in classical |
+| `SequenceNumber` | 0–1 | Position of this group |
+| `NoDisplaySequence` / `DisplaySequence` | 0–1 (choice) | Hide the number, or show a different label than the technical sequence (for example "A1", "Bonus") |
+| `DisplayArtist` | 0–n | Artist for this group (for example a different orchestra per disc) |
+| `CarrierType` | 0–n | Physical carrier (CD, vinyl…) for physical products |
+| `Duration` | 0–1 | Group running time |
+| `ResourceGroupReleaseReference` / `ReleaseId` | 0–1 (choice) | The component release (box sets) |
+| `ResourceGroup` | 0–n | Nested groups |
+| `ResourceGroupContentItem` | 0–n | The items |
+| `LinkedReleaseResourceReference` | 0–n | Resources linked to the whole group |
+
+## ResourceGroupContentItem elements
+
+| Element | Card. | Purpose | Impact |
+| --- | --- | --- | --- |
+| `SequenceNumber` | 0–1 | Track number within the group | **Track order.** Start at 1, no gaps. |
+| `NoDisplaySequence` / `DisplaySequence` | 0–1 | Hide or relabel the track number | Hidden tracks, "bonus" labels |
+| `ReleaseResourceReference` | 1 | The resource (`A…`) | |
+| `LinkedReleaseResourceReference` | 0–n | Linked resources, such as the cover image of a simple single or a video screen capture | |
+| `IsBonusResource` | 0–1 | A bonus track | Bonus label; may be excluded from some offers |
+| `IsInstantGratificationResource` | 0–1 | Given immediately on pre-order | Pre-order behaviour |
+| `IsPreOrderIncentiveResource` | 0–1 | An incentive for pre-ordering | Pre-order behaviour |
+
+## Primary vs. secondary, decided here
+
+Resources in the **sequenced track groups** are *primary*. Resources at the top level (cover art, booklets) are *secondary*. This matters for:
+
+- **Identifiers.** Primaries need ISRCs.
+- **Track releases.** One per primary.
+- **File redelivery rules.** Replace all primaries or all secondaries. See [Files](/ern/resources/files).
+
+## Hidden tracks
+
+DDEX's advice is to **unhide hidden tracks**: send them as separate, sequenced resources. A recording with silence followed by a hidden song should be split into two recordings. If a track must stay "hidden" in the track list, use `NoDisplaySequence`.

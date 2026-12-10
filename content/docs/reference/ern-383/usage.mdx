@@ -1,0 +1,28 @@
+---
+title: "Usage"
+description: "A Composite containing Types and number of Usages of a Release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing Types and number of Usages of a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/ern-383/use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/ern-383/user-interface-type) | A Composite containing details of a physical interface by which a Consumer is intended to use a Service or Release. |
+| `DistributionChannelType` | 0–n | Optional, repeatable | [DistributionChannelType](/reference/ern-383/distribution-channel-type) | A Composite containing details of a distribution channel intended to be used to disseminate a Service or Release to a Consumer. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/ern-383/carrier-type) | A Composite containing details of a Carrier. |
+| `TechnicalInstantiation` | 0–1 | Optional | [TechnicalInstantiation](/reference/ern-383/technical-instantiation) | A Composite containing technical details of the Release. |
+| `NumberOfUsages` | 0–1 | Optional | integer | The number of times a Release can be used under the terms of the Deal. |
+
+## Used in
+
+- [DealTerms](/reference/ern-383/deal-terms) → `Usage`
+- [ResourceUsage](/reference/ern-383/resource-usage) → `Usage`

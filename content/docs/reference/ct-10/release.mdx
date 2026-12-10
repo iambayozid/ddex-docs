@@ -1,0 +1,32 @@
+---
+title: "Release"
+description: "A Composite containing details of a DDEX Release."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a DDEX Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseReference` | 1 | Required | ID matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R. |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ct-10/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ct-10/display-title) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/ct-10/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `ContainedPrimaryResource` | 0–n | Optional, repeatable | [ContainedPrimaryResource](/reference/ct-10/contained-primary-resource) | A Composite containing details of the primary Resource contained in the Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Release Element was updated (=true) or not (=false). When this Boolean Flag is set to true, the MessageRecipient is expected to replace any previously provided Release data with the now provided data. |
+
+## Used in
+
+- [ReleaseList](/reference/ct-10/release-list) → `Release`

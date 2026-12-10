@@ -1,0 +1,49 @@
+---
+title: "Party"
+description: "A Composite containing details of a Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyReference` | 1 | Required | ID matching `P[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P. |
+| `PartyId` | 1–n | Required, repeatable | [DetailedPartyIdForParty](/reference/pie-10/detailed-party-id-for-party) | A Composite containing details of the PartyId for the Party. |
+| `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/pie-10/party-name) | A Composite containing details of a PartyName. |
+| `PartyType` | 1 | Required | [PartyType](/reference/pie-10/party-type) | The Type of the Party. |
+| `Event` | 0–n | Optional, repeatable | [Event](/reference/pie-10/event) | A Composite containing details of an Event. |
+| `RelatedParty` | 0–n | Optional, repeatable | [RelatedParty](/reference/pie-10/related-party) | A Composite containing details of a related Party. |
+| `RelatedCreation` | 0–n | Optional, repeatable | [RelatedCreationForParty](/reference/pie-10/related-creation-for-party) | A Composite containing details of a related Creation (a Work, a Release or a Resource). |
+| `Gender` | 0–1 | Optional | [Gender](/reference/pie-10/gender) | The Gender of the Party, based on self-identification. |
+| `Nationality` | 0–n | Optional, repeatable | [Nationality](/reference/pie-10/nationality) | The nationality of the Party. |
+| `PrimaryRole` | 0–1 | Optional | [PrimaryRole](/reference/pie-10/primary-role) | A Composite containing details of the PrimaryRole played by the Party. |
+| `VocalRegister` | 0–1 | Optional | [VocalRegister](/reference/pie-10/vocal-register) | A Composite containing details of a vocal register of the Party. |
+| `Focus` | 0–n | Optional, repeatable | [Focus](/reference/pie-10/focus) | A Composite containing details of a focus track. |
+| `ArtistType` | 0–n | Optional, repeatable | [ArtistType](/reference/pie-10/artist-type) | A Composite containing details of an Artist type (applicable if the Party is an Artist). This allows saying that the Artist is, for instance, a Mariachi Band. |
+| `ClassicalPeriod` | 0–1 | Optional | [ClassicalPeriod](/reference/pie-10/classical-period) | A Composite containing details of a period of the Party. |
+| `Epoch` | 0–n | Optional, repeatable | [Epoch](/reference/pie-10/epoch) | A Composite containing details of an epoch in the Artist's career (applicable if the Party is an Artist). |
+| `ArtisticInfluence` | 0–n | Optional, repeatable | [ArtisticInfluence](/reference/pie-10/artistic-influence) | A Composite containing details of a related Artist that was influenced or that was an influencer (applicable if the Party is an Artist). Simple relationships that are not coupled to a creation by the related Artist should be documented using the RelatedParty element. |
+| `Award` | 0–n | Optional, repeatable | [Award](/reference/pie-10/award) | A Composite containing details of an award. Recipients are requested to make sure they only trust this information if it is sent from a reputable and, ideally, authoritative source. |
+| `Biography` | 0–n | Optional, repeatable | [Biography](/reference/pie-10/biography) | A Composite containing details of a biography of the Party. |
+| `Image` | 0–n | Optional, repeatable | [Image](/reference/pie-10/image) | A Composite containing details of an Image of the Party. |
+| `SocialMediaURL` | 0–1 | Optional | [SocialMediaURL](/reference/pie-10/social-media-url) | A URL of a social medium used by the Party. |
+| `CommentaryNote` | 0–n | Optional, repeatable | [CommentaryNote](/reference/pie-10/commentary-note) | A Composite containing details of a commentary note. |
+| *any element* | 0–n | Optional, repeatable | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Party as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [PartyList](/reference/pie-10/party-list) → `Party`

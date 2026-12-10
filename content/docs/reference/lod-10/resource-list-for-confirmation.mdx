@@ -1,0 +1,25 @@
+---
+title: "ResourceListForConfirmation"
+description: "A Composite containing details of one or more Resources."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more Resources. ResourceList provides a simple means of aggregating Resources without any explicit sequencing or grouping: if it is needed, that is provided by the ResourceGroup Composite.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ResourceListForConfirmation to disambiguate it from the basic ResourceList Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecording` | 0–n | Optional, repeatable | [SoundRecordingForConfirmation](/reference/lod-10/sound-recording-for-confirmation) | A Composite containing details of a SoundRecording. |
+| `Video` | 0–n | Optional, repeatable | [VideoForConfirmation](/reference/lod-10/video-for-confirmation) | A Composite containing details of a Video. |
+
+## Used in
+
+- [LoDConfirmationMessage](/reference/lod-10/lo-d-confirmation-message) → `ResourceList`

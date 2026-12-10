@@ -1,0 +1,24 @@
+---
+title: "ContributorClaim"
+description: "A Composite containing details of a RightsClaim at a Contributor level."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a RightsClaim at a Contributor level.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ContributorClaimStatus` | 1 | Required | [ContributorClaimStatus](/reference/allowed-values/contributor-claim-status) (allowed values) | A Status of a RightsClaim. |
+| `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/rdr-n-15/party-id) | A Composite containing details of the PartyId for the Contributor. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `RejectionReason` | 0–1 | Optional | string | A Reason for rejecting the RightsClaim. |
+
+## Used in
+
+- [RightsClaim](/reference/rdr-n-15/rights-claim) → `ContributorClaim`

@@ -1,0 +1,27 @@
+---
+title: "Extent"
+description: "A Composite containing an Extent and a UnitOfMeasure."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing an Extent and a UnitOfMeasure.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: decimal number.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfMeasure` | Optional | [UnitOfExtent](/reference/allowed-values/unit-of-extent) (allowed values) | The UnitOfMeasure of the Extent. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `ImageHeight`
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `ImageWidth`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `ImageHeight`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `ImageWidth`

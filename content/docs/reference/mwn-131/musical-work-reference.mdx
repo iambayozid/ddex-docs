@@ -1,0 +1,26 @@
+---
+title: "MusicalWorkReference"
+description: "A Composite containing a MusicalWorkReference."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing a MusicalWorkReference.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `W[_0-9a-zA-Z-]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@WorkRelationshipType` | Optional | [WorkRelationshipType_MWDR](/reference/allowed-values/work-relationship-type-mwdr) (allowed values) | A Type of relationship of the related MusicalWork. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the WorkRelationshipType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the WorkRelationshipType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MusicalWorkReferenceList](/reference/mwn-131/musical-work-reference-list) → `MusicalWorkReference`

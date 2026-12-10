@@ -1,0 +1,23 @@
+---
+title: "ResourceList"
+description: "A Composite containing details of one or more Resources."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of one or more Resources. ResourceList provides a simple means of aggregating Resources without any explicit sequencing or grouping: if that is needed it is provided by the ResourceGroup Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecording` | 0–n | Optional, repeatable | [SoundRecording](/reference/mlc-141/sound-recording) | A Composite containing details of a SoundRecording. |
+| `Video` | 0–n | Optional, repeatable | [Video](/reference/mlc-141/video) | A Composite containing details of a Video. |
+
+## Used in
+
+- [DeclarationOfSoundRecordingRightsClaimMessage](/reference/mlc-141/declaration-of-sound-recording-rights-claim-message) → `ResourceList`

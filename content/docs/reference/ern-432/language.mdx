@@ -1,0 +1,26 @@
+---
+title: "Language"
+description: "A Composite containing details of a Language value."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Language value.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string matching `[a-zA-Z]{2,3}(-[a-zA-Z]+){0,1}(-[a-zA-Z]{2}\|-[0-9]{3}){0,1}(-[a-zA-Z][a-zA-Z0-9]{4}[a-zA-Z0-9]*){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsMainLanguage` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Language is the main one (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/ern-432/sound-recording) → `LanguageOfPerformance`
+- [Text](/reference/ern-432/text) → `LanguageOfText`
+- [Video](/reference/ern-432/video) → `LanguageOfPerformance`

@@ -1,0 +1,140 @@
+---
+title: "US Musical Work Licensing Choreography 1.0.1 reference"
+description: "US-specific mechanical licensing choreography (DSP ↔ publisher / licensing administrator)."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/mc-us-lic/101` |
+| Schema (XSD) | [us-works-licensing-choreography.xsd](https://service.ddex.net/xml/mc-us-lic/101/us-works-licensing-choreography.xsd) |
+| Plain-language guide | [/standards/mwl](/standards/mwl) |
+| Composites | 114 |
+
+## Messages (root elements)
+
+- [ManifestMessage](/reference/mwl-us-101/manifest-message): A Message in the Musical Works Notification and Licensing Message Suite Standard that is sent to document the FTP transfer of a batch of Messages, potentially accompanied by…
+- [FtpAcknowledgementMessage](/reference/mwl-us-101/ftp-acknowledgement-message): A response Message in the Musical Works Notification and Licensing Message Suite Standard that is sent to acknowledge the receipt of a manifest File via FTP.
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message): A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a Request for a License for a MusicalWork or RightShare…
+- [LicenseMessage](/reference/mwl-us-101/license-message): A Message in the US Musical Works Licensing Message Suite and Choreography Standard, which conveys information about a granted (or refused) License for a MusicalWork or…
+- [LicenseRevocationMessage](/reference/mwl-us-101/license-revocation-message): A Message in the Musical Works Notification and Licensing Message Suite Standard, which conveys information about a License or Claim being invalidated.
+- [Feed](/reference/mwl-us-101/feed): A Message in the US Musical Works Licensing Message Suite and Choreography Standard for an atom feed defined by W3C/IETF.
+- [Entry](/reference/mwl-us-101/entry): A Message in the US Musical Works Licensing Message Suite and Choreography Standard for atom feeds defined by W3C/IETF.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [AllTerritoryCode](/reference/mwl-us-101/all-territory-code) | A Composite containing details of a TerritoryCode. |
+| [AtomWriter](/reference/mwl-us-101/atom-writer) | A Composite containing details a MusicalWorkContributor. |
+| [BasicFtpMessageHeader](/reference/mwl-us-101/basic-ftp-message-header) | A Composite placed at the beginning of each FtpAcknowledgementMessage providing information about the FtpAcknowledgementMessage such as MessageSender,… |
+| [BitRate](/reference/mwl-us-101/bit-rate) | A Composite containing a BitRate and a UnitOfMeasure. |
+| [CLine](/reference/mwl-us-101/c-line) | A Composite containing details of a CLine. |
+| [CLineWithTerritory](/reference/mwl-us-101/c-line-with-territory) | A Composite containing details of a CLine. |
+| [CarrierType](/reference/mwl-us-101/carrier-type) | A Composite containing details of a CarrierType. |
+| [CatalogNumber](/reference/mwl-us-101/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [Category](/reference/mwl-us-101/category) | A Composite containing details of a category. |
+| [CommercialModelType](/reference/mwl-us-101/commercial-model-type) | A Composite containing details of a CommercialModelType. |
+| [ConditionForRightsClaimPolicy](/reference/mwl-us-101/condition-for-rights-claim-policy) | A Composite containing details of a Condition. |
+| [ConditionList](/reference/mwl-us-101/condition-list) | A Composite containing details of a list of conditions and/or limitations for Usages. |
+| [Content](/reference/mwl-us-101/content) | A Composite containing details of a content. |
+| [CreativeMusicalWorkContributorRole](/reference/mwl-us-101/creative-musical-work-contributor-role) | A Composite containing details of a CreativeMusicalWorkContributorRole. |
+| [CurrentTerritoryCode](/reference/mwl-us-101/current-territory-code) | A Composite containing details of a TerritoryCode. |
+| [DateTime](/reference/mwl-us-101/date-time) | A Composite containing details of a published. |
+| [DdexDigitalSignature](/reference/mwl-us-101/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [Description](/reference/mwl-us-101/description) | A Composite containing details of a Description. |
+| [DetailedPartyId](/reference/mwl-us-101/detailed-party-id) | A Composite containing details of a PartyId. |
+| [DisplayArtistName](/reference/mwl-us-101/display-artist-name) | A Composite containing details of a DisplayArtistName. |
+| [DistributionChannelType](/reference/mwl-us-101/distribution-channel-type) | A Composite containing details of a DistributionChannelType. |
+| [EntryType](/reference/mwl-us-101/entry-type) | A Message in the US Musical Works Licensing Message Suite and Choreography Standard for atom feeds defined by W3C/IETF. |
+| [EventDate](/reference/mwl-us-101/event-date) | A Composite containing details of the Date and Place of an Event. |
+| [FileStatus](/reference/mwl-us-101/file-status) | A Composite containing details of a File Status. |
+| [FtpMessageHeader](/reference/mwl-us-101/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [Generator](/reference/mwl-us-101/generator) | A Composite containing details of a generator. |
+| [GuaranteedAmount](/reference/mwl-us-101/guaranteed-amount) | A Composite containing details of a GuaranteedAmount. |
+| [HashSum](/reference/mwl-us-101/hash-sum) | A Composite containing details of a HashSum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/mwl-us-101/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [Icon](/reference/mwl-us-101/icon) | A Composite containing details of an icon. |
+| [Id](/reference/mwl-us-101/id) | A Composite containing details of an ID. |
+| [IsFollowerInTitleOf](/reference/mwl-us-101/is-follower-in-title-of) | A Composite containing details of a RightShare, of which is another RightShare is the follower in title. |
+| [KeyInfo](/reference/mwl-us-101/key-info) | A KeyInfo Composite. |
+| [Label](/reference/mwl-us-101/label) | A Composite containing details of a Label. |
+| [License](/reference/mwl-us-101/license) | A Composite containing details of a License. |
+| [LicenseCondition](/reference/mwl-us-101/license-condition) | A Composite containing details of conditions and/or limitations for Usages. |
+| [LicenseList](/reference/mwl-us-101/license-list) | A Composite containing details of one or more Licenses. |
+| [LicenseRefusalReason](/reference/mwl-us-101/license-refusal-reason) | A Composite containing details of a LicenseRefusalReason. |
+| [LicenseRejection](/reference/mwl-us-101/license-rejection) | A Composite containing details of a License Rejection. |
+| [LicenseRejectionReason](/reference/mwl-us-101/license-rejection-reason) | A Composite containing details of a LicenseRejectionReason. |
+| [LicenseRequest](/reference/mwl-us-101/license-request) | A Composite containing details of a request for a License. |
+| [LicenseRequestList](/reference/mwl-us-101/license-request-list) | A Composite containing details of one or more Requests for a License. |
+| [LicenseRevocationItem](/reference/mwl-us-101/license-revocation-item) | A Composite containing details of a License or Claim that is revoked. |
+| [Link](/reference/mwl-us-101/link) | A Composite containing details of a link. |
+| [Logo](/reference/mwl-us-101/logo) | A Composite containing details of a logo. |
+| [ManuscriptShare](/reference/mwl-us-101/manuscript-share) | A Composite containing details of a MusicalWorkManuscriptShare which is related to another RightShare. |
+| [MessageAuditTrail](/reference/mwl-us-101/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/mwl-us-101/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/mwl-us-101/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageInBatch](/reference/mwl-us-101/message-in-batch) | A Composite containing details of a Message in a Batch. |
+| [MessageNotificationPeriod](/reference/mwl-us-101/message-notification-period) | A Composite containing details of a reporting Period covered by a Message. |
+| [MessagingParty](/reference/mwl-us-101/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/mwl-us-101/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [MusicalWork](/reference/mwl-us-101/musical-work) | A Composite containing details of a MusicalWork. |
+| [MusicalWorkId](/reference/mwl-us-101/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [Name](/reference/mwl-us-101/name) | A Composite containing details of a Name. |
+| [OriginalPublisherShare](/reference/mwl-us-101/original-publisher-share) | A Composite containing details of an OriginalPublisherShare which is related to another RightShare. |
+| [PLine](/reference/mwl-us-101/p-line) | A Composite containing details of a PLine. |
+| [PLineWithTerritory](/reference/mwl-us-101/p-line-with-territory) | A Composite containing details of a PLine. |
+| [Party](/reference/mwl-us-101/party) | A Composite containing details of a Party. |
+| [PartyId](/reference/mwl-us-101/party-id) | A Composite containing details of a PartyId. |
+| [PartyIdForNotification](/reference/mwl-us-101/party-id-for-notification) | A Composite containing details of a PartyId. |
+| [PartyList](/reference/mwl-us-101/party-list) | A Composite containing details of one or more Parties. |
+| [PartyName](/reference/mwl-us-101/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameForNotification](/reference/mwl-us-101/party-name-for-notification) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/mwl-us-101/party-name-without-code) | A Composite containing details of a PartyName. |
+| [Percentage](/reference/mwl-us-101/percentage) | A Composite containing details of a PercentageRate. |
+| [PercentageRate](/reference/mwl-us-101/percentage-rate) | A Composite containing details of a PercentageRate. |
+| [Person](/reference/mwl-us-101/person) | A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource. |
+| [Price](/reference/mwl-us-101/price) | A Composite containing details of a Price. |
+| [PriceInformation](/reference/mwl-us-101/price-information) | A Composite containing details of a Price. |
+| [PriceType](/reference/mwl-us-101/price-type) | A Composite containing details of a PriceType. |
+| [ProposedActionType](/reference/mwl-us-101/proposed-action-type) | A Composite containing details of a ProposedActionType. |
+| [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [RateValidity](/reference/mwl-us-101/rate-validity) | A Composite containing details of the Dates and/or quantity of Use constraints within which the RoyaltyRate is valid. |
+| [ReferenceTitle](/reference/mwl-us-101/reference-title) | A Composite containing details of a ReferenceTitle. |
+| [Release](/reference/mwl-us-101/release) | A Composite containing details of a DDEX Release. |
+| [ReleaseIdForNotification](/reference/mwl-us-101/release-id-for-notification) | A Composite containing details of a ReleaseId. |
+| [ReleaseList](/reference/mwl-us-101/release-list) | A Composite containing details of one or more Releases. |
+| [ReleaseResourceReferenceList](/reference/mwl-us-101/release-resource-reference-list) | A Composite containing a list of ReleaseResourceReferences. |
+| [ReleaseType](/reference/mwl-us-101/release-type) | A Composite containing details of a ReleaseType. |
+| [ResourceList](/reference/mwl-us-101/resource-list) | A Composite containing details of one or more Resources. |
+| [ResourceMusicalWorkReference](/reference/mwl-us-101/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference. |
+| [ResourceMusicalWorkReferenceList](/reference/mwl-us-101/resource-musical-work-reference-list) | A Composite containing a list of ResourceMusicalWorkReferences. |
+| [RightShare](/reference/mwl-us-101/right-share) | A Composite containing details of a RightShare. |
+| [RightShareList](/reference/mwl-us-101/right-share-list) | A Composite containing details of one or more RightShares. |
+| [RightsAgreementId](/reference/mwl-us-101/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract. |
+| [RightsClaimPolicy](/reference/mwl-us-101/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| [RightsController](/reference/mwl-us-101/rights-controller) | A Composite containing details of a RightsController. |
+| [RoyaltyAmount](/reference/mwl-us-101/royalty-amount) | A Composite containing details of a RoyaltyAmount. |
+| [RoyaltyCode](/reference/mwl-us-101/royalty-code) | A Composite containing details of a RoyaltyCode. |
+| [RoyaltyRate](/reference/mwl-us-101/royalty-rate) | A Composite containing details of a RoyaltyRate. |
+| [SimpleRightsType](/reference/mwl-us-101/simple-rights-type) | A Composite containing details of a RightsType. |
+| [SocietyAffiliation](/reference/mwl-us-101/society-affiliation) | A Composite containing details of a society affiliation. |
+| [SoundRecording](/reference/mwl-us-101/sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecordingId](/reference/mwl-us-101/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| [Source](/reference/mwl-us-101/source) | A Composite containing details of a source. |
+| [Status](/reference/mwl-us-101/status) | A Composite containing details of a Status of a MusicalWork. |
+| [SupplementalDocument](/reference/mwl-us-101/supplemental-document) | A Composite containing details of a document. |
+| [TariffReference](/reference/mwl-us-101/tariff-reference) | A Composite containing details of a Reference to a TextDocument containing details of a Tariff. |
+| [TechnicalInstantiation](/reference/mwl-us-101/technical-instantiation) | A Composite containing technical details of a Release. |
+| [Text](/reference/mwl-us-101/text) | A Composite containing details of a text. |
+| [URI](/reference/mwl-us-101/uri) | A Composite containing details of a URI. |
+| [Usage](/reference/mwl-us-101/usage) | A Composite containing Types and number of Usages of a Release. |
+| [UseType](/reference/mwl-us-101/use-type) | A Composite containing details of a UseType. |
+| [UserInterfaceType](/reference/mwl-us-101/user-interface-type) | A Composite containing details of a UserInterfaceType. |
+| [ValidityPeriod](/reference/mwl-us-101/validity-period) | A Composite containing details about a ValidityPeriod of Time. |
+| [Video](/reference/mwl-us-101/video) | A Composite containing details of a Video. |
+| [VideoDefinitionType](/reference/mwl-us-101/video-definition-type) | A Composite containing details of a VideoDefinitionType. |
+| [VideoId](/reference/mwl-us-101/video-id) | A Composite containing details of Identifiers of a Video. |
+| [VideoType](/reference/mwl-us-101/video-type) | A Composite containing details of a VideoType. |
+| [WorkList](/reference/mwl-us-101/work-list) | A Composite containing details of one or more Works. |
+| [Writer](/reference/mwl-us-101/writer) | A Composite containing details a MusicalWorkContributor. |
+| [X509Data](/reference/mwl-us-101/x509-data) | An X509Data Composite. |

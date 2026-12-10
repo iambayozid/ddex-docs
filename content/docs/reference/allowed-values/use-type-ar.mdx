@@ -1,0 +1,23 @@
+---
+title: "UseType_AR"
+description: "A Type of a usage communicated in a message in the Anomaly Reporting Standard."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a usage communicated in a message in the Anomaly Reporting Standard.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Download` | To transfer a Resource from a Service's Computer to a Consumer's Computer for later consumption. |
+| `Stream` | To transfer a Resource from a Service's Computer to a Consumer's Computer for immediate consumption. |
+| `UseInPlayList` | To use a Resource or a Release in a PlayList. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

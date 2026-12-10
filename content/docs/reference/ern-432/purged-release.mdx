@@ -1,0 +1,24 @@
+---
+title: "PurgedRelease"
+description: "A Composite containing details of a DDEX Release to be purged."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a DDEX Release to be purged.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 0–1 | Optional | [ReleaseId](/reference/ern-432/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-432/title) | A Composite containing details of a Title of the Release. |
+| `Contributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-432/detailed-resource-contributor) | A Composite containing details of a Contributor to the Release. |
+
+## Used in
+
+- [PurgeReleaseMessage](/reference/ern-432/purge-release-message) → `PurgedRelease`

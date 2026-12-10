@@ -1,0 +1,30 @@
+---
+title: "Period"
+description: "A Composite containing details about a Period of Time."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details about a Period of Time. Periods are typically describedby at least a StartDate or EndDate (or StartDateTime or EndDateTime) where the StartDate(Time) and EndDate(Time) are included in the Period. Thus a one-day period can be described by using the same date in the StartDate and EndDate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `StartDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601:2004 format: YYYY-MM-DD). The StartDate must be earlier than the EndDate if both are provided. |
+| ↳ `EndDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601:2004 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. |
+| ↳ `StartDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-383/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the beginning of the Period (in ISO 8601:2004 format: YYYY-DD-MMThh:mm:ss). The StartDateTime must be earlier than the EndDateTime if both are provided. |
+| ↳ `EndDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-383/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the end of the Period (in ISO 8601:2004 format: YYYY-DD-MMThh:mm:ss). The EndDateTime must not be earlier than the StartDateTime if both are provided. |
+
+## Used in
+
+- [ArtistDelegatedUsageRights](/reference/ern-383/artist-delegated-usage-rights) → `PeriodOfRightsDelegation`
+- [DealResourceReferenceList](/reference/ern-383/deal-resource-reference-list) → `Period`
+- [DealTerms](/reference/ern-383/deal-terms) → `ValidityPeriod`
+- [ExternalResourceLink](/reference/ern-383/external-resource-link) → `ValidityPeriod`
+- [RightShare](/reference/ern-383/right-share) → `ValidityPeriod`

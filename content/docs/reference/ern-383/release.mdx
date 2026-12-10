@@ -1,0 +1,49 @@
+---
+title: "Release"
+description: "A Composite containing details of a DDEX Release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a DDEX Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1–n | Required, repeatable | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `ReleaseReference` | 0–n | Optional, repeatable | ID matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R. |
+| `ExternalResourceLink` | 0–n | Optional, repeatable | [ExternalResourceLink](/reference/ern-383/external-resource-link) | A Composite containing details of promotional or other material related to the Release. |
+| `SalesReportingProxyReleaseId` | 0–n | Optional, repeatable | [SalesReportingProxyReleaseId](/reference/ern-383/sales-reporting-proxy-release-id) | A Composite containing details of the A Composite containing details of the SalesReportingProxyReleaseId. |
+| `ReferenceTitle` | 1 | Required | [ReferenceTitle](/reference/ern-383/reference-title) | A Composite containing details of the ReferenceTitle of the Release. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ReleaseResourceReferenceList` | 1 | Required | [ReleaseResourceReferenceList](/reference/ern-383/release-resource-reference-list) | A Composite containing details of one or more Resources contained in the Release. |
+| ↳ `ResourceOmissionReason` | 1 | Required | [ResourceOmissionReason](/reference/ern-383/resource-omission-reason) | A Composite containing details of a ResourceOmissionReason. |
+| `ReleaseCollectionReferenceList` | 0–1 | Optional | [ReleaseCollectionReferenceList](/reference/ern-383/release-collection-reference-list) | A Composite containing details of one or more Collections contained in the Release. |
+| `ReleaseType` | 0–n | Optional, repeatable | [ReleaseType](/reference/ern-383/release-type) | A Composite containing details of the form in which a ReleaseCreator anticipates offering the Release to Consumers. This may be overridden by the ReleaseType for specific Territories as specified in the ReleaseDetailsByTerritory Composite. |
+| `ReleaseDetailsByTerritory` | 1–n | Required, repeatable | [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) | A Composite containing details of Descriptors and other attributes of the Release which may vary according to Territory of release. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The predominant original Language of the Performance recorded in the Resources (represented by an ISO 639-2 LanguageCode). |
+| `LanguageOfDubbing` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The predominant Language of dubbing used in the Resources (represented by an ISO 639-2 LanguageCode). |
+| `SubTitleLanguage` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The predominant Language of SubTitles in the Resources (represented by an ISO 639-2 LanguageCode). |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The sum of the Durations of all Resources contained in the Release (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) used in the Release. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-383/p-line) | A Composite containing details of the PLine for the Release. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-383/c-line) | A Composite containing details of the CLine for the Release. |
+| `ArtistProfilePage` | 0–n | Optional, repeatable | [WebPage](/reference/ern-383/web-page) | A Composite containing details of a WebPage for the Artist. |
+| `GlobalReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date of the Event in which the Release was or will be first made globally available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). This element is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `GlobalOriginalReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date of the Event in which the collection of tracks for the Release (e.g. the equivalent physical album on vinyl) was or will be first made globally available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). This element is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Release as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@IsMainRelease` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Release is a main one as defined in the relevant Profile Standard (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseList](/reference/ern-383/release-list) → `Release`

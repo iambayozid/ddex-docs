@@ -1,0 +1,23 @@
+---
+title: "ResourceMusicalWorkReferenceList"
+description: "A Composite containing a list of ResourceMusicalWorkReferences."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing a list of ResourceMusicalWorkReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceMusicalWorkReference` | 1–n | Required, repeatable | [ResourceMusicalWorkReference](/reference/mwl-us-101/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference for a MusicalWork (specific to this Message). |
+
+## Used in
+
+- [SoundRecording](/reference/mwl-us-101/sound-recording) → `ResourceMusicalWorkReferenceList`
+- [Video](/reference/mwl-us-101/video) → `ResourceMusicalWorkReferenceList`

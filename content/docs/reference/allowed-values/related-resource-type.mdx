@@ -1,0 +1,41 @@
+---
+title: "RelatedResourceType"
+description: "A Type of a related Resource."
+---
+
+**Allowed value set** · 16 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a related Resource.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ACappellaVersion` | A Version performed without any Instrumental accompaniment, using vocals only. |
+| `AcousticVersion` | A Version recorded primarily or solely using acoustic means, without electronic amplification. |
+| `AlbumVersion` | A Version produced as part of an Album. |
+| `AlternativeVersion` | A Version that offers a choice between other instances of a SoundRecording recorded by the same DisplayArtist and based on the same MusicalWork. |
+| `CleanVersion` | A Version that is deemed by the releasing party to be inoffensive or less offensive. This classification is independent from any legal or advisory annotation such as the ParentalWarningType. |
+| `Cover` | A Recording of a Work that has already been recorded by a different Artist and whose date is after the ReleaseDate of that Recording. |
+| `DemoVersion` | A Version produced for demonstration purposes. |
+| `InstrumentalVersion` | A Version without any vocals included, using only Instrumental music. |
+| `LiveVersion` | A Version recorded at a live performance. |
+| `Medley` | A MusicalWork whose expression is a combination of continuous and sequential existing MusicalWorks or excerpts from MusicalWorks. Note: A Medley does not normally result in the creation of a new copyright Work. |
+| `OriginalRecording` | An original Recording of a Work. |
+| `RadioVersion` | A Version that has been modified, typically shortened to make a SoundRecording more suitable for airplay. |
+| `SingleVersion` | A Version produced to be a Single. |
+| `StudioVersion` | A Version recorded, mixed and mastered in studios, as opposed to live or demo versions. |
+| `TvTrack` | A Version of a song edited for or used for television, typically with most or all lead vocals removed to make space for dialogue. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [RelatedResourceType](/reference/mead-11/related-resource-type) | `(value)` |

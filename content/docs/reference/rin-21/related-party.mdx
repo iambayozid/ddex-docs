@@ -1,0 +1,23 @@
+---
+title: "RelatedParty"
+description: "A Composite containing details of a PartyRelatedPartyReference for the case where one Party is related to another one."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a PartyRelatedPartyReference for the case where one Party is related to another one.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyRelatedPartyReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a related Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `PartyRelationshipType` | 1 | Required | [PartyRelationshipType](/reference/rin-21/party-relationship-type) | A Type of relationship between two Parties. |
+
+## Used in
+
+- [Party](/reference/rin-21/party) → `RelatedParty`

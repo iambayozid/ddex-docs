@@ -1,0 +1,29 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogTransferConfirmation](/reference/ct-10/catalog-transfer-confirmation) → `CatalogTransferId`
+- [CatalogTransferMessage](/reference/ct-10/catalog-transfer-message) → `CatalogTransferId`
+- [Channel](/reference/ct-10/channel) → `ProprietaryId`
+- [DetailedPartyId](/reference/ct-10/detailed-party-id) → `ProprietaryId`
+- [ReleaseId](/reference/ct-10/release-id) → `ProprietaryId`
+- [ResourceId](/reference/ct-10/resource-id) → `ProprietaryId`

@@ -1,0 +1,43 @@
+---
+title: "Release"
+description: "A ddex:Composite containing details of a ddex:DDEX ddex:Release."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:DDEX ddex:Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1–n | Required, repeatable | ReleaseId | A ddex:Composite containing details of ddex:ReleaseIds. If available, a ddex:GRid shall always to be used. If the ddexC:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddexC:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead. More than one of these identifiers may be provided. |
+| `ReferenceTitle` | 1 | Required | ReferenceTitle | A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:Release. |
+| `ReleaseResourceReferenceList` | 0–1 | Optional | ReleaseResourceReferenceList | A ddex:Composite containing details of one or more ddex:Resources contained in the ddexC:Release. |
+| `ReleaseCollectionReferenceList` | 0–1 | Optional | ReleaseCollectionReferenceList | A ddex:Composite containing details of one or more ddex:Collections contained in the ddexC:Release. |
+| `ReleaseType` | 0–n | Optional, repeatable | ReleaseType | A ddex:Composite containing details of the form in which a ddex:ReleaseCreator anticipates offering the ddexC:Release to ddex:Consumers. This may be overridden by the ddex:ReleaseType for specific Territories as specified in the ReleaseDetailsByTerritory ddex:Composite. |
+| `ReleaseDetailsByTerritory` | 1–n | Required, repeatable | [ReleaseDetailsByTerritory](/reference/mwl-212/release-details-by-territory) | A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddexC:Release which may vary according to ddex:Territory of release. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The sum of the ddex:Durations of all ddex:Resources contained in the ddexC:Release (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). |
+| `DurationOfMusicalContent` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The ddex:Duration of the musical content (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). |
+| `RightsAgreementId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddexC:Release. |
+| `PLine` | 0–n | Optional, repeatable | PLine | A ddex:Composite containing details of the ddex:PLine for the ddexC:Release. |
+| `CLine` | 0–n | Optional, repeatable | CLine | A ddex:Composite containing details of the ddex:CLine for the ddexC:Release. |
+| `ReleaseReference` | 1 | Required | ID matching `R[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddex:Release. Used to link the ddex:Release to one or more Deal(s). This is a ddex:LocalReleaseAnchor starting with the letter R. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+| `GlobalReleaseDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date of the ddex:Event in which the ddex:Release was or will be first made globally available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `GlobalOriginalReleaseDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date of the ddex:Event in which the collection of tracks for the ddex:Release (e.g. the equivalent physical album on vinyl) was or will be first made globally available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:Release as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddex:Release ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:Release data with the now provided data. |
+
+## Used in
+
+- [ReleaseList](/reference/mwl-212/release-list) → `Release`

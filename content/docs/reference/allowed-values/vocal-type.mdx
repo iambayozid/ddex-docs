@@ -1,0 +1,29 @@
+---
+title: "VocalType"
+description: "A Type of a MusicalCreation according to the occurrence of vocals."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a MusicalCreation according to the occurrence of vocals.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Instrumental` | A Type of a MusicalCreation that contains only (musical) Instruments. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Vocal` | A Type of a MusicalCreation that contains (human) voice. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [CueVocalType](/reference/ern-383/cue-vocal-type) | `(value)` |
+| ERN 4.3.2 | [CueVocalType](/reference/ern-432/cue-vocal-type) | `(value)` |

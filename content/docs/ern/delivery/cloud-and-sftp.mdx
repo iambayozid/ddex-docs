@@ -1,0 +1,112 @@
+---
+title: Delivery by SFTP / cloud storage (ERN-C)
+description: ERN Part 3, covering release-by-release and batch folder layouts, file naming, the ManifestMessage, acknowledgements and status codes.
+---
+
+ERN Part 3 defines how to put messages and files on a **shared storage server**: SFTP, S3, Azure Blob, GCS… Who hosts it (label, DSP or a third party) is up to the two parties. It is the most common delivery method.
+
+Schema namespace for the extra messages: `http://ddex.net/xml/ern-c-sftp/181` (ManifestMessage, AcknowledgementMessage).
+
+There are two profiles:
+
+| | Release-by-release | Batch |
+| --- | --- | --- |
+| Unit | One folder per release | One folder per batch, containing release folders |
+| "Ready" signal | Agree one bilaterally (often the XML arriving last) | A `ManifestMessage` named `BatchComplete_<BatchId>.xml` |
+| Good for | Continuous, low-latency delivery | Large back-catalogue loads, strict ordering |
+
+## Release-by-release profile
+
+```
+N_5012345678900_20250301093000123/          ← priority_ReleaseId_YYYYMMDDhhmmssnnn
+├── 5012345678900.xml                        ← the NewReleaseMessage, named ReleaseId.xml
+├── resources/
+│   ├── ExRec_5012345678900_T1_SoundRecording_001_001.flac
+│   ├── ExRec_5012345678900_T2_SoundRecording_001_002.flac
+│   └── ExRec_5012345678900_T3_Image.jpg
+└── acknowledgements/
+    └── ACK_MSG-2025-000123_20250301094512000.xml   ← written by the DSP
+```
+
+**Folder name:** `<priority>_<ReleaseId>_<YYYYMMDDhhmmssnnn>`. The timestamp is when the XML was placed on the server, to the millisecond.
+
+| Priority | Meaning |
+| --- | --- |
+| `P` | Priority delivery |
+| `N` | Normal (non-priority) |
+| `L` | Low priority |
+
+What "priority" means is agreed between you. Do not mix priorities in one delivery.
+
+**Resource file names:** `Label_ReleaseId_TechnicalResourceId_ResourceType_Hierarchy.Ext`
+
+| Part | Rule |
+| --- | --- |
+| `Label` | Optional mnemonic, letters, digits and dashes |
+| `ReleaseId` | As in the message |
+| `TechnicalResourceId` | Optional, the `T…` reference. Several resources may point to the same file (for example a full track and a clip of it). |
+| `ResourceType` | Optional (`SoundRecording`, `Image`…) |
+| `Hierarchy` | Optional. 3-digit, zero-padded positions matching the `ResourceGroup`s: `008_015` = 15th item in the 8th group. |
+
+Names only need to be unique for the duration of the delivery. They help humans, but the machine-readable link is the file path in `DeliveryFile/File/URI`.
+
+## Batch profile
+
+```
+P_20250301090000000/                          ← priority_BatchId (BatchId = YYYYMMDDhhmmssnnn)
+├── 5012345678900/
+│   ├── 5012345678900.xml
+│   └── resources/…
+├── 5012345678917/
+│   ├── 5012345678917.xml
+│   └── resources/…
+└── BatchComplete_20250301090000000.xml       ← ManifestMessage: upload done, start processing
+```
+
+**Batch rules:**
+
+- A release may appear **only once** in a batch.
+- A release must not appear in **two open batches** at the same time.
+- Batches are processed in **BatchId (time) order**. That keeps updates in sequence.
+- The batch is not processed until the manifest arrives. **Upload it last.**
+- In exceptional (manual) cases, a zero-byte `BatchComplete_<BatchId>.xml` semaphore file can replace the manifest.
+- Maximum batch size and how long a batch may stay open are agreed bilaterally.
+
+**ManifestMessage:** `MessageHeader`, `IsTestFlag`, `RootDirectory`, `NumberOfMessages`, and per message a `MessageInBatch` with `MessageType`, `MessageId`, `URL`, `IncludedReleaseId`, `DeliveryType`, `ProductType` and `HashSum`.
+
+`DeliveryType` values: `NewReleaseDelivery`, `ReDelivery`, `BackCatalogDelivery`, `HighPriorityDelivery`, `TakeDown`.
+
+## Acknowledgements
+
+The DSP writes an `AcknowledgementMessage` into `acknowledgements/` (or the batch folder) once it has processed the delivery:
+
+- Release-by-release name: `ACK_<MessageId>_<YYYYMMDDhhmmssnnn>.xml`
+- Per release: `ReleaseStatus` (supply chain status), optional `ErrorText`, `ProposedActionType`, `ManualCheckRequired`, `ProprietaryIdMapping` (the DSP's own IDs and landing pages), `AffectedResource`, `Claimant`, and per message `MessageStatus/Status`.
+- The DSP may send a **later** acknowledgement changing a `FileOK` if it finds problems after ingestion.
+- Old acknowledgements may be cleaned up after the agreed period, by default **one month**.
+
+**File / message status values** (`ErncFileStatus`):
+
+| Status | Typical cause |
+| --- | --- |
+| `FileOK` | All good |
+| `NewReleaseMessageInvalid` | XSD or profile validation failed |
+| `ResourceMissing` / `ResourceCorrupt` / `ResourceNotMeetingSpecifications` | File not there, hash mismatch, wrong format |
+| `SignatureOrHashSumWrongOrMissing` | Hash or signature problem |
+| `NoDealInNewReleaseMessage` / `NoDealForTrackRelease` | Missing deals |
+| `ConflictingAvailabilityPeriods` | Overlapping deals |
+| `MetadataMissing`, `PrimaryArtistNameMissing`, `ArtistRoleUnknown` | Incomplete metadata |
+| `IdentifierInvalid` / `IdentifierSyntaxInvalid` | Bad ISRC, UPC… |
+| `OriginalReleaseDateLaterThanReleaseDate`, `CommercialReleaseDateInvalid` | Date logic errors |
+| `UnsupportedUsage` | A use the DSP doesn't support |
+| `InternalError` | DSP-side failure. Usually retry later. |
+
+**Release status values** include `SuccessfullyIngestedByReleaseDistributor`, `ReleaseMadeAvailableToConsumers`, `ReleaseStagedForPublication`, `ProcessingErrorAtReleaseDistributor`, `ReleaseNotAvailable`, `ReleaseViolatesTermsOfService` and `RightsConflict`.
+
+## Practical advice
+
+- **Upload files first, XML last** (release-by-release), or the manifest last (batch). The DSP may start as soon as it sees the trigger.
+- Upload to a temporary name and rename it once complete, so the DSP never reads half a file.
+- Always send **hashes** (`HashSum`, ideally SHA-256) for every file.
+- Monitor acknowledgements. They are your proof of delivery (non-repudiation) and your error feed.
+- Use `MessageControlType` `TestMessage` while onboarding.

@@ -1,0 +1,39 @@
+---
+title: "RightsController"
+description: "A Composite containing details of a RightsController."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a RightsController. RightsControllers are typically described by Name, Identifier and Role(s).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `RightsControlType` | 1 | Required | [RightsControlType](/reference/allowed-values/rights-control-type) (allowed values) | A role or a type of the RightsController. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage is unknown (=true) or not (=false). |
+| ↳ `RightSharePercentage` | 1 | Required | [Percentage](/reference/rdr-n-15/percentage) | The share of the licensed Rights owned by the RightsController. RightShare information is given as a xs:decimal value with up to 6 digits (e.g. '12.5' represents 12.5%). If no information is given, 100% is assumed. |
+| `RightsStatement` | 1–n | Required, repeatable | [RightsStatement](/reference/rdr-n-15/rights-statement) | A Composite containing details of rights controlled by the RightsController. This can either be a statement of the rights that the RightsController controls (in which case the receiving MLC is expected to use external documents such as the mandate included in the membership agreement between the RightsController and the MLC to determine which rights it is meant to represent) or an explicit mandate (in which case the receiving MLC is meant to represent all rights listed in this RightsStatement composite). The option used is described in the RightsStatementProfile attribute on the DeclarationOfSoundRecordingRightsClaimMessage. |
+| `IsPayingOutRoyalties` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the RightsController is paying out royalties for all other relevant RightsControllers (=true) or not (=false). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the RightsController in a group of RightsControllers. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RightsClaim](/reference/rdr-n-15/rights-claim) → `RightsController`
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `RightsController`
+- [Video](/reference/rdr-n-15/video) → `RightsController`

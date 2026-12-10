@@ -1,0 +1,40 @@
+---
+title: "SheetMusic"
+description: "A Composite containing details of a SheetMusic."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a SheetMusic.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SheetMusicType` | 0–1 | Optional | [SheetMusicType](/reference/ern-383/sheet-music-type) | A Composite containing details of the Type of the SheetMusic. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SheetMusic is related to an Artist (=true) or not (=false). |
+| `SheetMusicId` | 1–n | Required, repeatable | [SheetMusicId](/reference/ern-383/sheet-music-id) | A Composite containing details of Identifiers of the SheetMusic. |
+| `IndirectSheetMusicId` | 0–n | Optional, repeatable | [MusicalWorkId](/reference/ern-383/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork used in the SheetMusic. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the SheetMusic within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `LanguageOfLyrics` | 0–1 | Optional | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The Language of the lyrics of the SheetMusic (represented by an ISO 639-2 LanguageCode). |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) related to the SheetMusic. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | [ResourceMusicalWorkReferenceList](/reference/ern-383/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the SheetMusic. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | [ResourceContainedResourceReferenceList](/reference/ern-383/resource-contained-resource-reference-list) | A Composite containing details of ResourceContainedResourceReferences referring to a Resource that is contained in the current SheetMusic. |
+| `ReferenceTitle` | 1 | Required | [ReferenceTitle](/reference/ern-383/reference-title) | A Composite containing details of the ReferenceTitle of the SheetMusic. |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SheetMusic was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `SheetMusicDetailsByTerritory` | 1–n | Required, repeatable | [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) | A Composite containing details of the SheetMusic which may vary according to Territory of release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The Flag indicating whether the SheetMusic Element was updated (=true) or not (=false). When this Boolean Flag is set to true, the MessageRecipient is expected to replace any previously provided SheetMusic data with the now provided data. This attribute is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SheetMusic as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/ern-383/resource-list) → `SheetMusic`

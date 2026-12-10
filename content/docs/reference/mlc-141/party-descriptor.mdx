@@ -1,0 +1,31 @@
+---
+title: "PartyDescriptor"
+description: "A Composite containing details of a Party."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+
+## Used in
+
+- [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) → `DistributingCompany`
+- [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) → `ReleasingCompany`
+- [Membership](/reference/mlc-141/membership) → `Organization`
+- [RequestedSoundRecording](/reference/mlc-141/requested-sound-recording) → `ResourceContributor`
+- [RightsConflict](/reference/mlc-141/rights-conflict) → `ConflictingParty`
+- [SalesTransaction](/reference/mlc-141/sales-transaction) → `Label`
+- [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) → `Licensor`

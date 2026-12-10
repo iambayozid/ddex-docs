@@ -1,0 +1,29 @@
+---
+title: "DisplayArtistNameWithPronunciation"
+description: "A Composite containing details of a DisplayArtistName."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a DisplayArtistName.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DisplayArtistNameWithPronunciation to disambiguate it from the basic DisplayArtistName Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | [DisplayArtistNameWithDefault](/reference/pie-10/display-artist-name-with-default) | The Name string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/pie-10/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [Focus](/reference/pie-10/focus) → `DisplayArtistName`
+- [Release](/reference/pie-10/release) → `DisplayArtistName`
+- [ReleaseSummary](/reference/pie-10/release-summary) → `DisplayArtistName`
+- [Resource](/reference/pie-10/resource) → `DisplayArtistName`
+- [ResourceSummary](/reference/pie-10/resource-summary) → `DisplayArtistName`

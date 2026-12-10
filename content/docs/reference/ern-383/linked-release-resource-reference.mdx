@@ -1,0 +1,25 @@
+---
+title: "LinkedReleaseResourceReference"
+description: "A Composite containing details of a LinkedReleaseResourceReference for a Resource which is linked to a ContentItem."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a LinkedReleaseResourceReference for a Resource which is linked to a ContentItem.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `A[\d\-_a-zA-Z]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LinkDescription` | Optional | string | A Composite containing a Description of the link for the ReleaseResourceReference. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the LinkDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ExtendedResourceGroupContentItem](/reference/ern-383/extended-resource-group-content-item) → `LinkedReleaseResourceReference`

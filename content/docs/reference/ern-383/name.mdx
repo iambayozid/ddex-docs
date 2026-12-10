@@ -1,0 +1,45 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogItem](/reference/ern-383/catalog-item) → `ContributorName`
+- [CatalogItem](/reference/ern-383/catalog-item) → `DisplayArtistName`
+- [DSP](/reference/ern-383/dsp) → `TradingName`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `DisplayArtistName`
+- [MessagingParty](/reference/ern-383/messaging-party) → `TradingName`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `DisplayArtistName`
+- [MusicalWorkDetailsByTerritory](/reference/ern-383/musical-work-details-by-territory) → `DisplayArtistName`
+- [PartyName](/reference/ern-383/party-name) → `AbbreviatedName`
+- [PartyName](/reference/ern-383/party-name) → `FullName`
+- [PartyName](/reference/ern-383/party-name) → `FullNameIndexed`
+- [PartyName](/reference/ern-383/party-name) → `KeyName`
+- [PartyName](/reference/ern-383/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/ern-383/party-name) → `NamesBeforeKeyName`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `DisplayArtistName`
+- [ReleaseSummaryDetailsByTerritory](/reference/ern-383/release-summary-details-by-territory) → `DisplayArtistName`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `DisplayArtistName`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `DisplayArtistName`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `DisplayArtistName`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `DisplayArtistName`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `DisplayArtistName`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `DisplayArtistName`
+- [WebPage](/reference/ern-383/web-page) → `PageName`

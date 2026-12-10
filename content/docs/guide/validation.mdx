@@ -1,0 +1,65 @@
+---
+title: Validation
+description: The three layers of validation (schema, profile, partner rules), what makes a message invalid, and how to validate in practice.
+---
+
+## Three layers
+
+| Layer | Checks | Tool |
+| --- | --- | --- |
+| **1. Schema** | Well-formed XML, element order, cardinality, data types, allowed values, ID/IDREF | Any XSD validator (`xmllint`, Xerces, lxml…) |
+| **2. Profile / conformance rules** | Rules the XSD cannot express: "every primary resource needs an ISRC", "a track release has exactly one primary resource", "sequence numbers start at 1" | DDEX's online validator, or your own rule engine (Schematron works well) |
+| **3. Partner (bilateral) rules** | Accepted versions, required "optional" fields, price codes, file specs | The partner's own spec and checks |
+
+A message must pass all three. Passing schema validation alone means very little.
+
+## What makes a message invalid
+
+Recipients should **reject** a DDEX message that:
+
+- Does not validate against the XSD.
+- Breaks the rules of the release profile it declares (unless specifically agreed).
+- Breaks agreed rules, for example by referencing a price code that was never agreed.
+- Contains **obvious inconsistencies**. One example is a single whose release-level and track-level `DisplayArtistName` disagree for no reason.
+- Contains **empty tags** where data is required.
+- Contains **malformed identifiers** (bad syntax or bad check digit).
+
+And from the other side:
+
+- **Senders** must validate before sending, every time.
+- **Recipients must not infer data.** Do not guess a missing territory or invent a deal. Reject the message, or process only what is explicit.
+
+<Callout type="info" title="Contractually mandatory">
+Many elements are optional in the XSD because they are not needed in every business context. If your agreement says you will send something, it is **mandatory for you**, even though the schema does not enforce it. DDEX standards say this explicitly: data the contract requires must be sent.
+</Callout>
+
+## Validating locally
+
+```bash
+# 1. Download the XSDs once (keep them versioned in your repo)
+#    https://service.ddex.net/xml/ern/432/release-notification.xsd
+#    http://ddex.net/xml/allowed-value-sets/allowed-value-sets.xsd
+
+# 2. Schema-validate
+xmllint --noout --schema release-notification.xsd my-release.xml
+```
+
+```python
+# Python (lxml)
+from lxml import etree
+schema = etree.XMLSchema(etree.parse("release-notification.xsd"))
+doc = etree.parse("my-release.xml")
+if not schema.validate(doc):
+    for e in schema.error_log:
+        print(e.line, e.message)
+```
+
+💡 The ERN XSD imports the AVS XSD by URL. Use an XML catalog, or rewrite the `schemaLocation` in your local copy, so validation works offline and uses the AVS version you have pinned.
+
+## Rejecting well
+
+When you reject a message, say why, using the acknowledgement message of the choreography (an `AcknowledgementMessage` or a release status). Include the element path and the rule that failed. Vague rejections cause repeated redelivery cycles.
+
+## A pre-flight checklist for senders
+
+See [Common rejections & checklist](/ern/checklist) for an ERN-specific list.

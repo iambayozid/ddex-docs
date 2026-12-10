@@ -1,0 +1,27 @@
+---
+title: "MusicalWorkId"
+description: "A Composite containing details of a MusicalWorkId."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a MusicalWorkId.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISWC` | 0–1 | Optional | string | The ISWC (International Standard Musical Work Code defined in ISO 15707) identifying the MusicalWork. An ISWC comprises three parts: the letter 'T', followed by nine digits and then one check digit. DDEX will enforce the syntax \[a-zA-Z\]\[0-9\]\{10\} using XML Schema in the future. |
+| `OpusNumber` | 0–1 | Optional | string | The MusicalWorkId identifying the MusicalWork within the catalog of its Composer (typically of classical music) as an opus number. |
+| `ComposerCatalogNumber` | 0–n | Optional, repeatable | string | A MusicalWorkId identifying a MusicalWork within the catalog of its Composer (typically of classical music) according to a standardized numbering (e.g. 'K' numbers for Koechel's catalog of Mozart). |
+| `ProprietaryId` | 1–n | Required, repeatable | [ProprietaryId](/reference/mwl-us-101/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the MusicalWork. |
+
+## Used in
+
+- [Entry](/reference/mwl-us-101/entry) → `MusicalWorkId`
+- [EntryType](/reference/mwl-us-101/entry-type) → `MusicalWorkId`
+- [MusicalWork](/reference/mwl-us-101/musical-work) → `MusicalWorkId`

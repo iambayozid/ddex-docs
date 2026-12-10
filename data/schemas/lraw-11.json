@@ -1,0 +1,1353 @@
+{
+ "targetNamespace": "http://ddex.net/xml/lraw/11",
+ "elements": {
+  "LinkResourceAndWorkMessage": {
+   "type": null,
+   "def": "A Message in the LRAW Standard, containing details of a link between a Resource eligible to be allocated an ISRC (i.e. a SoundRecording or a (short form) Video) and the MusicalWork(s) it uses.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "lraw:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the LinkResourceAndWorkMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "PartyList",
+      "type": "lraw:PartyList",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of one or more Parties relating to the reported MusicalWorks.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "AssertedLink",
+      "type": "lraw:AssertedLink",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A Composite containing details of the link between a SoundRecording and one or more MusicalWorks that it uses.",
+      "comment": null
+     }
+    ],
+    "attrs": [],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LinkAcknowledgementMessage": {
+   "type": null,
+   "def": "A Message in the LRAW Standard that is sent to acknowledge a LinkResourceAndWorkMessage.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "lraw:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the LinkAcknowledgementMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LinkId",
+      "type": "lraw:LinkId",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A Composite containing details of Identifiers of the link that is acknowledged.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "Status",
+      "type": "lraw:Status",
+      "min": "1",
+      "max": "1",
+      "def": "A Status that is acknowledged.",
+      "comment": null
+     }
+    ],
+    "attrs": [],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LinkRequestMessage": {
+   "type": null,
+   "def": "A Message in the LRAW Standard that is sent to request a LinkResourceAndWorkMessage.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "lraw:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the LinkRequestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "PartyList",
+      "type": "lraw:PartyList",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of one or more Parties relating to the requested links.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LinkRequest",
+      "type": "lraw:LinkRequest",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A link that is requested.",
+      "comment": null
+     }
+    ],
+    "attrs": [],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "Artist": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "SequenceNumber",
+     "type": "xs:integer",
+     "use": "optional",
+     "def": "The number indicating the order of the Artist in a group of Artists. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of an Artist. An Artist may be described through Name, Identifier and Roles.",
+   "comment": null,
+   "base": "lraw:ddex_LocalPartyAnchorReference"
+  },
+  "AssertedLink": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LinkId",
+     "type": "lraw:LinkId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of Identifiers of the link.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LinkRequestId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of a link request relating to the asserted link.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Assertion",
+     "type": "lraw:Assertion",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of an assertion about the link between the SoundRecording and one or more MusicalWorks that it uses.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceWorkRelationshipType",
+     "type": "avs:ResourceWorkRelationshipType",
+     "min": "0",
+     "max": "1",
+     "def": "A Type of the relationship between the Resource and the work(s). If the Resource is a MultipleWorkResource (e.g. it contains samples, it is a medley or an interpellation), more than one MusicalWork may be specified.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "SoundRecording",
+       "type": "lraw:SoundRecording",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of the SoundRecording for which the link to the MusicalWorks is asserted.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Video",
+       "type": "lraw:Video",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of the Video for which the link to the MusicalWorks is asserted.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWork",
+     "type": "lraw:MusicalWork",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a MusicalWork used by the SoundRecording.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a link between a SoundRecording and one or more MusicalWorks that it uses.",
+   "comment": null
+  },
+  "Asserter": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "AsserterType",
+     "type": "avs:AsserterType",
+     "use": "required",
+     "def": "The type of the Asserter.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of an Asserter.",
+   "comment": null,
+   "base": "lraw:ddex_LocalPartyAnchorReference"
+  },
+  "Assertion": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Asserter",
+     "type": "lraw:Asserter",
+     "min": "1",
+     "max": "1",
+     "def": "A Reference for a Party (specific to this Message) asserting the link between a sound recording and the work(s) it uses. This is a LocalPartyAnchorReference starting with the letter P.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "IsTrue",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "A Flag indicating whether the Assertion is positive (=true) or not (=false).",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "MissingLinkReason",
+       "type": "lraw:MissingLinkReason",
+       "min": "1",
+       "max": "1",
+       "def": "An element that allows the sender to indicate why they do not have a link.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "AssertionDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime of the Assertion, in ISO 8601 format: YYYY-MM-DDThh:mm:ssTZD.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of an Assertion.",
+   "comment": null
+  },
+  "LinkId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISLI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISLI (International Standard Link Identifier as defined in ISO 17316) for the link.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "lraw:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the link.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of Identifiers of a link.",
+   "comment": null
+  },
+  "LinkRequest": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LinkRequestId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the link request.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "SoundRecording",
+       "type": "lraw:SoundRecording",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of the SoundRecording for which a link to a MusicalWork is requested.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Video",
+       "type": "lraw:Video",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of the Video for which a link to a MusicalWork is requested.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "MusicalWork",
+       "type": "lraw:MusicalWork",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of the MusicalWork for which a link to a Resource is requested.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a request for a link.",
+   "comment": null
+  },
+  "MessageAuditTrail": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageAuditTrailEvent",
+     "type": "lraw:MessageAuditTrailEvent",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party handling the Message and the Time at which the handling took place.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the MessageAuditTrail as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+   "comment": null
+  },
+  "MessageAuditTrailEvent": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessagingPartyDescriptor",
+     "type": "lraw:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of a MessagingParty.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime at which the Message was handled by the MessagingParty (the only allowed format is ISO 8601:2004: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party handling a Message and the Time at which the handling took place.",
+   "comment": null
+  },
+  "MessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageThreadId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageFileName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FileName, possibly including the FilePath, of the XML File containing the current Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "lraw:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentOnBehalfOf",
+     "type": "lraw:MessagingParty",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose behalf the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "lraw:MessagingParty",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is ISO 8601:2004: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageAuditTrail",
+     "type": "lraw:MessageAuditTrail",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageControlType",
+     "type": "avs:MessageControlType",
+     "min": "0",
+     "max": "1",
+     "def": "The indicator used to distinguish a live Message from a test Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the MessageHeader as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "MusicalWork": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MusicalWorkId",
+     "type": "lraw:MusicalWorkId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a MusicalWorkId of the MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitleText",
+     "type": "lraw:ReferenceTitleText",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the Title of the MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "lraw:ReferenceTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a structured Title of the MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Writer",
+     "type": "lraw:MusicalWorkContributor",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of a MusicalWorkContributor to the MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a MusicalWork.",
+   "comment": null
+  },
+  "MusicalWorkContributor": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MusicalWorkContributorReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "A Reference for a MusicalWorkContributor (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "P[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkContributorRole",
+     "type": "lraw:MusicalWorkContributorRole",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a role played by the Contributor in relation to the MusicalWork. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details a MusicalWorkContributor.",
+   "comment": null
+  },
+  "Party": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "P[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "lraw:DetailedPartyId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "PartyName",
+         "type": "lraw:PartyName",
+         "min": "1",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyName(s).",
+         "comment": null
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "lraw:DetailedPartyId",
+         "min": "0",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party.",
+   "comment": null
+  },
+  "PartyList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Party",
+     "type": "lraw:Party",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Parties.",
+   "comment": null
+  },
+  "ReferenceTitleText": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Title.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "SoundRecording": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ResourceId",
+     "type": "lraw:SoundRecordingId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of SoundRecordingIds.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitleText",
+     "type": "lraw:ReferenceTitleText",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the Title of the SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "lraw:ReferenceTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a structured Title of the SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtistName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtist",
+     "type": "lraw:Artist",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of the DisplayArtist for the SoundRecording. The DisplayArtist may be described through Name, Identifier and Roles.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "0",
+     "max": "1",
+     "def": "The Duration of the SoundRecording (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PLineYear",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The Year of the PLine.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a SoundRecording.",
+   "comment": null
+  },
+  "Status": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the detailed Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A user-defined detailed Status that is acknowledged. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Status.",
+   "comment": null,
+   "base": "avs:LinkAcknowledgementStatus"
+  },
+  "Video": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ResourceId",
+     "type": "lraw:VideoId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of VideoIds.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitleText",
+     "type": "lraw:ReferenceTitleText",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the Title of the SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "lraw:ReferenceTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a structured Title of the SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtistName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtist",
+     "type": "lraw:Artist",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of the DisplayArtist for the SoundRecording. The DisplayArtist may be described through Name, Identifier and Roles.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "0",
+     "max": "1",
+     "def": "The Duration of the SoundRecording (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PLineYear",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The Year of the PLine.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Video.",
+   "comment": null
+  },
+  "CatalogNumber": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the CatalogNumber. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a CatalogNumber.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "DetailedPartyId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISNI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax [0-9]{15}[X0-9] using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DPID",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IpiNameNumber",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "[0-9]{11}"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IPN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Performer Number, an IPDA Identifier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CisacSocietyId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A CISAC Society Identifier, a CISAC standard Identifier for music rights societies.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "lraw:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Party.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyId.",
+   "comment": null
+  },
+  "MessagingParty": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": "lraw:PartyId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the PartyId for the Party handling the Message. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "lraw:PartyName",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the MessagingParty as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": null
+  },
+  "MissingLinkReason": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the MissingLinkReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the MissingLinkReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MissingLinkReason.",
+   "comment": null,
+   "base": "avs:MissingLinkReason"
+  },
+  "MusicalWorkContributorRole": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the MusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the MusicalWorkContributorRole. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MusicalWorkContributorRole. Note: This can be used in a DdexMessage in relation to any Work, Performance or Fixation any of which may form the whole or part of the Resource itself. Example: if an 'AssociatedPerformer' is shown as a Contributor to a MusicalWork it refers to a performer of a Resource (e.g. a SoundRecording) expressing the MusicalWork.",
+   "comment": null,
+   "base": "avs:MusicalWorkContributorRole"
+  },
+  "MusicalWorkId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISWC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISWC (International Standard Musical Work Code defined in ISO 15707) identifying the MusicalWork. An ISWC comprises three parts: the letter 'T', followed by nine digits and then one check digit. DDEX will enforce the syntax [a-zA-Z][0-9]{10} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "OpusNumber",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The MusicalWorkId identifying the MusicalWork within the catalog of its Composer (typically of classical music) as an opus number.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ComposerCatalogNumber",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A MusicalWorkId identifying a MusicalWork within the catalog of its Composer (typically of classical music) according to a standardized numbering (e.g. 'K' numbers for Koechel's catalog of Mozart).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "lraw:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsReplaced",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MusicalWorkId.",
+   "comment": null
+  },
+  "Name": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Name.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PartyId if it belongs to a proprietary Party xs:ID scheme. If the PartyId is a DPID, the Namespace Element must not be used. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsDPID",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is a DPID (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsISNI",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is an ISNI (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyId. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyName": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "lraw:Name",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "lraw:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": null
+  },
+  "ProprietaryId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProprietaryIdentifier.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "ReferenceTitle": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "TitleText",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The text of the ReferenceTitle.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SubTitle",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A SubTitle of the ReferenceTitle, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets (where the SubTitle is called Version Title).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the ReferenceTitle as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ReferenceTitle.",
+   "comment": null
+  },
+  "SoundRecordingId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISRC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISRC (International Standard Recording Code as defined in ISO 3901) for the SoundRecording. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax [a-zA-Z]{2}[a-zA-Z0-9]{3}[0-9]{7} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "lraw:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "lraw:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the SoundRecording (usually one per society involved in the messaging).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsReplaced",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of SoundRecordingIds.",
+   "comment": null
+  },
+  "VideoId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISRC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISRC (International Standard Recording Code as defined in ISO 3901) for the Video. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax [a-zA-Z]{2}[a-zA-Z0-9]{3}[0-9]{7} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Video. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax [A-F0-9]{12} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The V-ISAN (Version Identifier of a International Standard Audiovisual Number as defined in ISO 15706-2) for the Video. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax [A-F0-9]{24} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "lraw:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "lraw:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Video (usually one per society involved in the messaging).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "EIDR",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "An Identifier of the Video assigned by the Entertainment Identifier Registry Association (EIDR).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsReplaced",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of Identifiers of a Video.",
+   "comment": null
+  }
+ },
+ "simpleTypes": {
+  "ddex_LocalPartyAnchorReference": {
+   "def": "A LocalAnchorReference which acts as a reference to a local Identifier of a Party. This LocalAnchorReference is a xs:string starting with the letter P.",
+   "comment": null,
+   "base": "xs:IDREF",
+   "pattern": "P[\\d\\-_a-zA-Z]+"
+  }
+ }
+}

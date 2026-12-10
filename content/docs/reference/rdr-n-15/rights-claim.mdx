@@ -1,0 +1,33 @@
+---
+title: "RightsClaim"
+description: "A Composite containing details of a RightsClaim."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a RightsClaim.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ClaimedSoundRecording` | 1 | Required | [ClaimedSoundRecording](/reference/rdr-n-15/claimed-sound-recording) | A Composite containing details of a SoundRecording. |
+| ↳ `ClaimedVideo` | 1 | Required | [ClaimedVideo](/reference/rdr-n-15/claimed-video) | A Composite containing details of a Video. |
+| `MessageId` | 0–1 | Optional | string | An Identifier of the Message in which the claim was communicated. |
+| `RegistrationStatus` | 0–1 | Optional | [RegistrationStatus](/reference/allowed-values/registration-status) (allowed values) | A registration Status of a Resource. |
+| `RegistrationError` | 0–n | Optional, repeatable | [Error](/reference/rdr-n-15/error) | A Composite containing details of a RegistrationError. |
+| `ClaimStatus` | 0–1 | Optional | [RightsClaimStatus](/reference/allowed-values/rights-claim-status) (allowed values) | A Status of a RightsClaim. |
+| `ContributorClaim` | 0–n | Optional, repeatable | [ContributorClaim](/reference/rdr-n-15/contributor-claim) | A Status of a RightsClaim at a Contributor level to allow reporting whether a claim of a performance has been accepted or not. |
+| `RightsController` | 0–1 | Optional | [RightsController](/reference/rdr-n-15/rights-controller) | A Composite containing details of the RightsController for whom the sender of the status message has registered the claim. |
+| `RightsConflict` | 0–n | Optional, repeatable | [RightsConflict](/reference/rdr-n-15/rights-conflict) | A Composite containing details of a Rights Conflict. |
+| `Weight` | 0–1 | Optional | integer matching `[0-9]\|10` | An integer value that allows signaling to the sender of a claim how much the recording that is subject to the claim has been used. This is a value between 0 and 10 where 10 means 'a lot' and 0 means 'nothing' and 1 means 'just a little' by the judgement of the sender of the status update message. |
+| `ClaimRegistrationDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime when the claim was last updated (or when it was registered if it has not yet been updated) (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD). |
+
+## Used in
+
+- [RightsClaimStatusUpdateMessage](/reference/rdr-n-15/rights-claim-status-update-message) → `RightsClaim`

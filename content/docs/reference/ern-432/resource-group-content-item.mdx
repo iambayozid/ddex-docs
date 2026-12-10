@@ -1,0 +1,31 @@
+---
+title: "ResourceGroupContentItem"
+description: "A Composite containing details of a Resource which is a ContentItem of a ResourceGroup."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Resource which is a ContentItem of a ResourceGroup.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the logical order of the ContentItem in its ResourceGroup. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `NoDisplaySequence` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a display sequence exists (=true) or not (=false). |
+| ↳ `DisplaySequence` | 1 | Required | string | A sequence Identifier used for display purposes, consisting of a string that corresponds to the SequenceNumber, e.g. 'Side B' corresponding to '2'. |
+| `ReleaseResourceReference` | 1 | Required | ID reference matching `A[_0-9a-zA-Z-]+` | A ReleaseResourceReference for the ContentItem (specific to this Message). The LocalAnchorReference in this Composite is a xs:string starting with the letter A. |
+| `LinkedReleaseResourceReference` | 0–n | Optional, repeatable | [LinkedReleaseResourceReference](/reference/ern-432/linked-release-resource-reference) | A Composite containing details of a ReleaseResourceReference (specific to this Message) for a Resource which is linked to this ContentItem. Example: an Image or Text associated with a SoundRecording. This LocalAnchorReference is a xs:string starting with the letter A. |
+| `IsBonusResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether a Resource in a Release is additional to those on the original Release of which this is a Version (=true) or not (=false). If this Element is not provided, it is assumed that this is False. |
+| `IsInstantGratificationResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether a Resource in a Release may be made available to Consumers despite the distribution of the containing Release not having been permitted (=true) or not (=false). If this Element is not provided, it is assumed that this is False. The actual status of a Resource as an InstantGratificationResource is determined in the relevant Deal. |
+| `IsPreOrderIncentiveResource` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a Resource that is only available when the Release is purchased during a pre-order period (delivery is typically at ReleaseDate) (=true) or not (=false). If this Element is not provided, it is assumed that this is False. The actual status of a Resource as an PreOrderIncentiveResource is determined in the relevant Deal. |
+
+## Used in
+
+- [ResourceGroup](/reference/ern-432/resource-group) → `ResourceGroupContentItem`
+- [ResourceSubGroup](/reference/ern-432/resource-sub-group) → `ResourceGroupContentItem`

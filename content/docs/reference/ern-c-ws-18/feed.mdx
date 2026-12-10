@@ -1,0 +1,32 @@
+---
+title: "Feed"
+description: "A Message in the ERN Choreography Standard for an atom feed defined by W3C/IETF."
+---
+
+**ERN Choreography (web services) 1.8** · Message · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Message in the ERN Choreography Standard for an atom feed defined by W3C/IETF. The Atom feed construct is defined in section 4.1.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 3–n | Required, repeatable | | |
+| ↳ `author` | 0–n | Optional, repeatable | [Person](/reference/ern-c-ws-18/person) | A Composite containing details of the Name, Identifier and Role(s) of an author of a Resource. |
+| ↳ `category` | 0–n | Optional, repeatable | [Category](/reference/ern-c-ws-18/category) | A Composite containing details of a category. |
+| ↳ `contributor` | 0–n | Optional, repeatable | [Person](/reference/ern-c-ws-18/person) | A Composite containing details of the Name, Identifier and Role(s) of a contributor to a Resource. |
+| ↳ `generator` | 0–1 | Optional | [Generator](/reference/ern-c-ws-18/generator) | A Composite containing details of a generator. |
+| ↳ `icon` | 0–1 | Optional | [Icon](/reference/ern-c-ws-18/icon) | A Composite containing details of an icon. |
+| ↳ `id` | 1 | Required | [Id](/reference/ern-c-ws-18/id) | A Composite containing details of an ID. |
+| ↳ `link` | 0–n | Optional, repeatable | [Link](/reference/ern-c-ws-18/link) | A Composite containing details of a link. |
+| ↳ `logo` | 0–1 | Optional | [Logo](/reference/ern-c-ws-18/logo) | A Composite containing details of a logo. |
+| ↳ `rights` | 0–1 | Optional | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of rights. |
+| ↳ `subtitle` | 0–1 | Optional | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of a subtitle. |
+| ↳ `title` | 1 | Required | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of a title. |
+| ↳ `updated` | 1 | Required | [DateTime](/reference/ern-c-ws-18/date-time) | A Composite containing details of an update. |
+| ↳ `entry` | 0–n | Optional, repeatable | [Entry](/reference/ern-c-ws-18/entry) | A Composite containing details of an entry. |
+| ↳ *any element* | 0–n | Optional, repeatable | from namespace `##other` | Extension point for elements from other schemas. |

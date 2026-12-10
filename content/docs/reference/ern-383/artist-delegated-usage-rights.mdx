@@ -1,0 +1,26 @@
+---
+title: "ArtistDelegatedUsageRights"
+description: "A Composite containing details of the kinds of usage for which rights have been delegated by an Artist."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of the kinds of usage for which rights have been delegated by an Artist.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/ern-383/use-type) | A Composite containing details of the use for which rights are delegated. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/ern-383/user-interface-type) | A Composite containing details of a physical interface by which a Consumer uses a Service or Release. |
+| `PeriodOfRightsDelegation` | 1 | Required | [Period](/reference/ern-383/period) | A Composite containing details about a Period of Time for which the delegation of usage rights applies. Periods are typically described by at least a StartDate or EndDate. |
+| `TerritoryOfRightsDelegation` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory for which the delegation of usage rights applies. |
+| `MembershipType` | 1 | Required | [MembershipType](/reference/allowed-values/membership-type) (allowed values) | A Type of membership of the Artist. |
+
+## Used in
+
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `ArtistDelegatedUsageRights`

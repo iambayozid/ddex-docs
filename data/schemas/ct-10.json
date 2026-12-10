@@ -1,0 +1,2508 @@
+{
+ "targetNamespace": "http://ddex.net/xml/ct/10",
+ "elements": {
+  "CatalogTransferMessage": {
+   "type": null,
+   "def": "A Message in the Catalog Transfer Standard that is sent as a request to transfer a Catalog.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ct:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the CatalogTransferMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CatalogTransferId",
+      "type": "ct:ProprietaryId",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of an Identifier of the CatalogTransfer.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RelinquishingRecordCompany",
+      "type": "ct:PartyDescriptor",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of the RelinquishingRecordCompany.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "AcquiringRecordCompany",
+      "type": "ct:PartyDescriptor",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of the AcquiringRecordCompany.",
+      "comment": null
+     },
+     {
+      "kind": "choice",
+      "min": "1",
+      "max": "1",
+      "children": [
+       {
+        "kind": "element",
+        "name": "TerritoryCode",
+        "type": "avs:TerritoryCode",
+        "min": "1",
+        "max": "unbounded",
+        "def": "A Territory in which the CatalogTransfer applies. Either this Element or ExcludedTerritory must be present, but not both.",
+        "comment": null,
+        "group": "choice"
+       },
+       {
+        "kind": "element",
+        "name": "ExcludedTerritoryCode",
+        "type": "avs:TerritoryCode",
+        "min": "1",
+        "max": "unbounded",
+        "def": "A Territory in which the CatalogTransfer does not apply. Either this Element or Territory must be present, but not both.",
+        "comment": null,
+        "group": "choice"
+       }
+      ]
+     },
+     {
+      "kind": "element",
+      "name": "EffectiveTransferDate",
+      "type": "ct:ddex_IsoDate",
+      "min": "1",
+      "max": "1",
+      "def": "The EffectiveTransferDate of the CatalogTransfer.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ReleaseList",
+      "type": "ct:ReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of one or more DDEX Releases contained in the CatalogTransfer.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "DealList",
+      "type": "ct:DealList",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of one or more Deals governing the usage of the Releases in the Message. If no DealList is provided, this does not mean that the Releases should be taken down. Instead it means that all existing Deals (as provided by the RelinquishingRecordCompany) will remain active.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": null,
+      "use": "required",
+      "def": "The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "CatalogTransferConfirmation": {
+   "type": null,
+   "def": "A Message in the Catalog Transfer Standard that is sent to confirm a CatalogTransfer.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ct:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the CatalogTransferConfirmation.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CatalogTransferId",
+      "type": "ct:ProprietaryId",
+      "min": "1",
+      "max": "1",
+      "def": "A Composite containing details of an Identifier of the CatalogTransfer.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CatalogTransferStatus",
+      "type": "avs:CatalogTransferStatus",
+      "min": "0",
+      "max": "1",
+      "def": "A Status of the CatalogTransfer indicating to the MessageRecipient whether the CatalogTransfer is confirmed for all Releases or not.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ConfirmedReleaseList",
+      "type": "ct:ConfirmedReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of one or more Releases that are confirmed to be included in the CatalogTransfer. At least one of the Elements ConfirmedReleaseList and RejectedReleaseList needs to be provided.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RejectedReleaseList",
+      "type": "ct:RejectedReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of one or more Releases that are rejected from inclusion in the CatalogTransfer. At least one of the Elements ConfirmedReleaseList and RejectedReleaseList needs to be provided.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "PendingReleaseList",
+      "type": "ct:PendingReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of one or more Releases that have not yet been processed.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "AcknowledgementMessage": {
+   "type": null,
+   "def": "A Message in the Catalog Transfer Standard that is sent as an acknowledgement.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ct:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the AcknowledgementMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "FileName",
+      "type": "xs:string",
+      "min": "1",
+      "max": "1",
+      "def": "A Name of a File.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "Status",
+      "type": "avs:CatalogTransferAcknowledgementStatus",
+      "min": "1",
+      "max": "1",
+      "def": "A Status.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "ConfirmedRelease": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ct:ReleaseId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a DDEX Release that is confirmed to be included in a CatalogTransfer.",
+   "comment": null
+  },
+  "ConfirmedReleaseList": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the confirmation applies. Either this Element or ExcludedTerritory shall be present, but not both. If no Territory is specified, the confirmation applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the confirmation does not apply. Either this Element or Territory shall be present, but not both. If no Territory is specified, the confirmation applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "ConfirmedRelease",
+     "type": "ct:ConfirmedRelease",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a confirmed Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Releases that are confirmed to be included in a CatalogTransfer.",
+   "comment": null
+  },
+  "ContainedPrimaryResource": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ResourceId",
+     "type": "ct:ResourceId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ResourceIds.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayTitle",
+     "type": "ct:DisplayTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Title of the Resource as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtistName",
+     "type": "ct:DisplayArtistNameWithDefault",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/communicating-displayartists-and-displayartistname Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/displayartistnames-for-releases-and-resources Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/information-on-displayartists%2C-displayartistnames%2C-contributors-and-indirectcontributors"
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a primary Resource contained in a Release.",
+   "comment": null
+  },
+  "DealList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseDeal",
+     "type": "ct:ReleaseDeal",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of one or more Deals pertaining to one or more Releases contained in the CatalogTransfer.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Deals.",
+   "comment": null
+  },
+  "PendingRelease": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ct:ReleaseId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PendingReason",
+     "type": "ct:PendingReason",
+     "min": "1",
+     "max": "1",
+     "def": "A Reason for which the Release is pending.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProposedActionType",
+     "type": "avs:CtProposedActionType",
+     "min": "0",
+     "max": "1",
+     "def": "A Type of action proposed to the MessageRecipient.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a DDEX Release that is still being processed.",
+   "comment": null
+  },
+  "PendingReleaseList": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the pending status applies. Either this Element or ExcludedTerritory shall be present, but not both. If no Territory is specified, the pending status applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the pending status does not apply. Either this Element or Territory shall be present, but not both. If no Territory is specified, the pending status applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "PendingRelease",
+     "type": "ct:PendingRelease",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a pending Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Releases that are still being processed.",
+   "comment": null
+  },
+  "RejectedRelease": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ct:ReleaseId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RejectionReason",
+     "type": "ct:RejectionReason",
+     "min": "1",
+     "max": "1",
+     "def": "A Reason for rejecting the Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a DDEX Release that is rejected from inclusion in a CatalogTransfer.",
+   "comment": null
+  },
+  "RejectedReleaseList": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the rejection applies. Either this Element or ExcludedTerritory shall be present, but not both. If no Territory is specified, the rejection applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "avs:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory to which the rejection does not apply. Either this Element or Territory shall be present, but not both. If no Territory is specified, the rejection applies to the territories specified for the catalog transfer.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "RejectedRelease",
+     "type": "ct:RejectedRelease",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a rejected Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Releases that are rejected from inclusion in a CatalogTransfer.",
+   "comment": null
+  },
+  "Release": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ct:ReleaseId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayTitle",
+     "type": "ct:DisplayTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtistName",
+     "type": "ct:DisplayArtistNameWithDefault",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/communicating-displayartists-and-displayartistname Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/displayartistnames-for-releases-and-resources Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/information-on-displayartists%2C-displayartistnames%2C-contributors-and-indirectcontributors"
+    },
+    {
+     "kind": "element",
+     "name": "ContainedPrimaryResource",
+     "type": "ct:ContainedPrimaryResource",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of the primary Resource contained in the Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the Release Element was updated (=true) or not (=false). When this Boolean Flag is set to true, the MessageRecipient is expected to replace any previously provided Release data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a DDEX Release.",
+   "comment": null
+  },
+  "ReleaseList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Release",
+     "type": "ct:Release",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a DDEX Release contained in the CatalogTransfer. The scope of the Release is thus restricted to the territories and date specified for the CatalogTransfer.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Releases.",
+   "comment": null
+  },
+  "BitRate": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "UnitOfMeasure",
+     "type": "avs:UnitOfBitRate",
+     "use": "optional",
+     "def": "The UnitOfMeasure of the BitRate. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing a BitRate and a UnitOfMeasure.",
+   "comment": null,
+   "base": "xs:decimal"
+  },
+  "CarrierType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the CarrierType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the CarrierType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a CarrierType.",
+   "comment": null,
+   "base": "avs:CarrierType"
+  },
+  "CatalogNumber": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the CatalogNumber. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a CatalogNumber.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "CurrentTerritoryCode": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "IdentifierType",
+     "type": "avs:TerritoryCodeType",
+     "use": "optional",
+     "def": "A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 or 3166-2 standard (or Worldwide).",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a TerritoryCode.",
+   "comment": null,
+   "base": "avs:CurrentTerritoryCode"
+  },
+  "DSP": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "ct:DetailedPartyId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "PartyName",
+         "type": "ct:PartyName",
+         "min": "1",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyName(s).",
+         "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "ct:DetailedPartyId",
+         "min": "0",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName of the DSP.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names"
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A URL for the DSP's web site.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a DSP acting as a Licensee in a commercial relationship.",
+   "comment": null
+  },
+  "DetailedPartyId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISNI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax [0-9]{15}[X0-9] using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DPID",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IpiNameNumber",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "[0-9]{11}"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IPN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Performer Number, an IPDA Identifier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CisacSocietyId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A CISAC Society Identifier, a CISAC standard Identifier for music rights societies.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ct:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Party.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyId.",
+   "comment": "Explanatory Note: This Composite is named DetailedPartyId to disambiguate it from the basic PartyId Composite."
+  },
+  "MessageAuditTrail": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageAuditTrailEvent",
+     "type": "ct:MessageAuditTrailEvent",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party handling the Message and the Time at which the handling took place.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+   "comment": null
+  },
+  "MessageAuditTrailEvent": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessagingPartyDescriptor",
+     "type": "ct:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of a MessagingParty.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime at which the Message was handled by the MessagingParty (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party handling a Message and the Time at which the handling took place.",
+   "comment": null
+  },
+  "MessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageThreadId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageFileName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FileName, possibly including the FilePath, of the XML File containing the current Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "ct:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentOnBehalfOf",
+     "type": "ct:MessagingPartyWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose behalf the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "ct:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageAuditTrail",
+     "type": "ct:MessageAuditTrail",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageControlType",
+     "type": "avs:MessageControlType",
+     "min": "0",
+     "max": "1",
+     "def": "The indicator used to distinguish a live Message from a test Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "MessagingPartyWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "ct:PartyNameWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names"
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": "Explanatory Note: This Composite is named MessagingPartyWithoutCode to disambiguate it from the basic MessagingParty Composite."
+  },
+  "Name": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Name.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyDescriptor": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "ct:DetailedPartyId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "PartyName",
+         "type": "ct:PartyName",
+         "min": "1",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyName(s).",
+         "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "ct:DetailedPartyId",
+         "min": "0",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.",
+   "comment": null
+  },
+  "PartyName": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "ct:Name",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+  },
+  "PartyNameWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) following the KeyName. Example: 'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Explanatory Note: This Composite is named PartyNameWithoutCode to disambiguate it from the basic PartyName Composite. Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+  },
+  "PendingReason": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PendingReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the PendingReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PendingReason.",
+   "comment": null,
+   "base": "avs:PendingReason"
+  },
+  "Price": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "CurrencyCode",
+     "type": "avs:CurrencyCode",
+     "use": "required",
+     "def": "The Currency of the Price (represented by an ISO 4217 CurrencyCode). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Price.",
+   "comment": null,
+   "base": "xs:decimal"
+  },
+  "PriceType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the PriceType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PriceType.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PromotionalCode": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PromotionalCode. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PromotionalCode.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "ProprietaryId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProprietaryIdentifier.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "RejectionReason": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the RejectionReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the RejectionReason. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a RejectionReason.",
+   "comment": null,
+   "base": "avs:RejectionReason"
+  },
+  "ResourceId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISRC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISRC (International Standard Recording Code as defined in ISO 3901) for the Resource. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax [a-zA-Z]{2}[a-zA-Z0-9]{3}[0-9]{7} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISMN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISMN (International Standard Music Number defined in ISO 10957) for the Resource. An ISMN is a thirteen-digit number. Pre-2008 ISMNs, which had 10 characters and are now deprecated, are converted by replacing the initial letter ('M') with '979-0'. DDEX will enforce the syntax 979[0-9]{9}[X0-9] using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Resource. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax [A-F0-9]{12} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The V-ISAN (Version Identifier of a International Standard Audiovisual Number as defined in ISO 15706-2) for the Resource. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax [A-F0-9]{24} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISBN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISBN (International Standard Book Number defined in ISO 2108) for the Resource. An ISBN is a 13-digit number. Pre-2007, ISBNs, which had 10-digits and are now deprecated, are converted by adding the prefix '978' and re-calculating the check character. DDEX will enforce the syntax 97[8-9][0-9]{9}[X0-9] using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISSN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISSN (International Standard Serial Number defined in ISO 3297) for the Resource. An ISSN comprises two groups of four digits, separated by a hyphen and a control digit. DDEX will enforce the syntax [0-9]{4}-[0-9]{3}[X0-9] using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SICI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The SICI (Serial Item and Contribution Identifier defined in ANSI/NISO Z39.56-199) for the Resource. DDEX will enforce the syntax [0-9]{4}-[0-9]{3}[X0-9].+ using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "ct:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the Resource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ct:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Resource.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsReplaced",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of ResourceIds.",
+   "comment": null
+  },
+  "VideoDefinitionType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the VideoDefinitionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the VideoDefinitionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a VideoDefinitionType.",
+   "comment": null,
+   "base": "avs:VideoDefinitionType"
+  },
+  "Channel": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ct:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the channel.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A URL for the channel.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a channel provided by a Service.",
+   "comment": null
+  },
+  "CommercialModelType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the CommercialModelType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the CommercialModelType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a CommercialModelType.",
+   "comment": null,
+   "base": "avs:CommercialModelType_ERN"
+  },
+  "ConditionForRightsClaimPolicy": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Value",
+     "type": "xs:decimal",
+     "min": "1",
+     "max": "1",
+     "def": "The numeric value of the Condition.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Unit",
+     "type": "avs:UnitOfConditionValue",
+     "min": "1",
+     "max": "1",
+     "def": "A UnitOfMeasure for the condition value.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceCreation",
+     "type": "avs:ReferenceCreation",
+     "min": "0",
+     "max": "1",
+     "def": "A Creation that is used as a reference when the unit is Percent, so it can be expressed whether the value is a percentage of the reference Resource for which rights are claimed or of a consumer's UserGeneratedContent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelationalRelator",
+     "type": "avs:RelationalRelator",
+     "min": "1",
+     "max": "1",
+     "def": "A Relator expressing the accuracy of the condition value.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MeasurementType",
+     "type": "avs:MeasurementType",
+     "min": "0",
+     "max": "1",
+     "def": "A Type to signal whether the Measurement should be made on the audio, the video, either or both. The absence of this element means that the terms of the contract between MessageSender and MessageRecipient rule.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Segment",
+     "type": "ct:Segment",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a segment of the Resource to which the Condition is applicable. If no segment is specified, the whole Resource is subject the RightsClaim Policy.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ServiceException",
+     "type": "ct:ServiceException",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Service that is an exception to the Condition. For these exceptions, usage does not need to be reported for fingerprinting and web monitoring services.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Condition.",
+   "comment": "Explanatory Note: This Composite is named ConditionForRightsClaimPolicy to disambiguate it from the basic mwnl:Condition Composite."
+  },
+  "Deal": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "DealReference",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Reference to a TextDocument containing details of the Deal (in the form of an Identifier, Name or Description).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsCommunicatedOutOfBand",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A Flag indicating whether the Deal is communicated outside the usual ERN delivery and identified by an Identifier in the DealReference element (=true) or not (=false). It would be up to the MessageSender and MessageRecipient to ensure that this Deal Identifier is unique.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DealTerms",
+     "type": "ct:DealTerms",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the terms of the Deal.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/cancelling-a-deal-before-street-date"
+    },
+    {
+     "kind": "element",
+     "name": "DealTechnicalResourceDetailsReferenceList",
+     "type": "ct:DealTechnicalResourceDetailsReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a list of DealTechnicalResourceDetailsReferences for the Deal.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DistributionChannelPage",
+     "type": "ct:DistributionChannelPage",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a WebPage for the DistributionChannel.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details (in full or in summary) of a Deal made between a DSP (as Licensee) and a Licensor of Works or Releases. When any new DealTerms are added or removed from an existing Deal (different UseTypes, Prices, Territories, DistributionChannels) then a new Deal is created, and (if appropriate) the ValidityPeriod of the existing Deal should be terminated. The only changes which should be made to the DealTerms of an existing Deal are corrections required because of an earlier error or omission, or the addition of an EndDate to the Deal's ValidityPeriod.",
+   "comment": null
+  },
+  "DealResourceReferenceList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "DealResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Reference for a Resource (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Resources relating to a Deal.",
+   "comment": null
+  },
+  "DealTechnicalResourceDetailsReferenceList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "DealTechnicalResourceDetailsReference",
+     "type": null,
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Reference for a Composite specifying technical details of a Resource (specific to this Message). This is a LocalTechnicalResourceDetailsAnchorReference starting with the letter T.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "T[\\d\\-_a-zA-Z]+"
+     }
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing a list of DealTechnicalResourceDetailsReferences.",
+   "comment": null
+  },
+  "DealTerms": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "ct:CurrentTerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory in which the Deal applies. Either this Element or ExcludedTerritory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "ct:CurrentTerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Territory in which the Deal does not apply. Either this Element or Territory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "ValidityPeriod",
+     "type": "ct:PeriodWithStartDate",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details about a Period of Time during which the Deal is valid. To indicate a Deal that is valid at the time of sending of a NewReleaseMessage, the MessageSender should use a StartDate or StartDateTime set in the past. No EndDate in this Composite means that the Deal is valid until further notice. StartDate and EndDate are deprecated and StartDateTime/EndDateTime should be used instead. DDEX advises that StartDate and EndDate may be removed at a future date and therefore recommends against using them.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/start-dates,-end-dates,-start-datetimes-and-end-datetimes/ Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/start-dates%2C-end-dates%2C-start-datetimes-and-end-datetimes"
+    },
+    {
+     "kind": "element",
+     "name": "CommercialModelType",
+     "type": "ct:CommercialModelType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of the fundamental business model which applies to the Deal (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UseType",
+     "type": "ct:DiscoverableUseType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. The UseType is mandatory unless the terms of the Deal were communicated beforehand (possibly out of band) and then referenced using a DealReference.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserInterfaceType",
+     "type": "ct:UserInterfaceType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a physical interface by which a Consumer uses a Service or Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CarrierType",
+     "type": "ct:CarrierType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Carrier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TechnicalInstantiation",
+     "type": "ct:DealTermsTechnicalInstantiation",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing technical details of the Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NumberOfUsages",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The number of times a Release can be used under the terms of the Deal.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "DistributionChannel",
+       "type": "ct:DSP",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the DSP through whose DistributionChannel the sales are permitted. If none are provided no limitations on the DistributionChannels are given.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedDistributionChannel",
+       "type": "ct:DSP",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of excluded DSP. This is used in an aggregator model where all agreed partners of the aggregators may use a ReleaseDeal, except those that are listed herein.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "RightsClaimPolicy",
+     "type": "ct:RightsClaimPolicy",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a rights claim policy.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PriceInformation",
+     "type": "ct:PriceInformationWithType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Price. Note that this Price applies to all UseTypes referenced in this Composite.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/price-information"
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "IsPromotional",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "The Flag indicating whether a special Deal is made between the Licensor and the Licensee (=true) or not (=false) regarding the royalties or payments due to be paid for Releases distributed under this Deal.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "PromotionalCode",
+       "type": "ct:PromotionalCode",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of a PromotionalCode.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "IsPreOrderDeal",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A Flag indicating whether the Deal is covering only the period where the Release can be purchased by a consumer but not yet fulfilled (=true) or not (=false).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InstantGratificationResourceList",
+     "type": "ct:DealResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of one or more Resources that are only available for download as soon as the Release is purchased (i.e. before the ReleaseDate).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PhysicalReturns",
+     "type": "ct:PhysicalReturns",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of physical returns.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NumberOfProductsPerCarton",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "A number of Products per carton. This is the smallest number of Products that can be ordered.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of the terms of a Deal.",
+   "comment": null
+  },
+  "DealTermsTechnicalInstantiation": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "VideoDefinitionType",
+     "type": "ct:VideoDefinitionType",
+     "min": "0",
+     "max": "1",
+     "def": "A Type of resolution (or definition) in which a Video is provided.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CodingType",
+     "type": "avs:CodingType",
+     "min": "0",
+     "max": "1",
+     "def": "A Type of coding used to encode a Resource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "BitRate",
+     "type": "ct:BitRate",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the BitRate for the audio data and a UnitOfMeasure (the default is kbps).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing technical details of a Release.",
+   "comment": null
+  },
+  "DiscoverableUseType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the UseType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsDiscoverable",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "A Flag indicating whether the Deal allows the ReleaseDistributor to include the release(s) referenced in the Deal to be indexed and searchable by Consumers on the ReleaseDistributor\u2019s platform (=true) or not (=false). If this Attribute is not provided, it is assumed that this is True.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the UseType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a UseType.",
+   "comment": null,
+   "base": "avs:UseType_ERN"
+  },
+  "DisplayArtistNameWithDefault": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsInOriginalLanguage",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the Name is in its original Language (=true) or not (=false). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "ApplicableTerritoryCode",
+     "type": "avs:CurrentTerritoryCode",
+     "use": "optional",
+     "def": "A Territory to which the Name applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+     "comment": null
+    },
+    {
+     "name": "IsDefault",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a DisplayArtistName.",
+   "comment": "Explanatory Note: This Composite is named DisplayArtistNameWithDefault to disambiguate it from the basic DisplayArtistName Composite.",
+   "base": "xs:string"
+  },
+  "DisplaySubTitle": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "SequenceNumber",
+     "type": "xs:integer",
+     "use": "optional",
+     "def": "The number indicating the order of the SubTitle in a group of SubTitles. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsDisplayedInTitle",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "A Flag indicating whether the SubTitle is displayed in the Title (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "SubTitleType",
+     "type": "avs:SubTitleType",
+     "use": "optional",
+     "def": "A Type of the SubTitle which defines its origin or the function it fulfils. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a SubTitle.",
+   "comment": "Explanatory Note: This Composite is named DisplaySubTitle to disambiguate it from the basic SubTitle Composite.",
+   "base": "xs:string"
+  },
+  "DisplayTitle": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "TitleText",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The text of the Title.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names"
+    },
+    {
+     "kind": "element",
+     "name": "SubTitle",
+     "type": "ct:DisplaySubTitle",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a SubTitle of the Title, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": null,
+     "use": "optional",
+     "def": "The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "ApplicableTerritoryCode",
+     "type": "avs:CurrentTerritoryCode",
+     "use": "optional",
+     "def": "A Territory to which the Title applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+     "comment": null
+    },
+    {
+     "name": "IsDefault",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsInOriginalLanguage",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the Title is in its original Language (=true) or not (=false). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer.",
+   "comment": null
+  },
+  "DistributionChannelPage": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": "ct:DetailedPartyId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of the PartyId for a Party owning the WebPage. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PageName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name of the WebPage.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A URL of the WebPage.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of a computer user who is granted maintenance access to the WebPage.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a WebPage for a DistributionChannel.",
+   "comment": null
+  },
+  "EventDateTimeWithoutFlags": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "IsApproximate",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the reported DateTime is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "ApplicableTerritoryCode",
+     "type": "avs:CurrentTerritoryCode",
+     "use": "optional",
+     "def": "The Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+     "comment": null
+    },
+    {
+     "name": "LocationDescription",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "LanguageAndScriptCode",
+     "type": null,
+     "use": "optional",
+     "def": "The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of the DateTime and Place of an Event.",
+   "comment": "Explanatory Note: This Composite is named EventDateTimeWithoutFlags to disambiguate it from the basic EventDateTime Composite.",
+   "base": "xs:dateTime"
+  },
+  "EventDateWithCurrentTerritory": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "IsApproximate",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the reported Date is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "ApplicableTerritoryCode",
+     "type": "avs:CurrentTerritoryCode",
+     "use": "optional",
+     "def": "The main Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard.",
+     "comment": null
+    },
+    {
+     "name": "LocationDescription",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "LanguageAndScriptCode",
+     "type": null,
+     "use": "optional",
+     "def": "The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of the Date and Place of an Event.",
+   "comment": "Explanatory Note: This Composite is named EventDateWithCurrentTerritory to disambiguate it from the basic EventDate Composite.",
+   "base": "ct:ddex_IsoDate"
+  },
+  "PeriodWithStartDate": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "StartDate",
+         "type": "ct:EventDateWithCurrentTerritory",
+         "min": "1",
+         "max": "1",
+         "def": "A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DD). The StartDate must be no later than the EndDate if both are provided. StartDate and EndDate are deprecated and StartDateTime/EndDateTime should be used instead. DDEX advises that StartDate and EndDate may be removed at a future date and therefore recommends against using them.",
+         "comment": null
+        },
+        {
+         "kind": "element",
+         "name": "EndDate",
+         "type": "ct:EventDateWithCurrentTerritory",
+         "min": "0",
+         "max": "1",
+         "def": "A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. StartDate and EndDate are deprecated and StartDateTime/EndDateTime should be used instead. DDEX advises that StartDate and EndDate may be removed at a future date and therefore recommends against using them.",
+         "comment": null
+        }
+       ]
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "StartDateTime",
+         "type": "ct:EventDateTimeWithoutFlags",
+         "min": "1",
+         "max": "1",
+         "def": "A Composite containing details of the DateTime and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The StartDateTime must be no later than the EndDateTime if both are provided.",
+         "comment": null
+        },
+        {
+         "kind": "element",
+         "name": "EndDateTime",
+         "type": "ct:EventDateTimeWithoutFlags",
+         "min": "0",
+         "max": "1",
+         "def": "A Composite containing details of the DateTime and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The EndDateTime must not be earlier than the StartDateTime if both are provided.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details about a Period of Time with a mandatory StartDate or StartDateTime.",
+   "comment": "Explanatory Note: This Composite is named PeriodWithStartDate to disambiguate it from the basic Period Composite."
+  },
+  "PhysicalReturns": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PhysicalReturnsAllowed",
+     "type": "xs:boolean",
+     "min": "1",
+     "max": "1",
+     "def": "The Flag indicating whether physical returns are allowed (=true) or not (=false).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LatestDateForPhysicalReturns",
+     "type": "ct:ddex_IsoDate",
+     "min": "0",
+     "max": "1",
+     "def": "A Date which is the latest one for physical returns (in ISO 8601 format: YYYY-MM-DD).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of physical returns.",
+   "comment": null
+  },
+  "PriceInformationWithType": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PriceCode",
+     "type": "ct:PriceType",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing further details of the Price, including a Price code that informs the DSP of the Price the Release should be offered at, often in combination with a rate card. This element should not be combined with WholesalePricePerUnit or BulkOrderWholesalePricePerUnit.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/price-information"
+    },
+    {
+     "kind": "element",
+     "name": "WholesalePricePerUnit",
+     "type": "ct:Price",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of a wholesale Price for a single unit of Usage, which informs the informs the DSP of the Price the Release should be offered at. Note that this Price applies to all UseTypes referenced in a DealTerm Composite. This element should not be combined with PriceType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "BulkOrderWholesalePricePerUnit",
+     "type": "ct:Price",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of a wholesale Price for a single unit, which informs the informs the DSP of the Price the Release should be offered at. Note that the size of a bulk order is defined in the contract between MessageSender and the MessageRecipient. This element should not be combined with PriceType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SuggestedRetailPrice",
+     "type": "ct:Price",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of a suggested retail Price.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "PriceType",
+     "type": "avs:PriceInformationType",
+     "use": "optional",
+     "def": "A Type of the Price. This is represented in an XML schema as an XML Attribute. If no value is provided, a StandardRetailPrice is assumed.",
+     "comment": null
+    },
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PriceInformationType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the PriceInformationType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Price.",
+   "comment": "Explanatory Note: This Composite is named PriceInformationWithType to disambiguate it from the basic PriceInformation Composite."
+  },
+  "ReleaseDeal": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "DealReleaseReference",
+     "type": null,
+     "min": "1",
+     "max": "unbounded",
+     "def": "The Identifier (specific to the Message) of a Release in the Deal. This is a LocalReleaseAnchorReference starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "Deal",
+     "type": "ct:Deal",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Deal governing the Usage of all Releases identified in the ReleaseDeal Composite.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/no-takedown-in-initial-deal"
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of one or more Deals pertaining to one or more Releases.",
+   "comment": null
+  },
+  "ReleaseId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "GRid",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The GRid identifying the Release. This is the preferred Element and is mandatory if a GRid is available. A GRid comprises four parts: the xs:string 'A1', followed by five alphanumeric characters, ten alphanumeric characters and and one alphanumeric character. DDEX will enforce the syntax [a-zA-Z0-9]{18} using XML Schema in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ICPN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An ICPN used as proxy for identification of the Release. Only applicable when the Release is an abstraction of a complete PhysicalProduct. This can be a UPC, EAN, JAN or any other bar code identifying the PhysicalProduct.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "ct:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ct:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a ReleaseId. If available, a GRid should always to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+   "comment": null
+  },
+  "RightsClaimPolicy": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Condition",
+     "type": "ct:ConditionForRightsClaimPolicy",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of Conditions. If more than one Condition is specified, then all of them have to be fulfilled (i.e. they are combined using the logical operator AND).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsClaimPolicyType",
+     "type": "avs:RightsClaimPolicyType",
+     "min": "1",
+     "max": "1",
+     "def": "A Type of rights claim policy.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a rights claim policy.",
+   "comment": null
+  },
+  "Segment": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "StartTime",
+     "type": "xs:duration",
+     "min": "1",
+     "max": "1",
+     "def": "The start time of the segment, measured from the start of the Resource (using the ISO 8601 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S).",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "Duration",
+       "type": "xs:duration",
+       "min": "1",
+       "max": "1",
+       "def": "The Duration of the segment (using the ISO 8601 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S).",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "EndTime",
+       "type": "xs:duration",
+       "min": "1",
+       "max": "1",
+       "def": "The end time of the segment, measured from the start of the Resource (using the ISO 8601 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S).",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a segment of a Resource.",
+   "comment": null
+  },
+  "ServiceException": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "ct:DetailedPartyId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "PartyName",
+         "type": "ct:PartyName",
+         "min": "1",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyName(s).",
+         "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "ct:DetailedPartyId",
+         "min": "0",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "ct:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName of the Party.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names"
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A URL for the Service's web site.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Channel",
+     "type": "ct:Channel",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of an excluded channel provided by the Service. This channel may be specific to an Artist.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Service run by a Party that is an exception to a Condition.",
+   "comment": null
+  },
+  "UserInterfaceType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the UserInterfaceType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the UserInterfaceType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a UserInterfaceType.",
+   "comment": null,
+   "base": "avs:UserInterfaceType_ERN"
+  }
+ },
+ "simpleTypes": {
+  "ddex_IsoDate": {
+   "def": "A Date represented in ISO 8601 format: YYYY[-MM[-DD]].",
+   "comment": "Format: A Date represented as a calendar Year, Month or Day (in ISO 8601 format: YYYY, YYYY-MM or YYYY-MM-DD).",
+   "base": "xs:string",
+   "pattern": "[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}"
+  }
+ }
+}

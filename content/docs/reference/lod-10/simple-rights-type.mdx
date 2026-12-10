@@ -1,0 +1,25 @@
+---
+title: "SimpleRightsType"
+description: "A Composite containing details of a RightsType."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a RightsType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RightsCoverage](/reference/allowed-values/rights-coverage) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the RightsType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the RightsType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SocietyAffiliation](/reference/lod-10/society-affiliation) → `RightsType`

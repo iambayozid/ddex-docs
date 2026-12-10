@@ -1,0 +1,25 @@
+---
+title: "CatalogTransferListForConfirmation"
+description: "A Composite containing details of one or more CatalogTransfers."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more CatalogTransfers.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named CatalogTransferListForConfirmation to disambiguate it from the basic CatalogTransferList Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ConfirmedCatalogTransfer` | 0–n | Optional, repeatable | [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) | A Composite containing details of a confirmed CatalogTransfer. |
+| `CatalogTransferException` | 0–n | Optional, repeatable | [CatalogTransferException](/reference/lod-10/catalog-transfer-exception) | A Composite containing details of a CatalogTransfer that is not confirmed. |
+
+## Used in
+
+- [LoDConfirmationMessage](/reference/lod-10/lo-d-confirmation-message) → `CatalogTransferList`

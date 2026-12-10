@@ -1,0 +1,74 @@
+---
+title: UGC, fingerprinting & rights claims
+description: Delivering to user-generated-content platforms and identification services, with RightsClaimModel, RightsClaimPolicy and ResourceRightsController.
+---
+
+User-generated-content (UGC) platforms and fingerprinting services do not "sell" your release. They **match** it against what users upload, then **block, monetise or report** the matches. ERN supports this with a special commercial model and a policy composite.
+
+## The deal
+
+```xml
+<ReleaseDeal>
+  <DealReleaseReference>R1</DealReleaseReference>
+  <Deal>
+    <DealTerms>
+      <TerritoryCode>Worldwide</TerritoryCode>
+      <ValidityPeriod><StartDateTime>2025-03-07T00:00:00</StartDateTime></ValidityPeriod>
+      <CommercialModelType>RightsClaimModel</CommercialModelType>
+      <UseType>UserMakeAvailableUserProvided</UseType>
+      <RightsClaimPolicy>
+        <Condition>
+          <Value>30</Value>
+          <Unit>Second</Unit>
+          <ReferenceCreation>ConsumerResource</ReferenceCreation>
+          <RelationalRelator>MoreThanOrEqualTo</RelationalRelator>
+        </Condition>
+        <RightsClaimPolicyType>Monetize</RightsClaimPolicyType>
+      </RightsClaimPolicy>
+    </DealTerms>
+  </Deal>
+</ReleaseDeal>
+```
+
+| Element | What it does |
+| --- | --- |
+| `CommercialModelType` `RightsClaimModel` | "I own the rights in this and am claiming them." Not an offer to consumers. |
+| `UseType` `UserMakeAvailableUserProvided` | Users upload the music in their own creations (UGC video, for example) |
+| `UseType` `UserMakeAvailableLabelProvided` | Users pick the music from a library the label supplied (for example a short-video sound library) |
+| `UseType` `UseForIdentification` | Reference material for fingerprinting or watermarking only |
+| `RightsClaimPolicy` | What the platform should do with matches |
+
+## RightsClaimPolicy
+
+| Element | Card. | Values |
+| --- | --- | --- |
+| `Condition` | 0–n | When the policy applies. All conditions must hold. |
+| ↳ `Value` + `Unit` | 1 + 1 | A number and `Percent`, `Second`, `Millisecond`, `Minute` or `Pixel` |
+| ↳ `ReferenceCreation` | 0–1 | Percent **of what**: `ReferenceResource` (your recording) or `ConsumerResource` (the user's upload) |
+| ↳ `RelationalRelator` | 1 | `MoreThan`, `MoreThanOrEqualTo`, `EqualTo`, `LessThan`… |
+| ↳ `MeasurementType` | 0–1 | `Audio`, `Video`, `EitherAudioOrVideo`, `BothAudioAndVideo` |
+| `RightsClaimPolicyType` | 1 | `Monetize`, `BlockAccess`, `ReportUsage` |
+| `RightsClaimPolicyReason` | 0–1 | `PreReleaseTime` (blocking before street date), `ThirdPartyRequest` |
+
+**Tiered policies:** send several `RightsClaimPolicy` composites. For example, report usage when 50% of the recording is found, and block when 75% is found.
+
+**Pre-release blocking:** a policy `BlockAccess` with reason `PreReleaseTime` in a deal that **ends on street date**, followed by a `Monetize` deal from street date. This stops leaks being monetised by uploaders.
+
+The structure of `RightsClaimPolicy` changed in ERN 3.8.1 (multiple conditions). ERN 3.8.2 and ERN 4 use the form shown above.
+
+## Which releases to send
+
+- UGC platforms match **individual recordings**, so attach claim deals to **track releases** (or single-resource releases).
+- Fingerprinting companies are not consumer-facing. Use `UseForIdentification` only, so it is clear they may not offer the music.
+- Claims are **statements of truth** too. A later message without the claim deal withdraws the claim. A takedown ends it.
+
+## ResourceRightsController vs. deals
+
+`ResourceRightsController` on a sound recording says **who controls the rights** (and with `RightsControlType`: `RightsAdministrator`, `OriginalOwner`, `ExclusiveLicensee`, `LocalPayee`, `SuccessorInTitle`), optionally per territory and with `DelegatedUsageRights`.
+
+- It is **information**, not permission. If it conflicts with the deals, **the deal wins**.
+- It helps UGC platforms resolve **ownership conflicts** (two companies claiming the same recording). In ERN-C acknowledgements, a `RightsConflict` status reports them (with a `Claimant` from ERN-C 1.8).
+
+## Claims to music licensing companies
+
+To claim **musical work** shares (publishing) from DSP usage, use [RDR-N](/standards/rdr), not ERN deals.

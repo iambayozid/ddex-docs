@@ -1,0 +1,30 @@
+---
+title: "LoDMessage"
+description: "A Message in the Letters Of Direction Choreography Standard, sent by an (Acquiring) MusicPublisher to a Licensee or interested Party to inform about a CatalogTransfer."
+---
+
+**US Letters of Direction 1.0** · Message · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Message in the Letters Of Direction Choreography Standard, sent by an (Acquiring) MusicPublisher to a Licensee or interested Party to inform about a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/lod-10/message-header) | The MessageHeader for the LoDMessage. |
+| `PartyList` | 1 | Required | [PartyList](/reference/lod-10/party-list) | A Composite containing details of one or more Parties relating to the reported MusicalWorks. |
+| `WorkList` | 1 | Required | [WorkList](/reference/lod-10/work-list) | A Composite containing details of one or more MusicalWorks reported in this Message. |
+| `ResourceList` | 0–1 | Optional | [ResourceList](/reference/lod-10/resource-list) | A Composite containing details of one or more Resources for the reported MusicalWorks. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseList](/reference/lod-10/release-list) | A Composite containing details of one or more Releases relating to the requests. |
+| `RightShareList` | 1 | Required | [RightShareList](/reference/lod-10/right-share-list) | A Composite containing details of RightShares for the reported MusicalWorks. |
+| `CatalogTransferList` | 1 | Required | [CatalogTransferList](/reference/lod-10/catalog-transfer-list) | A Composite containing details of one or more RightShare transfers that the sender is communicating as a Letter Of Direction. This Composite is included in the Message for the specific case of CatalogTransfers and is used in the context of the Letters of Direction Choreography Standard. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

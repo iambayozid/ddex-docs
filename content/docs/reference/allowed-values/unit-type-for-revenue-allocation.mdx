@@ -1,0 +1,24 @@
+---
+title: "UnitTypeForRevenueAllocation"
+description: "A base unit used for calculating a Revenue Allocation."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A base unit used for calculating a Revenue Allocation.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `IndividualUsages` | A UnitTypeForRevenueAllocation consisting of usages multiplied by the number of end users. This value thus depends on audience numbers, whereas Usages does not. |
+| `Seconds` | A UnitTypeForRevenueAllocation based on the duration for which a Resource is used, in seconds. |
+| `UnitOfAccounting` | A UnitTypeForRevenueAllocation for the distribution of private copying levies on a SoundRecording basis that accounts for unit sales multiplied by a duration in seconds. |
+| `Usages` | A UnitTypeForRevenueAllocation consisting of usages for which the number of end users is not known. This value thus does not depends on audience numbers, whereas IndividualUsages does. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

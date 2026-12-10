@@ -1,0 +1,18 @@
+---
+title: ECM (Entity Cluster Messages)
+description: Sharing clusters of entities that belong together, such as recordings of the same work or duplicate ISRCs for the same audio.
+---
+
+Data owners often discover that entities **belong together**: many recordings embody the same work, or one recording has received several ISRCs. **ECM** lets them share those **clusters**, so partners can fix their data.
+
+| Part | Content |
+| --- | --- |
+| 1 | **Protocol**: delivery via cloud-based storage (sender-, recipient- or third-party-hosted) |
+| 2 | **Musical work clusters**: recordings and videos that reference the same underlying musical work |
+| 3 | **Duplicate ISRC clusters**: recordings identical in substance but with different ISRCs |
+
+## Notes
+
+- Clusters may come from **deterministic** matching (shared identifiers) or **probabilistic** matching (fingerprints, fuzzy metadata). Say which, so recipients can weigh them.
+- Duplicate ISRCs split play counts and royalties. Clusters help DSPs and MLCs merge them.
+- Acknowledgement status: `FileOK`.

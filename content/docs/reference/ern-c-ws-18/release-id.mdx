@@ -1,0 +1,26 @@
+---
+title: "ReleaseId"
+description: "A Composite containing details of a ReleaseId."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Composite containing details of a ReleaseId. If available, a GRid should always to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GRid` | 0–1 | Optional | string | The GRid identifying the Release. This is the preferred Element and is mandatory if a GRid is available. A GRid comprises four parts: the xs:string 'A1', followed by five alphanumeric characters, ten alphanumeric characters and and one alphanumeric character. DDEX will enforce the syntax \[a-zA-Z0-9\]\{18\} in the future. |
+| `ICPN` | 0–1 | Optional | string | An ICPN used as proxy for identification of the Release. If the Release is an abstraction of a PhysicalProduct, this may be the ICPN identifying the complete PhysicalProduct. An ICPN can be a UPC, EAN, JAN or any other bar code identifying, for example, the abstracted PhysicalProduct. |
+| `CatalogNumber` | 0–1 | Optional | [CatalogNumber](/reference/ern-c-ws-18/catalog-number) | A Composite containing details of the CatalogNumber of the Release. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-c-ws-18/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Release. |
+
+## Used in
+
+- [FormalIdentifier](/reference/ern-c-ws-18/formal-identifier) → `ReleaseId`
+- [ReleaseStatus](/reference/ern-c-ws-18/release-status) → `ReleaseId`

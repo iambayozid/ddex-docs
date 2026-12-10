@@ -1,0 +1,26 @@
+---
+title: "PurgeReleaseMessage"
+description: "A Message in the Release Notification Message Suite Standard, allowing a ReleaseCreator to 'purge' a Release that a DSP has on its books but that cannot be retracted or be taken…"
+---
+
+**ERN 3.8.3** · Message · namespace `http://ddex.net/xml/ern/383`
+
+> A Message in the Release Notification Message Suite Standard, allowing a ReleaseCreator to 'purge' a Release that a DSP has on its books but that cannot be retracted or be taken down in the normal way (e.g. because its metadata is corrupt).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ern-383/message-header) | The MessageHeader for the NewReleaseMessage. |
+| `PurgedRelease` | 1 | Required | [PurgedRelease](/reference/ern-383/purged-release) | A Composite containing details of a DDEX Release to be purged. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The Identifier of the Version of the XML schema used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the CatalogListMessage as defined in IETF RfC 5646. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

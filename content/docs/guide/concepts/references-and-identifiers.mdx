@@ -1,0 +1,58 @@
+---
+title: References vs. identifiers
+description: How DDEX links things inside a message (references) and across the industry (identifiers).
+---
+
+DDEX messages use two different kinds of "ID". Mixing them up is one of the most common beginner mistakes.
+
+| | Reference | Identifier |
+| --- | --- | --- |
+| **Purpose** | Link one composite to another *inside this message* | Identify the thing *everywhere, permanently* |
+| **Scope** | This message only. Meaningless outside it. | Global (ISRC, UPC, ISNI…) or your company's (proprietary) |
+| **Examples** | `PartyReference` `P1`, `ResourceReference` `A1`, `ReleaseReference` `R0` | `ISRC` `GBAAA2400001`, `ICPN` `5012345678900` |
+| **May change between messages?** | Yes. Never store them as keys. | No. Never reuse or change them. |
+| **XML type** | `xs:ID` / `xs:IDREF` | String with a defined syntax |
+
+## How references work
+
+The composite being referenced carries an element named `XxxReference`. Elements that point to it are named `<Referrer><Target>Reference`:
+
+```xml
+<PartyList>
+  <Party>
+    <PartyReference>P1</PartyReference>          <!-- the anchor (xs:ID) -->
+    <PartyName><FullName>Desmond Jones</FullName></PartyName>
+  </Party>
+</PartyList>
+…
+<DisplayArtist>
+  <ArtistPartyReference>P1</ArtistPartyReference>  <!-- the pointer (xs:IDREF) -->
+  <DisplayArtistRole>MainArtist</DisplayArtistRole>
+</DisplayArtist>
+```
+
+The first letter of a reference shows what it points to. This is a convention, enforced by the XSD patterns in ERN 4:
+
+| Prefix | Points to | Prefix | Points to |
+| --- | --- | --- | --- |
+| `P` | Party | `R` | Release |
+| `A` | Resource (A because R is taken) | `T` | Technical details (one file / encoding) |
+| `X` | Chapter | `Q` | Cue sheet |
+| `V` | Release visibility (in the `DealList`) | | |
+
+Deals themselves have no reference in ERN 4, because nothing points at them.
+
+<Callout type="warn" title="⚠️ References are not keys">
+`A1` in today's message and `A1` in next week's update may be different recordings. Match resources on **ISRC + context**, releases on **release ID**, and parties on **party ID, or name if there is no ID**. Never match on the reference.
+</Callout>
+
+`xs:ID` values must be unique within the whole document and must start with a letter. A dangling `IDREF` (one that points to a reference that does not exist) fails schema validation.
+
+## Identifiers
+
+Identifiers are covered in depth in [Identifiers](/guide/identifiers). The short version:
+
+- Use **industry identifiers** (ISRC, ISWC, ICPN, GRid, ISNI, IPI, DPID) whenever they exist.
+- Use a **proprietary ID** only when no industry ID exists. Always give it a `Namespace` (normally your DPID).
+- Send identifiers **without** hyphens, spaces or dots. `GB-AAA-24-00001` is invalid; `GBAAA2400001` is correct.
+- A recipient may reject a message whose identifier has the wrong syntax or a bad check digit.

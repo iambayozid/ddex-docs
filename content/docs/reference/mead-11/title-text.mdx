@@ -1,0 +1,27 @@
+---
+title: "TitleText"
+description: "A Composite containing details of a Title and its pronunciation."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Title and its pronunciation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Title` | 1 | Required | string | The Title string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/mead-11/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [AlternativeTitle](/reference/mead-11/alternative-title) → `SubTitle`
+- [AlternativeTitle](/reference/mead-11/alternative-title) → `TitleText`
+- [DisplayTitle](/reference/mead-11/display-title) → `TitleText`
+- [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) → `SubTitle`
+- [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) → `TitleText`

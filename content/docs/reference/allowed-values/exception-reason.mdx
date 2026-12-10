@@ -1,0 +1,29 @@
+---
+title: "ExceptionReason"
+description: "A Type of Reason for an exception."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Reason for an exception.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DisputedByLicensee` | A Reason that applies if the data is disputed by a Licensee. |
+| `DisputedByRelinquishingPublisher` | A Reason that applies if the data is disputed by a RelinquishingPublisher. |
+| `NotFound` | A Reason that applies if the data could not be found. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Letters of Direction 1.0 | [ExceptionReason](/reference/lod-10/exception-reason) | `(value)` |

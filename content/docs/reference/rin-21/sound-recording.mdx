@@ -1,0 +1,63 @@
+---
+title: "SoundRecording"
+description: "A Composite containing details of a SoundRecording."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Type` | 0–1 | Optional | [SoundRecordingType](/reference/rin-21/sound-recording-type) | A Composite containing details of the Type of the SoundRecording. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithDefault](/reference/rin-21/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the SoundRecording to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [DisplayArtist](/reference/rin-21/display-artist) | A Composite containing details of a DisplayArtist of the SoundRecording (specific to this message). |
+| `SupplementalArtist` | 0–n | Optional, repeatable | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a SupplementalArtist of the SoundRecording (specific to this message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `SoundRecordingId` | 0–n | Optional, repeatable | [SoundRecordingId](/reference/rin-21/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the SoundRecording within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `Title` | 0–n | Optional, repeatable | [TitleWithUDV](/reference/rin-21/title-with-udv) | A Composite containing details of a Title of the SoundRecording. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType](/reference/rin-21/version-type) | A Composite containing details of a Type of Version given by the releasing party to characterise and differentiate one SoundRecording from another with identical or similar Title metadata. VersionTypes may be used for disambiguating a SoundRecording that has been derived from another SoundRecording by using the value EditedVersion. EditedVersion value is often combined with another VersionType such as RadioVersion. |
+| `SoundRecordingDescriptorTag` | 0–n | Optional, repeatable | string | The Identifier of the Version of the unique instance of the SoundRecording. Examples include different tempo, key, or take of a SoundRecording of a MusicalWork. This is an addition to the Title composite (with its SubTitle element) to manage different 'versions' of the 'same' recording, and DDEX is considering to replace this Element at some stage with an AllowedValueSet. |
+| `RightsController` | 0–n | Optional, repeatable | [RightsController](/reference/rin-21/rights-controller) | A Composite containing details of RightsController of Rights in the SoundRecording. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The Language of the Performance recorded in the SoundRecording (represented by an ISO 639 LanguageCode). |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the SoundRecording within a group of SoundRecordings. |
+| `KeySignature` | 0–1 | Optional | string | The key signature of the SoundRecording. |
+| `TimeSignature` | 0–1 | Optional | string | The time signature of the SoundRecording. |
+| `Tempo` | 0–1 | Optional | string | The Tempo in beats per minute. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the SoundRecording (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `PLine` | 0–1 | Optional | [PLineWithDefault](/reference/rin-21/p-line-with-default) | A Composite containing details of the PLine for the SoundRecording. |
+| `ParentalWarningType` | 0–1 | Optional | [ParentalWarningTypeWithTerritory](/reference/rin-21/parental-warning-type-with-territory) | A Composite containing details of the classification of the SoundRecording according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `Genre` | 0–n | Optional, repeatable | [GenreWithTerritory](/reference/rin-21/genre-with-territory) | A Composite containing details of a Genre to which the SoundRecording belongs. |
+| `Status` | 0–1 | Optional | [Status](/reference/rin-21/status) | The Status of the SoundRecording. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the SoundRecording. |
+| `SoundRecordingMusicalWorkReference` | 1–n | Required, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for a MusicalWork (specific to this Message). This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| `Contributor` | 0–n | Optional, repeatable | [SoundRecordingContributorReference](/reference/rin-21/sound-recording-contributor-reference) | A Composite containing details of a Contributor to the SoundRecording. |
+| `SoundRecordingFileReference` | 0–1 | Optional | ID reference matching `F[\d\-_a-zA-Z]+` | A Reference for a File (specific to this Message). This is a LocalFileAnchorReference starting with the letter F. |
+| `SoundRecordingProjectReference` | 0–n | Optional, repeatable | ID reference matching `J[\d\-_a-zA-Z]+` | A Reference for a Project (specific to the File). This is a LocalProjectAnchorReference starting with the letter J. |
+| `SoundRecordingSessionReference` | 0–n | Optional, repeatable | ID reference matching `O[\d\-_a-zA-Z]+` | A Reference for a Session (specific to the File). This is a LocalSessionAnchorReference starting with the letter O. |
+| `SoundRecordingRecordingComponentReference` | 0–n | Optional, repeatable | ID reference matching `K[\d\-_a-zA-Z]+` | A Reference for a RecordingComponent (specific to the File). This is a LocalRecordingComponentAnchorReference starting with the letter K. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `SampledSoundRecording` | 1–n | Required, repeatable | [SampledSoundRecording](/reference/rin-21/sampled-sound-recording) | A Composite containing details of a sampled SoundRecording. |
+| ↳ `ContainsSamples` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the SoundRecording contains samples (=true) or not (=false). |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date at which the SoundRecording was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `IsMedley` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SoundRecording is a Medley (=true) or not (=false). |
+| `AudioChannelConfiguration` | 0–1 | Optional | [RecordingMode](/reference/allowed-values/recording-mode) (allowed values) | A configuration of audio channels. |
+| `TerritoryOfFixation` | 0–1 | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | The country in which the SoundRecording was created as a Fixation. |
+| `MasteredDate` | 0–1 | Optional | [EventDate](/reference/rin-21/event-date) | A Composite containing details of the Date and Place at which the SoundRecording was mastered. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `FirstPublicationDate` | 0–n | Optional, repeatable | [FirstPublicationDate](/reference/rin-21/first-publication-date) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was first published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SoundRecording as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/rin-21/resource-list) → `SoundRecording`

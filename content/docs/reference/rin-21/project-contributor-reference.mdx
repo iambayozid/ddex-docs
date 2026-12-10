@@ -1,0 +1,32 @@
+---
+title: "ProjectContributorReference"
+description: "A Composite containing a ProjectContributorReference."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing a ProjectContributorReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ProjectContributorReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a Contributor (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `Role` | 0–1 | Optional | [ResourceContributorRole](/reference/rin-21/resource-contributor-role) | A Composite containing details of a role played by the Contributor. |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/rin-21/display-credits) | A Role and instrumentation for which a Party is credited. |
+| `HasMadeFeaturedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is a featured Artist (=true) or not (=false). |
+| `IsCreditedArtist` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is an Artist that is meant to be credited for his or her Performance (=true) or not (=false). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Contributor in a group of Contributors that have contributed to a Project. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Project](/reference/rin-21/project) → `Contributor`

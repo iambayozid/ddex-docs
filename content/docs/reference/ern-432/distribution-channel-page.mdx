@@ -1,0 +1,25 @@
+---
+title: "DistributionChannelPage"
+description: "A Composite containing details of a WebPage for a DistributionChannel."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a WebPage for a DistributionChannel.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for a Party owning the WebPage. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `PageName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing the Name of the WebPage. |
+| `URL` | 0–1 | Optional | string | A URL of the WebPage. |
+| `UserName` | 0–1 | Optional | string | An Identifier of a computer user who is granted maintenance access to the WebPage. |
+
+## Used in
+
+- [Deal](/reference/ern-432/deal) → `DistributionChannelPage`

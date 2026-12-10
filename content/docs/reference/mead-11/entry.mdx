@@ -1,0 +1,46 @@
+---
+title: "Entry"
+description: "A Composite containing details of an entry."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an entry.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1–n | Required, repeatable | | |
+| ↳ `author` | 0–n | Optional, repeatable | [Person](/reference/mead-11/person) | A Composite containing details of the Name, Identifier and Role(s) of an author of a Resource. |
+| ↳ `category` | 0–n | Optional, repeatable | [Category](/reference/mead-11/category) | A Composite containing details of a category. |
+| ↳ `content` | 0–1 | Optional | [Content](/reference/mead-11/content) | A Composite containing details of a content. |
+| ↳ `contributor` | 0–n | Optional, repeatable | [Person](/reference/mead-11/person) | A Composite containing details of the Name, Identifier and Role(s) of a contributor to a Resource. |
+| ↳ `id` | 1 | Required | [Id](/reference/mead-11/id) | A Composite containing details of an ID. |
+| ↳ `link` | 0–n | Optional, repeatable | [Link](/reference/mead-11/link) | A Composite containing details of a link. |
+| ↳ `published` | 0–1 | Optional | [DateTime](/reference/mead-11/date-time) | A Composite containing details of a published. |
+| ↳ `rights` | 0–1 | Optional | [Text](/reference/mead-11/text) | A Composite containing details of rights. |
+| ↳ `source` | 0–1 | Optional | [Source](/reference/mead-11/source) | A Composite containing details of a source. |
+| ↳ `summary` | 0–1 | Optional | [Text](/reference/mead-11/text) | A Composite containing details of a summary. |
+| ↳ `title` | 1 | Required | [Text](/reference/mead-11/text) | A Composite containing details of a title. The title should contain three pieces of information separated by a semicolon and a space character: (1) the DPID of the message sender (without dashes); (2) the subscription ID; and (3) the Date when the entry was added to the feed queue (in the ISO format yyyy-mm-dd). |
+| ↳ `updated` | 1 | Required | [DateTime](/reference/mead-11/date-time) | A Composite containing details of an update. |
+| ↳ `SubscriptionId` | 1 | Required | string | An Identifier of the subscription to which the Notification is a reply. |
+| ↳ **Choose one of:** | 1 | Required | | |
+| ↳ ↳ `Work` | 1 | Required | [Work](/reference/mead-11/work) | A Composite containing details of a Work. This is either the only entity about which the relevant MeadMessage talks or the main one. |
+| ↳ ↳ `Resource` | 1 | Required | [Resource](/reference/mead-11/resource) | A Composite containing details of a DDEX Resource. This is either the only entity about which the relevant MeadMessage talks or the main one. |
+| ↳ ↳ `Release` | 1 | Required | [Release](/reference/mead-11/release) | A Composite containing details of a DDEX Release. This is either the only entity about which the relevant MeadMessage talks or the main one. |
+| ↳ ↳ `Party` | 1 | Required | [Party](/reference/mead-11/party) | A Composite containing details of a Party. This is either the only entity about which the relevant MeadMessage talks or the main one. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Feed](/reference/mead-11/feed) → `entry`

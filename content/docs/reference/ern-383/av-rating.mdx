@@ -1,0 +1,26 @@
+---
+title: "AvRating"
+description: "A Composite containing details of a rating for an audio-visual Creation."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a rating for an audio-visual Creation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RatingText` | 1 | Required | string | The text of the AvRating. |
+| `RatingAgency` | 1 | Required | [RatingAgency](/reference/ern-383/rating-agency) | A Composite containing details of an Organization that issues the AvRating. |
+| `RatingSchemeDescription` | 0–n | Optional, repeatable | [Description](/reference/ern-383/description) | A Composite containing details of a Description of the RatingText. |
+
+## Used in
+
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `AvRating`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `AvRating`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `AvRating`

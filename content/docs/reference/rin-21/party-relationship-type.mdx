@@ -1,0 +1,26 @@
+---
+title: "PartyRelationshipType"
+description: "A Composite containing details of a PartyRelationshipType."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a PartyRelationshipType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [PartyRelationshipType](/reference/allowed-values/party-relationship-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the PartyRelationshipType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the PartyRelationshipType. This is represented in an XML schema as an XML Attribute. |
+| `@MayBeShared` | Optional | boolean (`true` / `false`) | A Flag indicating whether this information may be shared (=true) or not (=false). If the Flag is not present, the information may be shared. |
+
+## Used in
+
+- [RelatedParty](/reference/rin-21/related-party) → `PartyRelationshipType`

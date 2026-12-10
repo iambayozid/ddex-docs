@@ -1,0 +1,67 @@
+---
+title: Dates, times & durations
+description: ISO 8601 formats, time zones, "unknown" placeholder values, and date pitfalls.
+---
+
+## Formats
+
+DDEX uses ISO 8601 (extended format) everywhere.
+
+| Kind | Format | Example |
+| --- | --- | --- |
+| Date | `YYYY-MM-DD` | `2025-03-01` |
+| Partial date (where allowed, for example `ddex:DdexIsoDate`) | `YYYY` or `YYYY-MM` | `1969`, `1969-08` |
+| Date-time | `YYYY-MM-DDThh:mm:ss[.fff][TZD]` | `2025-03-01T00:00:00Z` |
+| Duration | `PT[n]H[n]M[n]S` (or with days, `P[n]DT…`) | `PT3M45S` (3:45), `PT1H2M3.5S` |
+
+The time-zone designator (TZD) can be `Z` (UTC), `+hh:mm` or `-hh:mm`. Fractional seconds can have 1–12 digits.
+
+## Time zones (important)
+
+DDEX's deal guidance distinguishes three cases. Take a deal for the US and the UK:
+
+| You send | Meaning | Effect |
+| --- | --- | --- |
+| Date `2025-12-01` | Start of 1 December, **local time in each territory** | London gets access ~5 hours before Boston |
+| Date-time without time zone `2025-12-01T09:30:00` | 09:30 **local time in each territory** | London ~5 hours before Boston |
+| Date-time with time zone `2025-12-01T09:30:00-05:00` | One single instant | Everyone gets access at the same moment |
+
+- For "midnight in every country" street dates, use `2025-03-07T00:00:00` (no time zone).
+- For global simultaneous releases ("00:00 New York, everywhere at once"), add the offset: `2025-03-07T00:00:00-05:00`.
+- **Prefer date-times.** In ERN 4.3, `StartDate`/`EndDate` in deals are **deprecated** in favour of `StartDateTime`/`EndDateTime`, and DDEX says they may be removed.
+
+<Callout type="warn" title="Message timestamps are different">
+For timestamps such as `MessageCreatedDateTime`, DDEX's general guidance says a value without a time zone is the **sender's** local time. Always send header timestamps with a zone (`Z` or an offset).
+</Callout>
+
+## Placeholder values for unknown data
+
+When a field is **mandatory** but you truly do not know the value, DDEX defines tokens. Never leave a mandatory element empty and never invent a value.
+
+| Type | Token |
+| --- | --- |
+| String | `#unknown#` |
+| Date | `9999-01-01` |
+| Date-time | `9999-01-01T99:01:01` (as published by DDEX. Note this is not a valid clock time, so check your parser.) |
+| Duration (ERN) | `PT99H01M01S` |
+| Duration (DSR flat files) | `PT9999H01M01S` |
+
+Use these tokens only in mandatory fields. In optional fields, just leave the element out. Partners may limit when they accept them.
+
+## Consecutive periods (deals, prices)
+
+How to end one deal and start the next without a gap or an overlap:
+
+| Using… | Old deal `EndDate` | New deal `StartDate` |
+| --- | --- | --- |
+| **Dates** (deprecated in ERN 4.3 deals) | The day **before** the new start: `2025-05-31` | `2025-06-01` |
+| **Date-times** | The **same** value: `2025-06-01T00:00:00` | `2025-06-01T00:00:00` |
+
+End dates given as dates are **inclusive** (the deal runs through the end of that day). Date-time end dates are exclusive points in time.
+
+## Gotchas
+
+- **Do not send deals that start "today".** Time zones mean "today" may already be over, or not yet started, somewhere. For an immediate start, use a start date a few days in the past.
+- **Cancelling a deal immediately:** set its end date at least **two days in the past** when using dates.
+- **Year-of-week bugs:** Java's `YYYY` formatting pattern is *week-year*, which gives wrong dates around New Year (the "2020 bug"). Use `yyyy`.
+- **Leading zeros:** months, days, hours, minutes and seconds always use two digits.

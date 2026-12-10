@@ -1,0 +1,30 @@
+---
+title: "AllTerritoryCode"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IdentifierType` | Optional | [TerritoryCodeTypeIncludingDeprecatedCodes](/reference/allowed-values/territory-code-type-including-deprecated-codes) (allowed values) | A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 or 3166-2 standard (or Worldwide). |
+
+## Used in
+
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `Nationality`
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `TerritoryOfResidency`
+- [OtherContributor](/reference/mlc-141/other-contributor) → `TerritoryOfResidency`
+- [Party](/reference/mlc-141/party) → `TerritoryCode`
+- [PerformingContributor](/reference/mlc-141/performing-contributor) → `TerritoryOfResidency`
+- [RevenueByTerritory](/reference/mlc-141/revenue-by-territory) → `TerritoryCode`
+- [RightsConflict](/reference/mlc-141/rights-conflict) → `TerritoryCode`

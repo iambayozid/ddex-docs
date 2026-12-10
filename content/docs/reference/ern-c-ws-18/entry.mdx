@@ -1,0 +1,43 @@
+---
+title: "Entry"
+description: "A Message in the ERN Choreography Standard for an atom entry defined by W3C/IETF."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Message in the ERN Choreography Standard for an atom entry defined by W3C/IETF. The Atom entry construct is defined in section 4.1.2 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1–n | Required, repeatable | | |
+| ↳ `author` | 0–n | Optional, repeatable | [Person](/reference/ern-c-ws-18/person) | A Composite containing details of the Name, Identifier and Role(s) of an author of a Resource. |
+| ↳ `category` | 0–n | Optional, repeatable | [Category](/reference/ern-c-ws-18/category) | A Composite containing details of a category. |
+| ↳ `content` | 0–1 | Optional | [Content](/reference/ern-c-ws-18/content) | A Composite containing details of a content. |
+| ↳ `contributor` | 0–n | Optional, repeatable | [Person](/reference/ern-c-ws-18/person) | A Composite containing details of the Name, Identifier and Role(s) of a contributor to a Resource. |
+| ↳ `id` | 1 | Required | [Id](/reference/ern-c-ws-18/id) | A Composite containing details of an ID. |
+| ↳ `link` | 0–n | Optional, repeatable | [Link](/reference/ern-c-ws-18/link) | A Composite containing details of a link. |
+| ↳ `published` | 0–1 | Optional | [DateTime](/reference/ern-c-ws-18/date-time) | A Composite containing details of a published. |
+| ↳ `rights` | 0–1 | Optional | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of rights. |
+| ↳ `source` | 0–1 | Optional | [Source](/reference/ern-c-ws-18/source) | A Composite containing details of a source. |
+| ↳ `summary` | 0–1 | Optional | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of a summary. |
+| ↳ `title` | 1 | Required | [Text](/reference/ern-c-ws-18/text) | A Composite containing details of a title. |
+| ↳ `updated` | 1 | Required | [DateTime](/reference/ern-c-ws-18/date-time) | A Composite containing details of an update. |
+| ↳ `ReleaseType` | 0–1 | Optional | [ReleaseType_ERN4](/reference/allowed-values/release-type-ern4) (allowed values) | A Type of Release according to its content, Duration and/or number of components. Note: a ReleaseType is the form in which a ReleaseCreator anticipates offering a Release to Consumers. |
+| ↳ `ReleaseId` | 0–1 | Optional | [ReleaseIdForEntry](/reference/ern-c-ws-18/release-id-for-entry) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| ↳ `DisplayArtistName` | 0–1 | Optional | [DisplayArtistNameWithDefault](/reference/ern-c-ws-18/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Feed](/reference/ern-c-ws-18/feed) → `entry`

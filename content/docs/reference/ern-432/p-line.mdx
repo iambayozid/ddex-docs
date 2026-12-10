@@ -1,0 +1,36 @@
+---
+title: "PLine"
+description: "A Composite containing details of a PLine."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a PLine.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Year` | 0–1 | Optional | year (`YYYY`) | The Year of the PLine. |
+| `PLineCompany` | 0–1 | Optional | string | The Name of the company releasing the Creation. This may be an owner or a Licensee of the Creation. |
+| `PLineText` | 1 | Required | string | The text of the PLine. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the PLineText as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the PLine applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. This is represented in an XML schema as an XML Attribute. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Cue](/reference/ern-432/cue) → `PLine`
+- [Release](/reference/ern-432/release) → `PLine`
+- [Software](/reference/ern-432/software) → `PLine`
+- [SoundRecordingEdition](/reference/ern-432/sound-recording-edition) → `PLine`
+- [VideoEdition](/reference/ern-432/video-edition) → `PLine`

@@ -1,0 +1,32 @@
+---
+title: "PartyNameType"
+description: "A Type of PartyName according to its semantics."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of PartyName according to its semantics.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `IncorrectName` | A Name by which a somebody or something is often incorrectly known. |
+| `LegalName` | An official Name used in legal contexts. |
+| `Nickname` | An alternative, informal Name for a familiar Person, Place or Thing. |
+| `Pseudonym` | An official, formal or public alternative Name. |
+| `StageName` | A Pseudonym used on stage. |
+| `TradingName` | A Name of a Party which is used in business activities. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [PartyNameType](/reference/pie-10/party-name-type) | `(value)` |

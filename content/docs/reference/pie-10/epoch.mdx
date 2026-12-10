@@ -1,0 +1,29 @@
+---
+title: "Epoch"
+description: "A Composite containing details of an epoch in a artist's career."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of an epoch in a artist's career.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Value` | 0–n | Optional, repeatable | [Name](/reference/pie-10/name) | A Composite containing details of an epoch name. |
+| `RelatedArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a related Artist. |
+| `RelatedCreation` | 0–n | Optional, repeatable | [RelatedCreation](/reference/pie-10/related-creation) | A Composite containing details of a Creation (a Work, a Release or a Resource) that is part of the epoch. |
+| `StartDate` | 0–1 | Optional | [Date](/reference/pie-10/date) | The Date that marks the beginning of the epoch. It can be represented as a calendar Year, Month or Day (in ISO 8601 format: YYYY, YYYY-MM or YYYY-MM-DD). |
+| `EndDate` | 0–1 | Optional | [Date](/reference/pie-10/date) | The Date that marks the end of the epoch. It can be represented as a calendar Year, Month or Day (in ISO 8601 format: YYYY, YYYY-MM or YYYY-MM-DD). |
+| `LanguageAndScriptOfEpoch` | 0–n | Optional, repeatable | string | A Language and script of the name of the epoch as defined in IETF RfC 5646, provided as lang\[-script\]\[-region\]\[-variant\]. |
+| `TerritoryOfEpochDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the epoch applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `Epoch`

@@ -1,0 +1,29 @@
+---
+title: "Transfer"
+description: "A Composite containing details of a Transfer."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Transfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TransferId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/rin-21/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Transfer. |
+| `TransferReference` | 1 | Required | ID matching `N[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Transfer. This is a LocalMusicalWorkAnchor starting with the letter N. |
+| `TransferType` | 1 | Required | [TransferType](/reference/allowed-values/transfer-type) (allowed values) | The Type of the Transfer. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the Transfer. |
+| `TransferEquipmentReference` | 0–1 | Optional | ID reference matching `I[\d\-_a-zA-Z]+` | A Reference for Equipment used for the Transfer (specific to this File). This is a LocalEquipmentAnchorReference starting with the letter I. |
+| `TransferSessionReference` | 1–n | Required, repeatable | ID reference matching `O[\d\-_a-zA-Z]+` | A Reference for a Session (specific to the File). This is a LocalSessionAnchorReference starting with the letter O. |
+| `TransferSource` | 1–n | Required, repeatable | [TransferSource](/reference/rin-21/transfer-source) | A Composite containing details of a source of the Transfer. |
+| `TransferDestination` | 1–n | Required, repeatable | [TransferDestination](/reference/rin-21/transfer-destination) | A Composite containing details of a destination of the Transfer. |
+
+## Used in
+
+- [TransferList](/reference/rin-21/transfer-list) → `Transfer`

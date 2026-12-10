@@ -1,0 +1,31 @@
+---
+title: "CueOrigin"
+description: "A Type of Cue according to its origin."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Cue according to its origin.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `LibraryMusic` | A MusicalWork or other Creation which is made available to be used in audio-visual Releases, Resources or Collections through a music library. |
+| `PreexistingMusic` | A MusicalWork or other Creation that has not been written specifically to be used in audio-visual Releases, Resources or Collections. This is also called Interpolated Music. |
+| `SpeciallyCommissionedMusic` | A MusicalWork or other Creation written specifically for a particular audio-visual Release, Resource or Collection. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [CueOrigin](/reference/ern-383/cue-origin) | `(value)` |
+| ERN 4.3.2 | [CueOrigin](/reference/ern-432/cue-origin) | `(value)` |

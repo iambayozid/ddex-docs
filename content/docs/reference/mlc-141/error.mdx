@@ -1,0 +1,28 @@
+---
+title: "Error"
+description: "A Composite containing details of an Error."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of an Error.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ErrorType` | 0–1 | Optional | [ErrorType](/reference/mlc-141/error-type) | A Type of Error. |
+| `ErrorSeverity` | 0–1 | Optional | [ErrorSeverity](/reference/allowed-values/error-severity) (allowed values) | A severity of the Error. |
+| `RecommendedAction` | 0–1 | Optional | string | An action that is recommended to be taken. |
+| `ErroneousElement` | 0–1 | Optional | string | An XML Path Language (XPath) 3.0 of the erroneous data element. |
+| `ErrorDescription` | 0–1 | Optional | string | A Description of an Error. that was found. |
+| `DataFound` | 0–1 | Optional | string | A Description of the data that was found to cause the conflict. |
+| `DataExpected` | 0–1 | Optional | string | A Description of the data that is expected to solve the conflict. |
+
+## Used in
+
+- [RightsClaim](/reference/mlc-141/rights-claim) → `RegistrationError`

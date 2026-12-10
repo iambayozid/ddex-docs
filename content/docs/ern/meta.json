@@ -1,0 +1,30 @@
+{
+  "title": "ERN (Release Delivery)",
+  "description": "Deliver releases to DSPs",
+  "root": true,
+  "icon": "Send",
+  "pages": [
+    "---Start here---",
+    "overview",
+    "first-release",
+    "release-profiles",
+    "---The message---",
+    "message",
+    "---Releases & resources---",
+    "releases",
+    "resources",
+    "metadata",
+    "---Deals---",
+    "deals",
+    "---Updates & takedowns---",
+    "lifecycle",
+    "---Special cases---",
+    "special",
+    "---Delivery---",
+    "delivery",
+    "---Reference---",
+    "checklist",
+    "version-changes",
+    "legacy"
+  ]
+}

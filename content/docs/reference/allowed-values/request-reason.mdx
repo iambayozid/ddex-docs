@@ -1,0 +1,37 @@
+---
+title: "RequestReason"
+description: "A Type of Reason for requesting something."
+---
+
+**Allowed value set** · 12 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Reason for requesting something.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DisputeResolutionRequest` | An Event in which aid in resolving a Dispute is requested. |
+| `GeneralRequest` | An Event in which in which a work/share information request is a 'broadcast' exercise (i.e. where the requester does’t have good ownership information to make a SpecificRequest). |
+| `PublisherAddition` | An Event in which a Publisher is added. |
+| `PublisherChange` | An Event in which a Publisher is changed. |
+| `PublisherRemoval` | An Event in which a Publisher is deleted. |
+| `Recall` | An Event in which a Message is revoked. |
+| `ReleaseListUpdate` | An Event in which a Release list is updated. |
+| `SpecificRequest` | An Event in which a work/share information request is for a 'targeted' exercise where the requester already has (or believes to have) good information about the owner. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WriterAddition` | An Event in which a writer is added. |
+| `WriterChange` | An Event in which a writer is changed. |
+| `WriterRemoval` | An Event in which a writer is deleted. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MWN 1.3.1 (choreography) | [RequestReason](/reference/mwn-131/request-reason) | `(value)` |

@@ -1,0 +1,29 @@
+---
+title: "ManifestMessage"
+description: "A Message in the Letters Of Direction Choreography Standard that is sent to document the FTP transfer of a batch of Messages."
+---
+
+**US Letters of Direction 1.0** · Message · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Message in the Letters Of Direction Choreography Standard that is sent to document the FTP transfer of a batch of Messages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [FtpMessageHeader](/reference/lod-10/ftp-message-header) | The MessageHeader for the ManifestMessage. |
+| `IsTestFlag` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false). |
+| `MessageNotificationPeriod` | 1 | Required | [MessageNotificationPeriod](/reference/lod-10/message-notification-period) | A Composite containing details of a reporting Period covered by the Messages. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `RootDirectory` | 1 | Required | string | An Identifier of the root directory of all Messages in the batch communicated through the ManifestMessage. |
+| `NumberOfMessages` | 1 | Required | integer | The number of Messages in the batch communicated through the ManifestMessage. |
+| `MessageInBatch` | 1–n | Required, repeatable | [MessageInBatch](/reference/lod-10/message-in-batch) | A Composite containing details of a Message in the Batch. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageVersionId` | Required | string | The Version of the Message. |

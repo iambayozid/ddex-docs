@@ -1,0 +1,29 @@
+---
+title: "MessagingPartyWithoutCode"
+description: "A Composite containing details of a MessagingParty."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a MessagingParty.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named MessagingPartyWithoutCode to disambiguate it from the basic MessagingParty Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 1 | Required | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Party according to the DdexPartyId standard DDEX-DPID. |
+| `PartyName` | 0–1 | Optional | [PartyNameWithoutCode](/reference/mwl-us-101/party-name-without-code) | A Composite containing details of the PartyNames for the Party handling the Message. |
+| `TradingName` | 0–1 | Optional | string | A Composite containing a TradingName for the Party handling the Message. |
+
+## Used in
+
+- [MessageAuditTrailEvent](/reference/mwl-us-101/message-audit-trail-event) → `MessagingPartyDescriptor`
+- [MessageHeader](/reference/mwl-us-101/message-header) → `MessageRecipient`
+- [MessageHeader](/reference/mwl-us-101/message-header) → `MessageSender`
+- [MessageHeader](/reference/mwl-us-101/message-header) → `SentOnBehalfOf`

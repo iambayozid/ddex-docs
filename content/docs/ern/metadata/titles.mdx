@@ -1,0 +1,59 @@
+---
+title: Titles
+description: DisplayTitleText, DisplayTitle, SubTitle, FormalTitle, GroupingTitle and alternative titles, and what to keep out of titles.
+---
+
+ERN 4 sends titles in two required forms, plus optional extras.
+
+```xml
+<DisplayTitleText>Blue Hour (Live at the Roundhouse)</DisplayTitleText>
+<DisplayTitle>
+  <TitleText>Blue Hour</TitleText>
+  <SubTitle SubTitleType="Version">Live at the Roundhouse</SubTitle>
+</DisplayTitle>
+```
+
+| Element | What it is | Rule |
+| --- | --- | --- |
+| `DisplayTitleText` | The **complete** string to show, formatted the way the label wants it | Required (1–n, one per language or territory) |
+| `DisplayTitle` | The same title **split**: `TitleText` + 0–n `SubTitle` | Required. **Remove the subtitle from `TitleText`.** |
+| `SubTitle@SubTitleType` | `Version` (remix, live, acoustic, remaster…) or `Location` | Use `Version` for version info |
+| `FormalTitle` | The formal title (for example the movement name "1. Allegro") | Classical / hierarchical works |
+| `GroupingTitle` | The parent work ("Concerto No. 1 in E major, Op. 8, RV 269, Spring") | Classical |
+| `VersionType` (sibling element) | A coded version: `RemixVersion`, `LiveVersion`… | Send it together with the subtitle |
+
+Attributes on `DisplayTitle` / `DisplayTitleText`: `LanguageAndScriptCode`, `ApplicableTerritoryCode`, `IsDefault`, and `IsInOriginalLanguage`.
+
+## Why two forms?
+
+Screens differ. A car display may show only `TitleText`. A desktop shows the full `DisplayTitleText`. With the split form, a DSP can shorten a title without guessing where the subtitle starts. DDEX gives **no maximum length**, but long titles get truncated.
+
+## What does NOT belong in a title
+
+| Don't put in the title | Put it here instead |
+| --- | --- |
+| "feat. X", "with X" | `DisplayArtist` with `FeaturedArtist` (and in `DisplayArtistName`) |
+| "Explicit", "Clean", "Edited" | `ParentalWarningType` |
+| "Remastered 2024", "Radio Edit", "Live" | `SubTitle` with `SubTitleType="Version"`, plus `VersionType` |
+| Deal or format terms: "Exclusive", "Pre-order", "Hi-Res", "Dolby Atmos" | Deals, edition `RecordingMode`, `IsHiResMusic` |
+| Track numbers, ISRCs, catalogue numbers | `ResourceGroup` sequencing, identifiers |
+| Several subtitles packed into one string | Several `SubTitle` elements |
+
+⚠️ Most DSP style guides reject titles containing these. DDEX's own guidance says featured artists, deal terms and explicit/clean markers do not belong in subtitles either.
+
+## Alternative titles
+
+ERN carries the **official title**. Alternative titles (other languages, abbreviations, search titles, incorrect or misspelled forms used for search) go in **[MEAD](/standards/mead)**, which has [`TitleType`](/reference/allowed-values/title-type) values such as `AlternativeTitle`, `TranslatedTitle`, `TransliteratedTitle`, `SearchTitle`, `SortingTitle` and `MisspelledTitle`.
+
+Within ERN you can still:
+
+- Repeat `DisplayTitle` / `DisplayTitleText` with a different `LanguageAndScriptCode`, and mark one `IsDefault="true"`.
+- Use `IsInOriginalLanguage="true"` on the original-language title.
+
+## Track release titles
+
+Track releases carry a title **only if it differs** from the resource's title. Normally you leave it out.
+
+## Classical titles
+
+See [Classical](/ern/special/classical). In short: `DisplayTitleText` "Vivaldi: Concerto No. 1 in E major, Op. 8, RV 269, Spring: 1. Allegro", `GroupingTitle` (the concerto), `FormalTitle` ("1. Allegro").

@@ -1,0 +1,23 @@
+---
+title: "VocalRegister"
+description: "A Composite containing details of a vocal register."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a vocal register.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Value` | 1 | Required | [VocalRegisterValue](/reference/pie-10/vocal-register-value) | The value of the vocal register. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `VocalRegister`

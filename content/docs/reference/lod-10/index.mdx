@@ -1,0 +1,140 @@
+---
+title: "US Letters of Direction 1.0 reference"
+description: "Letters of Direction: telling a licensee who should be paid for a musical work in the US."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/mc-us-lod/10` |
+| Schema (XSD) | [us-letter-of-direction-choreography.xsd](https://service.ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd) |
+| Plain-language guide | [/standards/lod](/standards/lod) |
+| Composites | 115 |
+
+## Messages (root elements)
+
+- [ManifestMessage](/reference/lod-10/manifest-message): A Message in the Letters Of Direction Choreography Standard that is sent to document the FTP transfer of a batch of Messages.
+- [FtpAcknowledgementMessage](/reference/lod-10/ftp-acknowledgement-message): A response Message in the Letters Of Direction Choreography Standard that is sent to acknowledge the receipt of a manifest File via FTP.
+- [LoDMessage](/reference/lod-10/lo-d-message): A Message in the Letters Of Direction Choreography Standard, sent by an (Acquiring) MusicPublisher to a Licensee or interested Party to inform about a CatalogTransfer.
+- [LoDConfirmationMessage](/reference/lod-10/lo-d-confirmation-message): A Message in the Letters Of Direction Choreography Standard, containing details of one or more MusicalWork(s).
+- [Feed](/reference/lod-10/feed): A Message in the Letters Of Direction Choreography Standard for an atom feed defined by W3C/IETF.
+- [Entry](/reference/lod-10/entry): A Message in the Letters Of Direction Choreography Standard for atom feeds defined by W3C/IETF.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [AllTerritoryCode](/reference/lod-10/all-territory-code) | A Composite containing details of a TerritoryCode. |
+| [AtomWriter](/reference/lod-10/atom-writer) | A Composite containing details a MusicalWorkContributor. |
+| [BasicFtpMessageHeader](/reference/lod-10/basic-ftp-message-header) | A Composite placed at the beginning of each FtpAcknowledgementMessage providing information about the FtpAcknowledgementMessage such as MessageSender,… |
+| [CLine](/reference/lod-10/c-line) | A Composite containing details of a CLine. |
+| [CLineWithTerritory](/reference/lod-10/c-line-with-territory) | A Composite containing details of a CLine. |
+| [CarrierType](/reference/lod-10/carrier-type) | A Composite containing details of a CarrierType. |
+| [Catalog](/reference/lod-10/catalog) | A Composite containing details of a Catalog. |
+| [CatalogName](/reference/lod-10/catalog-name) | A Composite containing details of a CatalogName. |
+| [CatalogNumber](/reference/lod-10/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [CatalogTransfer](/reference/lod-10/catalog-transfer) | A Composite containing details of a CatalogTransfer. |
+| [CatalogTransferException](/reference/lod-10/catalog-transfer-exception) | A Composite containing details of an exception of a CatalogTransfer. |
+| [CatalogTransferList](/reference/lod-10/catalog-transfer-list) | A Composite containing details of one or more CatalogTransfers. |
+| [CatalogTransferListForConfirmation](/reference/lod-10/catalog-transfer-list-for-confirmation) | A Composite containing details of one or more CatalogTransfers. |
+| [Category](/reference/lod-10/category) | A Composite containing details of a category. |
+| [CommercialModelType](/reference/lod-10/commercial-model-type) | A Composite containing details of a CommercialModelType. |
+| [CommercialModelTypeForWorksNotificationLicensing](/reference/lod-10/commercial-model-type-for-works-notification-licensing) | A Composite containing details of a CommercialModelType. |
+| [ConditionForRightsClaimPolicy](/reference/lod-10/condition-for-rights-claim-policy) | A Composite containing details of a Condition. |
+| [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) | A Composite containing details of conditions and/or limitations. |
+| [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) | A Composite containing details of a confirmed CatalogTransfer. |
+| [Content](/reference/lod-10/content) | A Composite containing details of a content. |
+| [CreativeMusicalWorkContributorRole](/reference/lod-10/creative-musical-work-contributor-role) | A Composite containing details of a CreativeMusicalWorkContributorRole. |
+| [CurrentTerritoryCode](/reference/lod-10/current-territory-code) | A Composite containing details of a TerritoryCode. |
+| [DateTime](/reference/lod-10/date-time) | A Composite containing details of a published. |
+| [DdexDigitalSignature](/reference/lod-10/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [DetailedPartyId](/reference/lod-10/detailed-party-id) | A Composite containing details of a PartyId. |
+| [DisplayArtistName](/reference/lod-10/display-artist-name) | A Composite containing details of a DisplayArtistName. |
+| [EntryType](/reference/lod-10/entry-type) | A Message in the Letters Of Direction Choreography Standard for atom feeds defined by W3C/IETF. |
+| [EventDate](/reference/lod-10/event-date) | A Composite containing details of the Date and Place of an Event. |
+| [ExceptionFromConfirmation](/reference/lod-10/exception-from-confirmation) | A Composite containing details of one or more RightShares that are an exception from a confirmation. |
+| [ExceptionFromDispute](/reference/lod-10/exception-from-dispute) | A Composite containing details of one or more RightShares that are an exception from a dispute. |
+| [ExceptionReason](/reference/lod-10/exception-reason) | A Composite containing details of an ExceptionReason. |
+| [FileStatus](/reference/lod-10/file-status) | A Composite containing details of a File Status. |
+| [FtpMessageHeader](/reference/lod-10/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [Generator](/reference/lod-10/generator) | A Composite containing details of a generator. |
+| [HashSum](/reference/lod-10/hash-sum) | A Composite containing details of a HashSum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/lod-10/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [Icon](/reference/lod-10/icon) | A Composite containing details of an icon. |
+| [Id](/reference/lod-10/id) | A Composite containing details of an ID. |
+| [IsFollowerInTitleOf](/reference/lod-10/is-follower-in-title-of) | A Composite containing details of a RightShare, of which is another RightShare is the follower in title. |
+| [KeyInfo](/reference/lod-10/key-info) | A KeyInfo Composite. |
+| [Label](/reference/lod-10/label) | A Composite containing details of a Label. |
+| [Link](/reference/lod-10/link) | A Composite containing details of a link. |
+| [LoDReleaseList](/reference/lod-10/lo-d-release-list) | A Composite containing a list of CatalogReleaseReferences for Releases included in a CatalogTransfer. |
+| [LoDResourceList](/reference/lod-10/lo-d-resource-list) | A Composite containing a list of CatalogResourceReferences for Resources included in a CatalogTransfer. |
+| [Logo](/reference/lod-10/logo) | A Composite containing details of a logo. |
+| [ManuscriptShare](/reference/lod-10/manuscript-share) | A Composite containing details of a MusicalWorkManuscriptShare which is related to another RightShare. |
+| [MessageAuditTrail](/reference/lod-10/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/lod-10/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/lod-10/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageInBatch](/reference/lod-10/message-in-batch) | A Composite containing details of a Message in a Batch. |
+| [MessageNotificationPeriod](/reference/lod-10/message-notification-period) | A Composite containing details of a reporting Period covered by a Message. |
+| [MessagingParty](/reference/lod-10/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/lod-10/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [MusicalWork](/reference/lod-10/musical-work) | A Composite containing details of a MusicalWork. |
+| [MusicalWorkForConfirmation](/reference/lod-10/musical-work-for-confirmation) | A Composite containing details of a MusicalWork. |
+| [MusicalWorkId](/reference/lod-10/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [Name](/reference/lod-10/name) | A Composite containing details of a Name. |
+| [OriginalPublisherShare](/reference/lod-10/original-publisher-share) | A Composite containing details of an OriginalPublisherShare which is related to another RightShare. |
+| [PLine](/reference/lod-10/p-line) | A Composite containing details of a PLine. |
+| [PLineWithTerritory](/reference/lod-10/p-line-with-territory) | A Composite containing details of a PLine. |
+| [Party](/reference/lod-10/party) | A Composite containing details of a Party. |
+| [PartyId](/reference/lod-10/party-id) | A Composite containing details of a PartyId. |
+| [PartyIdForNotification](/reference/lod-10/party-id-for-notification) | A Composite containing details of a PartyId. |
+| [PartyList](/reference/lod-10/party-list) | A Composite containing details of one or more Parties. |
+| [PartyName](/reference/lod-10/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameForNotification](/reference/lod-10/party-name-for-notification) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/lod-10/party-name-without-code) | A Composite containing details of a PartyName. |
+| [Percentage](/reference/lod-10/percentage) | A Composite containing details of a PercentageRate. |
+| [Person](/reference/lod-10/person) | A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource. |
+| [PhysicalCarrierType](/reference/lod-10/physical-carrier-type) | A Composite containing details of a PhysicalCarrierType. |
+| [ProposedActionType](/reference/lod-10/proposed-action-type) | A Composite containing details of a ProposedActionType. |
+| [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [Reason](/reference/lod-10/reason) | A Composite containing details of a Reason. |
+| [ReferenceTitle](/reference/lod-10/reference-title) | A Composite containing details of a ReferenceTitle. |
+| [Release](/reference/lod-10/release) | A Composite containing details of a DDEX Release. |
+| [ReleaseForConfirmation](/reference/lod-10/release-for-confirmation) | A Composite containing details of a DDEX Release. |
+| [ReleaseIdForNotification](/reference/lod-10/release-id-for-notification) | A Composite containing details of a ReleaseId. |
+| [ReleaseList](/reference/lod-10/release-list) | A Composite containing details of one or more Releases. |
+| [ReleaseListForConfirmation](/reference/lod-10/release-list-for-confirmation) | A Composite containing details of one or more Releases. |
+| [ReleaseResourceReference](/reference/lod-10/release-resource-reference) | A Composite containing details of a ReleaseResourceReference. |
+| [ReleaseResourceReferenceList](/reference/lod-10/release-resource-reference-list) | A Composite containing a list of ReleaseResourceReferences. |
+| [ReleaseType](/reference/lod-10/release-type) | A Composite containing details of a ReleaseType. |
+| [ResourceList](/reference/lod-10/resource-list) | A Composite containing details of one or more Resources. |
+| [ResourceListForConfirmation](/reference/lod-10/resource-list-for-confirmation) | A Composite containing details of one or more Resources. |
+| [ResourceMusicalWorkReference](/reference/lod-10/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference. |
+| [ResourceMusicalWorkReferenceList](/reference/lod-10/resource-musical-work-reference-list) | A Composite containing a list of ResourceMusicalWorkReferences. |
+| [Retention](/reference/lod-10/retention) | A Composite containing details of a retention date applying to one or more MusicalWorks. |
+| [RightShare](/reference/lod-10/right-share) | A Composite containing details of a RightShare. |
+| [RightShareList](/reference/lod-10/right-share-list) | A Composite containing details of one or more RightShares. |
+| [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) | A Composite containing details of a RightShare. |
+| [RightsClaimPolicy](/reference/lod-10/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| [RightsController](/reference/lod-10/rights-controller) | A Composite containing details of a RightsController. |
+| [SimpleRightsType](/reference/lod-10/simple-rights-type) | A Composite containing details of a RightsType. |
+| [SocietyAffiliation](/reference/lod-10/society-affiliation) | A Composite containing details of a society affiliation. |
+| [SoundRecording](/reference/lod-10/sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecordingForConfirmation](/reference/lod-10/sound-recording-for-confirmation) | A Composite containing details of a SoundRecording reported when confirming CatalogTransfer. |
+| [SoundRecordingId](/reference/lod-10/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| [Source](/reference/lod-10/source) | A Composite containing details of a source. |
+| [Status](/reference/lod-10/status) | A Composite containing details of a Status of a MusicalWork. |
+| [SupplementalDocument](/reference/lod-10/supplemental-document) | A Composite containing details of a document. |
+| [Text](/reference/lod-10/text) | A Composite containing details of a text. |
+| [TransferredRightShare](/reference/lod-10/transferred-right-share) | A Composite containing details of RightShares before and after a transfer of rights. |
+| [TransferredRightShareList](/reference/lod-10/transferred-right-share-list) | A Composite containing details of one or more transferred RightShares. |
+| [URI](/reference/lod-10/uri) | A Composite containing details of a URI. |
+| [UseType](/reference/lod-10/use-type) | A Composite containing details of a UseType. |
+| [UseTypeForWorksNotificationLicensing](/reference/lod-10/use-type-for-works-notification-licensing) | A Composite containing details of a UseType. |
+| [ValidityPeriod](/reference/lod-10/validity-period) | A Composite containing details about a ValidityPeriod of Time. |
+| [Video](/reference/lod-10/video) | A Composite containing details of a Video. |
+| [VideoForConfirmation](/reference/lod-10/video-for-confirmation) | A Composite containing details of a Video. |
+| [VideoId](/reference/lod-10/video-id) | A Composite containing details of Identifiers of a Video. |
+| [VideoType](/reference/lod-10/video-type) | A Composite containing details of a VideoType. |
+| [WorkList](/reference/lod-10/work-list) | A Composite containing details of one or more Works. |
+| [WorkListForConfirmation](/reference/lod-10/work-list-for-confirmation) | A Composite containing details of one or more Works. |
+| [Writer](/reference/lod-10/writer) | A Composite containing details a MusicalWorkContributor. |
+| [X509Data](/reference/lod-10/x509-data) | An X509Data Composite. |

@@ -1,0 +1,28 @@
+---
+title: "WorkList"
+description: "A Composite containing details of one or more Works."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more Works.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWork` | 1–n | Required, repeatable | [MusicalWork](/reference/ern-383/musical-work) | A Composite containing details of a MusicalWork contained in a Resource. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the WorkList as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `WorkList`

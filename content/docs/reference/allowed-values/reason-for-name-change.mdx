@@ -1,0 +1,30 @@
+---
+title: "ReasonForNameChange"
+description: "A Reason for a PartyName change."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Reason for a PartyName change.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Deed` | An Event described by a deed poll. |
+| `Marriage` | An Event in which two people are married. |
+| `Religion` | An Event in which a person changes their religion. |
+| `SexChange` | An Event in which a Person changes sex. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [ReasonForNameChange](/reference/pie-10/reason-for-name-change) | `(value)` |

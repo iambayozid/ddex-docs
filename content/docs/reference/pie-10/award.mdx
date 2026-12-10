@@ -1,0 +1,28 @@
+---
+title: "Award"
+description: "A Composite containing details of an award."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of an award.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `AwardingBody` | 1 | Required | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of the awarding body. |
+| `AwardedParty` | 1 | Required | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of the awarded Party. |
+| `AwardName` | 1 | Required | [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) | The Name or Category of the award. |
+| `Date` | 1 | Required | [EventDate](/reference/pie-10/event-date) | A Composite containing details of the Date and Place of the award (in ISO 8601 format: YYYY-MM-DD). |
+| `IsWinner` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the award was won (=true) or whether it was a nomination for the award (=false). |
+| `Comment` | 0–n | Optional, repeatable | [TextWithFormat](/reference/pie-10/text-with-format) | A Comment on the award. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `Award`

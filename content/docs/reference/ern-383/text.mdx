@@ -1,0 +1,38 @@
+---
+title: "Text"
+description: "A Composite containing details of a Text."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Text.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TextType` | 0–1 | Optional | [TextType](/reference/ern-383/text-type) | A Composite containing details of the Type of the Text. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Text is related to an Artist (=true) or not (=false). |
+| `TextId` | 0–n | Optional, repeatable | [TextId](/reference/ern-383/text-id) | A Composite containing details of an Identifier of the Text. |
+| `IndirectTextId` | 0–n | Optional, repeatable | [MusicalWorkId](/reference/ern-383/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork used in the Text. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Text within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | [ResourceMusicalWorkReferenceList](/reference/ern-383/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the Text. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | [ResourceContainedResourceReferenceList](/reference/ern-383/resource-contained-resource-reference-list) | A Composite containing details of ResourceContainedResourceReferences referring to a Resource that is contained in the current Text. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the Text. |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Text was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `TextDetailsByTerritory` | 1–n | Required, repeatable | [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) | A Composite containing details of the Text which may vary according to Territory of release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Text Element was updated (=true) or not (=false). When this Boolean Flag is set to true, the MessageRecipient is expected to replace any previously provided Text data with the now provided data. This attribute is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Text as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/ern-383/resource-list) → `Text`

@@ -1,0 +1,65 @@
+---
+title: "RightShare"
+description: "A Composite containing details of a RightShare."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a RightShare.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShareReference` | 1 | Required | ID matching `S[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the RightShare within the Release which contains it. This is a LocalRightShareAnchor starting with the letter S. |
+| `RightShareType` | 1 | Required | [RightShareType_MWDR](/reference/allowed-values/right-share-type-mwdr) (allowed values) | A Type of the RightShare. |
+| `WorkPart` | 0–1 | Optional | [WorkPart](/reference/allowed-values/work-part) (allowed values) | A part of the MusicalWork covered by the RightShare. |
+| `RightShareId` | 0–1 | Optional | [ProprietaryId](/reference/mwn-131/proprietary-id) | A Composite containing details of Identifiers for the RightShare. |
+| `AgreementId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/mwn-131/proprietary-id) | A Composite containing details of an Identifier of an agreement under which the RightsController has acquired the rights. This can be an Identifier assigned by the RightsController, a society or any third party. |
+| `RightShareWorkReference` | 1–n | Required, repeatable | ID reference matching `W[_0-9a-zA-Z-]+` | A Reference for a Work (specific to this Message) that is part of the RightShare. This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| `IsWorkRelatedToSample` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Work referenced from the RightShare underlies a sampled Recording (=true) or not (=false). |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryReference` | 1–n | Required, repeatable | ID reference matching `Y[_0-9a-zA-Z-]+` | A Reference for a Territory to which the RightShare applies (specific to this message). This is a LocalTerritoryAnchorReference starting with the letter Y. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mwn-131/current-territory-code) | A Territory to which the RightShare does not apply. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mwn-131/current-territory-code) | A Territory to which the RightShare applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/mwn-131/current-territory-code) | A Territory to which the RightShare does not apply. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `RightsType` | 1–n | Required, repeatable | [RightsType](/reference/mwn-131/rights-type) | A Type of Right covered by the RightShare. To specify that all rights are covered, e.g. for a manuscript share, the value AllRights should not be used, but this element should be repeated for all other allowed values listed in the AllowedValueSet. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `UseType` | 1–n | Required, repeatable | [UseType](/reference/mwn-131/use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. If no UseType is specified, all usages within the RightsType are being claimed, except for the usages excluded by the ExcludedUseType element. |
+| ↳ `ExcludedUseType` | 1–n | Required, repeatable | [UseType](/reference/mwn-131/use-type) | A Composite containing details of an excluded UseType. If no ExcludedUseType is specified, all usages within the RightsType or all usages specified by the UseType element are being claimed. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `DSP` | 1–n | Required, repeatable | [DSP](/reference/mwn-131/dsp) | A Composite containing details of a DSP whose services are permitted. If one or more DSPs and multiple UseType values are specified, the DSPs are a restriction on all UseType values. If no DSPs are provided, no limitations on the services are given. |
+| ↳ `ExcludedDSP` | 1–n | Required, repeatable | [DSP](/reference/mwn-131/dsp) | A Composite containing details of a DSP whose services are not permitted on any of the UseTypes. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/mwn-131/carrier-type) | A Composite containing details of a Carrier. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelType](/reference/mwn-131/commercial-model-type) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightsController` | 1 | Required | [RightsController](/reference/mwn-131/rights-controller) | A Composite containing details of a RightsController of Rights in a Creation. |
+| ↳ `LicensingAgent` | 0–1 | Optional | [RightsController](/reference/mwn-131/rights-controller) | A Composite containing details of an agent that acts, for this RightShare, for the RightsController when it comes to licensing. |
+| ↳ `RightsControllerUnknown` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a RightsController is unknown (=true) or not (=false). |
+| `RightsControllerDisplayName` | 0–1 | Optional | string | A Name of a RightsController that is displayed. |
+| `PublisherCredits` | 0–1 | Optional | string | An Annotation which acknowledges the RightsController. |
+| `ValidityPeriod` | 0–1 | Optional | [ValidityPeriodWithTerritoryReference](/reference/mwn-131/validity-period-with-territory-reference) | A Composite containing details about the Period of Time for which the RightShare is valid. If this element is not specified, it is assumed that the RightShare starts when the Message is sent and is open ended. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage to be collected during the validity period is unknown (=true) or not (=false). This element can be used by publishers if they know that they control rights but have not (yet) established their precise share percentage. The company who sent a MusicalWorkClaimRequestMessage can expect to receive an update with respect to this share at a laster stage. |
+| ↳ `RightShareNotClaimed` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether there is no, and never was, a valid Claim (and any Claim that may have been was made in error) (=true) or not (=false). |
+| ↳ `RightSharePercentage` | 1 | Required | [Percentage](/reference/mwn-131/percentage) | The share of the licensed Rights owned by the RightsController with regards to the specific RightsType. For manuscript shares, this is the contribution percentage; for collection shares, this is the share to be collected during the validity period. RightShare information is given as a xs:decimal value with up to 6 digits after the decimal point (e.g. '12.5' represents 12.5%). |
+| `HasRightsInDispute` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether some rights in a Creation are in dispute as to ownership and/or share percentage (=true) or not (=false). Disputes, which are actual disagreements, are not to be confused with conflicts, which may simply be due to errors in the data, and this Flag shall therefore not be used when sending a conflict notification. |
+| `PriorRoyalties` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether an assignee is allowed to collect royalties which were accrued before the start of the agreement but not yet paid out (=true) or not (=false). If this element is set, a StartDate should be provided. If this element is not provided, prior royalties may not be collected. |
+| `IsPayable` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether royalties relating to the RightShare are payable to the RightsController (=true) or not (=false). |
+| `RightsClaimPolicy` | 0–n | Optional, repeatable | [RightsClaimPolicy](/reference/mwn-131/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| `HasOriginalPublisherShare` | 0–1 | Optional | [OriginalPublisherShare](/reference/mwn-131/original-publisher-share) | A Composite containing details of an OriginalPublisherShare which is related to the RightShare. |
+| `IsFollowerInTitleOf` | 0–1 | Optional | [IsFollowerInTitleOf](/reference/mwn-131/is-follower-in-title-of) | A Composite containing details of a RightShare, of which is the RightShare is the follower in title. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsNetPublisherShare` | Optional | boolean (`true` / `false`) | The Flag indicating for MusicalWorkCollectionShares whether the RightShare is a net publisher share (=true) or an income participant publisher share (=false). In the latter case, no writers are expected to be linked to this RightShare. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RightShareList](/reference/mwn-131/right-share-list) → `RightShare`

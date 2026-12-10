@@ -1,0 +1,22 @@
+---
+title: "RefusedLicenseOrClaimList"
+description: "A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are refused."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are refused.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RefusedLicenseOrClaim` | 1–n | Required, repeatable | [RefusedLicenseOrClaim](/reference/mwl-212/refused-license-or-claim) | A ddex:Composite containing details of the ddex:License or ddex:Claim that is refused. |
+
+## Used in
+
+- [LicenseOrClaimMessage](/reference/mwl-212/license-or-claim-message) → `RefusedLicenseOrClaimList`

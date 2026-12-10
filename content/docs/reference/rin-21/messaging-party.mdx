@@ -1,0 +1,33 @@
+---
+title: "MessagingParty"
+description: "A Composite containing details of a MessagingParty."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a MessagingParty.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/rin-21/party-id) | A Composite containing details of the PartyId for the Party handling the Message. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `PartyName` | 0–1 | Optional | [PartyName](/reference/rin-21/party-name) | A Composite containing details of the PartyNames for the Party handling the Message. |
+| `TradingName` | 0–1 | Optional | [Name](/reference/rin-21/name) | A Composite containing a TradingName for the Party handling the Message. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the MessagingParty as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [BasicFtpMessageHeader](/reference/rin-21/basic-ftp-message-header) → `MessageRecipient`
+- [BasicFtpMessageHeader](/reference/rin-21/basic-ftp-message-header) → `MessageSender`
+- [FtpMessageHeader](/reference/rin-21/ftp-message-header) → `MessageRecipient`
+- [FtpMessageHeader](/reference/rin-21/ftp-message-header) → `MessageSender`

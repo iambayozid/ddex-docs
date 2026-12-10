@@ -1,0 +1,33 @@
+---
+title: "PriceInformation"
+description: "A Composite containing details of a Price."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Price.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PriceCode` | 0–1 | Optional | [PriceType](/reference/ern-432/price-type) | A Composite containing further details of the Price, including a Price code that informs the DSP of the Price the Release should be offered at, often in combination with a rate card. This element should not be combined with WholesalePricePerUnit or BulkOrderWholesalePricePerUnit. |
+| `WholesalePricePerUnit` | 0–1 | Optional | [Price](/reference/ern-432/price) | A Composite containing details of a wholesale Price for a single unit of Usage, which informs the informs the DSP of the Price the Release should be offered at. Note that this Price applies to all UseTypes referenced in a DealTerm Composite. This element should not be combined with PriceType. |
+| `BulkOrderWholesalePricePerUnit` | 0–1 | Optional | [Price](/reference/ern-432/price) | A Composite containing details of a wholesale Price for a single unit, which informs the informs the DSP of the Price the Release should be offered at. Note that the size of a bulk order is defined in the contract between MessageSender and the MessageRecipient. This element should not be combined with PriceType. |
+| `SuggestedRetailPrice` | 0–1 | Optional | [Price](/reference/ern-432/price) | A Composite containing details of a suggested retail Price. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@PriceType` | Optional | [PriceInformationType](/reference/allowed-values/price-information-type) (allowed values) | A Type of the Price. This is represented in an XML schema as an XML Attribute. If no value is provided, a StandardRetailPrice is assumed. |
+| `@Namespace` | Optional | string | The Namespace of the PriceInformationType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the PriceInformationType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ern-432/deal-terms) → `PriceInformation`

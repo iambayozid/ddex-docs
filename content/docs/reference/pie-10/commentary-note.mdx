@@ -1,0 +1,27 @@
+---
+title: "CommentaryNote"
+description: "A Composite containing details of a commentary note."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a commentary note.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Text` | 1–n | Required, repeatable | [TextWithoutTerritory](/reference/pie-10/text-without-territory) | A Composite containing the text of the commentary note. |
+| `CommentaryNoteType` | 1–n | Required, repeatable | [CommentaryNoteType](/reference/pie-10/commentary-note-type) | A type of the commentary note. |
+| `LanguageAndScriptOfCommentaryNote` | 0–n | Optional, repeatable | string | A Language and script of the commentary note as defined in IETF RfC 5646, provided as lang\[-script\]\[-region\]\[-variant\]. |
+| `TerritoryOfCommentaryNoteDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the commentary note applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Author` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | An author of the commentary note. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `CommentaryNote`

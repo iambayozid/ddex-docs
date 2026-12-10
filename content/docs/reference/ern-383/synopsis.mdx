@@ -1,0 +1,31 @@
+---
+title: "Synopsis"
+description: "A Composite containing details of a Synopsis."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Synopsis.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Synopsis as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `Synopsis`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `Synopsis`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `Synopsis`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `Synopsis`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `Synopsis`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `Synopsis`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `Synopsis`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `Synopsis`

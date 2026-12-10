@@ -1,0 +1,33 @@
+---
+title: "MessageActionType"
+description: "A Type of action requested in a Message."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of action requested in a Message.
+>
+> — official DDEX definition
+
+**Note:** Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/territorial-takedowns](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/territorial-takedowns) Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/no-takedown-in-initial-deal](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/no-takedown-in-initial-deal)
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BackCatalogDelivery` | A MessageActionType that contains a delivery of one or more NewReleaseMessage(s) of back catalog Releases. |
+| `HighPriorityDelivery` | A MessageActionType that contains a delivery of one or more NewReleaseMessage(s) that should be processed with high priority. |
+| `NewReleaseDelivery` | A MessageActionType that contains a delivery of one or more NewReleaseMessage(s) containing new Releases. |
+| `ReDelivery` | A MessageActionType that contains one or more NewReleaseMessage(s) providing re-deliveries of Releases. |
+| `TakeDown` | A MessageActionType that contains a delivery of a take-down notice for a Release. This Message should be processed with high priority. <br/>*Note:* Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/takedowns](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/deals-and-commercial-aspects/takedowns) |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [MessageActionType](/reference/ern-c-sftp-181/message-action-type) | `(value)` |

@@ -1,0 +1,36 @@
+---
+title: "Character"
+description: "A Composite containing details of a Character."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Character. A Character may be described through Name, Identifier and Roles.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `ResourceContributor` | 0–1 | Optional | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details of the Name, Identifier and role(s) of a Contributor. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Character in a group of Characters. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Collection](/reference/ern-383/collection) → `Character`
+- [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) → `Character`
+- [Cue](/reference/ern-383/cue) → `ReferencedCreationCharacter`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `Character`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `Character`

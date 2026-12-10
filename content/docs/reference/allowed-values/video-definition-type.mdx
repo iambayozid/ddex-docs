@@ -1,0 +1,32 @@
+---
+title: "VideoDefinitionType"
+description: "A Type of resolution (or definition) in which a Video is provided."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of resolution (or definition) in which a Video is provided.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `HighDefinition` | A VideoDefinitionType of a Video that is provided in a resolution exceeding 704 x 480 pixels. |
+| `StandardDefinition` | A VideoDefinitionType of a Video that is provided in a resolution not exceeding 704 x 480 pixels. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [VideoDefinitionType](/reference/ct-10/video-definition-type) | `(value)` |
+| ERN 3.8.3 | [TechnicalInstantiation](/reference/ern-383/technical-instantiation) | `VideoDefinitionType` |
+| ERN 3.8.3 | [TechnicalVideoDetails](/reference/ern-383/technical-video-details) | `VideoDefinitionType` |
+| ERN 4.3.2 | [VideoDefinitionType](/reference/ern-432/video-definition-type) | `(value)` |
+| US Musical Work Licensing Choreography 1.0.1 | [VideoDefinitionType](/reference/mwl-us-101/video-definition-type) | `(value)` |

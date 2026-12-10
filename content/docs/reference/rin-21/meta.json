@@ -1,0 +1,9 @@
+{
+  "title": "RIN 2.1",
+  "pages": [
+    "index",
+    "RecordingInformationNotification",
+    "ManifestMessage",
+    "FtpAcknowledgementMessage"
+  ]
+}

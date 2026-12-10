@@ -1,0 +1,27 @@
+---
+title: "InstrumentType"
+description: "A Composite containing details of an InstrumentType."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an InstrumentType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [InstrumentType](/reference/allowed-values/instrument-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RecordingComponentContributorReference](/reference/rin-21/recording-component-contributor-reference) → `InstrumentType`
+- [SessionContributorReference](/reference/rin-21/session-contributor-reference) → `InstrumentType`
+- [SoundRecordingContributorReference](/reference/rin-21/sound-recording-contributor-reference) → `InstrumentType`

@@ -1,0 +1,52 @@
+---
+title: "LRAW 1.1 reference"
+description: "Links between Resources and Musical Works: which recordings embody which works."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/lraw/11` |
+| Schema (XSD) | [link-resource-and-work.xsd](https://service.ddex.net/xml/lraw/11/link-resource-and-work.xsd) |
+| Plain-language guide | [/standards/lraw](/standards/lraw) |
+| Composites | 30 |
+
+## Messages (root elements)
+
+- [LinkResourceAndWorkMessage](/reference/lraw-11/link-resource-and-work-message): A Message in the LRAW Standard, containing details of a link between a Resource eligible to be allocated an ISRC (i.e.
+- [LinkAcknowledgementMessage](/reference/lraw-11/link-acknowledgement-message): A Message in the LRAW Standard that is sent to acknowledge a LinkResourceAndWorkMessage.
+- [LinkRequestMessage](/reference/lraw-11/link-request-message): A Message in the LRAW Standard that is sent to request a LinkResourceAndWorkMessage.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [Artist](/reference/lraw-11/artist) | A Composite containing details of an Artist. |
+| [AssertedLink](/reference/lraw-11/asserted-link) | A Composite containing details of a link between a SoundRecording and one or more MusicalWorks that it uses. |
+| [Asserter](/reference/lraw-11/asserter) | A Composite containing details of an Asserter. |
+| [Assertion](/reference/lraw-11/assertion) | A Composite containing details of an Assertion. |
+| [CatalogNumber](/reference/lraw-11/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [DetailedPartyId](/reference/lraw-11/detailed-party-id) | A Composite containing details of a PartyId. |
+| [LinkId](/reference/lraw-11/link-id) | A Composite containing details of Identifiers of a link. |
+| [LinkRequest](/reference/lraw-11/link-request) | A Composite containing details of a request for a link. |
+| [MessageAuditTrail](/reference/lraw-11/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/lraw-11/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/lraw-11/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessagingParty](/reference/lraw-11/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MissingLinkReason](/reference/lraw-11/missing-link-reason) | A Composite containing details of a MissingLinkReason. |
+| [MusicalWork](/reference/lraw-11/musical-work) | A Composite containing details of a MusicalWork. |
+| [MusicalWorkContributor](/reference/lraw-11/musical-work-contributor) | A Composite containing details a MusicalWorkContributor. |
+| [MusicalWorkContributorRole](/reference/lraw-11/musical-work-contributor-role) | A Composite containing details of a MusicalWorkContributorRole. |
+| [MusicalWorkId](/reference/lraw-11/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [Name](/reference/lraw-11/name) | A Composite containing details of a Name. |
+| [Party](/reference/lraw-11/party) | A Composite containing details of a Party. |
+| [PartyId](/reference/lraw-11/party-id) | A Composite containing details of a PartyId. |
+| [PartyList](/reference/lraw-11/party-list) | A Composite containing details of one or more Parties. |
+| [PartyName](/reference/lraw-11/party-name) | A Composite containing details of a PartyName. |
+| [ProprietaryId](/reference/lraw-11/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [ReferenceTitle](/reference/lraw-11/reference-title) | A Composite containing details of a ReferenceTitle. |
+| [ReferenceTitleText](/reference/lraw-11/reference-title-text) | A Composite containing details of a Title. |
+| [SoundRecording](/reference/lraw-11/sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecordingId](/reference/lraw-11/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| [Status](/reference/lraw-11/status) | A Composite containing details of a Status. |
+| [Video](/reference/lraw-11/video) | A Composite containing details of a Video. |
+| [VideoId](/reference/lraw-11/video-id) | A Composite containing details of Identifiers of a Video. |

@@ -1,0 +1,26 @@
+---
+title: "Generator"
+description: "A Composite containing details of a generator."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a generator. The Atom generator element is defined in section 4.2.4 of the format spec.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@uri` | Optional | URI | The URI. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+| `@version` | Optional | string | The Identifier of the Version of the generator. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Feed](/reference/mead-11/feed) → `generator`
+- [Source](/reference/mead-11/source) → `generator`

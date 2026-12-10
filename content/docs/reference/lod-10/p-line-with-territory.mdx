@@ -1,0 +1,37 @@
+---
+title: "PLineWithTerritory"
+description: "A Composite containing details of a PLine."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a PLine.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PLineWithTerritory to disambiguate it from the basic PLine Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Year` | 0–1 | Optional | year (`YYYY`) | The Year of the PLine. |
+| `PLineCompany` | 0–1 | Optional | string | The Name of the company releasing the Creation. This may be an owner or a Licensee of the Creation. |
+| `PLineText` | 1 | Required | string | The text of the PLine. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the PLine applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the PLineText as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@PLineType` | Optional | [PLineType](/reference/allowed-values/p-line-type) (allowed values) | A Type of PLine. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the PLine is an OriginalPLine. |
+
+## Used in
+
+- [SoundRecording](/reference/lod-10/sound-recording) → `PLine`
+- [SoundRecordingForConfirmation](/reference/lod-10/sound-recording-for-confirmation) → `PLine`
+- [Video](/reference/lod-10/video) → `PLine`
+- [VideoForConfirmation](/reference/lod-10/video-for-confirmation) → `PLine`

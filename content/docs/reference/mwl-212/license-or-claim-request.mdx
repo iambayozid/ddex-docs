@@ -1,0 +1,30 @@
+---
+title: "LicenseOrClaimRequest"
+description: "A ddex:Composite containing details of a request for a ddex:License or ddex:Claim."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a request for a ddex:License or ddex:Claim.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimRequestId` | 1 | Required | ProprietaryId | A ddex:Composite containing details of an ddex:Identifier of mwl:LicenseOrClaimRequest. |
+| `RelatedLicenseOrClaimRequestId` | 0–n | Optional, repeatable | RelatedLicenseOrClaimRequestId | A Composite containing details of an Identifier of a LicenseOrClaimRequest that is replaced or updated by the present LicenseOrClaimRequest. |
+| `RequestWorkReference` | 0–n | Optional, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Work (specific to this ddex:Message). This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W. |
+| `RequestResourceReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Resource (specific to this ddex:Message). This is a ddex:LocalResourceAnchorReference starting with the letter A. |
+| `RequestReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Release (specific to this ddex:Message). This is a ddex:LocalReleaseAnchorReference starting with the letter R. |
+| `RequestRightShareReference` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+| `RequestConditionReference` | 0–n | Optional, repeatable | ID reference matching `E[\d\-_a-zA-Z]+` | A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message). This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E. |
+| `TimeFrame` | 0–1 | Optional | date (`YYYY-MM-DD`) | A Date by which the requestor suggests the ddex:Licensor provides Licenses or ddex:Claims (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `RelatedLicenseOrClaimId` | 0–n | Optional, repeatable | RightsAgreementId | A ddex:Composite containing details of an ddex:Identifier of a ddex:License or ddex:Claim that has previously been granted and that may be relevant in the current licensing context. |
+
+## Used in
+
+- [LicenseOrClaimRequestList](/reference/mwl-212/license-or-claim-request-list) → `LicenseOrClaimRequest`

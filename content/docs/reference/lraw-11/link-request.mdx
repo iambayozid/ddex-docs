@@ -1,0 +1,26 @@
+---
+title: "LinkRequest"
+description: "A Composite containing details of a request for a link."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of a request for a link.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LinkRequestId` | 1 | Required | string | An Identifier of the link request. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `SoundRecording` | 1 | Required | [SoundRecording](/reference/lraw-11/sound-recording) | A Composite containing details of the SoundRecording for which a link to a MusicalWork is requested. |
+| ↳ `Video` | 1 | Required | [Video](/reference/lraw-11/video) | A Composite containing details of the Video for which a link to a MusicalWork is requested. |
+| ↳ `MusicalWork` | 1 | Required | [MusicalWork](/reference/lraw-11/musical-work) | A Composite containing details of the MusicalWork for which a link to a Resource is requested. |
+
+## Used in
+
+- [LinkRequestMessage](/reference/lraw-11/link-request-message) → `LinkRequest`

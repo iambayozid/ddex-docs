@@ -1,0 +1,24 @@
+---
+title: "ValidityPeriod"
+description: "A Composite containing details about a ValidityPeriod of Time."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details about a ValidityPeriod of Time. Periods are typically describedby at least a StartDate or EndDate where the StartDate and EndDate are included in the Period. Thus a one-day period can be described by using the same date in the StartDate and EndDate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartDate` | 0–1 | Optional | [EventDate](/reference/mwl-us-101/event-date) | A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601:2004 format: YYYY-MM-DD). The StartDate must be no later than the EndDate if both are provided. |
+| `EndDate` | 0–1 | Optional | [EventDate](/reference/mwl-us-101/event-date) | A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601:2004 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. |
+
+## Used in
+
+- [RightShare](/reference/mwl-us-101/right-share) → `ValidityPeriod`
+- [SocietyAffiliation](/reference/mwl-us-101/society-affiliation) → `ValidityPeriod`

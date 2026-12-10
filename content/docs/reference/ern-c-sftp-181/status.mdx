@@ -1,0 +1,25 @@
+---
+title: "Status"
+description: "A Composite containing details of a Message Status."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a Message Status.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ErncFileStatus](/reference/allowed-values/ernc-file-status) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the Message Status. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the Message Status. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MessageStatus](/reference/ern-c-sftp-181/message-status) → `Status`

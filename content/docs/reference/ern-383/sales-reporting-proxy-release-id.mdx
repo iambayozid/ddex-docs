@@ -1,0 +1,24 @@
+---
+title: "SalesReportingProxyReleaseId"
+description: "A Composite containing details of a SalesReportingProxyReleaseId."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a SalesReportingProxyReleaseId.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds. If available, a GRid should always be used. |
+| `Reason` | 0–1 | Optional | [Reason](/reference/ern-383/reason) | A Composite containing the textual Description of the reason for the Identifier being used as a proxy. |
+| `ReasonType` | 1 | Required | [ReasonType](/reference/ern-383/reason-type) | A Composite containing details of a ReasonType. |
+
+## Used in
+
+- [Release](/reference/ern-383/release) → `SalesReportingProxyReleaseId`

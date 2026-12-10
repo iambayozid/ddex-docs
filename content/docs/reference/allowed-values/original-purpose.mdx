@@ -1,0 +1,31 @@
+---
+title: "OriginalPurpose"
+description: "A Type of use that is the original Purpose of a recording."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of use that is the original Purpose of a recording.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `CommercialRelease` | A recording that is created for the primary purpose of sale and/or distribution to the general public, i.e consumer purchase, streaming on-demand, etc. |
+| `Karaoke` | A recording for Karaoke applications, typically for singing along to. |
+| `LibraryMusic` | A recording that is created primarily for use in any TV, radio, film production or other audio-visual or media content or production (including advertisements), which can be used in any such content typically without the need to obtain specific permissions on a use-by-use basis from the relevant creators or rights holders. |
+| `SpeciallyCommissionedMusic` | A recording that is created specifically for a particular media production, or for particular use, including station idents and jingles. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-N 1.5 | [OriginalPurpose](/reference/rdr-n-15/original-purpose) | `(value)` |

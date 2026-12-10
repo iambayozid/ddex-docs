@@ -1,0 +1,32 @@
+---
+title: Dates in ERN
+description: ReleaseDate vs OriginalReleaseDate vs deal dates vs visibility dates. Which date controls what.
+---
+
+ERN has many dates. Only **deal dates** control when a product is actually available.
+
+| Date | Where | What it means | Controls availability? |
+| --- | --- | --- | --- |
+| `ReleaseDate` | `Release` | When **this release** is or was first made available, in its current form | ❌ Informational ("Released: 7 March 2025") |
+| `OriginalReleaseDate` | `Release` | When the content was **first** released in any form (the 1973 vinyl of a 2023 remaster) | ❌ Informational. Used for "original year" sorting. |
+| `CreationDate` | Resource | When it was recorded or created | ❌ |
+| `MasteredDate` / `RemasteredDate` | Resource | Mastering dates | ❌ |
+| `FirstPublicationDate` | Resource | First publication of the recording | ❌ (used in rights calculations) |
+| Deal `ValidityPeriod/StartDateTime` / `EndDateTime` | `DealTerms` | When the DSP may offer the release under that deal | ✅ **This is the street date.** |
+| Visibility dates | `ReleaseVisibility` / `TrackReleaseVisibility` | When the DSP may *show* the release, its artwork, its track list or clips | ✅ Display only, before availability |
+
+## Best practice
+
+- **Send `ReleaseDate`.** The profiles require at least one of `ReleaseDate` and `OriginalReleaseDate` when known, and prefer `ReleaseDate`.
+- For **reissues and remasters**, send both. `ReleaseDate` is the reissue date and `OriginalReleaseDate` is the original release.
+- Keep `ReleaseDate` consistent with the earliest deal start. If they disagree, the deal wins, but users see a confusing date.
+- Use date-times with a time zone for deal dates when the exact moment matters. See [Dates, times & durations](/guide/dates-and-times).
+- ERN 3's territory-by-territory date fields (inside `…DetailsByTerritory`) are gone in ERN 4. Use `ApplicableTerritoryCode` on the date elements instead.
+
+## Hiding dates from consumers
+
+ERN 4.3 adds `DoNotDisplayDates` on `ReleaseVisibility` and `TrackReleaseVisibility`. Set it to `true` when the label does not want the street date shown (for example surprise releases). Without it, the DSP may show dates, subject to your agreement.
+
+## Pre-release dates
+
+Pre-orders, early previews and instant-gratification tracks are all handled with **deals and visibility**, not with `ReleaseDate`. See [Pre-orders & visibility](/ern/deals/pre-orders-and-visibility).

@@ -1,0 +1,29 @@
+---
+title: "CatalogTransferConfirmation"
+description: "A Message in the Catalog Transfer Standard that is sent to confirm a CatalogTransfer."
+---
+
+**Catalogue Transfer 1.0** · Message · namespace `http://ddex.net/xml/ct/10`
+
+> A Message in the Catalog Transfer Standard that is sent to confirm a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ct-10/message-header) | The MessageHeader for the CatalogTransferConfirmation. |
+| `CatalogTransferId` | 1 | Required | [ProprietaryId](/reference/ct-10/proprietary-id) | A Composite containing details of an Identifier of the CatalogTransfer. |
+| `CatalogTransferStatus` | 0–1 | Optional | [CatalogTransferStatus](/reference/allowed-values/catalog-transfer-status) (allowed values) | A Status of the CatalogTransfer indicating to the MessageRecipient whether the CatalogTransfer is confirmed for all Releases or not. |
+| `ConfirmedReleaseList` | 0–1 | Optional | [ConfirmedReleaseList](/reference/ct-10/confirmed-release-list) | A Composite containing details of one or more Releases that are confirmed to be included in the CatalogTransfer. At least one of the Elements ConfirmedReleaseList and RejectedReleaseList needs to be provided. |
+| `RejectedReleaseList` | 0–1 | Optional | [RejectedReleaseList](/reference/ct-10/rejected-release-list) | A Composite containing details of one or more Releases that are rejected from inclusion in the CatalogTransfer. At least one of the Elements ConfirmedReleaseList and RejectedReleaseList needs to be provided. |
+| `PendingReleaseList` | 0–1 | Optional | [PendingReleaseList](/reference/ct-10/pending-release-list) | A Composite containing details of one or more Releases that have not yet been processed. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

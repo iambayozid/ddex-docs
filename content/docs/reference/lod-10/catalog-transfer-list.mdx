@@ -1,0 +1,22 @@
+---
+title: "CatalogTransferList"
+description: "A Composite containing details of one or more CatalogTransfers."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more CatalogTransfers.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogTransfer` | 1–n | Required, repeatable | [CatalogTransfer](/reference/lod-10/catalog-transfer) | A Composite containing details of a CatalogTransfer. |
+
+## Used in
+
+- [LoDMessage](/reference/lod-10/lo-d-message) → `CatalogTransferList`

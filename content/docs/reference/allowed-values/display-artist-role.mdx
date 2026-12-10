@@ -1,0 +1,33 @@
+---
+title: "DisplayArtistRole"
+description: "A Role of a principal Contributor in relation to a Performance or a Fixation."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Role of a principal Contributor in relation to a Performance or a Fixation.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Artist` | A principal Contributor to a Performance of a MusicalWork or a NonMusicalWork that results in the creation of a Resource, or a principal creative Contributor to a Resource that is not a result of a Performance. This value is deprecated and the values FeaturedArtist or MainArtis should be used instead. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2026-08. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Brand` | A conceptual Creation under whose name(s) a Release or Resource is provided. Brands may be associated with Parties (e.g. a Label associated with a RecordCompany). |
+| `Composer` | A main or principal Creator of the musical elements of a MusicalWork, as displayed as part of the Title of a Creation (typically a Product). This value is deprecated and shall not be used. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2026-08. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `FeaturedArtist` | A Party who is not the MainArtist but is acknowledged as a significant Contributor to the Performance. Note: FeaturedArtists are often MainArtists on their own Resources. They are also frequently credited on marketing material using the term 'featuring ...'. |
+| `MainArtist` | A Party who is a principal credited Artist for a Resource. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [DisplayArtistRole](/reference/ern-432/display-artist-role) | `(value)` |
+| MLC 1.4.1 | [DisplayArtistRole](/reference/mlc-141/display-artist-role) | `(value)` |
+| RDR-N 1.5 | [DisplayArtistRole](/reference/rdr-n-15/display-artist-role) | `(value)` |

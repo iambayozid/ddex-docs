@@ -1,0 +1,35 @@
+---
+title: "Purpose"
+description: "A Type of use that is the Purpose of an action."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of use that is the Purpose of an action.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `BackgroundMusic` | A MusicalWorkSoundRecording used as background. |
+| `ChannelTrailerMusic` | A MusicalWorkSoundRecording used as a channel Trailer. |
+| `Extract` | A Fragment of a Resource. |
+| `FilmTrailerMusic` | A MusicalWorkSoundRecording used as a film Trailer. |
+| `ForegroundMusic` | A MusicalWorkSoundRecording used as foreground. |
+| `TrailerMusic` | A MusicalWorkSoundRecording used as a Trailer. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [Purpose](/reference/ern-383/purpose) | `(value)` |
+| ERN 4.3.2 | [Purpose](/reference/ern-432/purpose) | `(value)` |
+| MLC 1.4.1 | [Purpose](/reference/mlc-141/purpose) | `(value)` |
+| RDR-N 1.5 | [Purpose](/reference/rdr-n-15/purpose) | `(value)` |

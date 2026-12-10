@@ -1,0 +1,26 @@
+---
+title: "ResourceSummary"
+description: "A Composite containing summary details of a Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing summary details of a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceId` | 1 | Required | [ResourceIdWithoutFlag](/reference/mead-11/resource-id-without-flag) | A Composite containing details of a ResourceId. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/mead-11/display-title) | A Composite containing details of a Title of the Resource as the MessageSender suggests it should be shown to the Consumer. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithPronunciation](/reference/mead-11/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist of the Resource for which information is provided. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `ResourceSummary`
+- [Sample](/reference/mead-11/sample) → `RelatedResource`

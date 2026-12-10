@@ -1,0 +1,29 @@
+---
+title: "FtpAcknowledgementMessage"
+description: "A response Message in the DDEX Recording Information Notification Standard that is sent to acknowledge the receipt of a manifest File via FTP."
+---
+
+**RIN 2.1** · Message · namespace `http://ddex.net/xml/rin/21`
+
+> A response Message in the DDEX Recording Information Notification Standard that is sent to acknowledge the receipt of a manifest File via FTP.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [BasicFtpMessageHeader](/reference/rin-21/basic-ftp-message-header) | The MessageHeader for the Message. |
+| `AcknowledgedMessageId` | 1 | Required | string | A Composite containing details of the Message Files whose receipt is acknowledged. |
+| `FileStatus` | 1 | Required | [FileStatus](/reference/rin-21/file-status) | A Composite containing details of the File Status. |
+| `ErrorText` | 0–1 | Optional | string | A Comment about the Message. This is solely to aid the MessageRecipient of the Message to resolve the issues complained about. |
+| `ProposedActionType` | 0–1 | Optional | [ProposedActionType](/reference/rin-21/proposed-action-type) | A Composite containing details of the Type of action that is proposed. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageVersionId` | Required | string | The Version of the Message. |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,24 @@
+---
+title: "Image"
+description: "A Composite containing details of an Image."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of an Image.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `File` | 1 | Required | [File](/reference/pie-10/file) | A Composite containing details of a File containing the Image. |
+| `ImageType` | 0–n | Optional, repeatable | [ImageType](/reference/pie-10/image-type) | A Composite containing details of the Type of the Image. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `Image`

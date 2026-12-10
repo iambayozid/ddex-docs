@@ -1,0 +1,33 @@
+---
+title: "LinkDescription"
+description: "A description of a link."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A description of a link.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Booklet` | A Text of a small book usually in reference to the packaging relating to a physical Creation. |
+| `Caption` | A textual Annotation accompanying a visual Creation and reflecting all sounds (even falling objects and onomatopoeias). |
+| `ChapterImage` | Image(s) representing and accompanying a Chapter. |
+| `CoverArt` | Image(s) representing and accompanying a Release. For a Release in a physical Carrier (for example on CD or vinyl) these may appear on the cover of or inside a sleeve and/or be imprinted on the Carrier itself. |
+| `Lyrics` | A LexicalManifestation consisting of the words of a MusicalWork. |
+| `SubTitle` | A Descriptor which is supplementary to, but not contained within, a Title. |
+| `VideoScreenCapture` | A still Image captured from a Video. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [LinkedReleaseResourceReference](/reference/ern-432/linked-release-resource-reference) | `@LinkDescription` |

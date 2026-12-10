@@ -1,0 +1,24 @@
+---
+title: "CommercialAvailbility"
+description: "A Composite containing details of the territories in which the Resource is available for sale and/or distribution to the general public."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of the territories in which the Resource is available for sale and/or distribution to the general public.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryCode` | 0–n | Optional, repeatable | [TerritoryCodeWithDate](/reference/rdr-n-15/territory-code-with-date) | A Territory to which the commercial availability applies. |
+| `IsCommerciallyAvailable` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Resource is commercially available (=true) or not (=false). |
+
+## Used in
+
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `CommercialAvailbility`
+- [Video](/reference/rdr-n-15/video) → `CommercialAvailbility`

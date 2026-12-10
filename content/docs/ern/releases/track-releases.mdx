@@ -1,0 +1,54 @@
+---
+title: Track releases
+description: Why track releases exist, how to identify them, and what to put in them.
+---
+
+A `TrackRelease` is a release containing **one primary resource taken from the main release**. It is how a track becomes something you can attach deals to: streams, track downloads, or a single-track sale "from the album".
+
+```xml
+<TrackRelease>
+  <ReleaseReference>R3</ReleaseReference>
+  <ReleaseId>
+    <ProprietaryId Namespace="PADPIDA2014120301U">5012345678900_GBAAA2500003</ProprietaryId>
+  </ReleaseId>
+  <ReleaseResourceReference>A3</ReleaseResourceReference>
+  <ReleaseLabelReference>PLabel</ReleaseLabelReference>
+  <DisplayGenre><GenreText>Pop</GenreText></DisplayGenre>
+</TrackRelease>
+```
+
+## Rules (Release Profiles 2.3.1, clause 9)
+
+1. **One track release per primary resource** of the main release, in the Audio, Video and MixedMedia profiles.
+2. It contains **the primary resource only**, with **no secondary resources** (no cover art).
+3. Its ID must be **unique for the content in this context**. The same recording on two albums needs two different track-release IDs.
+4. IDs are `GRid`, `ICPN` or `ProprietaryId`. **An ISRC must be sent as a `ProprietaryId`**, never on its own. The recommended pattern is `<main-release ICPN>_<ISRC>`.
+5. **Titles only if they differ** from the resource's title. Normally you leave `DisplayTitleText` and `DisplayTitle` out, and the DSP uses the track's own.
+6. `ReleaseLabelReference` (1–n) and `DisplayGenre` (1–n) are **required** by the schema.
+
+## Elements
+
+| Element | Card. | Notes |
+| --- | --- | --- |
+| `ReleaseReference` | 1 | `R…` |
+| `ReleaseId` | 1 | See rule 4 |
+| `DisplayTitleText`, `DisplayTitle`, `FormalTitle`, `GroupingTitle` | 0–n | Only if different |
+| `ReleaseResourceReference` | 1 | The track (`A…`) |
+| `LinkedReleaseResourceReference` | 0–n | Rare: a resource linked to the track |
+| `ReleaseLabelReference` | 1–n | Usually the same as the main release |
+| `DisplayGenre` | 1–n | Usually the same as the main release |
+| `ReleaseVisibilityReference` | 0–n | Points to a `TrackReleaseVisibility` (when the track may be shown early) |
+| `RelatedRelease`, `RelatedResource` | 0–n | Rare |
+| `TargetURL`, `Keywords`, `Synopsis`, `MarketingComment` | 0–n | Optional extras |
+| Attribute `IsMainRelease` | | Set when the track release is itself the main product (rare) |
+
+## Deals on track releases
+
+- **Streaming** (subscription and ad-supported, on-demand and non-interactive) **always** goes on track releases.
+- **Track downloads** ("buy this song") go on track releases.
+- You can point one `ReleaseDeal` at all track releases at once: repeat `DealReleaseReference` R1…Rn.
+- A track without a track-release deal **cannot be streamed or bought on its own**, even if the album has a download deal.
+
+## Instant-gratification and pre-order tracks
+
+Tracks a customer gets immediately when pre-ordering an album are flagged in the main release's `ResourceGroupContentItem` (`IsInstantGratificationResource`). Their availability is controlled by the deals on their track releases. See [Pre-orders](/ern/deals/pre-orders-and-visibility).

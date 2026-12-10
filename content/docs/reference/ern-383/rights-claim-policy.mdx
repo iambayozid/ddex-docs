@@ -1,0 +1,23 @@
+---
+title: "RightsClaimPolicy"
+description: "A Composite containing details of a rights claim policy."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a rights claim policy.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Condition` | 0–n | Optional, repeatable | [Condition](/reference/ern-383/condition) | A Composite containing details of conditions. |
+| `RightsClaimPolicyType` | 1 | Required | [RightsClaimPolicyType](/reference/allowed-values/rights-claim-policy-type) (allowed values) | A Type of rights claim policy. |
+
+## Used in
+
+- [DealTerms](/reference/ern-383/deal-terms) → `RightsClaimPolicy`

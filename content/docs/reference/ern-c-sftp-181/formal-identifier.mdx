@@ -1,0 +1,26 @@
+---
+title: "FormalIdentifier"
+description: "A Composite containing details of an Identifier that is formally used."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of an Identifier that is formally used.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ResourceId` | 1 | Required | [ResourceId](/reference/ern-c-sftp-181/resource-id) | A Composite containing details of a ResourceId. |
+| ↳ `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-c-sftp-181/release-id) | A Composite containing details of a ReleaseId. |
+| ↳ `WorkId` | 1 | Required | [MusicalWorkId](/reference/ern-c-sftp-181/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| ↳ `PartyId` | 1 | Required | [DetailedPartyId](/reference/ern-c-sftp-181/detailed-party-id) | A Composite containing details of a PartyId. |
+
+## Used in
+
+- [ProprietaryIdMapping](/reference/ern-c-sftp-181/proprietary-id-mapping) → `FormalIdentifier`

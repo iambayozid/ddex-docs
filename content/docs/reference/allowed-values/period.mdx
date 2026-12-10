@@ -1,0 +1,45 @@
+---
+title: "Period"
+description: "The Type of musical Period."
+---
+
+**Allowed value set** · 19 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Type of musical Period.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AncientMusic` | Ancient Music (before 500) |
+| `ArsAntiqua` | Ars Antiqua (c.1170 - c.1310) |
+| `ArsNova` | Ars Nova (c.1310 - c.1377) |
+| `ArsSubtilior` | Ars Subtilior (c.1360 - c.1420) |
+| `Baroque` | Baroque (c.1600 - c.1750) |
+| `Classical` | Classical (c.1750 - c.1820) |
+| `Contemporary` | Contemporary (after 1945) |
+| `EarlyRomantic` | Early Romantic (c.1780 - c.1860) |
+| `Experimental` | Experimental (after 1930) |
+| `GalantMusic` | Galant Music (c.1720 - c.1780) |
+| `HighModern` | High Modern (after 1930) |
+| `Impressionism` | Impressionism (c.1875 - c.1925) |
+| `LateRomantic` | Late Romantic (c.1860 - c.1910) |
+| `Medieval` | Medieval (c.500 - c.1400) |
+| `Modern` | Modern (c.1890 - c.1930) |
+| `Neoclassicism` | Neoclassicism (c.1920 - c.1950) |
+| `PostModern` | Post Modern (after 1930) |
+| `Renaissance` | Renaissance (c.1400 - c.1600) |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [PeriodValue](/reference/mead-11/period-value) | `(value)` |
+| PIE 1.0 | [PeriodValue](/reference/pie-10/period-value) | `(value)` |

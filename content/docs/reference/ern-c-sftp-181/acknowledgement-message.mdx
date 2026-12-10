@@ -1,0 +1,25 @@
+---
+title: "AcknowledgementMessage"
+description: "A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage)."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Message · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ern-c-sftp-181/message-header) | The MessageHeader for the AcknowledgementMessage. |
+| `ReleaseStatus` | 0–n | Optional, repeatable | [ReleaseStatus](/reference/ern-c-sftp-181/release-status) | A Composite containing details of the Release status. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,36 @@
+---
+title: "ReferenceTitle"
+description: "A Composite containing details of a ReferenceTitle."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a ReferenceTitle.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TitleText` | 1 | Required | [TitleText](/reference/ern-383/title-text) | A Composite containing the text of the ReferenceTitle. |
+| `SubTitle` | 0–1 | Optional | [SubTitle](/reference/ern-383/sub-title) | A Composite containing details of a SubTitle of the ReferenceTitle, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid and ISRC ReferenceDescriptiveMetadataSets (where the SubTitle is called Version Title). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the ReferenceTitle as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogItem](/reference/ern-383/catalog-item) → `DisplayTitle`
+- [MIDI](/reference/ern-383/midi) → `ReferenceTitle`
+- [MusicalWork](/reference/ern-383/musical-work) → `ReferenceTitle`
+- [RelatedRelease](/reference/ern-383/related-release) → `ReferenceTitle`
+- [Release](/reference/ern-383/release) → `ReferenceTitle`
+- [SheetMusic](/reference/ern-383/sheet-music) → `ReferenceTitle`
+- [SoundRecording](/reference/ern-383/sound-recording) → `ReferenceTitle`
+- [Video](/reference/ern-383/video) → `ReferenceTitle`

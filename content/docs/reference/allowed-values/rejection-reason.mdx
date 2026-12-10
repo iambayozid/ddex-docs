@@ -1,0 +1,29 @@
+---
+title: "RejectionReason"
+description: "A Type of Reason for rejecting a Release."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Reason for rejecting a Release.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `NotFoundByDSP` | A Reason that applies if the Release could not be found by a DSP. |
+| `NotFoundByRelinquishingRecordCompany` | A Reason that applies if the Release could not be found by a RelinquishingRecordCompany. |
+| `RejectedByRelinquishingRecordCompany` | A Reason that applies if the Release is not confirmed by a RelinquishingRecordCompany. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [RejectionReason](/reference/ct-10/rejection-reason) | `(value)` |

@@ -1,0 +1,33 @@
+---
+title: "ConditionWithSupplementalDocument"
+description: "A Composite containing details of conditions and/or limitations."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of conditions and/or limitations.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ConditionWithSupplementalDocument to disambiguate it from the basic Condition Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryCode` | 1 | Required | [CurrentTerritoryCode](/reference/lod-10/current-territory-code) | A Territory to which the Condition applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `EffectiveTransferDate` | 1 | Required | [EventDate](/reference/lod-10/event-date) | The EffectiveTransferDate for which the Condition is valid. |
+| `Retention` | 0–n | Optional, repeatable | [Retention](/reference/lod-10/retention) | A Composite containing details about a retention date applying to MusicalWorks in the CatalogTransfer. This information should be provided by the AcquiringPublisher if it knows that the RelinquishingPublisher retains rights for certain MusicalWorks in the Catalog. |
+| `CollectionPeriod` | 0–1 | Optional | [ValidityPeriod](/reference/lod-10/validity-period) | A Composite containing details about the CollectionPeriod applying to the CatalogTransfer. This information should be provided by the AcquiringPublisher if it knows that the RelinquishingPublisher is collecting royalties for a period after the EffectiveTransferDate. |
+| `RightsType` | 1–n | Required, repeatable | RightsCoverage_MWNL (allowed values) | A Type of Right covered by the Condition. One of the Elements RightsType and UseType must be present. The RightsType is defined according to the jurisdiction of the Territory indicated in the TerritoryCode XmlAttribute. |
+| `ResourceType` | 0–n | Optional, repeatable | [ResourceType_MCNOTIF](/reference/allowed-values/resource-type-mcnotif) (allowed values) | A Type of the Resource. |
+| `UseType` | 0–n | Optional, repeatable | [UseTypeForWorksNotificationLicensing](/reference/lod-10/use-type-for-works-notification-licensing) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. One of the Elements RightsType and UseType must be present. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelTypeForWorksNotificationLicensing](/reference/lod-10/commercial-model-type-for-works-notification-licensing) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| `CarrierType` | 0–n | Optional, repeatable | [PhysicalCarrierType](/reference/lod-10/physical-carrier-type) | A Composite containing details of a Carrier. |
+| `SupplementalDocument` | 0–n | Optional, repeatable | [SupplementalDocument](/reference/lod-10/supplemental-document) | A Composite containing details of a document that contains information to support the condition. |
+
+## Used in
+
+- [CatalogTransfer](/reference/lod-10/catalog-transfer) → `Condition`

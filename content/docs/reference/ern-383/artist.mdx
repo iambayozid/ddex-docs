@@ -1,0 +1,43 @@
+---
+title: "Artist"
+description: "A Composite containing details of an Artist."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of an Artist. An Artist may be described through Name, Identifier and Roles.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `ArtistRole` | 1–n | Required, repeatable | [ArtistRole](/reference/ern-383/artist-role) | A Composite containing details of a role played by the Artist in relation to other Artists. |
+| `Nationality` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The nationality of the Artist. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Artist in a group of Artists. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [HostSoundCarrier](/reference/ern-383/host-sound-carrier) → `DisplayArtist`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `DisplayArtist`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `DisplayArtist`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `DisplayConductor`
+- [ResourceGroup](/reference/ern-383/resource-group) → `DisplayArtist`
+- [ResourceGroup](/reference/ern-383/resource-group) → `DisplayComposer`
+- [ResourceGroup](/reference/ern-383/resource-group) → `DisplayConductor`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `DisplayArtist`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `DisplayConductor`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `DisplayArtist`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `DisplayConductor`

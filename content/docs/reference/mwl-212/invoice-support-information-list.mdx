@@ -1,0 +1,29 @@
+---
+title: "InvoiceSupportInformationList"
+description: "A ddex:Composite containing a list of details to support invoicing."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing a list of details to support invoicing.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `InvoiceSupportInformation` | 1–n | Required, repeatable | [InvoiceSupportInformation](/reference/mwl-212/invoice-support-information) | A ddex:Composite containing details to support invoicing. |
+| `TotalRoyaltyAmount` | 0–n | Optional, repeatable | TotalRoyaltyAmount | A ddex:Composite containing details of a total ddex:RoyaltyAmount. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:InvoiceSupportInformationList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimMessage](/reference/mwl-212/license-or-claim-message) → `InvoiceSupportInformationList`

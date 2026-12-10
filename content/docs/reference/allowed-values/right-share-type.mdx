@@ -1,0 +1,28 @@
+---
+title: "RightShareType"
+description: "A Type of RightShare."
+---
+
+**Allowed value set** · 5 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of RightShare.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `CopyrightControlShare` | A RightShare which has a follower in title. |
+| `LicensingShare` | A RightShare which entitles a Party to issue Licenses for a Work. |
+| `MusicalWorkCollectionShare` | A RightShare as calculated for the collection of money for RightShares. |
+| `MusicalWorkManuscriptShare` | A RightShare of a MusicalWork as agreed between the writers. The sum of all MusicalWorkManuscriptShares on a MusicalWork equals 100%. It is possible (though unusual) for MusicalWorkManuscriptShares to vary by Territory or Rights Type. Manuscript Shares are often referred to as Writer Shares. |
+| `OriginalPublisherShare` | The proportion of the overall MusicalWork that a writer has assigned to an OriginalPublisher. Note that each writer can have zero, one or many OriginalPublishers, and hence zero, one or many OriginalPublisherShares. An OriginalPublisherShare does not define a share for the collection of money. They are also referred to as Stakeholder Shares or Primary Publishers Shares. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Letters of Direction 1.0 | [RightShare](/reference/lod-10/right-share) | `RightShareType` |
+| US Letters of Direction 1.0 | [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) | `RightShareType` |
+| US Musical Work Licensing Choreography 1.0.1 | [RightShare](/reference/mwl-us-101/right-share) | `RightShareType` |

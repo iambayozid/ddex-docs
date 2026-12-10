@@ -1,0 +1,28 @@
+---
+title: "KeyInfo"
+description: "A KeyInfo Composite."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A KeyInfo Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `X509Data` | 1 | Required | [X509Data](/reference/rin-21/x509-data) | An X509Data Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. |
+
+## Used in
+
+- [DdexDigitalSignature](/reference/rin-21/ddex-digital-signature) → `KeyInfo`

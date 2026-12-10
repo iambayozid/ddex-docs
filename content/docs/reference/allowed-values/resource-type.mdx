@@ -1,0 +1,30 @@
+---
+title: "ResourceType"
+description: "A Type of Resource."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Resource.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Image` | A still visual Recording or illustration of an object. Examples: a Photograph or a GraphicImage. |
+| `MIDI` | A Set of computer instructions which enables a sound processor to generate sounds (using the Musical Instrument Digital Interface as defined by the MIDI Manufacturers Association (MMA)). |
+| `SheetMusic` | A hand-written or printed form of musical notation. |
+| `Software` | A program that enables a Computer to perform a specific task(s). |
+| `SoundRecording` | An audio Recording. |
+| `Text` | A written Manifestation. Examples: the Lyrics of a MusicalWork or the text of an Interview. |
+| `UserDefinedResource` | A Resource which is UserDefined. |
+| `Video` | An audio-visual Recording. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ResourceType](/reference/ern-383/resource-type) | `(value)` |
+| PIE 1.0 | [ResourceForRequest](/reference/pie-10/resource-for-request) | `ResourceType` |

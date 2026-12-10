@@ -1,0 +1,31 @@
+---
+title: MWN (Musical Work Right Share Notification)
+description: Publishers telling CMOs, DSPs and labels which musical works and right shares they control, and requesting that data.
+---
+
+**MWN** moves **musical work** data (titles, writers, ISWCs, linked recordings) and **right shares** (who controls which percentage of which right, where) between rights holders and their partners.
+
+- Version 1.3.1. Namespace `http://ddex.net/xml/mc-notif/131`. Schema: [MWN reference](/reference/mwn-131).
+
+## Messages
+
+| Message | Meaning |
+| --- | --- |
+| `MusicalWorkClaimRequestMessage` | "Please tell me your claims for these works or recordings" (CMO / DSP / label → rights holder) |
+| `MusicalWorkClaimNotificationMessage` | "These are my works and right shares" |
+| `MusicalWorkClaimRequestRecallMessage` / `…NotificationRecallMessage` | Withdraw a request or notification |
+| `ManifestMessage` / `FtpAcknowledgementMessage` | Batch delivery over SFTP |
+
+A notification contains `WorkList` plus optional `PartyList`, `ResourceList`, `ReleaseList`, `ExploitationList`, `RightShareList` and `RightShareNotificationList`.
+
+## Choreographies
+
+- **Direct:** rights holder ↔ CMO or DSP.
+- **Via a hub:** a central hub routes or caches work and right-share data between many publishers and many labels and DSPs.
+- **Transport:** SFTP batches (manifest + acknowledgement) or web services (Atom feed).
+
+## Tips
+
+- Percentages are 0–100, not 0–1.
+- Send **all** your right shares for a work in each notification (statement of truth).
+- Writers need IPI name numbers. Works need ISWCs where they exist.

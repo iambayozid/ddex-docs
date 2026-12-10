@@ -1,0 +1,33 @@
+---
+title: "DetailedPartyId"
+description: "A Composite containing details of a PartyId."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a PartyId.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DetailedPartyId to disambiguate it from the basic PartyId Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISNI` | 0–1 | Optional | string | An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax \[0-9\]\{15\}\[X0-9\] in the future. |
+| `DPID` | 0–1 | Optional | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Party according to the DdexPartyId standard DDEX-DPID. |
+| `IpiNameNumber` | 0–1 | Optional | string matching `[0-9]{11}` | An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits. |
+| `IPN` | 0–1 | Optional | string | An International Performer Number, an IPDA Identifier. |
+| `CisacSocietyId` | 0–1 | Optional | string | A CISAC Society Identifier, a CISAC standard Identifier for music rights societies. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Party. |
+
+## Used in
+
+- [DSP](/reference/ern-432/dsp) → `PartyId`
+- [DetailedResourceContributor](/reference/ern-432/detailed-resource-contributor) → `PartyId`
+- [DistributionChannelPage](/reference/ern-432/distribution-channel-page) → `PartyId`
+- [Party](/reference/ern-432/party) → `PartyId`
+- [ServiceException](/reference/ern-432/service-exception) → `PartyId`

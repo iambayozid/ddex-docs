@@ -1,0 +1,25 @@
+---
+title: "TextMusicRelationshipType"
+description: "A Type of relationship between the lyrics and the music in a MusicalWork."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between the lyrics and the music in a MusicalWork.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `TextOnly` | Text only. |
+| `SameCreation` | Music and text combined, where these were specifically created for the MusicalWork, e.g. in a joint work. |
+| `SeparateCreation` | Music and text combined, where these are separate Creations not specifically created for the MusicalWork. |
+| `MusicOnly` | Music only. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MWN 1.3.1 (choreography) | [MusicalWork](/reference/mwn-131/musical-work) | `TextMusicRelationshipType` |

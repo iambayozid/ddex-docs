@@ -1,0 +1,29 @@
+---
+title: "HistoricChartingInformation"
+description: "A Composite containing details of historic charting information."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of historic charting information.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `TerritoryCode` | 1 | Required | [CurrentTerritoryCode](/reference/mead-11/current-territory-code) | A Territory of the charts. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `ChartName` | 1–n | Required, repeatable | [NameWithPronunciationAndScriptCode](/reference/mead-11/name-with-pronunciation-and-script-code) | A Name of the charts. |
+| `DurationInCharts` | 0–1 | Optional | [Duration](/reference/mead-11/duration) | The Duration for which the Creation or the Party was in the charts. |
+| `TopPosition` | 0–1 | Optional | integer | The top position in the charts. |
+| `ChartEntry` | 0–n | Optional, repeatable | [ChartEntry](/reference/mead-11/chart-entry) | A Composite containing details of the Date and Place of the usage (in ISO 8601 format: YYYY-MM-DD). |
+| `Comment` | 0–n | Optional, repeatable | [TextWithFormat](/reference/mead-11/text-with-format) | A Comment regarding the charts. |
+
+## Used in
+
+- [ReleaseInformation](/reference/mead-11/release-information) → `HistoricChartingInformation`
+- [ResourceInformation](/reference/mead-11/resource-information) → `HistoricChartingInformation`

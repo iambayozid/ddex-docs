@@ -1,0 +1,25 @@
+---
+title: "InstrumentModel"
+description: "A Composite containing details of an Instrument model."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an Instrument model.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [InstrumentModel](/reference/allowed-values/instrument-model) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the Instrument model. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the Instrument model. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Instrument](/reference/rin-21/instrument) → `ModelName`

@@ -1,0 +1,36 @@
+---
+title: "Text"
+description: "A Composite containing details of a text."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Composite containing details of a text. The Atom text construct is defined in section 3.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–1 | Optional | from namespace `http://www.w3.org/1999/xhtml` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | [TextType_ATOM](/reference/allowed-values/text-type-atom) (allowed values) | The type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/ern-c-ws-18/entry) → `rights`
+- [Entry](/reference/ern-c-ws-18/entry) → `summary`
+- [Entry](/reference/ern-c-ws-18/entry) → `title`
+- [Feed](/reference/ern-c-ws-18/feed) → `rights`
+- [Feed](/reference/ern-c-ws-18/feed) → `subtitle`
+- [Feed](/reference/ern-c-ws-18/feed) → `title`
+- [Source](/reference/ern-c-ws-18/source) → `rights`
+- [Source](/reference/ern-c-ws-18/source) → `subtitle`
+- [Source](/reference/ern-c-ws-18/source) → `title`

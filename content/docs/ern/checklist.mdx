@@ -1,0 +1,69 @@
+---
+title: Pre-delivery checklist
+description: Everything to check before sending an ERN message. The common rejection reasons, in one list.
+---
+
+Run through this before every delivery, or automate it.
+
+## Message
+
+- [ ] Validates against the **ERN XSD** for your version (and the AVS schema).
+- [ ] Correct root namespace, `AvsVersionId`, `LanguageAndScriptCode`, `ReleaseProfileVersionId`.
+- [ ] `MessageId` unique for this sender. `MessageCreatedDateTime` has a time zone.
+- [ ] `MessageSender` / `MessageRecipient` use the right **DPIDs**.
+- [ ] `MessageControlType` is `LiveMessage` for production (`TestMessage` while testing).
+- [ ] Every reference (`P…`, `A…`, `R…`, `T…`, `V…`) resolves, and nothing defined is left unused.
+
+## Releases
+
+- [ ] Main release has a **UPC/EAN** (`ICPN`) and a correct `ReleaseType`.
+- [ ] One `TrackRelease` per primary resource that will be sold or streamed on its own.
+- [ ] `ResourceGroup` sequencing is complete and starts at 1. Discs are sub-groups with `ResourceGroupType`.
+- [ ] Front cover image linked (`LinkedReleaseResourceReference` or as a secondary resource in the group).
+- [ ] `DisplayTitleText` + `DisplayTitle` (split subtitle), `DisplayArtistName` + `DisplayArtist`, `DisplayGenre`.
+- [ ] `ReleaseDate` (and `OriginalReleaseDate` for reissues). ℗ and © lines.
+- [ ] `ParentalWarningType` on the release.
+
+## Resources
+
+- [ ] Every recording has an **ISRC** (and every video its own ISRC).
+- [ ] Display artist on every recording, **matching the release** for singles.
+- [ ] Writers as `Contributor`s (`Composer`, `Lyricist`…), with `SequenceNumber`.
+- [ ] `ParentalWarningType`, `LanguageOfPerformance`, `Duration` on every recording.
+- [ ] Titles free of "feat.", "Explicit", "Remastered", ISRCs or deal terms.
+- [ ] `ContainsAI` declared where relevant.
+
+## Files
+
+- [ ] Every file referenced in `DeliveryFile` exists at that path, with a **hash** (SHA-256 recommended).
+- [ ] Audio meets the DSP's spec (for example FLAC/WAV, 44.1 kHz+, 16-bit+). Cover art meets the size and format rules (for example square, ≥ 3000 px, JPEG/PNG, RGB).
+- [ ] Artwork contains no URLs, prices, stickers or blurred content (common DSP rules).
+
+## Deals
+
+- [ ] Every territory and use you intend is covered **exactly once**.
+- [ ] Streaming deals on **track releases**, not on the album.
+- [ ] Every deal has a start (`StartDateTime`). Ongoing deals keep their **original** start.
+- [ ] **All** active and future deals included (statement of truth).
+- [ ] No parent and child `UseType` in the same deal. CMT/UseType pairs are ones the DSP supports.
+- [ ] Price codes from the DSP's agreed rate card.
+- [ ] Visibility: if any date is set, all four are set. Pre-order and IG tracks are consistent.
+
+## Delivery
+
+- [ ] Folder and file naming per ERN-C (priority prefix, timestamp).
+- [ ] Files uploaded **before** the XML (or the batch manifest).
+- [ ] Acknowledgement received and checked. Errors fixed and resent.
+
+## Common rejection reasons
+
+| Reason | Fix |
+| --- | --- |
+| Artist mismatch between release and track (singles) | Make them identical |
+| Featured artist in the title instead of `DisplayArtist` | Move it to `FeaturedArtist` |
+| Missing or invalid ISRC or UPC | Check digits and format; never reuse IDs |
+| Explicit content marked `NotExplicit` | Correct `ParentalWarningType` |
+| Streaming deal on the album only | Add track-release deals |
+| Update that drops existing deals | Resend all deals with original starts |
+| Hash or file mismatch | Recompute hashes after any re-encode |
+| Low-resolution or non-square artwork | Supply ≥ 3000×3000 px |

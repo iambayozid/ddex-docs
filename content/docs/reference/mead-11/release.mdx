@@ -1,0 +1,29 @@
+---
+title: "Release"
+description: "A Composite containing details of a DDEX Release."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a DDEX Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GRid` | 0–1 | Optional | string | The GRid identifying the Release for which information is provided. |
+| `ICPN` | 0–1 | Optional | string | The ICPN (bar code) of the Release for which information is provided. |
+| `ProprietaryReleaseId` | 0–1 | Optional | string | A ProprietaryIdentifier of the Release for which information is provided. |
+| `ReleaseTitle` | 1–n | Required, repeatable | [ReleaseTitle](/reference/mead-11/release-title) | The Title of the Release for which information is provided. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithPronunciation](/reference/mead-11/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist of the Release for which information is provided. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/mead-11/artistic-influence) → `Release`
+- [Entry](/reference/mead-11/entry) → `Release`
+- [SimilarRelease](/reference/mead-11/similar-release) → `Release`

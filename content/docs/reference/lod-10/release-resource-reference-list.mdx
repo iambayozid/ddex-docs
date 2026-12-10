@@ -1,0 +1,23 @@
+---
+title: "ReleaseResourceReferenceList"
+description: "A Composite containing a list of ReleaseResourceReferences."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing a list of ReleaseResourceReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseResourceReference` | 1–n | Required, repeatable | [ReleaseResourceReference](/reference/lod-10/release-resource-reference) | A Composite containing a Reference for a Resource (specific to this Message). The LocalAnchorReference in this Composite is a xs:string starting with the letter A. |
+
+## Used in
+
+- [Release](/reference/lod-10/release) → `ReleaseResourceReferenceList`
+- [ReleaseForConfirmation](/reference/lod-10/release-for-confirmation) → `ReleaseResourceReferenceList`

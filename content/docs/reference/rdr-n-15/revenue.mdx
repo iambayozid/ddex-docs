@@ -1,0 +1,26 @@
+---
+title: "Revenue"
+description: "A Composite containing details of a Revenue."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Revenue.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GrossRevenue` | 1 | Required | decimal number | The Revenue without or before Deductions. |
+| `AdminFee` | 1 | Required | decimal number | An administrative fee to be paid. |
+| `NetRevenueBeforeWithholdingTax` | 1 | Required | decimal number | The Revenue without or before taking the WithholdingTax into account. |
+| `WithholdingTax` | 1 | Required | decimal number | \[missing definition\] |
+| `NetRevenue` | 1 | Required | decimal number | The Revenue after Deductions. |
+
+## Used in
+
+- [RevenueByTerritory](/reference/rdr-n-15/revenue-by-territory) → `Revenue`

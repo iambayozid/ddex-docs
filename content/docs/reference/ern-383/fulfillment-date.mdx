@@ -1,0 +1,46 @@
+---
+title: "FulfillmentDate"
+description: "A Composite containing details of a FulfillmentDate."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a FulfillmentDate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FulfillmentDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | A Date after which an end user can receive the Resource (in ISO 8601:2004 format: YYYY-MM-DD). If no FulfillmentDate is provided the FulfillmentDate is the StartDate of the respective Deal. |
+| `ResourceReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of a Release for a Resource. This is a LocalReleaseAnchorReference starting with the letter R. |
+
+## Used in
+
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `FulfillmentDate`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `FulfillmentDate`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `FulfillmentDate`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `FulfillmentDate`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `FulfillmentDate`
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `ConsumerFulfillmentDate`
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `FulfillmentDate`
+- [TechnicalMidiDetails](/reference/ern-383/technical-midi-details) → `ConsumerFulfillmentDate`
+- [TechnicalMidiDetails](/reference/ern-383/technical-midi-details) → `FulfillmentDate`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `ConsumerFulfillmentDate`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `FulfillmentDate`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `ConsumerFulfillmentDate`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `FulfillmentDate`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `ConsumerFulfillmentDate`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `FulfillmentDate`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `ConsumerFulfillmentDate`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `FulfillmentDate`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `ConsumerFulfillmentDate`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `FulfillmentDate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `ConsumerFulfillmentDate`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `FulfillmentDate`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `FulfillmentDate`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `FulfillmentDate`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `FulfillmentDate`

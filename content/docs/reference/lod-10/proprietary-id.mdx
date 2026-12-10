@@ -1,0 +1,42 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogTransfer](/reference/lod-10/catalog-transfer) → `CatalogTransferId`
+- [CatalogTransferException](/reference/lod-10/catalog-transfer-exception) → `CatalogTransferId`
+- [ConfirmedCatalogTransfer](/reference/lod-10/confirmed-catalog-transfer) → `CatalogTransferId`
+- [DetailedPartyId](/reference/lod-10/detailed-party-id) → `ProprietaryId`
+- [Entry](/reference/lod-10/entry) → `NotificationId`
+- [Entry](/reference/lod-10/entry) → `RequestId`
+- [EntryType](/reference/lod-10/entry-type) → `NotificationId`
+- [EntryType](/reference/lod-10/entry-type) → `RequestId`
+- [ExceptionFromConfirmation](/reference/lod-10/exception-from-confirmation) → `RightShareId`
+- [ExceptionFromDispute](/reference/lod-10/exception-from-dispute) → `RightShareId`
+- [MusicalWorkId](/reference/lod-10/musical-work-id) → `ProprietaryId`
+- [PartyIdForNotification](/reference/lod-10/party-id-for-notification) → `ProprietaryId`
+- [ReleaseIdForNotification](/reference/lod-10/release-id-for-notification) → `ProprietaryId`
+- [RightShare](/reference/lod-10/right-share) → `RightShareId`
+- [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) → `RightShareId`
+- [SoundRecordingId](/reference/lod-10/sound-recording-id) → `ProprietaryId`
+- [SupplementalDocument](/reference/lod-10/supplemental-document) → `DocumentId`
+- [SupplementalDocument](/reference/lod-10/supplemental-document) → `ReferencedDocumentId`
+- [VideoId](/reference/lod-10/video-id) → `ProprietaryId`

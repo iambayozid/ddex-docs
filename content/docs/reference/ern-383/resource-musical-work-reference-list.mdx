@@ -1,0 +1,28 @@
+---
+title: "ResourceMusicalWorkReferenceList"
+description: "A Composite containing a list of ResourceMusicalWorkReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of ResourceMusicalWorkReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceMusicalWorkReference` | 1–n | Required, repeatable | [ResourceMusicalWorkReference](/reference/ern-383/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference for a MusicalWork (specific to this Message). |
+
+## Used in
+
+- [MIDI](/reference/ern-383/midi) → `ResourceMusicalWorkReferenceList`
+- [SheetMusic](/reference/ern-383/sheet-music) → `ResourceMusicalWorkReferenceList`
+- [Software](/reference/ern-383/software) → `ResourceMusicalWorkReferenceList`
+- [SoundRecording](/reference/ern-383/sound-recording) → `ResourceMusicalWorkReferenceList`
+- [Text](/reference/ern-383/text) → `ResourceMusicalWorkReferenceList`
+- [UserDefinedResource](/reference/ern-383/user-defined-resource) → `ResourceMusicalWorkReferenceList`
+- [Video](/reference/ern-383/video) → `ResourceMusicalWorkReferenceList`

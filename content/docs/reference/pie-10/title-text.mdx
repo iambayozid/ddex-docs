@@ -1,0 +1,25 @@
+---
+title: "TitleText"
+description: "A Composite containing details of a Title and its pronunciation."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a Title and its pronunciation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Title` | 1 | Required | string | The Title string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/pie-10/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [DisplayTitle](/reference/pie-10/display-title) → `TitleText`
+- [TitleWithPronunciation](/reference/pie-10/title-with-pronunciation) → `SubTitle`
+- [TitleWithPronunciation](/reference/pie-10/title-with-pronunciation) → `TitleText`

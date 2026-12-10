@@ -1,0 +1,4726 @@
+{
+ "targetNamespace": "http://ddex.net/xml/mwl/212",
+ "elements": {
+  "LicenseOrClaimRequestMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about a request for a ddex:License or ddex:Claim.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicenseOrClaimRequestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "UpdateIndicator",
+      "type": "ddex:UpdateIndicator",
+      "min": "1",
+      "max": "1",
+      "def": "The indicator which distinguishes whether the ddex:Message contains original data or updates to previously sent data.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimRequestList",
+      "type": "mwl:LicenseOrClaimRequestList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of requests for a ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "WorkList",
+      "type": "mwl:WorkList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Works being part of the Release(s) for which a ddex:License or ddex:Claim is requested.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CueSheetList",
+      "type": "ddexC:CueSheetList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:CueSheets contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ResourceList",
+      "type": "mwl:ResourceList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Resources being part of the Release(s) for which a ddex:License or ddex:Claim is requested.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CollectionList",
+      "type": "ddexC:CollectionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Collections contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ReleaseList",
+      "type": "mwl:ReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Releases for which a ddex:License or ddex:Claim is requested.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RightShareList",
+      "type": "mwl:RightShareList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of ddex:RightShares for which a ddex:License or ddex:Claim is requested.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimConditionList",
+      "type": "mwl:LicenseOrClaimConditionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of conditions and/or limitations for Usages for which a ddex:License or ddex:Claim is requested.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimRequestMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicenseOrClaimRequestCancellationMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which cancels a request for a ddex:License or ddex:Claim.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicenseOrClaimRequestCancellationMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimRequestId",
+      "type": "ddexC:ProprietaryId",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is being cancelled.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimRequestCancellationMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicenseOrClaimMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which includes a ddex:License or ddex:Claim or a refusal thereof.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicenseOrClaimMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "UpdateIndicator",
+      "type": "ddex:UpdateIndicator",
+      "min": "1",
+      "max": "1",
+      "def": "The indicator which distinguishes whether the ddex:Message contains original data or updates to previously sent data.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimList",
+      "type": "mwl:LicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RefusedLicenseOrClaimList",
+      "type": "mwl:RefusedLicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are refused.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "WorkList",
+      "type": "mwl:WorkList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Works being part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CueSheetList",
+      "type": "ddexC:CueSheetList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:CueSheets contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ResourceList",
+      "type": "mwl:ResourceList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Resources being part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CollectionList",
+      "type": "ddexC:CollectionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Collections contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ReleaseList",
+      "type": "mwl:ReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Releases referred to in the ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RightShareList",
+      "type": "mwl:RightShareList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of ddex:RightShares referred to in the ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimConditionList",
+      "type": "mwl:LicenseOrClaimConditionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of conditions and/or limitations for Usages which are referred to in the ddex:License or ddex:Claim.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "InvoiceSupportInformationList",
+      "type": "mwl:InvoiceSupportInformationList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing a list of details to support invoicing.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicenseOrClaimConfirmationMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys that a ddex:Licensee confirms or rejects a ddex:License or ddex:Claim received from a ddex:Licensor.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicenseOrClaimConfirmationMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "UpdateIndicator",
+      "type": "ddex:UpdateIndicator",
+      "min": "1",
+      "max": "1",
+      "def": "The indicator which distinguishes whether the ddex:Message contains original data or updates to previously sent data.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ConfirmedLicenseOrClaimList",
+      "type": "mwl:LicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are confirmed.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "PendingLicenseOrClaimList",
+      "type": "mwl:LicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are pending.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RejectedLicenseOrClaimList",
+      "type": "mwl:RejectedLicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are rejected.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimForNegotiationList",
+      "type": "mwl:RejectedLicenseOrClaimList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are pending because the ddex:Licensee wishes to negotiate T&Cs.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "WorkList",
+      "type": "mwl:WorkList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Works being part of the Release(s) for which a ddex:License or ddex:Claim is rejected.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CueSheetList",
+      "type": "ddexC:CueSheetList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:CueSheets contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ResourceList",
+      "type": "mwl:ResourceList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Resources being part of the Release(s) for which a ddex:License or ddex:Claim is rejected.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "CollectionList",
+      "type": "ddexC:CollectionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Collections contained in ddex:Releases for which sales data is provided in the ddex:Message.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ReleaseList",
+      "type": "mwl:ReleaseList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of one or more ddex:Releases for which a ddex:License or ddex:Claim is rejected.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RightShareList",
+      "type": "mwl:RightShareList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of ddex:RightShares for which a ddex:License or ddex:Claim is rejected.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimConditionList",
+      "type": "mwl:LicenseOrClaimConditionList",
+      "min": "0",
+      "max": "1",
+      "def": "A ddex:Composite containing details of conditions and/or limitations for Usages for which a ddex:License or ddex:Claim is rejected.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimConfirmationMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicensingProcessStatusRequestMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys a request for information about the status within the licensing process that a ddex:License or ddex:Claim request has reached.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicensingProcessStatusRequestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimRequestId",
+      "type": "ddexC:ProprietaryId",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request whose licensing process status is requested.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicensingProcessStatusRequestMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicensingProcessStatusMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about the status within the licensing process that a ddex:License or ddex:Claim request has reached.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicensingProcessStatusMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicensingProcessStatusItem",
+      "type": "mwl:LicensingProcessStatusItem",
+      "min": "0",
+      "max": "unbounded",
+      "def": "A ddex:Composite containing details of the process status of a ddex:License or ddex:Claim request.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicensingProcessStatusMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicensingInformationRequestMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, in which a (prospective) ddex:Licensee asks a (prospective) ddex:Licensor to provide additional information in order to enable the (prospective) ddex:Licensee to grant a ddex:License or make a ddex:Claim.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicensingInformationRequestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicensingInformationRequestItem",
+      "type": "mwl:LicensingInformationRequestItem",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A ddex:Composite containing details of a request for additional information not previously contained in a mwl:LicenseOrClaimRequestMessage.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicensingInformationRequestMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "LicenseOrClaimRevocationMessage": {
+   "type": null,
+   "def": "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about a ddex:License or ddex:Claim being invalidated.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ddexC:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the mwl:LicenseOrClaimRevocationMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "LicenseOrClaimRevocationItem",
+      "type": "mwl:LicenseOrClaimRevocationItem",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A ddex:Composite containing details of the ddex:License or ddex:Claim that is being revoked.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageSchemaVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "BusinessProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "ReleaseProfileVersionId",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     },
+     {
+      "name": "LanguageAndScriptCode",
+      "type": "xs:string",
+      "use": "optional",
+      "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimRevocationMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "ControlledCompositionClause": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "EventId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RateModificationType",
+     "type": "ddex:RateModificationType",
+     "min": "0",
+     "max": "unbounded",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NonControlledWorkBaseRate",
+     "type": "xs:decimal",
+     "min": "1",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "WorkMinimumRate",
+     "type": "xs:decimal",
+     "min": "1",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AgreementCCRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AgreementCCCapRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ApplicableCCRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ApplicableCCCapRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MaximumNumberOfRoyaltyPaidTracks",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MinimumNumberOfRoyaltyPaidTracks",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MaximumNumberOfNonCCTracks",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LimitationOnDurationOfCCTracks",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyAmountForRelease",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NumberOfNonControlledWorks",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NumberOfControlledWorks",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyAmountForNonControlledRightShares",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyAmountForControlledRightShares",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UnadjustedControlledRightShareRoyaltyRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AdjustedControlledRightShareRoyaltyRate",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": null,
+   "comment": null
+  },
+  "Image": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ImageType",
+     "type": "ddexC:ImageType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:Image.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:Image is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ImageId",
+     "type": "ddexC:ImageId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of the ddexC:Image.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:Image within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the ddexC:Image.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:Image was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ImageDetailsByTerritory",
+     "type": "ddexC:ImageDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddexC:Image which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:Image as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:Image ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Image data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of an ddex:Image.",
+   "comment": null
+  },
+  "InvoiceSupportInformation": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "InvoiceSupportInformationIdentifier",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the InvoiceSupportInformation.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InvoiceSupportInformationLicenseOrClaimReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference to a ddex:License or ddex:Claim (specific to the ddex:Message) which is contained within the specific InvoiceSupportInformation. This is a ddex:LocalLicenseOrClaimAnchorReference starting with the letter L. Either this ddex:Element or the LicenseOrClaimId has to be provided.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "L[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License or ddex:Claim for the ddex:MusicalWork in respect of which the InvoiceSupportInformation is provided. Either this ddex:Element or the ddex:InvoiceSupportInformationLicenseOrClaimReference has to be provided.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InvoicePeriod",
+     "type": "ddexC:Period",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details about the ddex:Period of ddex:Time for which the InvoiceSupportInformation is provided.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SalesReportReference",
+     "type": "ddexC:Annotation",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing a reference to the sales report that was used as a basis for issuing the invoice. This may be used to point to the SalesReport message or to an individual line within such a SalesReport.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NumberOfUsages",
+     "type": "xs:integer",
+     "min": "1",
+     "max": "1",
+     "def": "The number of times a ddex:Release has been used under the terms and conditions reported in the InvoiceSupportInformation.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseUsagePrice",
+     "type": "ddexC:Price",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Price for each of the Usages of a ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AppliedTariff",
+     "type": "ddexC:TariffReference",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) in respect to which the InvoiceSupportInformation is provided.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AppliedRoyaltyRate",
+     "type": "ddexC:AppliedRoyaltyRate",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing the details of the ddex:RoyaltyRate that has been applied when issuing the invoice.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CalculatedRoyaltyAmountPerUse",
+     "type": "ddexC:RoyaltyAmount",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:RoyaltyAmount that has been calculated to be due for the given Usage and ReleaseUsagePrice, based on the applied ddex:Tariff when issuing the invoice.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CalculatedTax",
+     "type": "ddexC:Tax",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:Tax applicable to the CalculatedRoyaltyAmountPerUse.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CalculatedRoyaltyAmountPerInvoice",
+     "type": "ddexC:RoyaltyAmount",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:RoyaltyAmount that has been calculated for a given Invoice item.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the InvoiceSupportInformation as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details to support invoicing.",
+   "comment": null
+  },
+  "InvoiceSupportInformationList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "InvoiceSupportInformation",
+     "type": "mwl:InvoiceSupportInformation",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details to support invoicing.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TotalRoyaltyAmount",
+     "type": "ddexC:TotalRoyaltyAmount",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a total ddex:RoyaltyAmount.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:InvoiceSupportInformationList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing a list of details to support invoicing.",
+   "comment": null
+  },
+  "LicenseOrClaim": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddex:License or ddex:Claim details apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddex:License or ddex:Claim details do not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelatedLicenseOrClaimId",
+     "type": "ddexC:RelatedLicenseOrClaimId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of a ddex:License or ddex:Claim replaced or updated by the present request.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is referred to.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimReference",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the LicenseOrClaim within the ddex:Release or ddex:Creation which contains it. This is a ddex:LocalLicenseOrClaimAnchor starting with the letter L.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "L[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "LicenseOrClaimWorkReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Work (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "W[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "MusicalWorkId",
+       "type": "ddexC:MusicalWorkId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork that is part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "LicenseOrClaimResourceReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Resource (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalResourceAnchorReference starting with the letter A.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "A[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "ResourceId",
+       "type": "ddexC:ResourceId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of ddex:ResourceIds of a ddex:Resource that is part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "LicenseOrClaimReleaseReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Release (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalReleaseAnchorReference starting with the letter R.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "R[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "ReleaseId",
+       "type": "ddexC:ReleaseId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of ddex:ReleaseIds of a ddex:Release that is referred to in the ddex:License or ddex:Claim. If available, a ddex:GRid should always to be used. If the ddex:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddex:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRightShareReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimReferenceToLicenseOrClaimCondition",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message) that is part of the ddex:License or ddex:Claim. This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "E[\\d\\-_a-zA-Z]+"
+     }
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a ddex:License or ddex:Claim.",
+   "comment": null
+  },
+  "LicenseOrClaimCondition": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the LicenseOrClaimCondition within the ddex:Release or ddex:Creation which contains it. This is a ddex:LocalLicenseOrClaimConditionAnchor starting with the letter E.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "E[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "Usage",
+     "type": "ddexC:Usage",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing ddex:Types and number of Usages of the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyRate",
+     "type": "mwl:RoyaltyRate",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:RoyaltyRate.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PercentageRate",
+     "type": "mwl:PercentageRate",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:PercentageRate.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AdvanceAmount",
+     "type": "ddexC:RoyaltyAmount",
+     "min": "0",
+     "max": "1",
+     "def": "An ddex:Amount which is paid in advance.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "GuaranteedAmount",
+     "type": "ddexC:GuaranteedAmount",
+     "min": "0",
+     "max": "1",
+     "def": "An ddex:Amount which is guaranteed,",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MinimumFeePerUse",
+     "type": "xs:decimal",
+     "min": "0",
+     "max": "1",
+     "def": "A minimum fee to be paid per use.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsPdArrangement",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether the ddex:MusicalWork is an Arrangement of a ddex:Work in the ddex:PublicDomain (=Yes) or not (=No).",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "IsControlledCompositionClause",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "A ddex:Flag indicating whether a clause is a controlled composition clause (=True) or not (=False).",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ControlledCompositionClause",
+       "type": "mwl:ControlledCompositionClause",
+       "min": "1",
+       "max": "1",
+       "def": "A ddex:Composite containing details of a controlled composition clause.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "IsPerUseRoyaltyPayment",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether all the rate fields are to be paid per use (=True) or as a one-off payment (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsFavoredNationClause",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating that the royalty rate terms will be overridden if someone else is paid more (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsApplicableToPredominantlyMusicReleasesOnly",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether conditions are applicable to predominantly musical ddex:Releases only (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TaxRate",
+     "type": "ddexC:TaxRate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:TaxRate applicable to the total ddex:Amount to be paid.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CalculationType",
+     "type": "ddexC:CalculationType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Type of ddex:Calculation method used by which the royalties are to be determined. This is a text string with no prescribed allowed values.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DocumentationReference",
+     "type": "ddexC:AdditionalInformation",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing an ddex:Annotation referring to documentation.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RateValidity",
+     "type": "mwl:RateValidity",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the context (such as ddex:Dates, number of uses) in which the ddex:Rate is valid. The default is that the ddex:Rate applies indefinitely from the xs:date of issue of the Licence.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TariffReference",
+     "type": "ddexC:TariffReference",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) regarding the Usage.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PriceInformation",
+     "type": "ddexC:PriceInformation",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:Price at which the ddex:Release is to be offered.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "IsPromotional",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "The ddex:Flag indicating whether a special ddex:Deal is made between the ddex:Licensor and the ddex:Licensee (=True) or not (=False) regarding the royalties or payments due to be paid for Releases distributed under this ddex:Deal.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "PromotionalCode",
+       "type": "ddexC:PromotionalCode",
+       "min": "1",
+       "max": "1",
+       "def": "A ddex:Composite containing details of a ddex:PromotionalCode.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "AdditionalInformation",
+     "type": "ddexC:AdditionalInformation",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing supporting information on the Usage.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TechnicalInstantiation",
+     "type": "ddexC:TechnicalInstantiation",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing technical details of the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionReferenceList",
+     "type": "mwl:LicenseOrClaimConditionReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:References contained in the mwl:LicenseOrClaimCondition. The condition only applies when the ddex:Work is used in the context of the ddex:Releases or ddex:Resources referenced in this element.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the LicenseOrClaimCondition ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided LicenseOrClaimCondition data with the now provided data.",
+     "comment": null
+    },
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the LicenseOrClaimCondition as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of conditions and/or limitations for Usages.",
+   "comment": null
+  },
+  "LicenseOrClaimConditionList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimCondition",
+     "type": "mwl:LicenseOrClaimCondition",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of conditions and/or limitations for Usages.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimConditionList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a list of conditions and/or limitations for Usages.",
+   "comment": null
+  },
+  "LicenseOrClaimConditionReferenceList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionReleaseReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Release (specific to this ddex:Message). This is a ddex:LocalReleaseAnchorReference starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionResourceReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Resource (specific to this ddex:Message). This is a ddex:LocalResourceAnchorReference starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionWorkReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Work (specific to this ddex:Message). This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "W[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimConditionRightShareReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing a list of ddex:References in a mwl:LicenseOrClaimCondition.",
+   "comment": null
+  },
+  "LicenseOrClaimList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaim",
+     "type": "mwl:LicenseOrClaim",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:License or ddex:Claim.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of ddex:Licenses or ddex:Claims.",
+   "comment": null
+  },
+  "LicenseOrClaimRequest": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of mwl:LicenseOrClaimRequest.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelatedLicenseOrClaimRequestId",
+     "type": "ddexC:RelatedLicenseOrClaimRequestId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of an Identifier of a LicenseOrClaimRequest that is replaced or updated by the present LicenseOrClaimRequest.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RequestWorkReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Work (specific to this ddex:Message). This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "W[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RequestResourceReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Resource (specific to this ddex:Message). This is a ddex:LocalResourceAnchorReference starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RequestReleaseReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Release (specific to this ddex:Message). This is a ddex:LocalReleaseAnchorReference starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RequestRightShareReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RequestConditionReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message). This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "E[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "TimeFrame",
+     "type": "xs:date",
+     "min": "0",
+     "max": "1",
+     "def": "A Date by which the requestor suggests the ddex:Licensor provides Licenses or ddex:Claims (in ISO 8601:2004 format: YYYY-MM-DD).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelatedLicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of a ddex:License or ddex:Claim that has previously been granted and that may be relevant in the current licensing context.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a request for a ddex:License or ddex:Claim.",
+   "comment": null
+  },
+  "LicenseOrClaimRequestList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequest",
+     "type": "mwl:LicenseOrClaimRequest",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a request for a ddex:License or ddex:Claim.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of one or more requests for a ddex:License or ddex:Claim.",
+   "comment": null
+  },
+  "LicenseOrClaimRevocationItem": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim that is being revoked.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RevocationDate",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:DateTime at which the ddex:License is revoked (in ISO 8601:2004 format: YYYY-MM-DDThh:mm:ssZ).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Reason",
+     "type": "ddexC:LicenseOrClaimRefusalReason",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the reason for the revocation.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a ddex:License or ddex:Claim that is revoked.",
+   "comment": null
+  },
+  "LicensingInformationRequestItem": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "InformationRequestItemId",
+     "type": "ddexC:ProprietaryId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the LicensingInformationRequestItem.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request for which additional information is requested.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightShareId",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of a ddex:RightShare for which additional information is requested.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork for which additional information is requested.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceId",
+     "type": "ddexC:ResourceId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:ResourceIds of a ddex:Resource for which additional information is requested.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ddexC:ReleaseId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:ReleaseIds of a ddex:Release for which additional information is requested. If available, a ddex:GRid should always to be used. If the ddex:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddex:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InformationRequested",
+     "type": "ddexC:Annotation",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing a description of the nature of the additional information requested.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReasonForInformationRequest",
+     "type": "ddexC:Reason",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing a description of the reason for the additional information requested.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the LicensingInformationRequestItem as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a request for licensing information to be provided to augment any information previously communicated.",
+   "comment": null
+  },
+  "LicensingProcessStatusItem": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicensingProcessStatusId",
+     "type": "ddexC:ProprietaryId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the process status item of the ddex:License or ddex:Claim request.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicensingProcessStatus",
+     "type": "ddex:LicensingProcessStatus",
+     "min": "1",
+     "max": "1",
+     "def": "The operational status of the licensing process.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of the status of a licensing process.",
+   "comment": null
+  },
+  "MIDI": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MidiType",
+     "type": "ddexC:MidiType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MidiId",
+     "type": "ddexC:MidiId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of the Midi.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectMidiId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:MIDI within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InstrumentationDescription",
+     "type": "ddexC:Description",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing a ddex:Description of the ddex:Type of instrumentation of the MusicalWork(s) in the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsMedley",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is a ddex:Medley (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsPotpourri",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is a ddex:Potpourri (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsInstrumental",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is instrumental (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBackground",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is used as background to other audio or audiovisual material (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsHiddenResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is hidden in some way from the ddex:Consumer (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBonusResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is additional to those on the original ddex:Release of which this is a ddex:Version (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsComputerGenerated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:MIDI is generated by a computer (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PerformerInformationRequired",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether performer information is required (=True) or not (=False) when communicating details of the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LanguageOfPerformance",
+     "type": "iso639a2:LanguageCode",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Language of the ddex:Performance recorded in the ddexC:MIDI (represented by an ISO 639-2 iso639a2:LanguageCode).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Duration of the ddexC:MIDI (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:MIDI was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MasteredDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:MIDI was originally mastered (either in analogue or digital form).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MidiDetailsByTerritory",
+     "type": "ddexC:MidiDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddexC:MIDI which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:MIDI as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:MIDI ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:MIDI data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:Set of computer instructions which enables a sound processor to generate generate sound (using the Musical Instrument Digital Interface as defined by the ddex:MIDI Manufacturers Association (MMA)).",
+   "comment": null
+  },
+  "MusicalWork": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MusicalWorkId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddex:MusicalWork within the ddex:Release which contains it. This is a ddex:LocalMusicalWorkAnchor starting with the letter W.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "W[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:ReferenceTitle of the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsMedley",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:MusicalWork is a ddex:Medley (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HasRightsInDispute",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether some rights in the mwl:MusicalWork are in dispute as to ownership and/or share percentage (=True) or not (=False). Absence of this element should not be interpreted as there being no dispute.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License or a ddex:Claim for the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "WorkRightShareReferenceList",
+     "type": "mwl:WorkRightShareReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:RightShares contained in the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkContributor",
+     "type": "ddexC:MusicalWorkContributor",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details a ddex:MusicalWorkContributor to the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkType",
+     "type": "ddexC:MusicalWorkType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to the ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkDetailsByTerritory",
+     "type": "ddexC:MusicalWorkDetailsByTerritory",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddex:MusicalWork which may vary according to ddex:Territory of release.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the ddex:MusicalWork ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:MusicalWork data with the now provided data.",
+     "comment": null
+    },
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddex:MusicalWork as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:MusicalWork.",
+   "comment": null
+  },
+  "PercentageRate": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "PercentageType",
+     "type": "ddex:PercentageType",
+     "use": "required",
+     "def": "A ddex:Type of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Namespace of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A ddex:UserDefined value of the ddex:PercentageRate. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:PercentageRate.",
+   "comment": null,
+   "base": "xs:decimal"
+  },
+  "RateValidity": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "StartDate",
+     "type": "xs:date",
+     "min": "0",
+     "max": "1",
+     "def": "The Date from which the ddex:RoyaltyRate applies.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "EndDate",
+     "type": "xs:date",
+     "min": "0",
+     "max": "1",
+     "def": "The Date until which the ddex:RoyaltyRate applies.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MaximumNumberOfUsages",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The maximum number of ddex:Uses of a ddex:Resource for which this ddex:RoyaltyRate applies. Typically this refers to number of units sold, but the ddex:UseType is established by the ddex:UseType in the UseComposite. This element is used when there is a 'trigger' for a change in ddex:RoyaltyRate as a result of quantity of ddex:Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old ddex:RoyaltyRate ddex:Composite will include a MaxNumberOfUses of 99,999, and the new ddex:RoyaltyRate ddex:Composite a MinNumberOfUses of 100,000.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MinimumNumberOfUsages",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The minimum number of ddex:Uses of a ddex:Resource for which this ddex:RoyaltyRate applies. Typically this refers to number of units sold, but the ddex:UseType is established by the ddex:UseType in the UseComposite. This element is used to show the 'trigger' point at which a change in ddex:Rate applies as a result of quantity of ddex:Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old ddex:RoyaltyRate ddex:Composite will include a MaxNumberOfUses of 99,999, and the new ddex:RoyaltyRate ddex:Composite a MinNumberOfUses of 100,000.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MaxNumberOfRoyaltyPaidResources",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The maximum number of ddex:Resources on a ddex:Product on which ddex:Royalties are to be paid under the terms of the ddex:ControlledCompositionAgreement.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MinNumberOfRoyaltyPaidResources",
+     "type": "xs:integer",
+     "min": "0",
+     "max": "1",
+     "def": "The minimum number of ddex:Resources on a ddex:Product on which ddex:Royalties are to be paid under the terms of the ddex:ControlledCompositionAgreement.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of the Dates and/or quantity of ddex:Use constraints within which the ddex:RoyaltyRate is valid. At least one ddex:Element must be present. If two or more ddex:RoyaltyRates apply to the same ddex:Use, ddex:Work or ddex:RightShare, their respective values for Date and NumberOfUses data must not overlap.",
+   "comment": null
+  },
+  "RefusedLicenseOrClaim": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddex:License or ddex:Claim details apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddex:License or ddex:Claim details do not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the refused ddex:License or ddex:Claim.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelatedLicenseOrClaimId",
+     "type": "ddexC:RelatedLicenseOrClaimId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of a ddex:License or ddex:Claim replaced or updated by the present request.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is referred to.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "RefusalWorkReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Work (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "W[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "MusicalWorkId",
+       "type": "ddexC:MusicalWorkId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork that is part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "RefusalResourceReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Resource (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalResourceAnchorReference starting with the letter A.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "A[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "ResourceId",
+       "type": "ddexC:ResourceId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of ddex:ResourceIds of a ddex:Resource that is part of the Release(s) referred to in the ddex:License or ddex:Claim.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "RefusalReleaseReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:Release (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalReleaseAnchorReference starting with the letter R.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "R[\\d\\-_a-zA-Z]+"
+       }
+      },
+      {
+       "kind": "element",
+       "name": "ReleaseId",
+       "type": "ddexC:ReleaseId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Composite containing details of ddex:ReleaseIds of a ddex:Release that is referred to in the ddex:License or ddex:Claim. If available, a ddex:GRid should always to be used. If the ddex:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddex:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "RefusalRightShareReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RefusalConditionReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message) that is part of the ddex:License or ddex:Claim. This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "E[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "Reason",
+     "type": "ddexC:LicenseOrClaimRefusalReason",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the reason for the refusal.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a ddex:License or ddex:Claim that is refused.",
+   "comment": null
+  },
+  "RefusedLicenseOrClaimList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "RefusedLicenseOrClaim",
+     "type": "mwl:RefusedLicenseOrClaim",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:License or ddex:Claim that is refused.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are refused.",
+   "comment": null
+  },
+  "RejectedLicenseOrClaim": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the rejected ddex:License or ddex:Claim.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseOrClaimRequestId",
+     "type": "ddexC:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddex:License or ddex:Claim request that is referred to.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RejectionWorkReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Work (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "W[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RejectionResourceReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Resource (specific to this ddex:Message) that is part of the Release(s) referred to in the ddex:License or ddex:Claim. This is a ddex:LocalResourceAnchorReference starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RejectionReleaseReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:Release (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalReleaseAnchorReference starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RejectionRightShareReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message) that is referred to in the ddex:License or ddex:Claim. This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RejectionConditionReference",
+     "type": null,
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a LicenseOrClaimCondition (specific to this ddex:Message) that is part of the ddex:License or ddex:Claim. This is a ddex:LocalLicenseOrClaimConditionAnchorReference starting with the letter E.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "E[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LicenseRejectionReason",
+     "type": "ddexC:LicenseRejectionReason",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing a reason for a rejecting a ddex:License.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsPublicDomainWork",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating that all ddex:MusicalWorks subject to the rejected ddex:License or ddex:Claim are in the ddex:PublicDomain (=Yes) or not (=No).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a ddex:License or ddex:Claim that is rejected.",
+   "comment": null
+  },
+  "RejectedLicenseOrClaimList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "RejectedLicenseOrClaim",
+     "type": "mwl:RejectedLicenseOrClaim",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:License or ddex:Claim that is rejected.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the RejectedLicenseOrClaimList as defined in IETF RfC 4646. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are rejected.",
+   "comment": null
+  },
+  "Release": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ddexC:ReleaseId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:ReleaseIds. If available, a ddex:GRid shall always to be used. If the ddexC:Release contains only one ddex:SoundRecording, the ddex:ISRC of the ddex:SoundRecording may be used instead. If the ddexC:Release is an abstraction of a complete ddex:PhysicalProduct (such as a CD ddex:Album), the ddex:ICPN of the ddex:PhysicalProduct may be used instead. More than one of these identifiers may be provided.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseResourceReferenceList",
+     "type": "ddexC:ReleaseResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:Resources contained in the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseCollectionReferenceList",
+     "type": "ddexC:ReleaseCollectionReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:Collections contained in the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseType",
+     "type": "ddexC:ReleaseType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the form in which a ddex:ReleaseCreator anticipates offering the ddexC:Release to ddex:Consumers. This may be overridden by the ddex:ReleaseType for specific Territories as specified in the ReleaseDetailsByTerritory ddex:Composite.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseDetailsByTerritory",
+     "type": "mwl:ReleaseDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddexC:Release which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "0",
+     "max": "1",
+     "def": "The sum of the ddex:Durations of all ddex:Resources contained in the ddexC:Release (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DurationOfMusicalContent",
+     "type": "xs:duration",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Duration of the musical content (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PLine",
+     "type": "ddexC:PLine",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:PLine for the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CLine",
+     "type": "ddexC:CLine",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:CLine for the ddexC:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddex:Release. Used to link the ddex:Release to one or more Deal(s). This is a ddex:LocalReleaseAnchor starting with the letter R.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "R[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "GlobalReleaseDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date of the ddex:Event in which the ddex:Release was or will be first made globally available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "GlobalOriginalReleaseDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date of the ddex:Event in which the collection of tracks for the ddex:Release (e.g. the equivalent physical album on vinyl) was or will be first made globally available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:Release as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the ddex:Release ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:Release data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:DDEX ddex:Release.",
+   "comment": null
+  },
+  "ReleaseDetailsByTerritory": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddexC:ReleaseSummaryDetailsByTerritory apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddexC:ReleaseSummaryDetailsByTerritory do not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtistName",
+     "type": "ddexC:Name",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing the ddex:Name to be used by a ddex:DSP when presenting ddex:Artist details of the ddex:Release to a ddex:Consumer.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LabelName",
+     "type": "ddexC:LabelName",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing the ddex:Name of the ddex:Label for the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DisplayArtist",
+     "type": "ddexC:Artist",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:DisplayArtist for the ddex:Release. The ddex:DisplayArtist may be described through ddex:Name, ddex:Identifier and Roles.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsMultiArtistCompilation",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddex:Release is a multiartist compilation (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AdministratingRecordCompany",
+     "type": "ddexC:AdministratingRecordCompany",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddex:AdministratingRecordCompany for the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseType",
+     "type": "ddexC:ReleaseType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the form in which a ddex:ReleaseCreator anticipates offering the ddex:Release to ddex:Consumers. This overrides the ddex:ReleaseType specified globally for the ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RelatedRelease",
+     "type": "ddexC:RelatedRelease",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Release (or a ddex:PhysicalProduct or a ddex:DigitalProduct derived from such a ddex:Release) which is related to this ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceGroup",
+     "type": "ddexC:ResourceGroup",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a group of some or all of the ddex:Resources in the ddex:Release. ResourceGroups are used to signal groupings or sequences of ddex:Resources within a ddex:Release. Examples include individual carriers in a multi-carrier ddex:Release or classical ddex:Work groupings as well as the default order of ddex:Resources within a ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddex:Release was or will be first made available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "OriginalReleaseDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the collection of tracks for the ddex:Release (e.g. the equivalent physical album on vinyl) was or will be first made available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:ReleaseSummaryDetailsByTerritory as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Release which may vary according to ddex:Territory of release.",
+   "comment": null
+  },
+  "ReleaseList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Release",
+     "type": "mwl:Release",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:DDEX ddex:Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:ReleaseList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of one or more ddex:Releases.",
+   "comment": null
+  },
+  "ResourceList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SoundRecording",
+     "type": "mwl:SoundRecording",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MIDI",
+     "type": "mwl:MIDI",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MIDI.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Video",
+     "type": "mwl:Video",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Image",
+     "type": "mwl:Image",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Image.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Text",
+     "type": "mwl:Text",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SheetMusic",
+     "type": "mwl:SheetMusic",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Software",
+     "type": "mwl:Software",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an item of ddex:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserDefinedResource",
+     "type": "mwl:UserDefinedResource",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:UserDefinedResource.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:ResourceList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of one or more ddex:Resources. ResourceList provides a simple means of aggregating ddex:Resources without any explicit sequencing or grouping: if it is needed, that is provided by the ddex:ResourceGroup ddex:Composite.",
+   "comment": null
+  },
+  "RightShare": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "RightShareId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers for the ddexC:RightShare.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightShareReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:RightShare within the ddex:Release which contains it. This is a ddex:LocalRightShareAnchor starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "RightShareCreationReferenceList",
+     "type": "ddexC:RightShareCreationReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:Creations contained in the ddexC:RightShare.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "TerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddexC:RightShare applies (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ExcludedTerritoryCode",
+       "type": "ddexC:TerritoryCode",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Territory to which the ddexC:RightShare does not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "RightsType",
+     "type": "ddexC:RightsType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of ddex:Right covered by the ddexC:RightShare. One of the ddex:Elements RightsType and ddex:UseType must be present. The RightsType is defined according to the jurisdiction of the ddex:Territory indicated in the iso3166a2:TerritoryCode ddex:XmlAttribute.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UseType",
+     "type": "ddexC:UseType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a nature of a ddex:Service, or a ddex:Release, as used by a ddex:Consumer. One of the ddex:Elements RightsType and ddex:UseType must be present.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserInterfaceType",
+     "type": "ddexC:UserInterfaceType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a physical interface by which a ddex:Consumer uses a ddex:Service or ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DistributionChannelType",
+     "type": "ddexC:DistributionChannelType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a distribution channel used to disseminate a ddex:Service or ddex:Release to a ddex:Consumer.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CarrierType",
+     "type": "ddexC:CarrierType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Carrier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CommercialModelType",
+     "type": "ddexC:CommercialModelType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the fundamental business model which applies (e.g. ddex:SubscriptionModel and ddex:PayAsYouGoModel). The ddex:CommercialModelType indicates how the ddex:Consumer pays for the ddex:Service or ddex:Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsController",
+     "type": "ddexC:RightsController",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:RightsController of Rights in a ddex:Creation.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ValidityPeriod",
+     "type": "ddexC:Period",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details about the ddex:Period of ddex:Time for which the ddexC:RightShare is valid.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "RightShareUnknown",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "The ddex:Flag indicating whether the ddex:RightSharePercentage is unknown (=True) or not (=False).",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "RightSharePercentage",
+       "type": "xs:string",
+       "min": "0",
+       "max": "1",
+       "def": "The share of the licensed Rights owned by the ddex:RightsController. ddexC:RightShare information is given as a xs:decimal value (e.g. '0.125' represents 12.5%) or as a fraction (e.g. '1/8' represents 12.5%).",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "TariffReference",
+     "type": "ddexC:TariffReference",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) that is to be applied to the ddexC:RightShare.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LicenseStatus",
+     "type": "ddex:LicenseStatus",
+     "min": "0",
+     "max": "1",
+     "def": "The legal status of a ddex:License for the ddexC:RightShare.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HasFirstLicenseRefusal",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether a ddex:RightsController retains the right of refusal regarding the granting of the first licence for creating a ddex:SoundRecording of a Musical ddex:Work (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "IsAssumedPublicDomainWork",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "A ddex:Flag indicating whether the ddex:MessageSender assumes that the ddex:Work is in the ddex:PublicDomain (=Yes) or not (=No) for the specified ddex:Territory.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "AssumedDateOfTransitionIntoPublicDomain",
+       "type": "xs:date",
+       "min": "1",
+       "max": "1",
+       "def": "The Date at which the the ddex:MessageSender assumes that the ddex:Work will be in the ddex:PublicDomain (in ISO 8601:2004 format: YYYY-MM-DD).",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    },
+    {
+     "kind": "element",
+     "name": "IsBestKnowledge",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether the ddex:RightShare description is provided as best knowledge by ddex:MessageSender (=Yes) or not (=No) in order to help the ddex:MessageRecipient in its licensing activities.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "HasRightsInDispute",
+       "type": "xs:boolean",
+       "min": "1",
+       "max": "1",
+       "def": "A ddex:Flag indicating whether some rights in a ddex:Creation are in dispute as to ownership and/or share percentage (=True) or not (=False).",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "RightShareRightShareReference",
+       "type": null,
+       "min": "1",
+       "max": "unbounded",
+       "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+       "comment": null,
+       "group": "choice",
+       "inline_simple": {
+        "def": null,
+        "comment": null,
+        "base": "xs:IDREF",
+        "pattern": "S[\\d\\-_a-zA-Z]+"
+       }
+      }
+     ]
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:RightShare as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the ddex:RightShare ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:RightShare data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:RightShare.",
+   "comment": null
+  },
+  "RightShareList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "RightShare",
+     "type": "mwl:RightShare",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:RightShare.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:RightShareList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of one or more ddex:RightShares.",
+   "comment": null
+  },
+  "RoyaltyRate": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "RoyaltyCode",
+     "type": "ddexC:RoyaltyCode",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddex:RoyaltyRate. Either this ddex:Element or ddex:RoyaltyAmount shall be present, but not both.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyAmount",
+     "type": "ddexC:RoyaltyAmount",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of a ddex:RoyaltyAmount. Either this ddex:Element or ddex:RoyaltyCode shall be present, but not both.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyRateCalculationType",
+     "type": "ddex:RoyaltyRateCalculationType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Type of ddex:RoyaltyRateCalculation according to the ddex:License or ddex:Claim conditions.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RoyaltyRateType",
+     "type": "ddex:RoyaltyRateType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Type of ddex:RoyaltyRate according to the ddex:License or ddex:Claim conditions.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing details of a ddex:RoyaltyRate.",
+   "comment": null
+  },
+  "SheetMusic": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SheetMusicType",
+     "type": "ddexC:SheetMusicType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SheetMusic is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SheetMusicId",
+     "type": "ddexC:SheetMusicId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectSheetMusicId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:SheetMusic within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "LanguageOfLyrics",
+     "type": "iso639a2:LanguageCode",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Language of the lyrics of the ddexC:SheetMusic (represented by an ISO 639-2 iso639a2:LanguageCode).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) related to the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:SheetMusic.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:SheetMusic was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SheetMusicDetailsByTerritory",
+     "type": "ddexC:SheetMusicDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddexC:SheetMusic which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:SheetMusic as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:SheetMusic ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:SheetMusic data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:SheetMusic.",
+   "comment": null
+  },
+  "Software": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SoftwareType",
+     "type": "ddexC:SoftwareType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:Software is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SoftwareId",
+     "type": "ddexC:SoftwareId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of the ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectSoftwareId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:Software within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the ddexC:Software.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:Software was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SoftwareDetailsByTerritory",
+     "type": "ddexC:SoftwareDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddexC:Software which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:Software as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:Software ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Software data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of an item of ddex:Software.",
+   "comment": null
+  },
+  "SoundRecording": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SoundRecordingType",
+     "type": "ddexC:SoundRecordingType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SoundRecordingId",
+     "type": "ddexC:SoundRecordingId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:SoundRecordingIds.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectSoundRecordingId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:SoundRecording within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:ReferenceTitle of the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InstrumentationDescription",
+     "type": "ddexC:Description",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing a ddex:Description of the ddex:Type of instrumentation of the MusicalWork(s) in the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsMedley",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether a ddex:Work used in the ddex:SoundRecording is a ddex:Medley (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsPotpourri",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is a ddex:Potpourri (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsInstrumental",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is instrumental (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBackground",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is used as background to other audio or audiovisual material (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsHiddenResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is hidden in some way from the ddex:Consumer (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBonusResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is additional to those on the original ddex:Release of which this is a ddex:Version (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsComputerGenerated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:SoundRecording is generated by a computer (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PerformerInformationRequired",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether performer information is required (=True) or not (=False) when communicating details of the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LanguageOfPerformance",
+     "type": "iso639a2:LanguageCode",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Language of the ddex:Performance recorded in the ddexC:SoundRecording (represented by an ISO 639-2 iso639a2:LanguageCode).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Duration of the ddexC:SoundRecording (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SoundRecordingCollectionReferenceList",
+     "type": "ddexC:SoundRecordingCollectionReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:Collections. The referenced ddex:Collection has to be of ddex:CollectionType ddex:AudioChapter.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:SoundRecording.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:SoundRecording was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MasteredDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:SoundRecording was originally mastered (either in analogue or digital form).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SoundRecordingDetailsByTerritory",
+     "type": "ddexC:SoundRecordingDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of the ddexC:SoundRecording which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:SoundRecording as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:SoundRecording ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:SoundRecording data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:SoundRecording.",
+   "comment": null
+  },
+  "Text": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "TextType",
+     "type": "ddexC:TextType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:Text is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TextId",
+     "type": "ddexC:TextId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectTextId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:Text within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the ddexC:Text.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:Text was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "TextDetailsByTerritory",
+     "type": "ddexC:TextDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddexC:Text which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:Text as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:Text ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Text data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:Text.",
+   "comment": null
+  },
+  "UserDefinedResource": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "UserDefinedResourceType",
+     "type": "ddexC:UserDefinedResourceType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the ddexC:UserDefinedResource is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserDefinedResourceId",
+     "type": "ddexC:UserDefinedResourceId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of the ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectUserDefinedResourceId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the ddexC:UserDefinedResource within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the ddexC:UserDefinedResource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserDefinedValue",
+     "type": "ddexC:UserDefinedValue",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:UserDefinedValue.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "UserDefinedResourceDetailsByTerritory",
+     "type": "ddexC:UserDefinedResourceDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of the ddexC:UserDefinedResource which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the ddexC:UserDefinedResource as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:UserDefinedResource ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:UserDefinedResource data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Resource whose ddex:Type is ddex:UserDefined.",
+   "comment": null
+  },
+  "Video": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "VideoType",
+     "type": "ddexC:VideoType",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:Type of the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsArtistRelated",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is related to an ddex:Artist (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VideoId",
+     "type": "ddexC:VideoId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of an ddex:Identifier of the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IndirectVideoId",
+     "type": "ddexC:MusicalWorkId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceReference",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Identifier (specific to the ddex:Message) of the mwl:Video within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:ID",
+      "pattern": "A[\\d\\-_a-zA-Z]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "VideoCueSheetReferenceList",
+     "type": "ddexC:VideoCueSheetReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": null,
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReferenceTitle",
+     "type": "ddexC:ReferenceTitle",
+     "min": "1",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the ddex:ReferenceTitle of the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Title",
+     "type": "ddexC:Title",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:Title of the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "InstrumentationDescription",
+     "type": "ddexC:Description",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing a ddex:Description of the ddex:Type of instrumentation of the MusicalWork(s) in the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsMedley",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether a ddex:Work used in the ddex:Video is a ddex:Medley (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsPotpourri",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is a ddex:Potpourri (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsInstrumental",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is instrumental (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBackground",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is used as background to other audio or audiovisual material (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsHiddenResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is hidden in some way from the ddex:Consumer (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IsBonusResource",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "The ddex:Flag indicating whether the mwl:Video is additional to those on the original ddex:Release of which this is a ddex:Version (=True) or not (=False).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PerformerInformationRequired",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Flag indicating whether performer information is required (=True) or not (=False) when communicating details of the ern:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LanguageOfPerformance",
+     "type": "iso639a2:LanguageCode",
+     "min": "0",
+     "max": "unbounded",
+     "def": "The ddex:Language of the ddex:Performance recorded in the mwl:Video (represented by an ISO 639-2 iso639a2:LanguageCode).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Duration",
+     "type": "xs:duration",
+     "min": "1",
+     "max": "1",
+     "def": "The ddex:Duration of the mwl:Video (using the ISO 8601:2004 PT[[hhH]mmM]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "RightsAgreementId",
+     "type": "ddexC:RightsAgreementId",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VideoCollectionReferenceList",
+     "type": "ddexC:SoundRecordingCollectionReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:Collections. The referenced ddex:Collection has to be of ddex:CollectionType ddex:VideoChapter.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceMusicalWorkReferenceList",
+     "type": "ddexC:ResourceMusicalWorkReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ResourceContainedResourceReferenceList",
+     "type": "ddexC:ResourceContainedResourceReferenceList",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current mwl:Video.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CreationDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the mwl:Video was created.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MasteredDate",
+     "type": "ddexC:EventDate",
+     "min": "0",
+     "max": "1",
+     "def": "A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the mwl:Video was originally mastered (either in analogue or digital form).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VideoDetailsByTerritory",
+     "type": "ddexC:VideoDetailsByTerritory",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of ddex:Descriptors and other attributes of the mwl:Video which may vary according to ddex:Territory of release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MusicalWorkRightsClaimType",
+     "type": "ddex:MusicalWorkRightsClaimType",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the mwl:Video as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsUpdated",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The ddex:Flag indicating whether the mwl:Video ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Video data with the now provided data.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of a ddex:Video.",
+   "comment": null
+  },
+  "WorkList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MusicalWork",
+     "type": "mwl:MusicalWork",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Composite containing details of a ddex:MusicalWork contained in a ddex:Resource.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The ddex:Language and script for the ddex:Elements of the WorkList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang[-scipt][-region][-variant]. This is represented in an XML schema as an XML ddex:Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A ddex:Composite containing details of one or more ddex:Works.",
+   "comment": null
+  },
+  "WorkRightShareReferenceList": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "WorkRightShareReference",
+     "type": null,
+     "min": "1",
+     "max": "unbounded",
+     "def": "A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:IDREF",
+      "pattern": "S[\\d\\-_a-zA-Z]+"
+     }
+    }
+   ],
+   "attrs": [],
+   "def": "A ddex:Composite containing a list of ddex:WorkRightShareReferences.",
+   "comment": null
+  }
+ },
+ "simpleTypes": {}
+}

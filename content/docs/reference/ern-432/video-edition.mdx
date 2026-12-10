@@ -1,0 +1,28 @@
+---
+title: "VideoEdition"
+description: "A Composite containing details of a VideoEdition that has been created based on the same content as the 'main' Video but specifically for a different encoding for the audio such…"
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a VideoEdition that has been created based on the same content as the 'main' Video but specifically for a different encoding for the audio such as immersive audio.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Type` | 0–1 | Optional | [EditionType](/reference/allowed-values/edition-type) (allowed values) | A Type of edition with regards to the audio part. The Type has to be provided if two VideoEditions are provided for the same Video. |
+| `ResourceId` | 1–n | Required, repeatable | [VideoId](/reference/ern-432/video-id) | A Composite containing details of a VideoId. |
+| `EditionContributor` | 0–n | Optional, repeatable | [EditionContributor](/reference/ern-432/edition-contributor) | A Composite containing details of a Contributor to the VideoEdition (but not all other editions). |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-432/p-line) | A Composite containing details of the PLine for the VideoEdition. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-432/c-line) | A Composite containing details of the CLine for the VideoEdition. |
+| `RecordingMode` | 0–1 | Optional | [RecordingMode](/reference/allowed-values/recording-mode) (allowed values) | A mode in which the VideoEdition is made, which includes audio channel configurations (mainly for stereo and surround sound) and audio object configurations (mainly for immersive audio). |
+| `TechnicalDetails` | 0–n | Optional, repeatable | [TechnicalVideoDetails](/reference/ern-432/technical-video-details) | A Composite containing technical details of the VideoEdition. |
+
+## Used in
+
+- [Video](/reference/ern-432/video) → `VideoEdition`

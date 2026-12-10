@@ -1,0 +1,41 @@
+---
+title: "Cue"
+description: "A Composite containing details of a Cue."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Cue.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CueUseType` | 0–1 | Optional | [CueUseType](/reference/ern-432/cue-use-type) | A Composite containing details of a UseType of the Cue. It can be expected that this element will be contractually mandatory in many communications of cue sheets to music rights societies. |
+| `CueThemeType` | 0–1 | Optional | [CueThemeType](/reference/ern-432/cue-theme-type) | A Composite containing details of a ThemeType for the Creation referenced in the Cue. |
+| `CueVocalType` | 0–1 | Optional | [CueVocalType](/reference/ern-432/cue-vocal-type) | A Composite containing details of a VocalType for the Creation referenced in the Cue. |
+| `CueVisualPerceptionType` | 0–1 | Optional | [CueVisualPerceptionType](/reference/ern-432/cue-visual-perception-type) | A Composite containing details of a VisualPerceptionType for the Creation referenced in the Cue. |
+| `CueOrigin` | 0–1 | Optional | [CueOrigin](/reference/ern-432/cue-origin) | A Composite containing details of a CueOrigin for the Cue. It can be expected that this element will be contractually mandatory in many communications of cue sheets to music rights societies. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `ResourceId` | 1 | Required | [ResourceId](/reference/ern-432/resource-id) | A Composite containing details of a ResourceId. |
+| ↳ `WorkId` | 1 | Required | [MusicalWorkId](/reference/ern-432/musical-work-id) | A Composite containing details of a WorkId. |
+| `DisplayTitleText` | 0–n | Optional, repeatable | [DisplayTitleText](/reference/ern-432/display-title-text) | A Composite containing details of a Title of the Work referenced in the Cue, as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. One such element is required for each DisplayTitle element and its content typically provides the same information as the concatenation of the DisplayTitle's sub-elements. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a Title of the Work referenced in the Cue, as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `FormalTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a FormalTitle of the Cue. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `GroupingTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a GroupingTitle of the Cue. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `Contributor` | 0–n | Optional, repeatable | [Contributor](/reference/ern-432/contributor) | A Composite containing details of a Contributor of the Work referenced in the Cue. |
+| `IsDance` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a Creation contains dancing (=true) or not (=false). |
+| `HasMusicalContent` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Creation referenced in the Cue contains musical content such as a SoundRecording or a MusicalWork (=true) or not (=false). |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-432/p-line) | A Composite containing details of the PLine for the Cue. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-432/c-line) | A Composite containing details of the CLine for the Cue. |
+| `StartTime` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The start time of the Creation, measured from the start of the Resource from which the CueSheet is referenced (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the use of the Creation that is referenced in the CueCreationReference (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `EndTime` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The end time of the Creation, measured from the start of the Resource from which the CueSheet is referenced (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [CueSheet](/reference/ern-432/cue-sheet) → `Cue`

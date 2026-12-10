@@ -1,0 +1,23 @@
+---
+title: "TransferredRightShareList"
+description: "A Composite containing details of one or more transferred RightShares."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more transferred RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `IsPartial` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the CatalogTransfer is partial (=true) or not (=false). If this Flag is set to true, the list of RightShares is a sub-set of all the catalog's RightShares and defines the Works that are actually transferred. If this Flag is set to false, the full Catalog is transferred, even if the list of RightShares is only a sub-set of the catalog's RightShares. |
+| `TransferredRightShare` | 1–n | Required, repeatable | [TransferredRightShare](/reference/lod-10/transferred-right-share) | A Composite containing details of RightShares before and after a transfer of rights. |
+
+## Used in
+
+- [CatalogTransfer](/reference/lod-10/catalog-transfer) → `TransferredRightShareList`

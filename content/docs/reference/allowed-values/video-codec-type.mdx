@@ -1,0 +1,46 @@
+---
+title: "VideoCodecType"
+description: "A Type of VideoCodec."
+---
+
+**Allowed value set** · 18 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of VideoCodec.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AVC` | Advanced Video Coding as specified in ISO/IEC 14496-10 and ITU-T H.264. |
+| `H.261` | A VideoCodec as specified in ITU-T H.261. |
+| `H.263` | A VideoCodec as specified in ITU-T H.263. |
+| `HEVC` | High Efficiency Video Coding, also referred to as MPEG-H Part 2 or ITU-T H.265, a VideoCodec defined by ISO/IEC 23008-2. |
+| `MPEG-1` | A VideoCodec defined by the Moving Pictures Expert Group and specified in ISO/IEC 11172-2. |
+| `MPEG-2` | A VideoCodec defined by the Moving Pictures Expert Group and specified in ISO/IEC 13818-2. |
+| `MPEG-4` | A VideoCodec defined by the Moving Pictures Expert Group and specified in ISO/IEC 14469-2. |
+| `ProRes-422` | Apple ProRes 422, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `ProRes-422_HQ` | Apple ProRes 422 HQ, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `ProRes-422_LT` | Apple ProRes 422 LT, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `ProRes-422_Proxy` | Apple ProRes 422 Proxy, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `ProRes-4444` | Apple ProRes 4444, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `ProRes-4444_XQ` | Apple ProRes 4444 XQ, a VideoCodec developed by Apple Inc. as specified in RDD 36:2015 'SMPTE Registered Disclosure Doc: Apple ProRes Bitstream Syntax and Decoding Process'. |
+| `RealVideo` | Real Video as developed by RealNetworks Inc. |
+| `Shockwave` | Shockwave as developed by Macromedia Inc. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WMV` | Windows Media Video as developed by Microsoft Corp. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [VideoCodecType](/reference/ern-383/video-codec-type) | `(value)` |
+| ERN 4.3.2 | [VideoCodecType](/reference/ern-432/video-codec-type) | `(value)` |
+| MLC 1.4.1 | [VideoCodecType](/reference/mlc-141/video-codec-type) | `(value)` |
+| RDR-N 1.5 | [VideoCodecType](/reference/rdr-n-15/video-codec-type) | `(value)` |

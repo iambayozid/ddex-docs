@@ -1,0 +1,61 @@
+---
+title: Message structure
+description: The two ERN 4 messages, their root attributes, and every top-level section with when to use it.
+---
+
+ERN 4.3.2 defines two messages:
+
+| Message | Purpose |
+| --- | --- |
+| [`NewReleaseMessage`](/reference/ern-432/new-release-message) | Everything: new releases, metadata updates, deal changes **and takedowns**. |
+| [`PurgeReleaseMessage`](/reference/ern-432/purge-release-message) | Removing a release and **all of its metadata** from the recipient's systems, for example a release delivered by mistake or a corrupt delivery. Rarely used. See [Takedowns](/ern/lifecycle/takedowns#purge-vs-takedown). |
+
+ERN 3 also had `CatalogListMessage` and an `UpdateIndicator`. Both are gone in ERN 4.
+
+## Root attributes
+
+| Attribute | Required? | What it does | Example |
+| --- | --- | --- | --- |
+| `AvsVersionId` | **Yes** | Version of the allowed-value-set file used | `12` |
+| `LanguageAndScriptCode` | **Yes** | Default language and script of all text | `en`, `ja-Jpan` |
+| `ReleaseProfileVersionId` | Strongly recommended | The [release profile](/ern/release-profiles) followed | `Audio` |
+| `ReleaseProfileVariantVersionId` | When applicable | Profile variant(s), space-separated | `BoxedSet Classical` |
+
+## Top-level sections, in order
+
+| # | Section | Card. | What it holds | Use it when | Skip it when |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [`MessageHeader`](/ern/message/message-header) | 1 | Sender, recipient, message ID, timestamp | Always | Never |
+| 2 | [`ReleaseAdmin`](/ern/message/other-sections#releaseadmin) | 0–n | Who at the label may administer the release in the DSP's console | The DSP offers per-release console access groups | You have no such arrangement |
+| 3 | [`PartyList`](/ern/message/party-list) | 1 | Every artist, contributor, label and rights controller | Always | Never |
+| 4 | [`CueSheetList`](/ern/message/other-sections#cuesheetlist) | 0–1 | Cue sheets: music used inside videos | Long-form video, TV, film | Audio releases |
+| 5 | [`ResourceList`](/ern/message/resource-list) | 1 | Recordings, videos, images, texts, sheet music, software, with their files | Always | Never |
+| 6 | [`ChapterList`](/ern/message/other-sections#chapterlist) | 0–1 | Chapters inside long resources | Concert films, audiobooks with chapters | Normal tracks |
+| 7 | [`ReleaseList`](/ern/message/release-list) | 1 | Main release, track releases, clip releases | Always | Never |
+| 8 | [`DealList`](/ern/message/deal-list) | 0–1 | Deals and visibility | Always for live products | **Only** for a takedown of every deal, or a metadata-only exchange agreed with the partner |
+| 9 | [`SupplementalDocumentList`](/ern/message/other-sections#supplementaldocumentlist) | 0–1 | Extra documents (for example a PDF with licensing terms) | Agreed with partner | Usually |
+
+Elements must appear in **this order**. The order of the items inside each list is also fixed by the schema. In the `ResourceList` it is: all `SoundRecording`s, then `Video`s, `Image`s, `Text`s, `SheetMusic`, `Software`.
+
+## How the sections connect
+
+```text
+DealList/ReleaseDeal/DealReleaseReference ──▶ ReleaseList/*/ReleaseReference (R…)
+ReleaseList/Release/ResourceGroup/…/ReleaseResourceReference ──▶ ResourceList/*/ResourceReference (A…)
+ReleaseList/TrackRelease/ReleaseResourceReference ──▶ ResourceList/*/ResourceReference (A…)
+DisplayArtist/ArtistPartyReference, Contributor/ContributorPartyReference,
+ReleaseLabelReference, RightsControllerPartyReference ──▶ PartyList/Party/PartyReference (P…)
+Deal/DealTechnicalResourceDetailsReferenceList ──▶ …/TechnicalDetails/TechnicalResourceDetailsReference (T…)
+Release/ReleaseVisibilityReference ──▶ DealList/ReleaseVisibility/VisibilityReference (V…)
+Video/VideoCueSheetReference ──▶ CueSheetList/CueSheet/CueSheetReference (Q…)
+*/…ChapterReference ──▶ ChapterList/Chapter/ChapterReference (X…)
+```
+
+Every arrow is an `xs:IDREF`. A reference to an anchor that does not exist fails schema validation.
+
+## Unknown values and contractual fields
+
+From ERN Part 1:
+
+- If a **mandatory** value is unknown, use `#unknown#` (strings), `9999-01-01` (dates), `9999-01-01T99:01:01` (date-times) or `PT99H01M01S` (durations).
+- Fields required by your agreement with the recipient are mandatory even if the XSD marks them optional.

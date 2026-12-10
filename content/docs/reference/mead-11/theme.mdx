@@ -1,0 +1,34 @@
+---
+title: "Theme"
+description: "A Composite containing details of a Theme."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Theme.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Value` | 1 | Required | [ThemeValue](/reference/mead-11/theme-value) | A Composite containing details of a Theme value. |
+| `Description` | 0–n | Optional, repeatable | [TextWithoutTerritory](/reference/mead-11/text-without-territory) | A Composite containing a Description of the Theme. |
+| `LanguageAndScriptOfTheme` | 0–n | Optional, repeatable | string | A Language and script of the Theme as defined in IETF RfC 5646, provided as lang\[-script\]\[-region\]\[-variant\]. |
+| `TerritoryOfThemeDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Theme applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ThemeType` | Optional | [MoodOrThemeType](/reference/allowed-values/mood-or-theme-type) (allowed values) | A Type of Theme according to its scope. This is represented in an XML schema as an XML Attribute. Absence of the attribute means that it could be either Lyrics or Melody or LyricsAndMelody. |
+
+## Used in
+
+- [ReleaseInformation](/reference/mead-11/release-information) → `Theme`
+- [ResourceInformation](/reference/mead-11/resource-information) → `Theme`
+- [WorkInformation](/reference/mead-11/work-information) → `Theme`

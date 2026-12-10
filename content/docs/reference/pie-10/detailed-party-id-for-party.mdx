@@ -1,0 +1,36 @@
+---
+title: "DetailedPartyIdForParty"
+description: "A Composite containing details of a PartyId."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a PartyId.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DetailedPartyIdForParty to disambiguate it from the basic PartyId Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISNI` | 0–1 | Optional | string | An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax \[0-9\]\{15\}\[X0-9\] using XML Schema in the future. |
+| `DPID` | 0–1 | Optional | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Party according to the DdexPartyId standard DDEX-DPID. |
+| `IpiNameNumber` | 0–1 | Optional | string matching `[0-9]{11}` | An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits. |
+| `IPN` | 0–1 | Optional | string | An International Performer Number, an IPDA Identifier. |
+| `CisacSocietyId` | 0–1 | Optional | string | A CISAC Society Identifier, a CISAC standard Identifier for music rights societies. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/pie-10/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Party. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsDeprecated` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides a deprecated values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `PartyId`
+- [RelatedParty](/reference/pie-10/related-party) → `PartyId`

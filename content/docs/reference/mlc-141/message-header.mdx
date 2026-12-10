@@ -1,0 +1,35 @@
+---
+title: "MessageHeader"
+description: "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageThreadId` | 0–1 | Optional | string | A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together. |
+| `MessageId` | 1 | Required | string | A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId. |
+| `MessageFileName` | 0–1 | Optional | string | The FileName, possibly including the FilePath, of the XML File containing the current Message. |
+| `MessageSender` | 1 | Required | [MessagingPartyWithoutCode](/reference/mlc-141/messaging-party-without-code) | A Composite containing details of the MessageSender. |
+| `SentOnBehalfOf` | 0–1 | Optional | [MessagingPartyWithoutCode](/reference/mlc-141/messaging-party-without-code) | A Composite containing details of the Party on whose behalf the Message is sent. |
+| `MessageRecipient` | 1–n | Required, repeatable | [MessagingPartyWithoutCode](/reference/mlc-141/messaging-party-without-code) | A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information. |
+| `MessageCreatedDateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime on which the Message was created (the only allowed format is ISO 8601:2004: YYYY-MM-DDThh:mm:ssTZD). |
+| `MessageAuditTrail` | 0–1 | Optional | [MessageAuditTrail](/reference/mlc-141/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| `MessageControlType` | 0–1 | Optional | [MessageControlType](/reference/allowed-values/message-control-type) (allowed values) | The indicator used to distinguish a live Message from a test Message. |
+
+## Used in
+
+- [DeclarationOfRevenueMessage](/reference/mlc-141/declaration-of-revenue-message) → `MessageHeader`
+- [DeclarationOfSoundRecordingRightsClaimMessage](/reference/mlc-141/declaration-of-sound-recording-rights-claim-message) → `MessageHeader`
+- [RequestSoundRecordingInformationMessage](/reference/mlc-141/request-sound-recording-information-message) → `MessageHeader`
+- [RevokeSoundRecordingRightsClaimMessage](/reference/mlc-141/revoke-sound-recording-rights-claim-message) → `MessageHeader`
+- [RightsClaimStatusUpdateMessage](/reference/mlc-141/rights-claim-status-update-message) → `MessageHeader`
+- [SalesReportMessage](/reference/mlc-141/sales-report-message) → `MessageHeader`

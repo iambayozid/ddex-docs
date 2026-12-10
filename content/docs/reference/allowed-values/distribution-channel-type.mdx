@@ -1,0 +1,42 @@
+---
+title: "DistributionChannelType"
+description: "A Type of DistributionChannel used to disseminate a Service or Release to a Consumer."
+---
+
+**Allowed value set** · 16 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of DistributionChannel used to disseminate a Service or Release to a Consumer.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AsPerContract` | A Type of an Entity used when a MessageSender wishes to indicate that the value within the allowed value set is defined by the contractual relationship between MessageSender and MessageRecipient. |
+| `Broadcast` | To Deliver a Resource using radio waves on the radio frequency portion of the electromagnetic spectrum. |
+| `Cable` | A DistributionChannel in which Releases are transmitted via a cable network as used by, e.g., cable TV providers. |
+| `Internet` | A DistributionChannel in which Releases are transmitted via the Internet. |
+| `InternetAndMobile` | A DistributionChannel in which Releases are transmitted via either Internet or MobileTelephone. This is often referred to as dual delivery. |
+| `IPTV` | A DistributionChannel in which Releases are transmitted via Internet Protocol Television networks. |
+| `MobileTelephone` | A wireless DistributionChannel in which Releases are transmitted via mobile telephony networks, including 1G, 2G, 2.5G and 3G networks. |
+| `Narrowcast` | To Deliver a Resource to a specific list of recipients, by terrestrial or satellite transmission. |
+| `OnDemandStream` | To Stream a Release with full interactivity. |
+| `PeerToPeer` | A DistributionChannel in which Releases are transmitted via computer networks that rely primarily on the computing power and bandwidth of the participants in the network rather than concentrating on a relatively low number of servers. |
+| `Physical` | Distribution of Releases via physical Carriers, such as CDs. |
+| `Satellite` | DistributionChannel in which Releases are transmitted via satellites. |
+| `Simulcast` | To Stream simultaneously over two or more different media systems or channels. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Webcast` | To Deliver a Resource over the Internet using streaming technology. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [DistributionChannelType](/reference/ern-383/distribution-channel-type) | `(value)` |
+| US Musical Work Licensing Choreography 1.0.1 | [DistributionChannelType](/reference/mwl-us-101/distribution-channel-type) | `(value)` |

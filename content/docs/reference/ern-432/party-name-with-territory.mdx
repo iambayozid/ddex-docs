@@ -1,0 +1,44 @@
+---
+title: "PartyNameWithTerritory"
+description: "A Composite containing details of a PartyName."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyNameWithTerritory to disambiguate it from the basic PartyName Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FullName` | 1 | Required | [Name](/reference/ern-432/name) | A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles). |
+| `FullNameAsciiTranscribed` | 0–1 | Optional | string | The FullName transcribed using 7-bit ASCII code. |
+| `FullNameIndexed` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The). |
+| `NamesBeforeKeyName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc). |
+| `KeyName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName. |
+| `NamesAfterKeyName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names. |
+| `AbbreviatedName` | 0–1 | Optional | [Name](/reference/ern-432/name) | A Composite containing a short version of the PartyName (e.g. for use on devices with a small display). |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+| `@IsNickname` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Name is a nickname (=true) or not (=false). A nickname is a substitute for the proper name (e.g. an affective or diminutive name) and not to be confused with a pseudonym or a stage name. This is represented in an XML schema as an XML Attribute. |
+| `@IsStageName` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Name is a stage name (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsLegalName` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Name is a legal name (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the PartyName applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. This is represented in an XML schema as an XML Attribute. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+| `@IsInOriginalLanguage` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Name is in its original Language (=true) or not (=false). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Brand](/reference/ern-432/brand) → `BrandName`
+- [Party](/reference/ern-432/party) → `PartyName`
+- [PartyWithRole](/reference/ern-432/party-with-role) → `PartyName`

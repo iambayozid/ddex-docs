@@ -1,0 +1,38 @@
+---
+title: "SoundRecordingType"
+description: "A Type of SoundRecording."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of SoundRecording.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AudioStem` | An unedited audio Recording that was recorded as part of a Session, but that has not been incorporated into the final version. |
+| `Clip` | A SoundRecording that contains only clips. |
+| `MusicalWorkReadalongSoundRecording` | A SoundRecording to read along to, and interact with, stories and songs, embodying a MusicalWork. |
+| `MusicalWorkSoundRecording` | A SoundRecording embodying a MusicalWork. |
+| `NonMusicalWorkReadalongSoundRecording` | A SoundRecording to read along to, and interact with, stories and songs, not embodying a MusicalWork. |
+| `NonMusicalWorkSoundRecording` | A SoundRecording which does not embody a MusicalWork. Examples: a SoundRecording of an Artist Interview or a Monologue. |
+| `SpokenWordSoundRecording` | A SoundRecording containing spoken words with or without background music. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [SoundRecordingType](/reference/ern-383/sound-recording-type) | `(value)` |
+| ERN 4.3.2 | [SoundRecordingType](/reference/ern-432/sound-recording-type) | `(value)` |
+| MLC 1.4.1 | [SoundRecordingType](/reference/mlc-141/sound-recording-type) | `(value)` |
+| RDR-N 1.5 | [SoundRecordingType](/reference/rdr-n-15/sound-recording-type) | `(value)` |
+| RIN 2.1 | [SoundRecordingType](/reference/rin-21/sound-recording-type) | `(value)` |

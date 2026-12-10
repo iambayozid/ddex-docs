@@ -1,0 +1,25 @@
+---
+title: "FirstPublicationDate"
+description: "A Composite containing details of a FirstPublicationDate."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a FirstPublicationDate.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the FirstPublicationDate applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/rin-21/sound-recording) → `FirstPublicationDate`

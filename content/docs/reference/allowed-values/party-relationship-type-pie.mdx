@@ -1,0 +1,54 @@
+---
+title: "PartyRelationshipType_PIE"
+description: "A Type of relationship between two Parties."
+---
+
+**Allowed value set** · 29 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Parties.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `HasAffiliateMember` | A PartyRelationshipType of a Party where the related Party is an affiliate member (i.e. someone who is in effect a band member, but who is not mentioned in a band contract). |
+| `HasFullMember` | A PartyRelationshipType of a Party where the related Party is a full member (i.e. someone who is mentioned in a band contract). |
+| `HasMember` | A PartyRelationshipType of a Party where the related Party is a member. |
+| `HasPart` | A PartyRelationshipType of a Party of which the related Party is a part (e.g. a department, but not a member of an organization nor a subsidiary). |
+| `IsAffiliateMemberOf` | A PartyRelationshipType of a Party where it is an affiliate member (i.e. someone who is in effect a band member, but who is not mentioned in a band contract) of the related Party. |
+| `IsCharacterPlayedBy` | A PartyRelationshipType of a Party where it is the Character played by the related NaturalPerson. |
+| `IsChildOf` | A PartyRelationshipType of a Party where it is a child of the related Party. |
+| `IsChildOrganizationOf` | A PartyRelationshipType of a Party where it is a sub-organization of the related Party. |
+| `IsCoAuthorOf` | A PartyRelationshipType of a Party where it is a co-author of the related Party. |
+| `IsCoContributorOf` | A PartyRelationshipType of a Party where it is a co-contributor of the related Party. |
+| `IsConsideredTheSameAs` | A PartyRelationshipType of a Party where it is considered to be the same as the related Party in certain contexts. |
+| `IsCoPerformerOf` | A PartyRelationshipType of a Party where it is a co-performer of the related Party. |
+| `IsDuplicateOf` | A PartyRelationshipType of a Party where it is the same as the related Party. |
+| `IsFullMemberOf` | A PartyRelationshipType of a Party where it is a full member (i.e. someone who is mentioned in a band contract) of the related Party. |
+| `IsHomonymOf` | A PartyRelationshipType of a Party where it is a homonym of the related Party. |
+| `IsInfluencedBy` | The Relator between a Party and another Party that has an artistic influence on it. Relationships that are coupled to a creation by the related Party should be documented using the ArtisticInfluence element. |
+| `IsInfluencerOf` | The Relator between a Party and another Party that is artistically influenced by it. Relationships that are coupled to a creation by the related Party should be documented using the ArtisticInfluence element. |
+| `IsMarriedTo` | The Relator between a Person and another Person that is married to it. |
+| `IsMemberOf` | A PartyRelationshipType of a Party where it is a member of the related Party. |
+| `IsNaturalPersonOf` | A PartyRelationshipType of a Party where it is the NaturalPerson of the related StagePersona. |
+| `IsParentOf` | A PartyRelationshipType of a Party where it is a parent of the related Party. |
+| `IsParentOrganizationOf` | A PartyRelationshipType of a Party where it is a parent organization of the related Party. |
+| `IsPartOf` | A PartyRelationshipType of a Party where it is a part of the related Party (e.g. a department, but not a member of an organization nor a subsidiary). |
+| `IsPlayingCharacter` | A PartyRelationshipType of a Party where it is the NaturalPerson playing the related Character. |
+| `IsPseudonymOf` | A PartyRelationshipType of a Party where it is the same NaturalPerson as the related Party, but with a different Name. |
+| `IsRelatedTo` | The Relator between a Person and another Person that is a relative. |
+| `IsRelatedStagePersonaOf` | A PartyRelationshipType of a Party where it is the StagePersona of a Party that also has the related StagePersona. |
+| `IsStagePersonaOf` | A PartyRelationshipType of a Party where it is the StagePersona of the related NaturalPerson. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [PartyRelationshipType](/reference/pie-10/party-relationship-type) | `(value)` |

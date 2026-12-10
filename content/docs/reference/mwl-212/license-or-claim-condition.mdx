@@ -1,0 +1,54 @@
+---
+title: "LicenseOrClaimCondition"
+description: "A ddex:Composite containing details of conditions and/or limitations for Usages."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of conditions and/or limitations for Usages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimConditionReference` | 1 | Required | ID matching `E[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the LicenseOrClaimCondition within the ddex:Release or ddex:Creation which contains it. This is a ddex:LocalLicenseOrClaimConditionAnchor starting with the letter E. |
+| `Usage` | 0–n | Optional, repeatable | Usage | A ddex:Composite containing ddex:Types and number of Usages of the ddex:Release. |
+| `RoyaltyRate` | 0–n | Optional, repeatable | [RoyaltyRate](/reference/mwl-212/royalty-rate) | A ddex:Composite containing details of a ddex:RoyaltyRate. |
+| `PercentageRate` | 0–n | Optional, repeatable | [PercentageRate](/reference/mwl-212/percentage-rate) | A ddex:Composite containing details of a ddex:PercentageRate. |
+| `AdvanceAmount` | 0–1 | Optional | RoyaltyAmount | An ddex:Amount which is paid in advance. |
+| `GuaranteedAmount` | 0–1 | Optional | GuaranteedAmount | An ddex:Amount which is guaranteed, |
+| `MinimumFeePerUse` | 0–1 | Optional | decimal number | A minimum fee to be paid per use. |
+| `IsPdArrangement` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether the ddex:MusicalWork is an Arrangement of a ddex:Work in the ddex:PublicDomain (=Yes) or not (=No). |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsControlledCompositionClause` | 1 | Required | boolean (`true` / `false`) | A ddex:Flag indicating whether a clause is a controlled composition clause (=True) or not (=False). |
+| ↳ `ControlledCompositionClause` | 1 | Required | [ControlledCompositionClause](/reference/mwl-212/controlled-composition-clause) | A ddex:Composite containing details of a controlled composition clause. |
+| `IsPerUseRoyaltyPayment` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether all the rate fields are to be paid per use (=True) or as a one-off payment (=False). |
+| `IsFavoredNationClause` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating that the royalty rate terms will be overridden if someone else is paid more (=True) or not (=False). |
+| `IsApplicableToPredominantlyMusicReleasesOnly` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether conditions are applicable to predominantly musical ddex:Releases only (=True) or not (=False). |
+| `TaxRate` | 0–1 | Optional | TaxRate | A ddex:Composite containing details of a ddex:TaxRate applicable to the total ddex:Amount to be paid. |
+| `CalculationType` | 0–n | Optional, repeatable | CalculationType | A ddex:Composite containing details of a ddex:Type of ddex:Calculation method used by which the royalties are to be determined. This is a text string with no prescribed allowed values. |
+| `DocumentationReference` | 0–n | Optional, repeatable | AdditionalInformation | A ddex:Composite containing an ddex:Annotation referring to documentation. |
+| `RateValidity` | 0–1 | Optional | [RateValidity](/reference/mwl-212/rate-validity) | A ddex:Composite containing details of the context (such as ddex:Dates, number of uses) in which the ddex:Rate is valid. The default is that the ddex:Rate applies indefinitely from the xs:date of issue of the Licence. |
+| `TariffReference` | 0–1 | Optional | TariffReference | A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) regarding the Usage. |
+| `PriceInformation` | 0–1 | Optional | PriceInformation | A ddex:Composite containing details of a ddex:Price at which the ddex:Release is to be offered. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsPromotional` | 1 | Required | boolean (`true` / `false`) | The ddex:Flag indicating whether a special ddex:Deal is made between the ddex:Licensor and the ddex:Licensee (=True) or not (=False) regarding the royalties or payments due to be paid for Releases distributed under this ddex:Deal. |
+| ↳ `PromotionalCode` | 1 | Required | PromotionalCode | A ddex:Composite containing details of a ddex:PromotionalCode. |
+| `AdditionalInformation` | 0–1 | Optional | AdditionalInformation | A ddex:Composite containing supporting information on the Usage. |
+| `TechnicalInstantiation` | 0–1 | Optional | TechnicalInstantiation | A ddex:Composite containing technical details of the ddex:Release. |
+| `LicenseOrClaimConditionReferenceList` | 0–1 | Optional | [LicenseOrClaimConditionReferenceList](/reference/mwl-212/license-or-claim-condition-reference-list) | A ddex:Composite containing details of one or more ddex:References contained in the mwl:LicenseOrClaimCondition. The condition only applies when the ddex:Work is used in the context of the ddex:Releases or ddex:Resources referenced in this element. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the LicenseOrClaimCondition ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided LicenseOrClaimCondition data with the now provided data. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the LicenseOrClaimCondition as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimConditionList](/reference/mwl-212/license-or-claim-condition-list) → `LicenseOrClaimCondition`

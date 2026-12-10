@@ -1,0 +1,25 @@
+---
+title: "ManuscriptShare"
+description: "A Composite containing details of a MusicalWorkManuscriptShare which is related to another RightShare."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a MusicalWorkManuscriptShare which is related to another RightShare.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `BaseRightShare` | 1 | Required | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for the BaseRightShare (specific to this message). This is a LocalRightShareAnchorReference starting with the letter S. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage is unknown (=true) or not (=false). |
+| ↳ `RightSharePercentage` | 1 | Required | [Percentage](/reference/lod-10/percentage) | The absolute percentage of rights in the Work that are delegated. This information is given as a xs:decimal value with up to 6 digits (e.g. '12.5' represents 12.5%). |
+
+## Used in
+
+- [IsFollowerInTitleOf](/reference/lod-10/is-follower-in-title-of) → `ManuscriptShare`

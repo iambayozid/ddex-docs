@@ -1,0 +1,23 @@
+---
+title: "ReportMessageType"
+description: "A Type of declaration Message in a DDEX namespace."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of declaration Message in a DDEX namespace.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DsrSalesReportMessage` | A DSR SalesReportMessage. |
+| `RdrNSalesReportMessage` | A Message in the Recording Data and Rights Notification Standard used by one Music Licensing Company to inform a second Music Licensing Company about unit sales of Releases in electronic or physical formats. |
+| `RevenueDeclarationMessage` | A Message in the Recording Data and Rights Revenue Reporting Standard for declaring revenues. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

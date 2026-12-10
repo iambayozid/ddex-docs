@@ -1,0 +1,28 @@
+---
+title: "DiscrepancyType"
+description: "A Type of Discrepancy."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Discrepancy.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `CalculationError` | A calculation in the information supporting the claim or invoice information appears to be mathematically wrong or does not match the recipient's expected value. |
+| `DuplicatedClaimInMessage` | The claim appears to be a duplicate of a claim made in the same Claim Detail Message. |
+| `ClaimBasis` | The Licensee has detected a discrepancy between the claim basis as permitted under the contract between Licensee and Licensor and the claim basis as communicated in the Claim Detail Message. |
+| `OriginallyStatedClaimDoesNotMatch` | Value in original Claim field in the CDMCor does not match the 'claim' in the original claim. |
+| `Overclaim` | The invoice detail appears to pertain to a claim an item that has already been invoiced. |
+| `OverclaimBySameLicensor` | The relevant MusicalWork has been over-claimed by one single Licensor in the Claim Detail Message to which the Claim Detail Discrepancy Notification is a response to. |
+| `PreviouslyInvoiced` | The relevant Musical Work has been over-claimed. |
+| `SalesDataIncorrect` | The sales data used to calculate the royalties is suggested to be incorrect. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

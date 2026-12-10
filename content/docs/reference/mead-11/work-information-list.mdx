@@ -1,0 +1,22 @@
+---
+title: "WorkInformationList"
+description: "A Composite containing detailed information about one or more Works"
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing detailed information about one or more Works
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `WorkInformation` | 1–n | Required, repeatable | [WorkInformation](/reference/mead-11/work-information) | A Composite containing detailed information about a Work. |
+
+## Used in
+
+- [MeadMessage](/reference/mead-11/mead-message) → `WorkInformationList`

@@ -1,0 +1,32 @@
+---
+title: "DisplayArtist"
+description: "A Composite containing details of a DisplayArtist of a Resource."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a DisplayArtist of a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `TitleDisplayInformation` | 0–n | Optional, repeatable | [TitleDisplayInformation](/reference/rin-21/title-display-information) | A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to displaying the DisplayArtist information). |
+| `ArtisticRole` | 1–n | Required, repeatable | [ContributorRole](/reference/rin-21/contributor-role) | A Composite containing details of a ContributorRole played by the DisplayArtist. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the Resource DisplayArtist in a group of Artists that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Project](/reference/rin-21/project) → `DisplayArtist`
+- [SampledSoundRecording](/reference/rin-21/sampled-sound-recording) → `DisplayArtist`
+- [SoundRecording](/reference/rin-21/sound-recording) → `DisplayArtist`

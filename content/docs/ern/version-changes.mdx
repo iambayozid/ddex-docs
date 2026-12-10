@@ -1,0 +1,55 @@
+---
+title: What changed in each ERN 4 version
+description: ERN 4.0 to 4.3.2. What each version added, renamed or removed, and what to watch for when upgrading.
+---
+
+| Version | Namespace | Highlights |
+| --- | --- | --- |
+| **4.3.2** | `http://ddex.net/xml/ern/432` | Fixes the datatype of `Brand/BrandId`. **The current version: use this.** |
+| **4.3.1** | `…/ern/431` | `AdditionalTitle` removed (use MEAD); `FormalTitle` + `GroupingTitle` added for classical; `Brand` composite (film franchises…); `ContainsAI` and `AiContribution`; `SpecialDisplayArtist` / `SpecialContributor` (`VariousArtists`, `Traditional`, `GenerativeAI`); `Genre` renamed **`DisplayGenre`** |
+| **4.3** | `…/ern/43` | Mandatory `SoundRecordingEdition` (immersive and non-immersive editions in one recording); standalone clips + `ClipRelease`; `ApplyClassicalProfileVariant`; `HasVocalPerformance`, `HasForegroundVocalPerformance`; `Type` split into `Type` + `RecordingFormat`; segment-level `RelatedResource` and rights claim policies; territorial visibility dates; `DoNotDisplayDates`; new codecs for immersive audio. **Not fully backwards compatible.** |
+| **4.2** | `…/ern/42` | Session information; genre categories; dialects in language codes; label staff access requests; encodings and relationships; **`AvsVersionId` mandatory**; `ReleaseVisibility` / `TrackReleaseVisibility`; deal start mandatory |
+| **4.1.1** | `…/ern/411` | `Synopsis`/`Keywords` on `Release` and `TrackRelease`; `IsCredited`; aligned rights controllers; label hierarchies; `IsCover`; preview date rules |
+| **4.1** | `…/ern/41` | Simpler takedowns (also back-ported to ERN 3); supplementary XML files (MEAD); `TitleDisplayInformation`; `DisplayCredits`; letter-based track sequences; alignment with RIN and RDR |
+| **4.0** | `…/ern/40` | The redesign: `PartyList`, `TrackRelease`, `DisplayArtistName`, no `DetailsByTerritory` |
+
+## Also new in the 4.3 line (useful extras)
+
+- `IsHiResMusic` / `HiResMusicDescription`
+- `IsSoundtrack`, `MarketingComment`
+- `Raga`, `Tala`, `Deity` (Indian music)
+- `ArtistProfilePage` on parties
+- `HasMadeFeaturedContribution`, `HasMadeContractedContribution`
+- `IsCredited` with `MayBeShared`
+- `ReleaseAdminId`
+- `UseForTrainingGenerativeAI` and other AI use types (in the AVS)
+
+## Upgrading checklist (to 4.3.2)
+
+<Steps>
+<Step>
+Change the namespace and `schemaLocation` to `…/ern/432`. Set `AvsVersionId` to the current AVS version.
+</Step>
+<Step>
+Wrap each recording's ISRC, ℗ line, technical details and edition contributors in a `SoundRecordingEdition`.
+</Step>
+<Step>
+Rename `Genre` → `DisplayGenre`. Make sure it is present on every `Release`, `TrackRelease` and `ClipRelease`.
+</Step>
+<Step>
+Move `PreviewDetails` → `ClipDetails` (`ClipType` `Preview`).
+</Step>
+<Step>
+Replace `AdditionalTitle` with `FormalTitle` / `GroupingTitle` (classical) or move it to MEAD.
+</Step>
+<Step>
+Replace date-only deal dates with `StartDateTime` / `EndDateTime`.
+</Step>
+<Step>
+Revalidate against the XSD and the release profile. Run test deliveries (`MessageControlType` `TestMessage`) with each DSP.
+</Step>
+</Steps>
+
+## Release profile versions
+
+The profile standard is versioned separately. Each ERN version pairs with a profile version: ERN 4.3.x with the latest Part 2 (Release Profiles). See [Versions](/guide/versions) for the compatibility rules.

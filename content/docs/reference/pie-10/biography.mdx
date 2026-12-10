@@ -1,0 +1,24 @@
+---
+title: "Biography"
+description: "A Composite containing details of a biography of a Party."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a biography of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/pie-10/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Text` | 1–n | Required, repeatable | [BiographyText](/reference/pie-10/biography-text) | A Composite containing details of the biography text. |
+| `Author` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of an Author of the biography. |
+
+## Used in
+
+- [Party](/reference/pie-10/party) → `Biography`

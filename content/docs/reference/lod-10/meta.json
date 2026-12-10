@@ -1,0 +1,12 @@
+{
+  "title": "US Letters of Direction 1.0",
+  "pages": [
+    "index",
+    "ManifestMessage",
+    "FtpAcknowledgementMessage",
+    "LoDMessage",
+    "LoDConfirmationMessage",
+    "Feed",
+    "Entry"
+  ]
+}

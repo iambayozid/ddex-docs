@@ -1,0 +1,22 @@
+---
+title: "RequestList"
+description: "A Composite containing details of one or more Requests for a claim for RightShares."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of one or more Requests for a claim for RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Request` | 1–n | Required, repeatable | [Request](/reference/mwn-131/request) | A Composite containing details of a Request for a claim for RightShares. |
+
+## Used in
+
+- [MusicalWorkClaimRequestMessage](/reference/mwn-131/musical-work-claim-request-message) → `RequestList`

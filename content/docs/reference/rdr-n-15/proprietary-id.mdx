@@ -1,0 +1,32 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+| `@IsPreferred` | Optional | boolean (`true` / `false`) | The Flag indicating to the MessageRecipient whether this ProprietaryIdentifier is preferred (for a given Creation or Party) by the MessageSender (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [AssignedCollectionMandate](/reference/rdr-n-15/assigned-collection-mandate) → `MandateId`
+- [CollectionMandateInRevocation](/reference/rdr-n-15/collection-mandate-in-revocation) → `MandateId`
+- [ExtendedCollectionMandate](/reference/rdr-n-15/extended-collection-mandate) → `MandateId`
+- [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) → `ProprietaryId`
+- [MusicalWorkId](/reference/rdr-n-15/musical-work-id) → `ProprietaryId`
+- [ReleaseId](/reference/rdr-n-15/release-id) → `ProprietaryId`
+- [SoundRecordingId](/reference/rdr-n-15/sound-recording-id) → `ProprietaryId`
+- [VideoId](/reference/rdr-n-15/video-id) → `ProprietaryId`

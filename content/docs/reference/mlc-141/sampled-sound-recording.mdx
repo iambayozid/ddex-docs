@@ -1,0 +1,25 @@
+---
+title: "SampledSoundRecording"
+description: "A Composite containing details of a SoundRecording."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SoundRecordingId` | 0–n | Optional, repeatable | [SoundRecordingId](/reference/mlc-141/sound-recording-id) | A Composite containing details of a SoundRecordingId. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/mlc-141/title) | A Composite containing details of a Title. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/mlc-141/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/mlc-141/artist) | A Composite containing details of a DisplayArtist. A DisplayArtist may be described through Name, Identifier and Roles. |
+
+## Used in
+
+- [SoundRecording](/reference/mlc-141/sound-recording) → `SampledSoundRecording`

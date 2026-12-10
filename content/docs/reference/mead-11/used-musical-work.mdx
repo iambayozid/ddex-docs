@@ -1,0 +1,23 @@
+---
+title: "UsedMusicalWork"
+description: "A Composite containing details of a MusicalWork that has been used in a recording."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a MusicalWork that has been used in a recording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `ResourceMusicalWorkReference` | 1–n | Required, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for the MusicalWork (specific to this Message). This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `UsedMusicalWork`

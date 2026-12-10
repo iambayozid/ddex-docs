@@ -1,0 +1,25 @@
+---
+title: "ClaimedVideo"
+description: "A Composite containing details of a Video."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VideoId` | 0–n | Optional, repeatable | [VideoId](/reference/mlc-141/video-id) | A Composite containing details of a VideoId. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/mlc-141/title) | A Composite containing details of a Title. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/mlc-141/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `Weight` | 0–1 | Optional | number |  |
+
+## Used in
+
+- [RightsClaim](/reference/mlc-141/rights-claim) → `ClaimedVideo`

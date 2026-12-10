@@ -1,0 +1,28 @@
+---
+title: "ClipDetails"
+description: "A Composite containing details of a clip."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a clip.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ClipType` | 1 | Required | [ClipType](/reference/ern-432/clip-type) | A Type of clip. |
+| `TopLeftCorner` | 0–1 | Optional | string matching `[0-9]+,[0-9]+` | The position of the top left corner of the clip measured in Pixels from the top left corner of the Resource. The position is given as two coordinate values separated by a comma, the top left pixel being 0,0. |
+| `BottomRightCorner` | 0–1 | Optional | string matching `[0-9]+,[0-9]+` | The position of the bottom right corner of the clip measured in Pixels from the top left corner of the Resource. The position is given as two coordinate values separated by a comma, the top left pixel being 0,0. |
+| `ExpressionType` | 1 | Required | [ExpressionType](/reference/allowed-values/expression-type) (allowed values) | A Type of expression indicating how this should be perceived, e.g. as instruction (meaning that this has to be done to create the clip) or as information (meaning that this has been done to craete the clip). |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-432/technical-image-details) → `ClipDetails`
+- [TechnicalSheetMusicDetails](/reference/ern-432/technical-sheet-music-details) → `ClipDetails`
+- [TechnicalSoftwareDetails](/reference/ern-432/technical-software-details) → `ClipDetails`
+- [TechnicalTextDetails](/reference/ern-432/technical-text-details) → `ClipDetails`

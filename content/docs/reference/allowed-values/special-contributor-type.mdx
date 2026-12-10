@@ -1,0 +1,29 @@
+---
+title: "SpecialContributorType"
+description: "A special Type of Contributor."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A special Type of Contributor.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `GenerativeAI` | ArtificialIntelligence capable of generating music, text, images or other media, using generative models by learning the patterns and structure of any input training data and then generate new data that has similar characteristics. |
+| `Traditional` | Music developed and transmitted through, typically, oral traditions. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `VariousArtists` | Music performed by a set of two or more Artists who may be individually credited but whose name is not listed as a DisplayArtist. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [SpecialContributorType](/reference/ern-432/special-contributor-type) | `(value)` |

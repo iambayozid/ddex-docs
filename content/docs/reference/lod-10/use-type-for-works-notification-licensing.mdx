@@ -1,0 +1,27 @@
+---
+title: "UseTypeForWorksNotificationLicensing"
+description: "A Composite containing details of a UseType."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a UseType.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named UseTypeForWorksNotificationLicensing to disambiguate it from the basic UseType Composite. The name indicates that it is MWNL specific.
+
+## Value
+
+The element's text content is: [UseType_MWNL](/reference/allowed-values/use-type-mwnl) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UseType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UseType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `UseType`

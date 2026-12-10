@@ -1,0 +1,24 @@
+---
+title: "Contributor"
+description: "A Composite containing details of a Contributor."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Contributor.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Identifier` | 0–1 | Optional | [DetailedPartyId](/reference/mead-11/detailed-party-id) | A Composite containing details of the PartyId for the Contributor. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `Name` | 0–1 | Optional | [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) | A Composite containing details of a Name of the Contributor. |
+| `Role` | 0–n | Optional, repeatable | [ResourceContributorRole](/reference/mead-11/resource-contributor-role) | A Role played by the Contributor. |
+
+## Used in
+
+- [LocationAndDateOfSession](/reference/mead-11/location-and-date-of-session) → `Contributor`

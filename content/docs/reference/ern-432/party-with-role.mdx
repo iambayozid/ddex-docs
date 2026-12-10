@@ -1,0 +1,30 @@
+---
+title: "PartyWithRole"
+description: "A Composite containing details of a Party."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named PartyWithRole to disambiguate it from the basic Party Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISNI` | 0–1 | Optional | string | An International Standard Name Identifier, the ISO 27729 Standard Identifier for names, of the Party for which information is provided. DDEX will enforce the syntax \[0-9\]\{15\}\[X0-9\] in the future. |
+| `DPID` | 0–1 | Optional | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of the Party for which information is provided according to the DdexPartyId standard DDEX-DPID. |
+| `IpiNameNumber` | 0–1 | Optional | string matching `[0-9]{11}` | An Interested Party Identifier, a CISAC standard Identifier, of the Party for which information is provided. An IpiNameNumber comprises 11 digits. |
+| `IPN` | 0–1 | Optional | string | An International Performer Number, an IPDA Identifier, of the Party for which information is provided. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the Party for which information is provided. |
+| `PartyName` | 0–1 | Optional | [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) | A Composite containing details of a Name of the Contributor. |
+| `Role` | 0–1 | Optional | [ResourceContributorRole](/reference/ern-432/resource-contributor-role) | A Role played by the Contributor. |
+
+## Used in
+
+- [LocationAndDateOfSession](/reference/ern-432/location-and-date-of-session) → `Contributor`

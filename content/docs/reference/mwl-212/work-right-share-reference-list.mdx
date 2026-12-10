@@ -1,0 +1,22 @@
+---
+title: "WorkRightShareReferenceList"
+description: "A ddex:Composite containing a list of ddex:WorkRightShareReferences."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing a list of ddex:WorkRightShareReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `WorkRightShareReference` | 1–n | Required, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+
+## Used in
+
+- [MusicalWork](/reference/mwl-212/musical-work) → `WorkRightShareReferenceList`

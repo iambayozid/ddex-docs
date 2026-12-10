@@ -1,0 +1,43 @@
+---
+title: "DealTerms"
+description: "A Composite containing details of the terms of a Deal."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of the terms of a Deal.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ct-10/current-territory-code) | A Territory in which the Deal applies. Either this Element or ExcludedTerritory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ct-10/current-territory-code) | A Territory in which the Deal does not apply. Either this Element or Territory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `ValidityPeriod` | 1–n | Required, repeatable | [PeriodWithStartDate](/reference/ct-10/period-with-start-date) | A Composite containing details about a Period of Time during which the Deal is valid. To indicate a Deal that is valid at the time of sending of a NewReleaseMessage, the MessageSender should use a StartDate or StartDateTime set in the past. No EndDate in this Composite means that the Deal is valid until further notice. StartDate and EndDate are deprecated and StartDateTime/EndDateTime should be used instead. DDEX advises that StartDate and EndDate may be removed at a future date and therefore recommends against using them. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelType](/reference/ct-10/commercial-model-type) | A Composite containing details of the fundamental business model which applies to the Deal (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| `UseType` | 0–n | Optional, repeatable | [DiscoverableUseType](/reference/ct-10/discoverable-use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. The UseType is mandatory unless the terms of the Deal were communicated beforehand (possibly out of band) and then referenced using a DealReference. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/ct-10/user-interface-type) | A Composite containing details of a physical interface by which a Consumer uses a Service or Release. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/ct-10/carrier-type) | A Composite containing details of a Carrier. |
+| `TechnicalInstantiation` | 0–1 | Optional | [DealTermsTechnicalInstantiation](/reference/ct-10/deal-terms-technical-instantiation) | A Composite containing technical details of the Release. |
+| `NumberOfUsages` | 0–1 | Optional | integer | The number of times a Release can be used under the terms of the Deal. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `DistributionChannel` | 1–n | Required, repeatable | [DSP](/reference/ct-10/dsp) | A Composite containing details of the DSP through whose DistributionChannel the sales are permitted. If none are provided no limitations on the DistributionChannels are given. |
+| ↳ `ExcludedDistributionChannel` | 1–n | Required, repeatable | [DSP](/reference/ct-10/dsp) | A Composite containing details of excluded DSP. This is used in an aggregator model where all agreed partners of the aggregators may use a ReleaseDeal, except those that are listed herein. |
+| `RightsClaimPolicy` | 0–n | Optional, repeatable | [RightsClaimPolicy](/reference/ct-10/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| `PriceInformation` | 0–n | Optional, repeatable | [PriceInformationWithType](/reference/ct-10/price-information-with-type) | A Composite containing details of a Price. Note that this Price applies to all UseTypes referenced in this Composite. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsPromotional` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether a special Deal is made between the Licensor and the Licensee (=true) or not (=false) regarding the royalties or payments due to be paid for Releases distributed under this Deal. |
+| ↳ `PromotionalCode` | 1 | Required | [PromotionalCode](/reference/ct-10/promotional-code) | A Composite containing details of a PromotionalCode. |
+| `IsPreOrderDeal` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Deal is covering only the period where the Release can be purchased by a consumer but not yet fulfilled (=true) or not (=false). |
+| `InstantGratificationResourceList` | 0–1 | Optional | [DealResourceReferenceList](/reference/ct-10/deal-resource-reference-list) | A Composite containing details of one or more Resources that are only available for download as soon as the Release is purchased (i.e. before the ReleaseDate). |
+| `PhysicalReturns` | 0–1 | Optional | [PhysicalReturns](/reference/ct-10/physical-returns) | A Composite containing details of physical returns. |
+| `NumberOfProductsPerCarton` | 0–1 | Optional | integer | A number of Products per carton. This is the smallest number of Products that can be ordered. |
+
+## Used in
+
+- [Deal](/reference/ct-10/deal) → `DealTerms`

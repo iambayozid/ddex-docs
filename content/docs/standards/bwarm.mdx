@@ -1,0 +1,29 @@
+---
+title: BWARM (Bulk Work And Recording Metadata)
+description: Bulk data feeds of works, recordings, releases, right shares and unclaimed usage in Parquet files, built for the US MLC.
+---
+
+**BWARM** moves **large volumes** of musical work, recording and right-share data in one go. It was built for the US **Mechanical Licensing Collective (MLC)** under the Music Modernization Act, but anyone can use it.
+
+- Version 3.0 uses **Apache Parquet** files (columnar, compressed). Earlier versions used flat text files.
+- Transport: any file-exchange protocol (typically SFTP), with a manifest file.
+- **No acknowledgement** is defined.
+
+## A BWARM data feed
+
+One sub-folder per table, each with one or more Parquet files:
+
+| Sub-folder | Content |
+| --- | --- |
+| Works | Musical works |
+| Work alternative titles / work identifiers | Extra titles, proprietary IDs |
+| Parties / party identifiers / party contacts | Publishers, writers, administrators |
+| Right shares | Who controls what share of each work |
+| Recordings | Sound recordings and music videos embodying the works |
+| Recording alternative titles / identifiers | Extra titles, proprietary IDs |
+| Releases / release identifiers | Products containing the recordings |
+| Recording–work links | Which recording embodies which work |
+| **Unclaimed works** | Usage reported to the sender where some right shares are not yet fully claimed |
+| **Unmatched recordings** | Recordings with reported usage that are not linked to any work yet |
+
+The last two drive the MLC's "unclaimed royalties" workflow: publishers see what they may be owed and claim it (for example via [MWN](/standards/mwn)).

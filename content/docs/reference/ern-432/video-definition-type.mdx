@@ -1,0 +1,26 @@
+---
+title: "VideoDefinitionType"
+description: "A Composite containing details of a VideoDefinitionType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a VideoDefinitionType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [VideoDefinitionType](/reference/allowed-values/video-definition-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the VideoDefinitionType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the VideoDefinitionType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTermsTechnicalInstantiation](/reference/ern-432/deal-terms-technical-instantiation) → `VideoDefinitionType`
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `VideoDefinitionType`

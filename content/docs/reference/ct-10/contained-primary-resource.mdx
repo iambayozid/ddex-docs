@@ -1,0 +1,24 @@
+---
+title: "ContainedPrimaryResource"
+description: "A Composite containing details of a primary Resource contained in a Release."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of a primary Resource contained in a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceId` | 1 | Required | [ResourceId](/reference/ct-10/resource-id) | A Composite containing details of ResourceIds. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ct-10/display-title) | A Composite containing details of a Title of the Resource as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/ct-10/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+
+## Used in
+
+- [Release](/reference/ct-10/release) → `ContainedPrimaryResource`

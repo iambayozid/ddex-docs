@@ -1,0 +1,34 @@
+---
+title: "TerritoryCodeTypeIncludingDeprecatedCodes"
+description: "A Type of TerritoryCode which also includes deprecated codes."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of TerritoryCode which also includes deprecated codes.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `DeprecatedISO` | A StandardIdentifier according to ISO 3166-3 standard. Note: these codes are four-letter codes. |
+| `ISO` | A StandardIdentifier according to ISO 3166-1 Alpha 2 or ISO 3166-2 standard (or WorldWide). This is the default value. Note: only selected ISO 3166-2 codes are included. |
+| `TIS` | A StandardIdentifier according to CISAC's Territory Information System. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [AllTerritoryCode](/reference/ern-383/all-territory-code) | `@IdentifierType` |
+| ERN 4.3.2 | [AllTerritoryCode](/reference/ern-432/all-territory-code) | `@IdentifierType` |
+| US Letters of Direction 1.0 | [AllTerritoryCode](/reference/lod-10/all-territory-code) | `@IdentifierType` |
+| MEAD 1.1 | [AllTerritoryCode](/reference/mead-11/all-territory-code) | `@IdentifierType` |
+| MLC 1.4.1 | [AllTerritoryCode](/reference/mlc-141/all-territory-code) | `@IdentifierType` |
+| US Musical Work Licensing Choreography 1.0.1 | [AllTerritoryCode](/reference/mwl-us-101/all-territory-code) | `@IdentifierType` |
+| MWN 1.3.1 (choreography) | [AllTerritoryCode](/reference/mwn-131/all-territory-code) | `@IdentifierType` |
+| PIE 1.0 | [AllTerritoryCode](/reference/pie-10/all-territory-code) | `@IdentifierType` |
+| RDR-N 1.5 | [AllTerritoryCode](/reference/rdr-n-15/all-territory-code) | `@IdentifierType` |
+| RDR-N 1.5 | [AllTerritoryCodeNoWorldwide](/reference/rdr-n-15/all-territory-code-no-worldwide) | `@IdentifierType` |
+| RIN 2.1 | [AllTerritoryCode](/reference/rin-21/all-territory-code) | `@IdentifierType` |

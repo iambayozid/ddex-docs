@@ -1,0 +1,25 @@
+---
+title: "RightsClaimStatusUpdateMessage"
+description: "A Message in the Music Licensing Company Message Suite Standard that allows updating a RightsClaim status."
+---
+
+**MLC 1.4.1** · Message · namespace `http://ddex.net/xml/mlc/141`
+
+> A Message in the Music Licensing Company Message Suite Standard that allows updating a RightsClaim status.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/mlc-141/message-header) | The MessageHeader for the RightsClaimStatusUpdateMessage. |
+| `RightsClaim` | 1–n | Required, repeatable | [RightsClaim](/reference/mlc-141/rights-claim) | A Composite containing details of a RightsClaim. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,30 @@
+---
+title: "RightsController"
+description: "A Composite containing details of a RightsController."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a RightsController. RightsControllers are typically described by Name, Identifier and Role(s).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightsControllerPartyReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsOwner` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Party is a rights owner (=true) or not (=false). This Flag must not be set to true if IsAgent is set to true. This is represented in an XML schema as an XML Attribute. |
+| `@IsAgent` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Party is a licensing agent (=true) or not (=false). This Flag must not be set to true if IsOwner is set to true. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RightShare](/reference/lod-10/right-share) → `LicensingAgent`
+- [RightShare](/reference/lod-10/right-share) → `RightsController`

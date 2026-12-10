@@ -1,0 +1,30 @@
+---
+title: "MetadataSourceType"
+description: "A Type of metadata source."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of metadata source.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Journalist` | A Creator of an article for a magazine or a newspaper or other journalistic material. |
+| `MetadataProvider` | An Organization that provides Metadata. |
+| `RightsController` | A Party that controls rights in one or more Creations in respect of some or all rights for specific territories, time periods, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all rights for the world, in perpetuity, for all types of Usage and for all types of CommercialModels). Creations include MusicalWorks, SoundRecordings and other Resources as well as Releases. The RightsController is in many cases is indeed also the Licensor. The RightsController may be a human being or other legal person or corporate entity. The RightsController may or may not also be the RightsAdministrator, the LicensingAgent or the RightsHolder. The RightsController may or may not be the MessageSender or MessageRecipient of a message in a specific information exchange defined by a DDEX Standard. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [MetadataSourceType](/reference/mead-11/metadata-source-type) | `(value)` |
+| PIE 1.0 | [MetadataSourceType](/reference/pie-10/metadata-source-type) | `(value)` |

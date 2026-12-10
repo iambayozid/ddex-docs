@@ -1,0 +1,27 @@
+---
+title: "RightsControllerType"
+description: "A Type of a RightsController."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a RightsController.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ExclusiveLicensee` | The single and only Licensee that is granted a License in respect of some or all Rights in one or more Creations for specific territories, RightsTypes, UsageTypes and CommercialModelTypes (which may be anything up to and including all Rights for the world, for all types of Usage and for all types of CommercialModels), by a Licensor. |
+| `OriginalOwner` | A RightsController who owned and/or controlled the Rights in a Creation when it was first created. The OriginalOwner may be a human being or other legal person or corporate entity. |
+| `SuccessorInTitle` | A RightsController who owns and/or controls the Rights in a Creation subsequent to a previous RightsController whether by assignment, inheritance or other transfer of those Rights. The SuccessorInTitle may be a human being or other legal person or corporate entity. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [RightsController](/reference/ern-383/rights-controller) | `RightsControllerType` |
+| ERN 3.8.3 | [TypedRightsController](/reference/ern-383/typed-rights-controller) | `RightsControllerType` |
+| ERN 4.3.2 | [WorkRightsController](/reference/ern-432/work-rights-controller) | `RightsControllerType` |
+| MLC 1.4.1 | [RightsController](/reference/mlc-141/rights-controller) | `RightsControllerType` |

@@ -1,0 +1,25 @@
+---
+title: "CreationType"
+description: "A Type of Creation."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Creation.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `MusicalWork` | A Work intended to be perceivable as a combination of sounds, with or without accompanying text. |
+| `Release` | An abstract entity representing a bundle of one or more Resources compiled by an issuer. The Resources in Releases are normally primarily SoundRecordings or music audio-visual recordings, but this is not invariably the case. The Release is not itself the item of trade (or 'Product'). Products have more extensive attributes than Releases; one Release may be disseminated in many different Products. |
+| `Resource` | A digital Fixation of an expression of an abstract Work (such as a SoundRecording, a Video, an Image, Software, or a passage of Text). |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [Cue](/reference/ern-383/cue) | `ReferencedCreationType` |
+| PIE 1.0 | [RelatedCreationForParty](/reference/pie-10/related-creation-for-party) | `CreationType` |

@@ -1,0 +1,28 @@
+---
+title: "LoDConfirmationMessage"
+description: "A Message in the Letters Of Direction Choreography Standard, containing details of one or more MusicalWork(s)."
+---
+
+**US Letters of Direction 1.0** · Message · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Message in the Letters Of Direction Choreography Standard, containing details of one or more MusicalWork(s). The Message can also be used to communicate RightShares with respect to the reported MusicalWorks.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/lod-10/message-header) | The MessageHeader for the LoDConfirmationMessage. |
+| `WorkList` | 0–1 | Optional | [WorkListForConfirmation](/reference/lod-10/work-list-for-confirmation) | A Composite containing details of one or more MusicalWorks reported in this Message. |
+| `ResourceList` | 0–1 | Optional | [ResourceListForConfirmation](/reference/lod-10/resource-list-for-confirmation) | A Composite containing details of one or more Resources for the reported MusicalWorks. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseListForConfirmation](/reference/lod-10/release-list-for-confirmation) | A Composite containing details of one or more Releases relating to the Resources. |
+| `CatalogTransferList` | 1 | Required | [CatalogTransferListForConfirmation](/reference/lod-10/catalog-transfer-list-for-confirmation) | A Composite containing details of one or more RightShare transfers that the sender is confirming or disputing to be part of the CatalogTransfer. This Composite is included in the Message for the specific case of CatalogTransfers and is used in the context of the Letters of Direction Choreography Standard. At least one of the Elements ConfirmedCatalogTransfer and CatalogTransferException needs to be provided. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

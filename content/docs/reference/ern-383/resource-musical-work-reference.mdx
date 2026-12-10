@@ -1,0 +1,25 @@
+---
+title: "ResourceMusicalWorkReference"
+description: "A Composite containing a ResourceMusicalWorkReference."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a ResourceMusicalWorkReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the MusicalWork in a group of MusicalWorks within a Medley, SoundRecording or other Resource. |
+| `DurationUsed` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The total Duration of the MusicalWork that has been used in a specified context (this may be less than the total Duration of the MusicalWork) (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `IsFragment` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the MusicalWork is a Fragment (=true) or not (=false). |
+| `ResourceMusicalWorkReference` | 1 | Required | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for a MusicalWork (specific to this Message). This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+
+## Used in
+
+- [ResourceMusicalWorkReferenceList](/reference/ern-383/resource-musical-work-reference-list) → `ResourceMusicalWorkReference`

@@ -1,0 +1,22 @@
+---
+title: "RightShareList"
+description: "A Composite containing details of one or more RightShares."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of one or more RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShare` | 1–n | Required, repeatable | [RightShare](/reference/lod-10/right-share) | A Composite containing details of a RightShare. |
+
+## Used in
+
+- [LoDMessage](/reference/lod-10/lo-d-message) → `RightShareList`

@@ -1,0 +1,25 @@
+---
+title: "PhysicalCarrierType"
+description: "A Composite containing details of a PhysicalCarrierType."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a PhysicalCarrierType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [PhysicalCarrierType](/reference/allowed-values/physical-carrier-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the PhysicalCarrierType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the PhysicalCarrierType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `CarrierType`

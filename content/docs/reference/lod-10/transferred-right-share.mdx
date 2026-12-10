@@ -1,0 +1,24 @@
+---
+title: "TransferredRightShare"
+description: "A Composite containing details of RightShares before and after a transfer of rights."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of RightShares before and after a transfer of rights.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `HasRelinquishment` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the RightShare has been relinquished (=true) or not (=false). This element is complementary information that is added when a LoDMessage is forwarded. |
+| `PreTransfer` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for a RightShare (specific to this Message) that is subject to the CatalogTransfer (so this refers to an existing RightShare before the transfer). This is a LocalRightShareAnchorReference starting with the letter S. |
+| `PostTransfer` | 1–n | Required, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A Reference for a RightShare (specific to this Message) that results from the CatalogTransfer (so this refers to a RightShare after the transfer). This is a LocalRightShareAnchorReference starting with the letter S. |
+
+## Used in
+
+- [TransferredRightShareList](/reference/lod-10/transferred-right-share-list) → `TransferredRightShare`

@@ -1,0 +1,30 @@
+---
+title: "DdexDigitalSignature"
+description: "A Composite containing a digital signature of the File in accordance with DDEX-DSIG."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing a digital signature of the File in accordance with DDEX-DSIG.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SignedInfo` | 1 | Required | XML signature | An Element of type SignedInfoType. |
+| `SignatureValue` | 1 | Required | XML signature | An Element of type SignatureValueType. |
+| `KeyInfo` | 1 | Required | [KeyInfo](/reference/lod-10/key-info) | A KeyInfo Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. |
+
+## Used in
+
+- [FtpMessageHeader](/reference/lod-10/ftp-message-header) → `Signature`

@@ -1,0 +1,27 @@
+---
+title: "CollectionMandateAssignee"
+description: "A Composite containing details of an assignee of a collection Mandate."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of an assignee of a collection Mandate.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+
+## Used in
+
+- [AssignedCollectionMandate](/reference/rdr-n-15/assigned-collection-mandate) → `CollectionMandateAssignee`
+- [CollectionMandateInRevocation](/reference/rdr-n-15/collection-mandate-in-revocation) → `CollectionMandateAssignee`
+- [ExtendedCollectionMandate](/reference/rdr-n-15/extended-collection-mandate) → `CollectionMandateAssignee`

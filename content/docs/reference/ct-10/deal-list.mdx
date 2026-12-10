@@ -1,0 +1,22 @@
+---
+title: "DealList"
+description: "A Composite containing details of one or more Deals."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of one or more Deals.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseDeal` | 1–n | Required, repeatable | [ReleaseDeal](/reference/ct-10/release-deal) | A Composite containing details of one or more Deals pertaining to one or more Releases contained in the CatalogTransfer. |
+
+## Used in
+
+- [CatalogTransferMessage](/reference/ct-10/catalog-transfer-message) → `DealList`

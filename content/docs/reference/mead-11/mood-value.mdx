@@ -1,0 +1,27 @@
+---
+title: "MoodValue"
+description: "A Composite containing details of a Mood value."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Mood value.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [Mood](/reference/allowed-values/mood) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the element. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the element. This is represented in an XML schema as an XML Attribute. |
+| `@AppliesToComposition` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Mood value applies to the composition (=true) or not (=false). |
+| `@AppliesToLyrics` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Mood value applies to the lyrics (=true) or not (=false). |
+
+## Used in
+
+- [Mood](/reference/mead-11/mood) → `Value`

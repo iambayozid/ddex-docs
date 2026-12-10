@@ -1,0 +1,25 @@
+---
+title: "ResourceContainedResourceReferenceList"
+description: "A Composite containing details of one or more ResourceContainedResourceReferences."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more ResourceContainedResourceReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceContainedResourceReference` | 1–n | Required, repeatable | [ResourceContainedResourceReference](/reference/ern-432/resource-contained-resource-reference) | A Composite containing details of a ResourceContainedResourceReference. |
+
+## Used in
+
+- [SheetMusic](/reference/ern-432/sheet-music) → `ResourceContainedResourceReferenceList`
+- [Software](/reference/ern-432/software) → `ResourceContainedResourceReferenceList`
+- [Text](/reference/ern-432/text) → `ResourceContainedResourceReferenceList`
+- [Video](/reference/ern-432/video) → `ResourceContainedResourceReferenceList`

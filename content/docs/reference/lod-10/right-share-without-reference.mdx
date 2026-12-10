@@ -1,0 +1,50 @@
+---
+title: "RightShareWithoutReference"
+description: "A Composite containing details of a RightShare."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a RightShare.
+>
+> — official DDEX definition
+
+**Note from the schema:** This Composite is named RightShareWithoutReference to disambiguate it from the basic RightShare Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShareType` | 1–n | Required, repeatable | [RightShareType](/reference/allowed-values/right-share-type) (allowed values) | A Type of the RightShare. |
+| `RightShareId` | 0–1 | Optional | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of Identifiers for the RightShare. |
+| `RightShareWorkReference` | 1 | Required | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for a Work (specific to this Message) that is part of the RightShare. This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| `IsWorkRelatedToSample` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Work referenced from the RightShare underlies a sampled Recording (=true) or not (=false). |
+| `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/lod-10/current-territory-code) | A Territory to which the RightShare applies. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `RightsType` | 1–n | Required, repeatable | RightsCoverage_MWNL (allowed values) | A Type of Right covered by the RightShare. One of the Elements RightsType and UseType must be present. |
+| `UseType` | 0–n | Optional, repeatable | [UseType](/reference/lod-10/use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. One of the Elements RightsType and UseType must be present. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/lod-10/carrier-type) | A Composite containing details of a Carrier. |
+| `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelType](/reference/lod-10/commercial-model-type) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
+| `RightsControllerDisplayName` | 0–1 | Optional | string | A Name of a RightsController that is displayed. |
+| `PublisherCredits` | 0–1 | Optional | string | An Annotation which acknowledges the RightsController. |
+| `ValidityPeriod` | 1 | Required | [ValidityPeriod](/reference/lod-10/validity-period) | A Composite containing details about the Period of Time for which the RightShare is valid. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage to be collected during the validity period is unknown (=true) or not (=false). This element can be used by publishers if they know that they control rights but have not (yet) established their precise share percentage. The company who sent a MusicalWorkClaimRequestMessage can expect to receive an update with respect to this share at a laster stage. |
+| ↳ `RightShareNotClaimed` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether there is no, and never was, a valid Claim (and any Claim that may have been was made in error) (=true) or not (=false). |
+| ↳ `RightSharePercentage` | 1 | Required | [Percentage](/reference/lod-10/percentage) | The share of the licensed Rights owned by the RightsController. This is the share to be collected during the validity period (which for manuscript shares and original publisher shares would be =0 but for collection shares would typically be &gt;0). RightShare information is given as a xs:decimal value with up to 6 digits (e.g. '12.5' represents 12.5%). |
+| `HasRightsInDispute` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether some rights in a Creation are in dispute as to ownership and/or share percentage (=true) or not (=false). |
+| `RightsClaimPolicy` | 0–n | Optional, repeatable | [RightsClaimPolicy](/reference/lod-10/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| `HasOriginalPublisherShare` | 0–1 | Optional | [OriginalPublisherShare](/reference/lod-10/original-publisher-share) | A Composite containing details of an OriginalPublisherShare which is related to the RightShare. |
+| `IsFollowerInTitleOf` | 0–1 | Optional | [IsFollowerInTitleOf](/reference/lod-10/is-follower-in-title-of) | A Composite containing details of a RightShare, of which is the RightShare is the follower in title. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsNetPublisherShare` | Optional | boolean (`true` / `false`) | The Flag indicating whether whether the RightShare is a net publisher share (=true) or an income participant publisher share (=false). In the latter case, no writers are expected to be linked to this RightShare. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ExceptionFromConfirmation](/reference/lod-10/exception-from-confirmation) → `RightShare`
+- [ExceptionFromDispute](/reference/lod-10/exception-from-dispute) → `RightShare`

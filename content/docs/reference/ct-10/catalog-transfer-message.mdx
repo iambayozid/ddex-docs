@@ -1,0 +1,34 @@
+---
+title: "CatalogTransferMessage"
+description: "A Message in the Catalog Transfer Standard that is sent as a request to transfer a Catalog."
+---
+
+**Catalogue Transfer 1.0** · Message · namespace `http://ddex.net/xml/ct/10`
+
+> A Message in the Catalog Transfer Standard that is sent as a request to transfer a Catalog.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ct-10/message-header) | The MessageHeader for the CatalogTransferMessage. |
+| `CatalogTransferId` | 1 | Required | [ProprietaryId](/reference/ct-10/proprietary-id) | A Composite containing details of an Identifier of the CatalogTransfer. |
+| `RelinquishingRecordCompany` | 1 | Required | [PartyDescriptor](/reference/ct-10/party-descriptor) | A Composite containing details of the RelinquishingRecordCompany. |
+| `AcquiringRecordCompany` | 1 | Required | [PartyDescriptor](/reference/ct-10/party-descriptor) | A Composite containing details of the AcquiringRecordCompany. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [TerritoryCode](/reference/allowed-values/territory-code) (allowed values) | A Territory in which the CatalogTransfer applies. Either this Element or ExcludedTerritory must be present, but not both. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [TerritoryCode](/reference/allowed-values/territory-code) (allowed values) | A Territory in which the CatalogTransfer does not apply. Either this Element or Territory must be present, but not both. |
+| `EffectiveTransferDate` | 1 | Required | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The EffectiveTransferDate of the CatalogTransfer. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseList](/reference/ct-10/release-list) | A Composite containing details of one or more DDEX Releases contained in the CatalogTransfer. |
+| `DealList` | 0–1 | Optional | [DealList](/reference/ct-10/deal-list) | A Composite containing details of one or more Deals governing the usage of the Releases in the Message. If no DealList is provided, this does not mean that the Releases should be taken down. Instead it means that all existing Deals (as provided by the RelinquishingRecordCompany) will remain active. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

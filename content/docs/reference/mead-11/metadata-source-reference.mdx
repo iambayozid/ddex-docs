@@ -1,0 +1,66 @@
+---
+title: "MetadataSourceReference"
+description: "A Composite containing details of a claim made by a metadata provider."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a claim made by a metadata provider.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: ID reference matching `U[\d\-_a-zA-Z]+`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AssertionDateTime` | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime of the Assertion made by the metadata provider, in ISO 8601 format: YYYY-MM-DDThh:mm:ssTZD. |
+| `@Status` | Optional | [AssertionStatus](/reference/allowed-values/assertion-status) (allowed values) | A Status of the Assertion made by the metadata provider. This attribute allows to say if the Assertion has been proactively verified (as opposed to ingested from a data source that may not be 100% reliable). Absence of a Status means that no specific status is asserted. |
+| `@Weight` | Optional | decimal number | A weighting factor for the asserted metadata computed by an AI algorithm. The Weight shall be provided as a Decimal between 0 and 100. |
+
+## Used in
+
+- [AbsolutePitch](/reference/mead-11/absolute-pitch) → `MetadataSourceReference`
+- [Activity](/reference/mead-11/activity) → `MetadataSourceReference`
+- [AlternativeTitle](/reference/mead-11/alternative-title) → `MetadataSourceReference`
+- [Annotation](/reference/mead-11/annotation) → `MetadataSourceReference`
+- [ArtisticInfluence](/reference/mead-11/artistic-influence) → `MetadataSourceReference`
+- [ArtisticStyle](/reference/mead-11/artistic-style) → `MetadataSourceReference`
+- [Award](/reference/mead-11/award) → `MetadataSourceReference`
+- [BeatsPerMinute](/reference/mead-11/beats-per-minute) → `MetadataSourceReference`
+- [ClassicalPeriod](/reference/mead-11/classical-period) → `MetadataSourceReference`
+- [CommentaryNote](/reference/mead-11/commentary-note) → `MetadataSourceReference`
+- [DanceStyle](/reference/mead-11/dance-style) → `MetadataSourceReference`
+- [DerivedRecording](/reference/mead-11/derived-recording) → `MetadataSourceReference`
+- [Epoch](/reference/mead-11/epoch) → `MetadataSourceReference`
+- [Flag](/reference/mead-11/flag) → `MetadataSourceReference`
+- [Focus](/reference/mead-11/focus) → `MetadataSourceReference`
+- [Form](/reference/mead-11/form) → `MetadataSourceReference`
+- [GenreCategory](/reference/mead-11/genre-category) → `MetadataSourceReference`
+- [Harmony](/reference/mead-11/harmony) → `MetadataSourceReference`
+- [HistoricChartingInformation](/reference/mead-11/historic-charting-information) → `MetadataSourceReference`
+- [Image](/reference/mead-11/image) → `MetadataSourceReference`
+- [Instrument](/reference/mead-11/instrument) → `MetadataSourceReference`
+- [InstrumentUsed](/reference/mead-11/instrument-used) → `MetadataSourceReference`
+- [Intensity](/reference/mead-11/intensity) → `MetadataSourceReference`
+- [LocationAndDateOfSession](/reference/mead-11/location-and-date-of-session) → `MetadataSourceReference`
+- [Lyrics](/reference/mead-11/lyrics) → `MetadataSourceReference`
+- [Mood](/reference/mead-11/mood) → `MetadataSourceReference`
+- [RecordingPart](/reference/mead-11/recording-part) → `MetadataSourceReference`
+- [RelatedWork](/reference/mead-11/related-work) → `MetadataSourceReference`
+- [ResourceRelationship](/reference/mead-11/resource-relationship) → `MetadataSourceReference`
+- [RhythmStyle](/reference/mead-11/rhythm-style) → `MetadataSourceReference`
+- [Sample](/reference/mead-11/sample) → `MetadataSourceReference`
+- [SimilarRelease](/reference/mead-11/similar-release) → `MetadataSourceReference`
+- [SimilarResource](/reference/mead-11/similar-resource) → `MetadataSourceReference`
+- [SimilarWork](/reference/mead-11/similar-work) → `MetadataSourceReference`
+- [SubGenreCategory](/reference/mead-11/sub-genre-category) → `MetadataSourceReference`
+- [Theme](/reference/mead-11/theme) → `MetadataSourceReference`
+- [TimeSignature](/reference/mead-11/time-signature) → `MetadataSourceReference`
+- [Usage](/reference/mead-11/usage) → `MetadataSourceReference`
+- [UsedMusicalWork](/reference/mead-11/used-musical-work) → `MetadataSourceReference`
+- [VocalRegister](/reference/mead-11/vocal-register) → `MetadataSourceReference`
+- [WorkHierarchy](/reference/mead-11/work-hierarchy) → `MetadataSourceReference`

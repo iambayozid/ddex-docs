@@ -1,0 +1,27 @@
+---
+title: "ReleaseType"
+description: "A Composite containing details of a ReleaseType."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a ReleaseType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ReleaseType_MCNOTIF](/reference/allowed-values/release-type-mcnotif) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ReleaseType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ReleaseType. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the ReleaseType applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [Release](/reference/lod-10/release) → `ReleaseType`
+- [ReleaseForConfirmation](/reference/lod-10/release-for-confirmation) → `ReleaseType`

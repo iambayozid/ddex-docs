@@ -1,0 +1,24 @@
+---
+title: "ClaimedVideo"
+description: "A Composite containing details of a Video."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VideoId` | 0–n | Optional, repeatable | [VideoId](/reference/rdr-n-15/video-id) | A Composite containing details of a VideoId. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/rdr-n-15/title) | A Composite containing details of a Title. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/rdr-n-15/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+
+## Used in
+
+- [RightsClaim](/reference/rdr-n-15/rights-claim) → `ClaimedVideo`

@@ -1,0 +1,32 @@
+---
+title: "Video"
+description: "A Composite containing details of a Video."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Required | ID matching `A[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Video within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `VideoType` | 0–1 | Optional | [VideoType](/reference/mwn-131/video-type) | A Composite containing details of the Type of the Video. |
+| `VideoId` | 1 | Required | [VideoId](/reference/mwn-131/video-id) | A Composite containing details of an Identifier of the Video. |
+| `Title` | 1 | Required | [Title](/reference/mwn-131/title) | A Composite containing details of the ReferenceTitle of the Video. |
+| `DisambiguationDescription` | 0–1 | Optional | string | A Description that contains information for disambiguating Resources. |
+| `DisplayArtistName` | 0–1 | Optional | [DisplayArtistNameWithTerritoryReference](/reference/mwn-131/display-artist-name-with-territory-reference) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `Label` | 0–n | Optional, repeatable | [Label](/reference/mwn-131/label) | A Composite containing a Label under which the Release is to be marketed. |
+| `ResourceMusicalWorkReferenceList` | 1 | Required | [ResourceMusicalWorkReferenceList](/reference/mwn-131/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the Video. |
+| `PLine` | 0–1 | Optional | [PLineWithTerritory](/reference/mwn-131/p-line-with-territory) | A Composite containing details of the PLine for the Video. |
+| `CLine` | 0–1 | Optional | [CLineWithTerritory](/reference/mwn-131/c-line-with-territory) | A Composite containing details of the CLine for the Video. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the Video (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [ResourceList](/reference/mwn-131/resource-list) → `Video`

@@ -1,0 +1,1591 @@
+{
+ "targetNamespace": "http://ddex.net/xml/ern-c-sftp/181",
+ "elements": {
+  "ManifestMessage": {
+   "type": null,
+   "def": "A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage) that is sent to document the cloud-based file transfer of a batch of Release Notification Messages, potentially accompanied by Resource or Release files.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ern-c-sftp:FtpMessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "IsTestFlag",
+      "type": "xs:boolean",
+      "min": "1",
+      "max": "1",
+      "def": "The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false).",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RootDirectory",
+      "type": "xs:string",
+      "min": "1",
+      "max": "1",
+      "def": "An Identifier of the root directory of all Messages in the batch communicated through the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "NumberOfMessages",
+      "type": "xs:integer",
+      "min": "1",
+      "max": "1",
+      "def": "The number of Messages in the batch communicated through the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "MessageInBatch",
+      "type": "ern-c-sftp:ErnMessageInBatch",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A Composite containing details of a Release Notification Message in the batch.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "MessageVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Version of the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     },
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "AcknowledgementMessage": {
+   "type": null,
+   "def": "A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage).",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "ern-c-sftp:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the AcknowledgementMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "ReleaseStatus",
+      "type": "ern-c-sftp:ReleaseStatus",
+      "min": "0",
+      "max": "unbounded",
+      "def": "A Composite containing details of the Release status.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "CatalogNumber": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the CatalogNumber. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a CatalogNumber.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "DdexDigitalSignature": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SignedInfo",
+     "type": "ds:SignedInfoType",
+     "min": "1",
+     "max": "1",
+     "def": "An Element of type SignedInfoType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SignatureValue",
+     "type": "ds:SignatureValueType",
+     "min": "1",
+     "max": "1",
+     "def": "An Element of type SignatureValueType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyInfo",
+     "type": "ern-c-sftp:KeyInfo",
+     "min": "1",
+     "max": "1",
+     "def": "A KeyInfo Composite.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "Id",
+     "type": "xs:ID",
+     "use": "optional",
+     "def": "An XmlAttribute of type xs:ID. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing a digital signature of the File in accordance with DDEX-DSIG.",
+   "comment": null
+  },
+  "DetailedPartyId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISNI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Standard Name Identifier, the ISO 27729 Standard Identifier for names. DDEX will enforce the syntax [0-9]{15}[X0-9] in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DPID",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IpiNameNumber",
+     "type": null,
+     "min": "0",
+     "max": "1",
+     "def": "An Interested Party Identifier, a CISAC standard Identifier. An IpiNameNumber comprises 11 digits.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "[0-9]{11}"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "IPN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An International Performer Number, an IPDA Identifier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CisacSocietyId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A CISAC Society Identifier, a CISAC standard Identifier for music rights societies.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ern-c-sftp:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Party.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyId.",
+   "comment": "Explanatory Note: This Composite is named DetailedPartyId to disambiguate it from the basic PartyId Composite."
+  },
+  "FtpMessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "ern-c-sftp:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "ern-c-sftp:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is RFC 3339: YYYY-MM-DDThh:mm:ssTZD, where TZD stands for time zone designator, which can be the letter Z or an offset from UTC in the format +hh:mm or -hh:mm).",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "HashSum",
+       "type": "ern-c-sftp:HashSum",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing a hash sum and information about the Algorithm with which it has been generated.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Signature",
+       "type": "ern-c-sftp:DdexDigitalSignature",
+       "min": "1",
+       "max": "1",
+       "def": "A digital signature in accordance with DDEX-DSIG.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "HashSum": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "HashSumValue",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The value of the hash sum.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HashSumAlgorithmType",
+     "type": "ern-c-sftp:HashSumAlgorithmType",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Type of HashSumAlgorithm governing the hash sum.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HashSumDataType",
+     "type": "avs:BinaryDataType",
+     "min": "0",
+     "max": "1",
+     "def": "The datatype of the hash sum.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a hash sum and its governing Algorithm.",
+   "comment": null
+  },
+  "HashSumAlgorithmType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the HashSumAlgorithmType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the HashSumAlgorithmType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a HashSumAlgorithmType.",
+   "comment": null,
+   "base": "avs:HashSumAlgorithmType"
+  },
+  "KeyInfo": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "X509Data",
+     "type": "ern-c-sftp:X509Data",
+     "min": "1",
+     "max": "1",
+     "def": "An X509Data Composite.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "Id",
+     "type": "xs:ID",
+     "use": "optional",
+     "def": "An XmlAttribute of type xs:ID. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A KeyInfo Composite.",
+   "comment": null
+  },
+  "MessageActionType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the MessageActionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the MessageActionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MessageActionType.",
+   "comment": null,
+   "base": "avs:MessageActionType"
+  },
+  "MessageAuditTrail": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageAuditTrailEvent",
+     "type": "ern-c-sftp:MessageAuditTrailEvent",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party handling the Message and the Time at which the handling took place.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+   "comment": null
+  },
+  "MessageAuditTrailEvent": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessagingPartyDescriptor",
+     "type": "ern-c-sftp:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of a MessagingParty.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime at which the Message was handled by the MessagingParty (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party handling a Message and the Time at which the handling took place.",
+   "comment": null
+  },
+  "MessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageThreadId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageFileName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FileName, possibly including the FilePath, of the File containing the current Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "ern-c-sftp:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentOnBehalfOf",
+     "type": "ern-c-sftp:MessagingPartyWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose behalf the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "ern-c-sftp:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentAsRequestedBy",
+     "type": "ern-c-sftp:MessagingPartyWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose request the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is RFC 3339: YYYY-MM-DDThh:mm:ssTZD, where TZD stands for time zone designator, which can be the letter Z or an offset from UTC in the format +hh:mm or -hh:mm).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageAuditTrail",
+     "type": "ern-c-sftp:MessageAuditTrail",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageControlType",
+     "type": "avs:MessageControlType",
+     "min": "0",
+     "max": "1",
+     "def": "The indicator used to distinguish a live Message from a test Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "MessagingParty": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": "ern-c-sftp:PartyId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the PartyId for the Party handling the Message. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "ern-c-sftp:PartyName",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the MessagingParty as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": null
+  },
+  "MessagingPartyWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "ern-c-sftp:PartyNameWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": "Explanatory Note: This Composite is named MessagingPartyWithoutCode to disambiguate it from the basic MessagingParty Composite."
+  },
+  "MusicalWorkId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISWC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISWC (International Standard Musical Work Code defined in ISO 15707) identifying the MusicalWork. An ISWC comprises three parts: the letter 'T', followed by nine digits and then one check digit. DDEX will enforce the syntax [a-zA-Z][0-9]{10} in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "OpusNumber",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The MusicalWorkId identifying the MusicalWork within the catalog of its Composer (typically of classical music) as an opus number.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ComposerCatalogNumber",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A MusicalWorkId identifying a MusicalWork within the catalog of its Composer (typically of classical music) according to a standardized numbering (e.g. 'K' numbers for Koechel's catalog of Mozart).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ern-c-sftp:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the MusicalWork.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "IsReplaced",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MusicalWorkId.",
+   "comment": null
+  },
+  "Name": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Name.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyDescriptor": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "ern-c-sftp:DetailedPartyId",
+       "min": "1",
+       "max": "unbounded",
+       "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "sequence",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "PartyName",
+         "type": "ern-c-sftp:PartyName",
+         "min": "1",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyName(s).",
+         "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "ern-c-sftp:DetailedPartyId",
+         "min": "0",
+         "max": "unbounded",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.",
+   "comment": null
+  },
+  "PartyId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PartyId if it belongs to a proprietary Party xs:ID scheme. If the PartyId is a DPID, the Namespace Element must not be used. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsDPID",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is a DPID (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsISNI",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is an ISNI (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyId. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyName": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "ern-c-sftp:Name",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "ern-c-sftp:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+  },
+  "PartyNameWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) following the KeyName. Example: 'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Explanatory Note: This Composite is named PartyNameWithoutCode to disambiguate it from the basic PartyName Composite. Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+  },
+  "ProductType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the ProductType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the ProductType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProductType.",
+   "comment": null,
+   "base": "avs:ProductType"
+  },
+  "ProprietaryId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "required",
+     "def": "The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProprietaryIdentifier.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "SupplyChainStatus": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the SupplyChainStatus. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the SupplyChainStatus. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a SupplyChainStatus.",
+   "comment": null,
+   "base": "avs:SupplyChainStatus"
+  },
+  "X509Data": {
+   "children": [
+    {
+     "kind": "sequence",
+     "min": "1",
+     "max": "unbounded",
+     "children": [
+      {
+       "kind": "choice",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "X509IssuerSerial",
+         "type": "ds:X509IssuerSerialType",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type X509IssuerSerialType.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509SKI",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509SubjectName",
+         "type": "xs:string",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:string.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509Certificate",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509CRL",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "ern-c-sftp:PartyId",
+         "min": "1",
+         "max": "1",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "any",
+         "namespace": "##other",
+         "min": "1",
+         "max": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "An X509Data Composite.",
+   "comment": null
+  },
+  "ErnMessageInBatch": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageType",
+     "type": "avs:ErnMessageType",
+     "min": "1",
+     "max": "1",
+     "def": "The Type of Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A URL of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "IncludedReleaseId",
+     "type": "ern-c-sftp:ReleaseId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid should always be used.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DeliveryType",
+     "type": "ern-c-sftp:MessageActionType",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Type of action that the MessageSender applies to the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProductType",
+     "type": "ern-c-sftp:ProductType",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Type of a Product defining which kinds of Products are within the delivered batch. Each batch may only contain one type of Products.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "HashSum",
+       "type": "ern-c-sftp:HashSum",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing a hash sum of the File and information about the Algorithm with which it has been generated.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Signature",
+       "type": "xs:string",
+       "min": "1",
+       "max": "1",
+       "def": "A digital signature in accordance with DDEX-DSIG.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Release Notification Message in a Batch.",
+   "comment": null
+  },
+  "ReleaseId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "GRid",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The GRid identifying the Release. This is the preferred Element and is mandatory if a GRid is available. A GRid comprises four parts: the xs:string 'A1', followed by five alphanumeric characters, ten alphanumeric characters and and one alphanumeric character. DDEX will enforce the syntax [a-zA-Z0-9]{18} in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ICPN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An ICPN used as proxy for identification of the Release. If the Release is an abstraction of a PhysicalProduct, this may be the ICPN identifying the complete PhysicalProduct. An ICPN can be a UPC, EAN, JAN or any other bar code identifying, for example, the abstracted PhysicalProduct.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "ern-c-sftp:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ern-c-sftp:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Release.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a ReleaseId. If available, a GRid should always to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+   "comment": null
+  },
+  "Acknowledgement": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageType",
+     "type": "avs:ErnTestMessageType",
+     "min": "1",
+     "max": "1",
+     "def": "The Type of Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "BatchId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "An Identifier of the Batch.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageStatus",
+     "type": "ern-c-sftp:MessageStatus",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the Message Status.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of an acknowledgement.",
+   "comment": null
+  },
+  "FormalIdentifier": {
+   "children": [
+    {
+     "kind": "choice",
+     "min": "1",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "ResourceId",
+       "type": "ern-c-sftp:ResourceId",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of a ResourceId.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "ReleaseId",
+       "type": "ern-c-sftp:ReleaseId",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of a ReleaseId.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "WorkId",
+       "type": "ern-c-sftp:MusicalWorkId",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of a MusicalWorkId.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "PartyId",
+       "type": "ern-c-sftp:DetailedPartyId",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing details of a PartyId.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of an Identifier that is formally used.",
+   "comment": null
+  },
+  "MessageStatus": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Status",
+     "type": "ern-c-sftp:Status",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the status of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Information",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Status text for the Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Message Status.",
+   "comment": null
+  },
+  "ProposedActionType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the ProposedActionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the ProposedActionType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProposedActionType.",
+   "comment": null,
+   "base": "avs:ErncProposedActionType"
+  },
+  "ProprietaryIdMapping": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FormalIdentifier",
+     "type": "ern-c-sftp:FormalIdentifier",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of an Identifier that is formally used.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ern-c-sftp:ProprietaryIdWithOptionalAttribute",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of a ProprietaryIdentifier for the above Identifier.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "LandingPage",
+     "type": "xs:string",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A URL for the WebPage where the item identified by the Identifier can be found on the DSP's system.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a ProprietaryIdentifier mapping.",
+   "comment": null
+  },
+  "ProprietaryIdWithOptionalAttribute": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a ProprietaryIdentifier.",
+   "comment": "Explanatory Note: This Composite is named ProprietaryIdWithOptionalAttribute to disambiguate it from the basic ProprietaryId Composite.",
+   "base": "xs:string"
+  },
+  "ReleaseStatus": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ReleaseId",
+     "type": "ern-c-sftp:ReleaseId",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ReleaseStatus",
+     "type": "ern-c-sftp:SupplyChainStatus",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the status of the Release.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ErrorText",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Comment about the Message. This is solely to aid the MessageRecipient of the Message to resolve the issues complained about.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProposedActionType",
+     "type": "ern-c-sftp:ProposedActionType",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Type of action that is proposed by the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ManualCheckRequired",
+     "type": "xs:boolean",
+     "min": "0",
+     "max": "1",
+     "def": "A Flag indicating whether the sender just needs to resend the same material again (=false) or whether someone needs to look at the material before the re-delivery is done (=true).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryIdMapping",
+     "type": "ern-c-sftp:ProprietaryIdMapping",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier mapping.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AffectedResource",
+     "type": "ern-c-sftp:ResourceId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of ResourceIds for the Resources that are affected.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Acknowledgement",
+     "type": "ern-c-sftp:Acknowledgement",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of an acknowledgement.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Claimant",
+     "type": "ern-c-sftp:PartyDescriptor",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party that has also claimed the same SoundRecording for the same territory and time.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Release status.",
+   "comment": null
+  },
+  "ResourceId": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "ISRC",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISRC (International Standard Recording Code as defined in ISO 3901) for the Resource. An ISRC comprises four parts: two characters, followed by three alphanumeric characters, then two digits and five digits. DDEX will enforce the syntax [a-zA-Z]{2}[a-zA-Z0-9]{3}[0-9]{7} in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISMN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISMN (International Standard Music Number defined in ISO 10957) for the Resource. An ISMN is a thirteen-digit number. Pre-2008 ISMNs, which had 10 characters and are now deprecated, are converted by replacing the initial letter ('M') with '979-0'. DDEX will enforce the syntax 979[0-9]{9}[X0-9] in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISAN (International Standard Audiovisual Number as defined in ISO 15706) for the Resource. An ISAN comprises four blocks of four hexadecimal charaters followed by a check character. DDEX will enforce the syntax [A-F0-9]{12} in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "VISAN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The V-ISAN (Version Identifier of an International Standard Audiovisual Number as defined in ISO 15706-2) for the Resource. A V-ISAN comprises four blocks of four hexadecimal charaters followed by a check character, followed by two further blocks of four hexadecimal characters, followed by a further check character. DDEX will enforce the syntax [A-F0-9]{24} in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISBN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISBN (International Standard Book Number defined in ISO 2108) for the Resource. An ISBN is a 13-digit number. Pre-2007, ISBNs, which had 10-digits and are now deprecated, are converted by adding the prefix '978' and re-calculating the check character. DDEX will enforce the syntax 97[8-9][0-9]{9}[X0-9] in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ISSN",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The ISSN (International Standard Serial Number defined in ISO 3297) for the Resource. An ISSN comprises two groups of four digits, separated by a hyphen and a control digit. DDEX will enforce the syntax [0-9]{4}-[0-9]{3}[X0-9] in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SICI",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The SICI (Serial Item and Contribution Identifier defined in ANSI/NISO Z39.56-199) for the Resource. DDEX will enforce the syntax [0-9]{4}-[0-9]{3}[X0-9].+ in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "CatalogNumber",
+     "type": "ern-c-sftp:CatalogNumber",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the CatalogNumber of the Resource.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ProprietaryId",
+     "type": "ern-c-sftp:ProprietaryId",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of a ProprietaryIdentifier of the Resource.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of ResourceIds.",
+   "comment": null
+  },
+  "Status": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the Message Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the Message Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Message Status.",
+   "comment": null,
+   "base": "avs:ErncFileStatus"
+  }
+ },
+ "simpleTypes": {}
+}

@@ -1,0 +1,24 @@
+---
+title: "Timing"
+description: "A Composite containing details of a StartTime and a Duration of a Resource."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a StartTime and a Duration of a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartPoint` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The start point of the related Resource from the start of the referencing Resource (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `DurationUsed` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The total Duration of the related Resource that has been used (this may be less than the total Duration of the Resource) (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [Sample](/reference/mead-11/sample) → `HostTiming`
+- [Sample](/reference/mead-11/sample) → `SampleTiming`

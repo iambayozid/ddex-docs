@@ -1,0 +1,33 @@
+---
+title: "ExternallyLinkedResourceType"
+description: "A Type of Resource pointed to by an ExternalLink."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Resource pointed to by an ExternalLink.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AdditionalMetadata` | A Resource which provides to the MessageRecipient additional data not provided in the DdexMessage. |
+| `Logo` | An Image representing a Brand or Organization. |
+| `PromotionalImage` | An Image used for marketing a Release, Resource or associated Party. |
+| `PromotionalInformation` | A Resource other than an Image or item used for marketing a Release, Resource or associated Party. |
+| `PromotionalItem` | A Resource other than an Image or information used for marketing a Release, Resource or associated Party. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ExternallyLinkedResourceType](/reference/ern-383/externally-linked-resource-type) | `(value)` |
+| ERN 4.3.2 | [ExternallyLinkedResourceType](/reference/ern-432/externally-linked-resource-type) | `(value)` |

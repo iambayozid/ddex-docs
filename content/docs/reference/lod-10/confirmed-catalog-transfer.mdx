@@ -1,0 +1,29 @@
+---
+title: "ConfirmedCatalogTransfer"
+description: "A Composite containing details of a confirmed CatalogTransfer."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a confirmed CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogTransferId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of the CatalogTransfer. |
+| `ConfirmingLicensee` | 0–n | Optional, repeatable | string matching `PADPIDA[a-zA-Z0-9]+` | An Identifier of a Licensee that has confirmed the implementation of the CatalogTransfer. This is to be used by a hub sending an LoDConfirmationMessage to an AcquiringPublisher. This is an Identifier according to the DdexPartyId standard DDEX-DPID. |
+| `ResourceList` | 1 | Required | [LoDResourceList](/reference/lod-10/lo-d-resource-list) | A Composite containing details of all Resources that have been found to match the CatalogTransfer data. |
+| `ReleaseList` | 1 | Required | [LoDReleaseList](/reference/lod-10/lo-d-release-list) | A Composite containing details of all Releases that have been found to match the CatalogTransfer data. |
+| `MusicalWorkClaimRequestMessageId` | 0–1 | Optional | string | An Identifier of a MusicalWorkClaimRequestMessage in which additional MusicalWorks are reported. |
+| `Retention` | 0–n | Optional, repeatable | [Retention](/reference/lod-10/retention) | A Composite containing details about a retention date applying to MusicalWorks in the CatalogTransfer. This information should be provided if the RelinquishingPublisher retains rights for certain MusicalWorks in the Catalog. |
+| `CollectionPeriod` | 0–1 | Optional | [ValidityPeriod](/reference/lod-10/validity-period) | A Composite containing details about the CollectionPeriod applying to the CatalogTransfer. This information should be provided by the RelinquishingPublisher if it is collecting royalties for a period after the EffectiveTransferDate. |
+| `Exception` | 0–n | Optional, repeatable | [ExceptionFromConfirmation](/reference/lod-10/exception-from-confirmation) | A Composite containing details of one or more RightShares that are excluded from the confirmed CatalogTransfer. |
+
+## Used in
+
+- [CatalogTransferListForConfirmation](/reference/lod-10/catalog-transfer-list-for-confirmation) → `ConfirmedCatalogTransfer`

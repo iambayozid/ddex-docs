@@ -1,0 +1,35 @@
+---
+title: "DpidOwner"
+description: "A Composite containing details of an owner of a DDEX Party ID."
+---
+
+**DPID 2.0** · Composite · namespace `http://ddex.net/xml/dpid/20`
+
+> A Composite containing details of an owner of a DDEX Party ID.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Status` | 0–1 | Optional | [DpidStatus](/reference/allowed-values/dpid-status) (allowed values) | The Status of the DDEX Party ID. |
+| `DPID` | 1 | Required | string matching `PADPIDA[a-zA-Z0-9]+` | The DDEX Party ID. |
+| `PreferredDPID` | 0–1 | Optional | string matching `PADPIDA[a-zA-Z0-9]+` | A DDEX Party ID that should be used instead of the current one. |
+| `CompanyName` | 1 | Required | string | The Name of the company owning the DDEX Party ID. |
+| `ServiceName` | 0–1 | Optional | string | The Name of the Service associated with the DDEX Party ID. |
+| `LicenseRecord` | 0–1 | Optional | [LicenseRecord](/reference/allowed-values/license-record) (allowed values) | The license record of the Party. |
+| `Address` | 0–1 | Optional | string | An Address of the Party. |
+| `Contact` | 0–n | Optional, repeatable | [Contact](/reference/dpid-20/contact) | A Composite containing details of a Person that can be contacted for specific purposes. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Required | integer | The number indicating the order of the owner in a group of owners. |
+
+## Used in
+
+- [DpidDatabase](/reference/dpid-20/dpid-database) → `DpidOwner`

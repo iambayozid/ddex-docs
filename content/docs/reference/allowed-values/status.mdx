@@ -1,0 +1,35 @@
+---
+title: "Status"
+description: "A Status."
+---
+
+**Allowed value set** · 10 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AssetsNeeded` | A value indicating that assets are needed. |
+| `AwaitingMaterials` | A value indicating that materials are pending. |
+| `BackedUp` | A value indicating that a back up has been made. |
+| `Canceled` | A value indicating that a cancellation has been made. |
+| `Closed` | A value indicating that the Status is 'closed'. |
+| `Completed` | A value indicating that the Status is 'completed'. |
+| `InWork` | A value indicating work in progress. |
+| `NotStarted` | A value indicating that the Status is 'not started'. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Verified` | A value indicating that the Status is 'verified'. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RIN 2.1 | [Status](/reference/rin-21/status) | `(value)` |

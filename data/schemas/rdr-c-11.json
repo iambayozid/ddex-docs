@@ -1,0 +1,1084 @@
+{
+ "targetNamespace": "http://ddex.net/xml/rdr-c/11",
+ "elements": {
+  "ManifestMessage": {
+   "type": null,
+   "def": "A Message in the RDR Choreography Standard that is sent to document the FTP transfer of a Batch of Messages.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "FtpMessageHeader",
+      "type": "rdr-c:FtpMessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "IsTestFlag",
+      "type": "xs:boolean",
+      "min": "1",
+      "max": "1",
+      "def": "The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false).",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "RootDirectory",
+      "type": "xs:string",
+      "min": "1",
+      "max": "1",
+      "def": "An Identifier of the root directory of all Messages in the Batch communicated through the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "NumberOfMessages",
+      "type": "xs:integer",
+      "min": "1",
+      "max": "1",
+      "def": "The number of Messages in the Batch communicated through the ManifestMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "MessageNotificationPeriod",
+      "type": "rdr-c:MessageNotificationPeriod",
+      "min": "0",
+      "max": "1",
+      "def": "A Composite containing details of a reporting Period covered by the Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "MessageInBatch",
+      "type": "rdr-c:MessageInBatch",
+      "min": "1",
+      "max": "unbounded",
+      "def": "A Composite containing details of a Message in the Batch.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  },
+  "RdrAcknowledgementMessage": {
+   "type": null,
+   "def": "A Message in the Recording Data and Rights Notification Standard that is sent as an acknowledgement.",
+   "comment": null,
+   "inline": {
+    "children": [
+     {
+      "kind": "element",
+      "name": "MessageHeader",
+      "type": "rdr-c:MessageHeader",
+      "min": "1",
+      "max": "1",
+      "def": "The MessageHeader for the RdrAcknowledgementMessage.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "BatchAcknowledgement",
+      "type": "rdr-c:BatchAcknowledgement",
+      "min": "0",
+      "max": "unbounded",
+      "def": "A Composite containing details of an Acknowledgement for a Batch.",
+      "comment": null
+     },
+     {
+      "kind": "element",
+      "name": "MessageAcknowledgement",
+      "type": "rdr-c:MessageAcknowledgement",
+      "min": "0",
+      "max": "unbounded",
+      "def": "A Composite containing details of an Acknowledgement for a Message.",
+      "comment": null
+     }
+    ],
+    "attrs": [
+     {
+      "name": "AvsVersionId",
+      "type": "xs:string",
+      "use": "required",
+      "def": "The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute.",
+      "comment": null
+     }
+    ],
+    "def": null,
+    "comment": null
+   }
+  }
+ },
+ "complexTypes": {
+  "BatchAcknowledgement": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "BatchId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the Batch.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "BatchStatus",
+     "type": "rdr-c:BatchStatus",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Batch Status.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageAcknowledgement",
+     "type": "rdr-c:MessageAcknowledgement",
+     "min": "0",
+     "max": "unbounded",
+     "def": "A Composite containing details of an Acknowledgement for a Message in the Batch.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of an Acknowledgement for a Batch.",
+   "comment": null
+  },
+  "BatchStatus": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Status",
+     "type": "rdr-c:Status",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the status of the Batch.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Information",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Status text for the Batch.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ErrorDescription",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Description of an Error that was found.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Batch Status.",
+   "comment": null
+  },
+  "FileStatus": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the Message Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the Message Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Message Status.",
+   "comment": null,
+   "base": "avs:RdrcFileStatus"
+  },
+  "MessageAcknowledgement": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageType",
+     "type": "avs:RdrMessageType",
+     "min": "1",
+     "max": "1",
+     "def": "The Type of Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageStatus",
+     "type": "rdr-c:MessageStatus",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Message Status.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of an Acknowledgement for a Message.",
+   "comment": null
+  },
+  "MessageInBatch": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageType",
+     "type": "avs:RdrMessageType",
+     "min": "1",
+     "max": "1",
+     "def": "The Type of Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "URL",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A URL of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "HashSum",
+       "type": "rdr-c:HashSum",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing a hash sum of the File and information about the Algorithm with which it has been generated.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Signature",
+       "type": "xs:string",
+       "min": "1",
+       "max": "1",
+       "def": "A digital signature in accordance with DDEX-DSIG.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Recording Data and Rights Message in a Batch.",
+   "comment": null
+  },
+  "MessageStatus": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "Status",
+     "type": "rdr-c:FileStatus",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the status of the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "Information",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Status text for the Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "ErrorDescription",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Description of an Error that was found.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Message Status.",
+   "comment": null
+  },
+  "Status": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the Batch Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the Batch Status. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Batch Status.",
+   "comment": null,
+   "base": "avs:RdrcBatchStatus"
+  },
+  "DdexDigitalSignature": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "SignedInfo",
+     "type": "ds:SignedInfoType",
+     "min": "1",
+     "max": "1",
+     "def": "An Element of type SignedInfoType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SignatureValue",
+     "type": "ds:SignatureValueType",
+     "min": "1",
+     "max": "1",
+     "def": "An Element of type SignatureValueType.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyInfo",
+     "type": "rdr-c:KeyInfo",
+     "min": "1",
+     "max": "1",
+     "def": "A KeyInfo Composite.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "Id",
+     "type": "xs:ID",
+     "use": "optional",
+     "def": "An XmlAttribute of type xs:ID. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing a digital signature of the File in accordance with DDEX-DSIG.",
+   "comment": null
+  },
+  "FtpMessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "rdr-c:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "rdr-c:MessagingParty",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is RFC 3339: YYYY-MM-DDThh:mm:ssTZD, where TZD stands for time zone designator, which can be the letter Z or an offset from UTC in the format +hh:mm or -hh:mm).",
+     "comment": null
+    },
+    {
+     "kind": "choice",
+     "min": "0",
+     "max": "1",
+     "children": [
+      {
+       "kind": "element",
+       "name": "HashSum",
+       "type": "rdr-c:HashSum",
+       "min": "1",
+       "max": "1",
+       "def": "A Composite containing a hash sum and information about the Algorithm with which it has been generated.",
+       "comment": null,
+       "group": "choice"
+      },
+      {
+       "kind": "element",
+       "name": "Signature",
+       "type": "rdr-c:DdexDigitalSignature",
+       "min": "1",
+       "max": "1",
+       "def": "A digital signature in accordance with DDEX-DSIG.",
+       "comment": null,
+       "group": "choice"
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "HashSum": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "HashSumValue",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The value of the hash sum.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HashSumAlgorithmType",
+     "type": "rdr-c:HashSumAlgorithmType",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the Type of HashSumAlgorithm governing the hash sum.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "HashSumDataType",
+     "type": "avs:BinaryDataType",
+     "min": "0",
+     "max": "1",
+     "def": "The datatype of the hash sum.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a hash sum and its governing Algorithm.",
+   "comment": null
+  },
+  "HashSumAlgorithmType": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the HashSumAlgorithmType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "UserDefinedValue",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "A UserDefined value of the HashSumAlgorithmType. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a HashSumAlgorithmType.",
+   "comment": null,
+   "base": "avs:HashSumAlgorithmType"
+  },
+  "KeyInfo": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "X509Data",
+     "type": "rdr-c:X509Data",
+     "min": "1",
+     "max": "1",
+     "def": "An X509Data Composite.",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "Id",
+     "type": "xs:ID",
+     "use": "optional",
+     "def": "An XmlAttribute of type xs:ID. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A KeyInfo Composite.",
+   "comment": null
+  },
+  "MessageAuditTrail": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageAuditTrailEvent",
+     "type": "rdr-c:MessageAuditTrailEvent",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of a Party handling the Message and the Time at which the handling took place.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+   "comment": null
+  },
+  "MessageAuditTrailEvent": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessagingPartyDescriptor",
+     "type": "rdr-c:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of a MessagingParty.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "DateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime at which the Message was handled by the MessagingParty (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a Party handling a Message and the Time at which the handling took place.",
+   "comment": null
+  },
+  "MessageHeader": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "MessageThreadId",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageId",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageFileName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FileName, possibly including the FilePath, of the File containing the current Message.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageSender",
+     "type": "rdr-c:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing details of the MessageSender.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentOnBehalfOf",
+     "type": "rdr-c:MessagingPartyWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose behalf the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageRecipient",
+     "type": "rdr-c:MessagingPartyWithoutCode",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "SentAsRequestedBy",
+     "type": "rdr-c:MessagingPartyWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the Party on whose request the Message is sent.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageCreatedDateTime",
+     "type": "xs:dateTime",
+     "min": "1",
+     "max": "1",
+     "def": "The DateTime on which the Message was created (the only allowed format is RFC 3339: YYYY-MM-DDThh:mm:ssTZD, where TZD stands for time zone designator, which can be the letter Z or an offset from UTC in the format +hh:mm or -hh:mm).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageAuditTrail",
+     "type": "rdr-c:MessageAuditTrail",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "MessageControlType",
+     "type": "avs:MessageControlType",
+     "min": "0",
+     "max": "1",
+     "def": "The indicator used to distinguish a live Message from a test Message.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.",
+   "comment": null
+  },
+  "MessageNotificationPeriod": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "StartDate",
+     "type": "rdr-c:ddex_IsoDate",
+     "min": "1",
+     "max": "1",
+     "def": "The Date that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DD). This cannot be a Date in the future.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "EndDate",
+     "type": "rdr-c:ddex_IsoDate",
+     "min": "1",
+     "max": "1",
+     "def": "The Date that marks the end of the Period (in ISO 8601 format: YYYY-MM-DD). This cannot be a Date in the future.",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a reporting Period covered by a Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided.",
+   "comment": null
+  },
+  "MessagingParty": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": "rdr-c:PartyId",
+     "min": "1",
+     "max": "unbounded",
+     "def": "A Composite containing details of the PartyId for the Party handling the Message. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "rdr-c:PartyName",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the MessagingParty as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": null
+  },
+  "MessagingPartyWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "PartyId",
+     "type": null,
+     "min": "1",
+     "max": "1",
+     "def": "An Identifier of a Party according to the DdexPartyId standard DDEX-DPID.",
+     "comment": null,
+     "inline_simple": {
+      "def": null,
+      "comment": null,
+      "base": "xs:string",
+      "pattern": "PADPIDA[a-zA-Z0-9]+"
+     }
+    },
+    {
+     "kind": "element",
+     "name": "PartyName",
+     "type": "rdr-c:PartyNameWithoutCode",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing details of the PartyNames for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    },
+    {
+     "kind": "element",
+     "name": "TradingName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a TradingName for the Party handling the Message.",
+     "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a MessagingParty.",
+   "comment": "Explanatory Note: This Composite is named MessagingPartyWithoutCode to disambiguate it from the basic MessagingParty Composite."
+  },
+  "Name": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a Name.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyId": {
+   "children": [],
+   "attrs": [
+    {
+     "name": "Namespace",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Namespace of the PartyId if it belongs to a proprietary Party xs:ID scheme. If the PartyId is a DPID, the Namespace Element must not be used. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsDPID",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is a DPID (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    },
+    {
+     "name": "IsISNI",
+     "type": "xs:boolean",
+     "use": "optional",
+     "def": "The Flag indicating whether the PartyId is an ISNI (=true) or not (=false). This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyId. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+   "comment": null,
+   "base": "xs:string"
+  },
+  "PartyName": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "rdr-c:Name",
+     "min": "1",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing the Name(s) following the KeyName. Example:'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "rdr-c:Name",
+     "min": "0",
+     "max": "1",
+     "def": "A Composite containing a short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [
+    {
+     "name": "LanguageAndScriptCode",
+     "type": "xs:string",
+     "use": "optional",
+     "def": "The Language and script for the Elements of the PartyName as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang[-script][-region][-variant]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at https://www.mesaonline.org/lmt by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute.",
+     "comment": null
+    }
+   ],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+  },
+  "PartyNameWithoutCode": {
+   "children": [
+    {
+     "kind": "element",
+     "name": "FullName",
+     "type": "xs:string",
+     "min": "1",
+     "max": "1",
+     "def": "The complete Name of the Party, in its normal form of presentation (e.g. John H. Smith, Acme Music Inc, the Beatles).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameAsciiTranscribed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The FullName transcribed using 7-bit ASCII code.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "FullNameIndexed",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The complete Name of the Party in the form in which it normally appears in an alphabetic index, with the KeyName first (e.g. Smith, John H.; Beatles, The).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesBeforeKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) preceding the KeyName in the FullName (and that is placed after it in a FullNameIndexed). Examples: 'George' in 'George Michael'; 'John Fitzgerald' in 'John Fitzgerald Kennedy'. Not all PartyNames have a NamesBeforeKeyName (e.g. Madonna, EMI Music Inc).",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "KeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Part of a Name of the Party normally used to index an entry in an alphabetical list, such as 'Smith' (in John Smith) or 'Garcia Marquez' or 'Madonna' or 'Francis de Sales' (in Saint Francis de Sales). For persons, this normally corresponds to the 'family name' or names, which in Western name forms usually comes as a surname at the end of a FullName, and in Asian name forms often at the beginning of a FullName.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "NamesAfterKeyName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "The Name(s) following the KeyName. Example: 'Ibrahim' (in Anwar Ibrahim). This is common, e.g., in many Asian personal name forms where a FullName begins with the KeyName, which is followed by other names.",
+     "comment": null
+    },
+    {
+     "kind": "element",
+     "name": "AbbreviatedName",
+     "type": "xs:string",
+     "min": "0",
+     "max": "1",
+     "def": "A short version of the PartyName (e.g. for use on devices with a small display).",
+     "comment": null
+    }
+   ],
+   "attrs": [],
+   "def": "A Composite containing details of a PartyName. Name details for a Party typically either contain a FullName or a KeyName.",
+   "comment": "Explanatory Note: This Composite is named PartyNameWithoutCode to disambiguate it from the basic PartyName Composite. Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-contributors%2C-artists-and-writers/lengths-of-artist-names Further Reading: https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/general-guidance-on-messages/field-length-and-precision"
+  },
+  "X509Data": {
+   "children": [
+    {
+     "kind": "sequence",
+     "min": "1",
+     "max": "unbounded",
+     "children": [
+      {
+       "kind": "choice",
+       "min": "1",
+       "max": "1",
+       "children": [
+        {
+         "kind": "element",
+         "name": "X509IssuerSerial",
+         "type": "ds:X509IssuerSerialType",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type X509IssuerSerialType.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509SKI",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509SubjectName",
+         "type": "xs:string",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:string.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509Certificate",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "X509CRL",
+         "type": "xs:base64Binary",
+         "min": "1",
+         "max": "1",
+         "def": "An Element of type xs:base64Binary.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "element",
+         "name": "PartyId",
+         "type": "rdr-c:PartyId",
+         "min": "1",
+         "max": "1",
+         "def": "A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators.",
+         "comment": null,
+         "group": "choice"
+        },
+        {
+         "kind": "any",
+         "namespace": "##other",
+         "min": "1",
+         "max": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": [],
+   "def": "An X509Data Composite.",
+   "comment": null
+  }
+ },
+ "simpleTypes": {
+  "ddex_IsoDate": {
+   "def": "A Date represented in ISO 8601 format: YYYY[-MM[-DD]].",
+   "comment": "Format: A Date represented as a calendar Year, Month or Day (in ISO 8601 format: YYYY, YYYY-MM or YYYY-MM-DD).",
+   "base": "xs:string",
+   "pattern": "[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}"
+  }
+ }
+}

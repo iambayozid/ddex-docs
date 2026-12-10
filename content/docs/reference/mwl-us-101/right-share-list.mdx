@@ -1,0 +1,23 @@
+---
+title: "RightShareList"
+description: "A Composite containing details of one or more RightShares."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of one or more RightShares.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShare` | 1–n | Required, repeatable | [RightShare](/reference/mwl-us-101/right-share) | A Composite containing details of a RightShare. |
+
+## Used in
+
+- [LicenseMessage](/reference/mwl-us-101/license-message) → `RightShareList`
+- [LicenseRequestMessage](/reference/mwl-us-101/license-request-message) → `RightShareList`

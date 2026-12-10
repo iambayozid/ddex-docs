@@ -1,0 +1,31 @@
+---
+title: "ProductType"
+description: "A Type of Product."
+---
+
+**Allowed value set** · 6 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Product.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AudioProduct` | A Product that is predominantly comprised of AudioResources (SoundRecordings or MIDIs). |
+| `GraphicsProduct` | A Product that is predominantly comprised of Images. |
+| `MixedMediaBundleProduct` | A Product that is a bundle of different types of Resources. |
+| `MobileProduct` | A Product that is predominantly comprised of Products intended to be used on MobileTelephone devices. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `VideoProduct` | A Product that is predominantly comprised of Videos. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [ProductType](/reference/ern-c-sftp-181/product-type) | `(value)` |

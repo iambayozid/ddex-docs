@@ -1,0 +1,80 @@
+---
+title: Immersive audio (Dolby Atmos, Sony 360RA…)
+description: Delivering stereo and immersive editions of the same recordings, either as editions inside one SoundRecording (4.3+) or as linked separate releases.
+---
+
+An **immersive mix** (Dolby Atmos, Sony 360 Reality Audio, binaural…) of a recording made from the same session elements is, in DDEX terms, an **edition** of that recording. It is not a remix.
+
+## ISRCs first
+
+ISRC rules give an immersive mix its **own ISRC**, unless it was derived **mechanically** (a simple up-mix or down-mix). Separately created mixes in different technologies usually have different ISRCs too.
+
+## What may differ between editions
+
+Only these:
+
+| Field | Why it can differ |
+| --- | --- |
+| `ResourceId` (ISRC) | A new mix needs a new ISRC |
+| `Duration` | For example, a longer fade-out |
+| `PLine` | The immersive mix may be made at a different time |
+| `Contributor` / `EditionContributor` | A different mix engineer or producer for the immersive mix |
+| `TechnicalDetails` | Different files and codecs |
+
+If **anything else** differs (title, artists, the works), it is a different recording. Deliver it as one.
+
+## Approach 1: editions inside one SoundRecording (ERN 4.3+, recommended)
+
+Each `SoundRecording` holds one `SoundRecordingEdition` per edition. The release still references the **same** `A…` resource, so the track list does not change.
+
+```xml
+<SoundRecording>
+  <ResourceReference>A1</ResourceReference>
+  <Type>MusicalWorkSoundRecording</Type>
+  <SoundRecordingEdition>
+    <Type>NonImmersiveEdition</Type>
+    <ResourceId><ISRC>DEA002011111</ISRC></ResourceId>
+    <EditionContributor>…Agnetha, MixingEngineer…</EditionContributor>
+    <PLine><Year>2020</Year><PLineText>℗ 2020 Example Records</PLineText></PLine>
+    <RecordingMode>Stereo</RecordingMode>
+    <TechnicalDetails>… stereo FLAC …</TechnicalDetails>
+  </SoundRecordingEdition>
+  <SoundRecordingEdition>
+    <Type>ImmersiveEdition</Type>
+    <ResourceId><ISRC>DEA002100001</ISRC></ResourceId>
+    <EditionContributor>…Frida, MixingEngineer…</EditionContributor>
+    <PLine><Year>2021</Year><PLineText>℗ 2021 Example Records</PLineText></PLine>
+    <RecordingMode>ImmersiveAudio</RecordingMode>
+    <TechnicalDetails>… ADM BWF / Atmos file …</TechnicalDetails>
+  </SoundRecordingEdition>
+  <DisplayTitleText>One</DisplayTitleText>
+  …
+</SoundRecording>
+```
+
+| Element | Values |
+| --- | --- |
+| `SoundRecordingEdition/Type` | `NonImmersiveEdition`, `ImmersiveEdition` |
+| `RecordingMode` | `Stereo`, `Mono`, `SurroundSound`, `ImmersiveAudio`, `BinauralAudio`, `MultichannelAudio`, `Quad`, `LCR`… |
+| `HasImmersiveAudioMetadata` (in technical details) | The file carries object or spatial metadata |
+
+**Adding an Atmos edition to an existing album:** resend the whole message with a second edition in each recording, plus the new files. Keep the UPC, and keep every deal.
+
+In **ERN 4.2** you could only list the extra ISRCs in `TechnicalDetails/EncodingId`.
+
+## Approach 2: separate releases (all ERN versions)
+
+- A **new release** with its **own UPC**, the same title (optionally a subtitle such as "Dolby Atmos"), and new `SoundRecording`s with the immersive ISRCs.
+- Link resources with `RelatedResource` (`IsImmersiveEditionOf` / `IsNonImmersiveEditionOf`) and releases with `RelatedRelease` using the same types.
+- DSPs can **merge** the two into one view, as long as everything matches except: `ReleaseId`, release `SubTitle`, release `CLine`, `Duration`, edition `PLine`, edition contributors, and technical details.
+
+## Which approach?
+
+| | Editions (4.3+) | Separate releases |
+| --- | --- | --- |
+| UPCs | One | Two |
+| Track list | Shared automatically | Must be identical by hand |
+| DSP support | Needs ERN 4.3 ingestion | Works everywhere |
+| Back catalogue | Just add editions | A new product for each album |
+
+Ask your DSPs which approach they ingest. Many still expect separate releases.

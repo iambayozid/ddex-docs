@@ -1,0 +1,29 @@
+---
+title: "LinkAcknowledgementStatus"
+description: "A Status for an Acknowledgement of a link."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status for an Acknowledgement of a link.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Accepted` | Accepted. |
+| `Acknowledged` | Acknowledged, with no view on validity. |
+| `Conflict` | Conflict detected. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| LRAW 1.1 | [Status](/reference/lraw-11/status) | `(value)` |

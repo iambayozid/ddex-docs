@@ -1,0 +1,23 @@
+---
+title: "ManifestMessage"
+description: "A Message in the Music Licensing Company Message Suite Standard that is sent to document the FTP transfer of a Batch of Messages."
+---
+
+**MLC 1.4.1** · Message · namespace `http://ddex.net/xml/mlc/141`
+
+> A Message in the Music Licensing Company Message Suite Standard that is sent to document the FTP transfer of a Batch of Messages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FtpMessageHeader` | 1 | Required | [FtpMessageHeader](/reference/mlc-141/ftp-message-header) | The MessageHeader for the ManifestMessage. |
+| `IsTestFlag` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false). |
+| `RootDirectory` | 1 | Required | string | An Identifier of the root directory of all Messages in the Batch communicated through the ManifestMessage. |
+| `NumberOfMessages` | 1 | Required | integer | The number of Messages in the Batch communicated through the ManifestMessage. |
+| `MessageNotificationPeriod` | 0–1 | Optional | [MessageNotificationPeriod](/reference/mlc-141/message-notification-period) | A Composite containing details of a reporting Period covered by the Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `MessageInBatch` | 1–n | Required, repeatable | [MessageInBatch](/reference/mlc-141/message-in-batch) | A Composite containing details of a Message in the Batch. |

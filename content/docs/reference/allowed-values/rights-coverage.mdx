@@ -1,0 +1,36 @@
+---
+title: "RightsCoverage"
+description: "A Type of Right which is covered."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Right which is covered.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `MakeAvailableRight` | The Right to make a Work available to the public. |
+| `MechanicalRight` | The Right to record and distribute a Work on a Carrier. |
+| `PerformingRight` | The Right to perform a Work. This is, to present a Work by action such as playing, reciting, singing, or projecting to the public in their presence. |
+| `PrintRight` | The Right to make a visual copy of a Work (and distribute it). |
+| `ReproductionRight` | The Right to make a physical reproduction of a Work. |
+| `SynchronizationRight` | The Right to include and combine a Work either completely or in parts in timed relation with Works of other types for the making of an audio-visual or multimedia Creation or a database. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [RightsType](/reference/ern-383/rights-type) | `(value)` |
+| ERN 4.3.2 | [RightsType](/reference/ern-432/rights-type) | `(value)` |
+| US Letters of Direction 1.0 | [SimpleRightsType](/reference/lod-10/simple-rights-type) | `(value)` |
+| US Musical Work Licensing Choreography 1.0.1 | [SimpleRightsType](/reference/mwl-us-101/simple-rights-type) | `(value)` |
+| RIN 2.1 | [RightsType](/reference/rin-21/rights-type) | `(value)` |

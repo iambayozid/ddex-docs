@@ -1,0 +1,31 @@
+---
+title: "Genre"
+description: "A Composite containing details of a Genre."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a Genre.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GenreText` | 1 | Required | string | A Description of a genre or style (such as Musical, literary or audio-visual) with which a Creation is associated. |
+| `SubGenre` | 0–1 | Optional | string | A Description of a secondary genre or style with which a Creation is associated. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Genre as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedArtist](/reference/rdr-n-15/detailed-artist) → `Genre`
+- [OtherContributor](/reference/rdr-n-15/other-contributor) → `Genre`
+- [PerformingContributor](/reference/rdr-n-15/performing-contributor) → `Genre`

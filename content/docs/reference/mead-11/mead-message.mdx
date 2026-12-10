@@ -1,0 +1,30 @@
+---
+title: "MeadMessage"
+description: "A Message in the Media Enrichment And Description Standard."
+---
+
+**MEAD 1.1** · Message · namespace `http://ddex.net/xml/mead/11`
+
+> A Message in the Media Enrichment And Description Standard.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/mead-11/message-header) | The MessageHeader for the MeadMessage. |
+| `SubscriptionId` | 0–1 | Optional | string | An Identifier of the subscription. |
+| `MetadataSourceList` | 0–1 | Optional | [MetadataSourceList](/reference/mead-11/metadata-source-list) | A Composite containing details of one or more Parties that created the metadata. |
+| `WorkInformationList` | 0–1 | Optional | [WorkInformationList](/reference/mead-11/work-information-list) | A Composite containing detailed information about one or more Works |
+| `ResourceInformationList` | 0–1 | Optional | [ResourceInformationList](/reference/mead-11/resource-information-list) | A Composite containing detailed information about one or more Resources. |
+| `ReleaseInformationList` | 0–1 | Optional | [ReleaseInformationList](/reference/mead-11/release-information-list) | A Composite containing detailed information about one or more Releases. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of this message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,13 @@
+{
+  "title": "US Musical Work Licensing Choreography 1.0.1",
+  "pages": [
+    "index",
+    "ManifestMessage",
+    "FtpAcknowledgementMessage",
+    "LicenseRequestMessage",
+    "LicenseMessage",
+    "LicenseRevocationMessage",
+    "Feed",
+    "Entry"
+  ]
+}

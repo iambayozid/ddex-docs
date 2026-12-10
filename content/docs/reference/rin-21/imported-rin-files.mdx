@@ -1,0 +1,23 @@
+---
+title: "ImportedRinFiles"
+description: "A Composite containing details of one or more Files incorporated into the RecordingInformationNotification."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of one or more Files incorporated into the RecordingInformationNotification.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `IncorporatedRecordingInformationNotificationFile` | 1–n | Required, repeatable | [RecordingInformationNotification](/reference/rin-21/recording-information-notification) | A File in the DDEX Recording Information Notification Standard, containing an asset declarartion. |
+
+## Used in
+
+- [RecordingInformationNotification](/reference/rin-21/recording-information-notification) → `ImportedRinFiles`
+- [RecordingInformationNotificationType](/reference/rin-21/recording-information-notification-type) → `ImportedRinFiles`

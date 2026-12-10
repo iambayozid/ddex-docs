@@ -1,0 +1,27 @@
+---
+title: "CarrierType"
+description: "A Composite containing details of a CarrierType."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a CarrierType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [CarrierType](/reference/allowed-values/carrier-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the CarrierType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the CarrierType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceGroup](/reference/ern-383/resource-group) → `CarrierType`
+- [RightShare](/reference/ern-383/right-share) → `CarrierType`
+- [Usage](/reference/ern-383/usage) → `CarrierType`

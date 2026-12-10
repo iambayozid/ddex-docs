@@ -1,0 +1,32 @@
+---
+title: "CatalogItem"
+description: "A Composite containing details of a Release which is an item of a catalog."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Release which is an item of a catalog.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryCode` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory for the Release. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `ReleaseId` | 1–n | Required, repeatable | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `Title` | 1 | Required | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the Release. |
+| `DisplayArtistName` | 1 | Required | [Name](/reference/ern-383/name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Release to a Consumer. |
+| `ContributorName` | 1–n | Required, repeatable | [Name](/reference/ern-383/name) | A Composite containing details of a Contributor to the catalog, i.e. to at least one of the included Releases. |
+| `DisplayTitle` | 1 | Required | [ReferenceTitle](/reference/ern-383/reference-title) | A Composite containing details of a DisplayTitle of the Release. |
+| `LabelName` | 1–n | Required, repeatable | [LabelName](/reference/ern-383/label-name) | A Composite containing the Name of the Label for the Release. The use of multiple LabelNames is discouraged unless used to communicate label names in different languages and/or scripts. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/ern-383/genre) | A Composite containing details of a Genre to which the Release belongs. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-383/p-line) | A Composite containing details of the PLine for the Release. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-383/c-line) | A Composite containing details of the CLine for the Release. |
+| `ReleaseDate` | 1 | Required | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Release was or will be first made available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+
+## Used in
+
+- [CatalogListMessage](/reference/ern-383/catalog-list-message) → `CatalogItem`

@@ -1,0 +1,44 @@
+---
+title: "TrackRelease"
+description: "A Composite containing details of a DDEX TrackRelease."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a DDEX TrackRelease.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseReference` | 1 | Required | ID matching `R[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Release. Used to link the Release to one or more Deal(s). This is a LocalReleaseAnchor starting with the letter R. |
+| `ReleaseId` | 1 | Required | [ReleaseId](/reference/ern-432/release-id) | A Composite containing details of ReleaseIds. If available, a GRid has to be used. If the Release is an abstraction of a complete PhysicalProduct (such as a CD Album), the ICPN of the PhysicalProduct may be used instead. |
+| `DisplayTitleText` | 0–n | Optional, repeatable | [DisplayTitleText](/reference/ern-432/display-title-text) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. One such element is required for each DisplayTitle element and its content typically provides the same information as the concatenation of the DisplayTitle's sub-elements. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a Title of the Release as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `FormalTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a FormalTitle of the Release. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `GroupingTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a GroupingTitle of the Release. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `ReleaseResourceReference` | 1 | Required | ID reference matching `A[_0-9a-zA-Z-]+` | A ReleaseResourceReference for the Release (specific to this Message). The LocalAnchorReference in this Composite is a xs:string starting with the letter A. |
+| `LinkedReleaseResourceReference` | 0–n | Optional, repeatable | [LinkedReleaseResourceReference](/reference/ern-432/linked-release-resource-reference) | A Composite containing details of a ReleaseResourceReference (specific to this Message) for a Resource which is linked to this Release. Example: an Image or Text associated with a SoundRecording. This LocalAnchorReference is a xs:string starting with the letter A. |
+| `ReleaseLabelReference` | 1–n | Required, repeatable | [ReleaseLabelReferenceWithParty](/reference/ern-432/release-label-reference-with-party) | A Reference for a label of the Release (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| `DisplayGenre` | 1–n | Required, repeatable | [GenreWithTerritory](/reference/ern-432/genre-with-territory) | A Composite containing details of a Genre considered appropriate for marketing the Release by the publishing record company often in conjunction with the display artist(s). |
+| `ReleaseVisibilityReference` | 0–n | Optional, repeatable | ID reference matching `V[_0-9a-zA-Z-]+` | A Reference for a set of visibility dates (specific to this Message) that applies to this Release. This defines when the Release can be shown to Consumers, not when a Consumer can get access to the Release. This is a LocalVisibilityAnchorReference starting with the letter V. |
+| `RelatedRelease` | 0–n | Optional, repeatable | [RelatedRelease](/reference/ern-432/related-release) | A Composite containing details of a Release (or a PhysicalProduct or a DigitalProduct derived from such a Release) which is related to this Release. |
+| `RelatedResource` | 0–n | Optional, repeatable | [RelatedResource](/reference/ern-432/related-resource) | A Composite containing details of a Resource which is related to this Release. |
+| `TargetURL` | 0–1 | Optional | string | A URL of a sub-site or channel in the DSP’s system, where the Release should be made available to Consumers. |
+| `Keywords` | 0–n | Optional, repeatable | [KeywordsWithTerritory](/reference/ern-432/keywords-with-territory) | A Composite containing details of a Description of the Release containing Keywords. |
+| `Synopsis` | 0–n | Optional, repeatable | [SynopsisWithTerritory](/reference/ern-432/synopsis-with-territory) | A Composite containing details of a Synopsis of the Release. |
+| `MarketingComment` | 0–n | Optional, repeatable | [MarketingComment](/reference/ern-432/marketing-comment) | A Composite containing a Comment about the promotion and marketing of the Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsMainRelease` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Release is a main one as defined in the relevant Profile Standard (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ReleaseList](/reference/ern-432/release-list) → `TrackRelease`

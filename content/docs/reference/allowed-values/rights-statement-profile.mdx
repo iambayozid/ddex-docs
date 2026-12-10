@@ -1,0 +1,23 @@
+---
+title: "RightsStatementProfile"
+description: "A Type of RightsStatementProfile."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of RightsStatementProfile.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `MandatedUsageRights` | The message contains an explicit mandate with the rights delegated by the RightsController to the MessageRecipient. |
+| `RightsStatement` | The message contains a RightsStatement with the rights controlled by the RightsController. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RDR-N 1.5 | [DeclarationOfSoundRecordingRightsClaimMessage](/reference/rdr-n-15/declaration-of-sound-recording-rights-claim-message) | `@RightsStatementProfile` |

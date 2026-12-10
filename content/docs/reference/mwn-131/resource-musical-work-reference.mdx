@@ -1,0 +1,27 @@
+---
+title: "ResourceMusicalWorkReference"
+description: "A Composite containing a ResourceMusicalWorkReference."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing a ResourceMusicalWorkReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the MusicalWork in a group of MusicalWorks within a Medley, SoundRecording or other Resource. |
+| `DurationUsed` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The total Duration of the MusicalWork that has been used in a specified context (this may be less than the total Duration of the MusicalWork) (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `IsFragment` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the MusicalWork is a Fragment (=true) or not (=false). |
+| `ResourceMusicalWorkReference` | 1 | Required | ID reference matching `W[_0-9a-zA-Z-]+` | A Reference for a MusicalWork (specific to this Message). This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| `IsIncorrectLink` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the relationship with the MusicalWork is correct (=false) or not (=true). If no value is provided, the relationship is assumed to be correct in the view of the MessageSender. |
+| `HasConfidence` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the MessageSender is confident that the relationship with the MusicalWork is correct (if IsIncorrectLink is omitted or false) or incorrect (if IsIncorrectLink is true). |
+
+## Used in
+
+- [ResourceMusicalWorkReferenceList](/reference/mwn-131/resource-musical-work-reference-list) → `ResourceMusicalWorkReference`

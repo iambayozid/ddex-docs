@@ -1,0 +1,152 @@
+---
+title: Artists & contributors
+description: DisplayArtistName, DisplayArtist, Contributor and their roles, with recipes for features, collaborations, remixes, compilations and credits.
+---
+
+ERN keeps three kinds of "artist" information apart. Mixing them up is the main cause of releases appearing on the wrong artist page.
+
+| Element | Answers | Example ("Cruel Summer") | Drives |
+| --- | --- | --- | --- |
+| `DisplayArtistName` | *How should the artist line read?* | `Taylor Swift` | The artist string shown under the title |
+| `DisplayArtist` | *Which artists is this marketed under, and in what role?* | Taylor Swift (`MainArtist`) | **Artist pages**, "featuring" logic, search |
+| `Contributor` | *Who actually made it, and what did they do?* | Taylor Swift (vocals, writer, producer), Jack Antonoff (producer), Serban Ghenea (mixing engineer)… | **Credits**, writer royalties, search by credit |
+
+The main artist is **usually also a contributor**: list them in both places.
+
+## DisplayArtistName
+
+- A single formatted string, exactly as the label wants it shown: `Coldplay & Swedish House Mafia`, `Desmond Jones feat. Martha Dear`.
+- There is **one per language or territory**. Repeat it with `LanguageAndScriptCode` or `ApplicableTerritoryCode`, and mark the preferred one `IsDefault="true"`.
+- DSPs are expected to show it as sent. Some may build their own string from the `DisplayArtist`s, for example for small screens.
+- Escape `&` as `&amp;`.
+- Avoid `Name1/Name2` unless that really is how the artists want to be shown.
+
+## DisplayArtist
+
+```xml
+<DisplayArtist SequenceNumber="1">
+  <ArtistPartyReference>P1</ArtistPartyReference>
+  <DisplayArtistRole>MainArtist</DisplayArtistRole>
+</DisplayArtist>
+<DisplayArtist SequenceNumber="2">
+  <ArtistPartyReference>P2</ArtistPartyReference>
+  <DisplayArtistRole>FeaturedArtist</DisplayArtistRole>
+</DisplayArtist>
+```
+
+| Element | What it does |
+| --- | --- |
+| `SequenceNumber` (attribute) | Order. **Always send it, starting at 1.** Without it the DSP may reorder (Lennon/McCartney becomes McCartney/Lennon). |
+| `ArtistPartyReference` | The party (`P…`) |
+| `DisplayArtistRole` | `MainArtist`, `FeaturedArtist`, `Brand`, `Composer` (classical). `Artist` is deprecated: use `MainArtist`. |
+| `SpecialDisplayArtist` | Instead of a party reference: `VariousArtists`, `Traditional`, `GenerativeAI` (ERN 4.3+) |
+| `ArtisticRole` | ⚠️ **Do not use.** It duplicates `Contributor/Role` and causes conflicts. |
+| `TitleDisplayInformation` | Whether, and with what prefix, to show this artist in the title (for example "remixed by") |
+| `DisplayCredits` | A credit string to show instead of the name and role |
+
+**Rules:**
+
+- Every artist named in `DisplayArtistName` must appear as a `DisplayArtist`. Otherwise the release never reaches their artist page.
+- Compound "artists" are split: "Simon & Garfunkel" as a *duo brand* stays one party, but "Paul McCartney & Michael Jackson" is two `DisplayArtist`s, each `MainArtist`.
+- `MainArtist` vs. `FeaturedArtist` can trigger different DSP behaviour (for example, featured releases go to a separate "appears on" section). DDEX does not define that behaviour.
+
+### Release level vs. track level
+
+- If every track has the **same** artist as the release, sending the release-level artist is enough. Most DSPs still expect track-level artists, and ERN 4 requires `DisplayArtistName`/`DisplayArtist` on every `SoundRecording`.
+- They legitimately **differ** for compilations, classical releases, and tracks with guests ("feat.").
+- For a **single**, release and track artists should agree. Unexplained differences are a rejection reason.
+
+## Recipes
+
+<Accordions>
+<Accordion title="Featured artist">
+Track artist: `DisplayArtistName` "Taylor Swift feat. Keith Urban". `DisplayArtist` 1 = Taylor Swift `MainArtist`, 2 = Keith Urban `FeaturedArtist`. Do **not** put "feat. Keith Urban" in the title.
+</Accordion>
+<Accordion title="Two equal main artists">
+"Paul McCartney &amp; Michael Jackson". Two `DisplayArtist`s, both `MainArtist`, sequenced 1 and 2.
+</Accordion>
+<Accordion title="Various Artists compilation">
+**ERN 4.3+:** on the **release**, use `<DisplayArtist><SpecialDisplayArtist>VariousArtists</SpecialDisplayArtist></DisplayArtist>` with a `DisplayArtistName` such as "Various Artists" (one per language).
+
+**Older ERN 4 versions:** create a `Party` for the "non-party" with names such as "Various Artists" and **no `PartyId`** (or an ID agreed with the DSP). Reference it as `MainArtist` from the release.
+
+Either way, each track keeps its real artists, `IsMultiArtistCompilation` is `true`, and "Various Artists" is never used on a track.
+</Accordion>
+<Accordion title="Remix: remixer is the brand (most common)">
+| Tag | Value |
+| --- | --- |
+| `DisplayTitleText` | She Loves You (Martha Dear Remix) |
+| `VersionType` | `RemixVersion` |
+| `DisplayArtistName` / `DisplayArtist` | Martha Dear, `MainArtist` |
+| `Contributor` | Desmond Jones (original roles); Martha Dear with role `Remixer` |
+</Accordion>
+<Accordion title="Remix: original artist stays the brand">
+`DisplayArtist` = Desmond Jones `MainArtist`. Title "She Loves You (Martha Dear Remix)". Martha Dear is a `Contributor` with role `Remixer`. Optionally add her as `FeaturedArtist`.
+</Accordion>
+<Accordion title="Remix as a collaboration (A vs. B)">
+`DisplayArtistName` "Martha Dear vs. Desmond Jones". Both are `DisplayArtist`s (`MainArtist`, or `MainArtist` + `FeaturedArtist`). Use `TitleDisplayInformation` if the remixer should be shown as "remixed by" in the title.
+</Accordion>
+<Accordion title="Band members">
+Optional. Send each member as a `Party`, link them to the band with `RelatedParty` (`HasMember`), and/or list them as `Contributor`s on the recordings. The band itself is the `DisplayArtist`.
+</Accordion>
+<Accordion title="One person, two names (artist vs. writer persona)">
+Lady Gaga (artist) / Stefani Germanotta (writer): two `Party` composites, linked with `RelatedParty`. Reference the artist persona from `DisplayArtist` and the writer persona from `Contributor`. For the same persona credited differently in different roles, use `DisplayCredits` on the `Contributor`.
+</Accordion>
+<Accordion title="Brand / franchise (for example a film franchise)">
+`DisplayArtist` with role `Brand`, pointing to the brand (a `Party` up to 4.3.0, or the `Brand` composite from 4.3.1).
+</Accordion>
+</Accordions>
+
+## Contributor
+
+```xml
+<Contributor SequenceNumber="1">
+  <ContributorPartyReference>P12345</ContributorPartyReference>
+  <Role><Value>ComposerLyricist</Value></Role>
+  <Role><Value>Musician</Value></Role>
+  <InstrumentType>Guitar</InstrumentType>
+  <InstrumentType>Voice</InstrumentType>
+  <DisplayCredits>John: music and words, vocals and guitar</DisplayCredits>
+</Contributor>
+```
+
+| Element | What it does |
+| --- | --- |
+| `ContributorPartyReference` / `SpecialContributor` | Who, or a special value: `GenerativeAI`, `Traditional` (traditional works), `VariousArtists` |
+| `Role` (with `Value`, and optionally `InstrumentType` inside the role in 4.3) | What they did. Hundreds of [contributor roles](/reference/allowed-values/contributor-role) exist: `Composer`, `Lyricist`, `ComposerLyricist`, `Arranger`, `StudioProducer`, `MixingEngineer`, `MasteringEngineer`, `Vocalist`, `BackgroundVocalist`, `Musician`, `Remixer`, `Conductor`, `Orchestra`, `Narrator`… |
+| `InstrumentType` | Instruments played. In 4.3 you can put it **inside `Role`** to show which role it belongs to. |
+| `AiContribution` | `None` / `Partly` / `All` |
+| `HasMadeFeaturedContribution`, `HasMadeContractedContribution` | Featured or contracted performer (neighbouring rights) |
+| `IsCredited` (+ `MayBeShared` attribute) | Officially credited or not. See below. |
+| `DisplayCredits` | A free-text credit string, which can rename the person or instrument ("Johnny on the fiddle") |
+
+**Writers** (composer, lyricist, arranger, adapter) belong in `Contributor` on each recording. The profiles ask for them, and DSPs use them to pay publishing royalties.
+
+### Same person, two roles vs. two people with the same name
+
+One person with two roles is **one** `Contributor` (or two contributors pointing to the **same** party) with two `Role`s. Two different "John Smith"s are **two parties**. Party IDs make the difference clear.
+
+### IsCredited and MayBeShared
+
+| `IsCredited` | `MayBeShared` | Meaning | Credits page | Search | Playlists | Discography |
+| --- | --- | --- | :-: | :-: | :-: | :-: |
+| true (or absent) | true (or absent) | Normal credit | ✓ | ✓ | ✓ | ✓ |
+| false | true | Uncredited but may be used (for example Billy Preston on the Beatles' rooftop concert) | — | ✓ | ✓ | ✓ |
+| false | false | Uncredited and confidential | — | — | — | — |
+| true | false | Nonsensical: avoid | | | | |
+
+The data may always be used for sales and usage reporting.
+
+### Ordering
+
+`SequenceNumber` on contributors matters for writers (Lennon/McCartney order). For other contributors it matters less, but send it anyway.
+
+### Multiple display credits
+
+If a contributor has several credit strings and the DSP must map each one to a specific role and instrument, use **separate `Contributor` composites**. Otherwise put several `DisplayCredits` in one contributor.
+
+## Localised names
+
+- **Translations and transliterations of the same name** (Tchaikovsky / Чайковский): several `PartyName`s in the `Party`, each with `LanguageAndScriptCode`.
+- **Materially different names per territory** (The Charlatans / The Charlatans UK): `DisplayArtistName` with `ApplicableTerritoryCode`, or separate parties linked by `RelatedParty`.
+- **Non-script glyphs** in names (symbols, emoji): send the real name *and* a searchable alternative.

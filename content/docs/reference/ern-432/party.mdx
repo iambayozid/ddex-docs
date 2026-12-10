@@ -1,0 +1,29 @@
+---
+title: "Party"
+description: "A Composite containing details of a Party."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyReference` | 1 | Required | ID matching `P[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyNameWithTerritory](/reference/ern-432/party-name-with-territory) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `Affiliation` | 0–n | Optional, repeatable | [Affiliation](/reference/ern-432/affiliation) | A Composite containing details of an affiliation for the Party. |
+| `RelatedParty` | 0–n | Optional, repeatable | [RelatedParty](/reference/ern-432/related-party) | A Composite containing details of a PartyRelatedPartyReference referring to a Party that is related to the current Party. This can be used to express, for instance, relationships between a band and its members or between a label and its parent company. |
+| `ArtistProfilePage` | 0–n | Optional, repeatable | string | A URL of a WebPage for the Artist. |
+
+## Used in
+
+- [PartyList](/reference/ern-432/party-list) → `Party`

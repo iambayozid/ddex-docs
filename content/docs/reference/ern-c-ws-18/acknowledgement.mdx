@@ -1,0 +1,25 @@
+---
+title: "Acknowledgement"
+description: "A Composite containing details of an acknowledgement."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Composite containing details of an acknowledgement.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageType` | 1 | Required | [ErnTestMessageType](/reference/allowed-values/ern-test-message-type) (allowed values) | The Type of Message. |
+| `BatchId` | 0–1 | Optional | string | An Identifier of the Batch. |
+| `MessageId` | 1 | Required | string | An Identifier of the Message. |
+| `MessageStatus` | 1–n | Required, repeatable | [MessageStatus](/reference/ern-c-ws-18/message-status) | A Composite containing details of the Message Status. |
+
+## Used in
+
+- [ReleaseStatus](/reference/ern-c-ws-18/release-status) → `Acknowledgement`

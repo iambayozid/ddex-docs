@@ -1,0 +1,30 @@
+---
+title: "HostSoundCarrier"
+description: "A Composite containing details of a HostSoundCarrier of a SoundRecording."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a HostSoundCarrier of a SoundRecording. This Composite exists in the Release Notification Message Suite Standard to support the identification and matching of SoundRecording information.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 0–n | Optional, repeatable | [ReleaseId](/reference/ern-383/release-id) | A Composite containing details of ReleaseIds of the HostSoundCarrier. If available, a GRid has to be used. If the HostSoundCarrier contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) used in the HostSoundCarrier. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the HostSoundCarrier. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/ern-383/artist) | A Composite containing details of the DisplayArtist for the HostSoundCarrier. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `AdministratingRecordCompany` | 0–n | Optional, repeatable | [AdministratingRecordCompany](/reference/ern-383/administrating-record-company) | A Composite containing details of the AdministratingRecordCompany for the Rights in the HostSoundCarrier. |
+| `TrackNumber` | 0–1 | Optional | string | The TrackNumber of the SoundRecording within the HostSoundCarrier. |
+| `VolumeNumberInSet` | 0–1 | Optional | string | The SequenceNumber within the Set of the volume containing the SoundRecording, where the HostSoundCarrier is a Set (such as a 'box set' of CDs). |
+
+## Used in
+
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `HostSoundCarrier`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `HostSoundCarrier`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `HostSoundCarrier`

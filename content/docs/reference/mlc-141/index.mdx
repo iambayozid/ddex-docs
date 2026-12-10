@@ -1,0 +1,135 @@
+---
+title: "MLC 1.4.1 reference"
+description: "Messages between record companies and music licensing companies (neighbouring-rights CMOs)."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/mlc/141` |
+| Schema (XSD) | [music-licensing-companies.xsd](https://service.ddex.net/xml/mlc/141/music-licensing-companies.xsd) |
+| Plain-language guide | [/standards/rdr](/standards/rdr) |
+| Composites | 109 |
+
+## Messages (root elements)
+
+- [DeclarationOfSoundRecordingRightsClaimMessage](/reference/mlc-141/declaration-of-sound-recording-rights-claim-message): A Message in the Music Licensing Company Message Suite Standard containing details of a SoundRecording.
+- [RequestSoundRecordingInformationMessage](/reference/mlc-141/request-sound-recording-information-message): A Message in the Music Licensing Company Message Suite Standard containing a request for a declaration of SoundRecordings.
+- [RevokeSoundRecordingRightsClaimMessage](/reference/mlc-141/revoke-sound-recording-rights-claim-message): A Message in the Music Licensing Company Message Suite Standard in which a claim, typically communicated via a DeclarationOfSoundRecordingRightsClaimMessage, is revoked.
+- [SalesReportMessage](/reference/mlc-141/sales-report-message): A Message in the Music Licensing Company Message Suite Standard used by one Music Licensing Company to inform a second Music Licensing Company about unit sales of Releases in…
+- [DeclarationOfRevenueMessage](/reference/mlc-141/declaration-of-revenue-message): A Message in the Music Licensing Company Message Suite Standard containing a declaration of Revenue from the usage of Releases.
+- [ManifestMessage](/reference/mlc-141/manifest-message): A Message in the Music Licensing Company Message Suite Standard that is sent to document the FTP transfer of a Batch of Messages.
+- [RightsClaimStatusUpdateMessage](/reference/mlc-141/rights-claim-status-update-message): A Message in the Music Licensing Company Message Suite Standard that allows updating a RightsClaim status.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [AdministratingRecordCompany](/reference/mlc-141/administrating-record-company) | A Composite containing details of an AdministratingRecordCompany. |
+| [AllTerritoryCode](/reference/mlc-141/all-territory-code) | A Composite containing details of a TerritoryCode. |
+| [Artist](/reference/mlc-141/artist) | A Composite containing details of an Artist. |
+| [ArtistDelegatedUsageRights](/reference/mlc-141/artist-delegated-usage-rights) | A Composite containing details of the kinds of usage for which Rights have been delegated by an Artist. |
+| [AudioCodecType](/reference/mlc-141/audio-codec-type) | A Composite containing details of an AudioCodecType. |
+| [AvRating](/reference/mlc-141/av-rating) | A Composite containing details of a rating for an audio-visual Creation. |
+| [CLine](/reference/mlc-141/c-line) | A Composite containing details of a CLine. |
+| [CarrierType](/reference/mlc-141/carrier-type) | A Composite containing details of a CarrierType. |
+| [CatalogNumber](/reference/mlc-141/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [CdProtectionType](/reference/mlc-141/cd-protection-type) | A Composite containing details of a CdProtectionType. |
+| [ClaimedSoundRecording](/reference/mlc-141/claimed-sound-recording) | A Composite containing details of a SoundRecording |
+| [ClaimedVideo](/reference/mlc-141/claimed-video) | A Composite containing details of a Video. |
+| [Comment](/reference/mlc-141/comment) | A Composite containing details of a Comment. |
+| [ContactId](/reference/mlc-141/contact-id) | A Composite containing details of contact Identifiers of a Party. |
+| [ContainerFormat](/reference/mlc-141/container-format) | A Composite containing details of a ContainerFormat. |
+| [Contribution](/reference/mlc-141/contribution) | A Composite containing details of a contribution. |
+| [ContributionWithInstrument](/reference/mlc-141/contribution-with-instrument) | A Composite containing details of a contribution. |
+| [ContributorRole](/reference/mlc-141/contributor-role) | A Composite containing details of a ContributorRole. |
+| [CourtesyLine](/reference/mlc-141/courtesy-line) | A Composite containing details of a CourtesyLine. |
+| [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | A Composite containing details of a TerritoryCode. |
+| [DdexDigitalSignature](/reference/mlc-141/ddex-digital-signature) | A Composite containing a digital signature of the File in accordance with DDEX-DSIG. |
+| [DelegatedUsageRights](/reference/mlc-141/delegated-usage-rights) | A Composite containing details of the kinds of usage for which Rights have been delegated. |
+| [Description](/reference/mlc-141/description) | A Composite containing details of a Description. |
+| [DetailedArtist](/reference/mlc-141/detailed-artist) | A Composite containing details of an Artist. |
+| [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of a PartyId. |
+| [DisplayArtistNameWithDefault](/reference/mlc-141/display-artist-name-with-default) | A Composite containing details of a DisplayArtistName. |
+| [DisplayArtistRole](/reference/mlc-141/display-artist-role) | A Composite containing details of a DisplayArtistRole. |
+| [DisplayCredits](/reference/mlc-141/display-credits) | A Composite containing details of a Role and instrumentation for which a Party is credited. |
+| [Error](/reference/mlc-141/error) | A Composite containing details of an Error. |
+| [ErrorType](/reference/mlc-141/error-type) | A Composite containing details of an ErrorType. |
+| [EventDate](/reference/mlc-141/event-date) | A Composite containing details of the Date and Place of an Event. |
+| [EventDateTime](/reference/mlc-141/event-date-time) | A Composite containing details of the DateTime and Place of an Event. |
+| [EventDateWithTerritoryCode](/reference/mlc-141/event-date-with-territory-code) | A Composite containing details of the Date and Place of an Event. |
+| [FtpMessageHeader](/reference/mlc-141/ftp-message-header) | A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation… |
+| [FulfillmentDate](/reference/mlc-141/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| [Genre](/reference/mlc-141/genre) | A Composite containing details of a Genre. |
+| [GenreWithClassical](/reference/mlc-141/genre-with-classical) | A Composite containing details of a Genre. |
+| [GoverningAgreementType](/reference/mlc-141/governing-agreement-type) | A Composite containing details of a GoverningAgreementType. |
+| [HashSum](/reference/mlc-141/hash-sum) | A Composite containing details of a HashSum and its governing Algorithm. |
+| [HashSumAlgorithmType](/reference/mlc-141/hash-sum-algorithm-type) | A Composite containing details of a HashSumAlgorithmType. |
+| [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) | A Composite containing details of a HostSoundCarrier of a SoundRecording. |
+| [InstrumentType](/reference/mlc-141/instrument-type) | A Composite containing details of an InstrumentType. |
+| [KeyInfo](/reference/mlc-141/key-info) | A KeyInfo Composite. |
+| [Keywords](/reference/mlc-141/keywords) | A Composite containing details of a Description containing Keywords. |
+| [LabelName](/reference/mlc-141/label-name) | A Composite containing details of a LabelName. |
+| [Membership](/reference/mlc-141/membership) | A Composite containing details of a membership in a collective rights management organization. |
+| [MessageAuditTrail](/reference/mlc-141/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/mlc-141/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/mlc-141/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessageInBatch](/reference/mlc-141/message-in-batch) | A Composite containing details of a Music Licensing Company Message in a Batch. |
+| [MessageNotificationPeriod](/reference/mlc-141/message-notification-period) | A Composite containing details of a reporting Period covered by a Message. |
+| [MessagingParty](/reference/mlc-141/messaging-party) | A Composite containing details of a MessagingParty. |
+| [MessagingPartyWithoutCode](/reference/mlc-141/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [MusicalWorkId](/reference/mlc-141/musical-work-id) | A Composite containing details of a MusicalWorkId. |
+| [Name](/reference/mlc-141/name) | A Composite containing details of a Name. |
+| [OtherContributor](/reference/mlc-141/other-contributor) | A Composite containing details of the Name, Identifier and role(s) of a Contributor. |
+| [PLine](/reference/mlc-141/p-line) | A Composite containing details of a PLine. |
+| [ParentalWarningType](/reference/mlc-141/parental-warning-type) | A Composite containing details of a ParentalWarningType. |
+| [Party](/reference/mlc-141/party) | A Composite containing details of an Party. |
+| [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Composite containing details of a Party. |
+| [PartyId](/reference/mlc-141/party-id) | A Composite containing details of a PartyId. |
+| [PartyName](/reference/mlc-141/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/mlc-141/party-name-without-code) | A Composite containing details of a PartyName. |
+| [Percentage](/reference/mlc-141/percentage) | A Composite containing details of a PercentageRate. |
+| [PerformingContributor](/reference/mlc-141/performing-contributor) | A Composite containing details of the Name, Identifier and role(s) of a Contributor. |
+| [Period](/reference/mlc-141/period) | A Composite containing details about a Period of Time. |
+| [ProprietaryId](/reference/mlc-141/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [Purpose](/reference/mlc-141/purpose) | A Composite containing details of a Purpose. |
+| [RatingAgency](/reference/mlc-141/rating-agency) | A Composite containing details of a RatingAgency. |
+| [ReferenceTitle](/reference/mlc-141/reference-title) | A Composite containing details of a ReferenceTitle. |
+| [ReleaseId](/reference/mlc-141/release-id) | A Composite containing details of a ReleaseId. |
+| [ReleaseType](/reference/mlc-141/release-type) | A Composite containing details of a ReleaseType. |
+| [ReportedUsage](/reference/mlc-141/reported-usage) | A Composite containing details of one or more Usages for a Resource. |
+| [RequestedSoundRecording](/reference/mlc-141/requested-sound-recording) | A Composite containing details of a requested SoundRecording. |
+| [ResourceContainedResourceReference](/reference/mlc-141/resource-contained-resource-reference) | A Composite containing details of a ResourceContainedResourceReference for the case where one Resource contains another one. |
+| [ResourceContainedResourceReferenceList](/reference/mlc-141/resource-contained-resource-reference-list) | A Composite containing details of one or more ResourceContainedResourceReferences. |
+| [ResourceContributorRole](/reference/mlc-141/resource-contributor-role) | A Composite containing details of a StudioRole. |
+| [ResourceList](/reference/mlc-141/resource-list) | A Composite containing details of one or more Resources. |
+| [ResourceMusicalWorkReference](/reference/mlc-141/resource-musical-work-reference) | A Composite containing a ResourceMusicalWorkReference. |
+| [ResourceMusicalWorkReferenceList](/reference/mlc-141/resource-musical-work-reference-list) | A Composite containing a list of ResourceMusicalWorkReferences. |
+| [Revenue](/reference/mlc-141/revenue) | A Composite containing details of a Revenue. |
+| [RevenueByTerritory](/reference/mlc-141/revenue-by-territory) | A Composite containing details of a Revenue specified for a Territory. |
+| [RevenueByUsage](/reference/mlc-141/revenue-by-usage) | A Composite containing details of a Revenue specified for a UseType. |
+| [RevenueDeclaration](/reference/mlc-141/revenue-declaration) | A Composite containing details of one or more Revenue declarations. |
+| [RightsClaim](/reference/mlc-141/rights-claim) | A Composite containing details of an Error. |
+| [RightsConflict](/reference/mlc-141/rights-conflict) | A Composite containing details of an Error. |
+| [RightsController](/reference/mlc-141/rights-controller) | A Composite containing details of a RightsController. |
+| [SalesReport](/reference/mlc-141/sales-report) | A Composite containing details of SalesTransactions. |
+| [SalesTransaction](/reference/mlc-141/sales-transaction) | A Composite containing details of a SalesTransaction. |
+| [SampledSoundRecording](/reference/mlc-141/sampled-sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecording](/reference/mlc-141/sound-recording) | A Composite containing details of a SoundRecording. |
+| [SoundRecordingCollectionReference](/reference/mlc-141/sound-recording-collection-reference) | A Composite containing details of a SoundRecordingCollectionReference. |
+| [SoundRecordingCollectionReferenceList](/reference/mlc-141/sound-recording-collection-reference-list) | A Composite containing a list of SoundRecordingCollectionReferences. |
+| [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) | A Composite containing details of Descriptors and other attributes of a SoundRecording which may vary according to Territory of release. |
+| [SoundRecordingId](/reference/mlc-141/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| [SoundRecordingType](/reference/mlc-141/sound-recording-type) | A Composite containing details of a SoundRecordingType. |
+| [SubTitle](/reference/mlc-141/sub-title) | A Composite containing details of a SubTitle, including Titles of Versions used to differentiate different versions of the same Title, as required by the GRid… |
+| [Synopsis](/reference/mlc-141/synopsis) | A Composite containing details of a Synopsis. |
+| [TechnicalSoundRecordingDetails](/reference/mlc-141/technical-sound-recording-details) | A Composite containing technical details of a SoundRecording. |
+| [TechnicalVideoDetails](/reference/mlc-141/technical-video-details) | A Composite containing technical details of a Video. |
+| [Title](/reference/mlc-141/title) | A Composite containing details of a Title. |
+| [UseType](/reference/mlc-141/use-type) | A Composite containing details of a UseType. |
+| [UserInterfaceType](/reference/mlc-141/user-interface-type) | A Composite containing details of a UserInterfaceType. |
+| [VersionType](/reference/mlc-141/version-type) | A Composite containing details of a VersionType. |
+| [Video](/reference/mlc-141/video) | A Composite containing details of a Video. |
+| [VideoCodecType](/reference/mlc-141/video-codec-type) | A Composite containing details of a VideoCodecType. |
+| [VideoId](/reference/mlc-141/video-id) | A Composite containing details of Identifiers of a Video. |
+| [VideoType](/reference/mlc-141/video-type) | A Composite containing details of a VideoType. |
+| [X509Data](/reference/mlc-141/x509-data) | An X509Data Composite. |

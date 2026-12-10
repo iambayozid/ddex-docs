@@ -1,0 +1,66 @@
+---
+title: DealList
+description: The structure of ReleaseDeal, Deal and DealTerms, and of the visibility composites.
+---
+
+```text
+DealList                               0–1
+├── ReleaseDeal                        1–n
+│   ├── DealReleaseReference           1–n   → R0, R1…  (all releases sharing these deals)
+│   └── Deal                           1–n
+│       ├── DealReference              0–n
+│       ├── IsCommunicatedOutOfBand    0–1
+│       ├── DealTerms                  0–1
+│       │   ├── TerritoryCode | ExcludedTerritoryCode   (choice)
+│       │   ├── ValidityPeriod         1–n   StartDateTime / EndDateTime (or deprecated StartDate / EndDate)
+│       │   ├── CommercialModelType    0–n
+│       │   ├── UseType                0–n
+│       │   ├── UserInterfaceType      0–n
+│       │   ├── CarrierType            0–n   (physical only)
+│       │   ├── TechnicalInstantiation 0–1
+│       │   ├── NumberOfUsages         0–1
+│       │   ├── DistributionChannel | ExcludedDistributionChannel   (choice)
+│       │   ├── RightsClaimPolicy      0–n   (UGC)
+│       │   ├── PriceInformation       0–n
+│       │   ├── IsPromotional | PromotionalCode   (choice)
+│       │   ├── IsPreOrderDeal         0–1
+│       │   ├── InstantGratificationResourceList 0–1
+│       │   ├── PhysicalReturns        0–1   (physical only)
+│       │   └── NumberOfProductsPerCarton 0–1 (physical only)
+│       ├── DealTechnicalResourceDetailsReferenceList 0–1  → T…
+│       └── DistributionChannelPage    0–n
+├── ReleaseVisibility                  0–n   (V…) when the release may be shown/previewed
+└── TrackReleaseVisibility             0–n   (V…) the same for track releases
+```
+
+## How to read a deal
+
+Each `Deal` answers: **in these territories, during this period, the DSP may offer the referenced releases under *any* of these commercial models, for *any* of these use types, at this price.**
+
+Repeated values inside one `DealTerms` mean **OR**. If two combinations need different territories, dates or prices, they must be **separate `Deal`s**.
+
+A `ReleaseDeal` groups all deals that apply to the same set of releases. Do not create one `ReleaseDeal` per deal. Put all deals for the same release(s) inside one `ReleaseDeal`.
+
+## Elements you will rarely need
+
+| Element | What it is | Use it when |
+| --- | --- | --- |
+| `IsCommunicatedOutOfBand` | "The deal exists but its terms were agreed elsewhere" | Your contract covers the terms and the DSP agreed to this form |
+| `UserInterfaceType` | Restricts the deal to a type of interface (for example `Jukebox`, `Kiosk`, `SmartSpeakers`, `GameConsole`) | Special channels only |
+| `TechnicalInstantiation` / `DealTechnicalResourceDetailsReferenceList` | Restricts a deal to particular encodings (for example "hi-res downloads at a higher price") | Different deals per file quality |
+| `NumberOfUsages` | Caps how many uses the consumer gets (for example a 5-play rental) | Limited-use models |
+| `DistributionChannel` / `ExcludedDistributionChannel` | Restricts to (or excludes) sub-channels or partner apps of the DSP | The DSP has several storefronts |
+| `IsPromotional` / `PromotionalCode` | Free or discounted promotional deals | Promotions agreed with the DSP |
+| `DistributionChannelPage` | The URL of the product page on the DSP | Rare |
+
+## Visibility
+
+Visibility composites say when the DSP may **show** things before they are **available**: the release page, the cover art, the full track list, and clips. Releases point to them through `ReleaseVisibilityReference`. See [Pre-orders & visibility](/ern/deals/pre-orders-and-visibility).
+
+## Learn the deal rules
+
+- [Deals: the basics](/ern/deals)
+- [Commercial models & use types](/ern/deals/commercial-models)
+- [Prices](/ern/deals/prices)
+- [Pre-orders, instant gratification & visibility](/ern/deals/pre-orders-and-visibility)
+- [UGC, fingerprinting & identification](/ern/deals/ugc-and-identification)

@@ -1,0 +1,26 @@
+---
+title: "ResourceForRequest"
+description: "A Composite containing details of a related Work."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a related Work.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named ResourceForRequest to disambiguate it from the basic Resource Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceId` | 0–1 | Optional | [ResourceIdWithoutFlag](/reference/pie-10/resource-id-without-flag) | A Composite containing details of a ResourceId. |
+| `ResourceTitle` | 0–1 | Optional | [ResourceTitle](/reference/pie-10/resource-title) | A Composite containing details of a Title of the Resource. |
+| `ResourceType` | 0–1 | Optional | [ResourceType](/reference/allowed-values/resource-type) (allowed values) | The Type of the Resource. |
+
+## Used in
+
+- [RequestedParty](/reference/pie-10/requested-party) → `Resource`

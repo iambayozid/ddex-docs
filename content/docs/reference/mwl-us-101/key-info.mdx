@@ -1,0 +1,28 @@
+---
+title: "KeyInfo"
+description: "A KeyInfo Composite."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A KeyInfo Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `X509Data` | 1 | Required | [X509Data](/reference/mwl-us-101/x509-data) | An X509Data Composite. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Id` | Optional | ID | An XmlAttribute of type xs:ID. |
+
+## Used in
+
+- [DdexDigitalSignature](/reference/mwl-us-101/ddex-digital-signature) → `KeyInfo`

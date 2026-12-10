@@ -1,0 +1,28 @@
+---
+title: "Instrument"
+description: "A Composite containing details of an Instrument."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an Instrument.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `InstrumentId` | 0–n | Optional, repeatable | [EquipmentId](/reference/rin-21/equipment-id) | A Composite containing details of an Identifier of the Instrument. |
+| `InstrumentReference` | 1 | Required | ID matching `I[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the Instrument. This is a LocalEquipmentAnchor starting with the letter I. |
+| `InstrumentType` | 0–1 | Optional | [InstrumentType](/reference/allowed-values/instrument-type) (allowed values) | The Type of Instrument. |
+| `ManufacturerName` | 0–1 | Optional | [InstrumentManufacturer](/reference/rin-21/instrument-manufacturer) | The Name of the Party manufacturing the Instrument. |
+| `ModelName` | 0–1 | Optional | [InstrumentModel](/reference/rin-21/instrument-model) | The Name of the Instrument model. |
+| `Nickname` | 0–1 | Optional | string | A Nickname of the Instrument. |
+| `SerialNumber` | 0–1 | Optional | string | The serial number of the Instrument. |
+
+## Used in
+
+- [EquipmentList](/reference/rin-21/equipment-list) → `Instrument`

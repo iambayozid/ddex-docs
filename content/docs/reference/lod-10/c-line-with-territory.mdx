@@ -1,0 +1,34 @@
+---
+title: "CLineWithTerritory"
+description: "A Composite containing details of a CLine."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a CLine.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named CLineWithTerritory to disambiguate it from the basic CLine Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Year` | 0–1 | Optional | year (`YYYY`) | The Year of the CLine. |
+| `CLineCompany` | 0–1 | Optional | string | The Name of the company releasing the Creation. This may be an owner or a Licensee of the Creation. |
+| `CLineText` | 1 | Required | string | The text of the CLine. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the CLine applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the CLineText as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Video](/reference/lod-10/video) → `CLine`
+- [VideoForConfirmation](/reference/lod-10/video-for-confirmation) → `CLine`

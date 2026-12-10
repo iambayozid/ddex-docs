@@ -1,0 +1,24 @@
+---
+title: "BatchAcknowledgement"
+description: "A Composite containing details of an Acknowledgement for a Batch."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of an Acknowledgement for a Batch.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `BatchId` | 1 | Required | string | An Identifier of the Batch. |
+| `BatchStatus` | 1 | Required | [BatchStatus](/reference/rdr-c-11/batch-status) | A Composite containing details of the Batch Status. |
+| `MessageAcknowledgement` | 0–n | Optional, repeatable | [MessageAcknowledgement](/reference/rdr-c-11/message-acknowledgement) | A Composite containing details of an Acknowledgement for a Message in the Batch. |
+
+## Used in
+
+- [RdrAcknowledgementMessage](/reference/rdr-c-11/rdr-acknowledgement-message) → `BatchAcknowledgement`

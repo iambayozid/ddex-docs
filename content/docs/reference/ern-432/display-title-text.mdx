@@ -1,0 +1,40 @@
+---
+title: "DisplayTitleText"
+description: "A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Title as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Title applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. This is represented in an XML schema as an XML Attribute. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+| `@IsInOriginalLanguage` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Title is in its original Language (=true) or not (=false). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Chapter](/reference/ern-432/chapter) → `DisplayTitleText`
+- [ClipRelease](/reference/ern-432/clip-release) → `DisplayTitleText`
+- [Cue](/reference/ern-432/cue) → `DisplayTitleText`
+- [Image](/reference/ern-432/image) → `DisplayTitleText`
+- [RelatedRelease](/reference/ern-432/related-release) → `DisplayTitleText`
+- [Release](/reference/ern-432/release) → `DisplayTitleText`
+- [ResourceGroup](/reference/ern-432/resource-group) → `DisplayTitleText`
+- [ResourceSubGroup](/reference/ern-432/resource-sub-group) → `DisplayTitleText`
+- [SheetMusic](/reference/ern-432/sheet-music) → `DisplayTitleText`
+- [Software](/reference/ern-432/software) → `DisplayTitleText`
+- [SoundRecording](/reference/ern-432/sound-recording) → `DisplayTitleText`
+- [Text](/reference/ern-432/text) → `DisplayTitleText`
+- [TrackRelease](/reference/ern-432/track-release) → `DisplayTitleText`
+- [Video](/reference/ern-432/video) → `DisplayTitleText`

@@ -1,0 +1,30 @@
+---
+title: "X509Data"
+description: "An X509Data Composite."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> An X509Data Composite.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Group (together):** | 1–n | Required, repeatable | | |
+| ↳ **Choose one of:** | 1 | Required | | |
+| ↳ ↳ `X509IssuerSerial` | 1 | Required | XML signature | An Element of type X509IssuerSerialType. |
+| ↳ ↳ `X509SKI` | 1 | Required | base64 data | An Element of type xs:base64Binary. |
+| ↳ ↳ `X509SubjectName` | 1 | Required | string | An Element of type xs:string. |
+| ↳ ↳ `X509Certificate` | 1 | Required | base64 data | An Element of type xs:base64Binary. |
+| ↳ ↳ `X509CRL` | 1 | Required | base64 data | An Element of type xs:base64Binary. |
+| ↳ ↳ `PartyId` | 1 | Required | [PartyId](/reference/mwn-131/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ ↳ *any element* | 1 | Required | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Used in
+
+- [KeyInfo](/reference/mwn-131/key-info) → `X509Data`

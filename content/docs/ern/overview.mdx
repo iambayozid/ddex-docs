@@ -1,0 +1,56 @@
+---
+title: ERN overview
+description: What the Electronic Release Notification standard does, its parts, and the mental model you need to build with it.
+---
+
+**ERN (Electronic Release Notification)** is how labels and distributors tell DSPs about releases. One message carries everything a store needs:
+
+- **What** the release is: titles, artists, track list, genres, P/C lines, parental advisory.
+- **The content**: audio, video and artwork files, or references to them.
+- **Who** was involved: artists, featured artists, writers, producers, labels.
+- **The commercial terms**: which countries, from when to when, which business models (download, subscription stream, ad-funded stream…), and at what price band.
+
+The same message type is used for a **new release**, an **update**, and a **takedown**. Only the content differs. See [Life cycle](/ern/lifecycle/updates).
+
+## The parts of the ERN standard
+
+| Part | What it defines | On this site |
+| --- | --- | --- |
+| **Part 1: Definitions of messages** | The XML messages `NewReleaseMessage` and `PurgeReleaseMessage`, plus core rules | [Message sections](/ern/message/structure), [Reference: ERN 4.3.2](/reference/ern-432) |
+| **Part 2: Release profiles** | Product types (Audio, Video, DjMix…) and their extra rules | [Release profiles](/ern/release-profiles) |
+| **Part 3: Choreography for cloud storage** | SFTP / bucket folder layout, batches, acknowledgements | [Cloud & SFTP delivery](/ern/delivery/cloud-and-sftp) |
+| **Part 4: Choreography for web services** | Atom feed and REST calls | [Web-service delivery](/ern/delivery/web-services) |
+
+## The mental model
+
+```text
+NewReleaseMessage
+├── MessageHeader         who → whom, when, message id
+├── PartyList             every person/company, defined once (P…)
+├── ResourceList          every recording, video, image… (A…), each with its files (T…)
+├── ReleaseList
+│   ├── Release           the album/single (R0): metadata + ResourceGroup track list
+│   └── TrackRelease ×n   one per track (R1…): enables track-level streaming/sales
+└── DealList
+    └── ReleaseDeal ×n    which releases (R…) may be offered how, where, when, at what price
+```
+
+Read it **top-down to build** a message and **bottom-up to understand** what a DSP does with it. The DSP looks at the deals, works out which releases are available where and when, and then uses the release and resource metadata to display them.
+
+## Key rules (memorise these)
+
+1. **Every message is the full truth.** Updates resend everything: all metadata and all active and future deals. A deal you leave out is ended. See [Statements of truth](/guide/concepts/statements-of-truth).
+2. **No deal, no availability.** Releases without a valid deal for a territory and use are not available there.
+3. **Streaming deals go on track releases.** An album cannot be "streamed" as one unit. Album-level deals cover downloads and bundles; streaming deals belong on the `TrackRelease`s.
+4. **Track order comes from `ResourceGroup`.** The order of the `ResourceList` is fixed by the schema (sound recordings, then videos, images, text, sheet music, software). It says nothing about the track list.
+5. **Required by contract = required.** If your partner needs a field, send it, even when the XSD says it is optional.
+6. **Use industry identifiers.** ISRC for recordings, UPC/EAN or GRid for releases, and a DPID in the header.
+
+## Where to go next
+
+<Cards>
+  <Card title="Your first release" href="/ern/first-release">A complete, schema-valid ERN 4.3.2 single, explained line by line.</Card>
+  <Card title="Release profiles" href="/ern/release-profiles">Pick the right profile for an album, single, video, DJ mix or audiobook.</Card>
+  <Card title="Deals" href="/ern/deals">Commercial models, use types, territories, prices and pre-orders.</Card>
+  <Card title="Takedowns & updates" href="/ern/lifecycle/takedowns">Change prices, remove territories and take releases down safely.</Card>
+</Cards>

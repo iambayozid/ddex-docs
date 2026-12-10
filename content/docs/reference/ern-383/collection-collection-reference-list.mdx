@@ -1,0 +1,23 @@
+---
+title: "CollectionCollectionReferenceList"
+description: "A Composite containing a list of CollectionCollectionReferences."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a list of CollectionCollectionReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `NumberOfCollections` | 0–1 | Optional | integer | The number of referenced Collections (typically Chapters). |
+| `CollectionCollectionReference` | 1–n | Required, repeatable | [CollectionCollectionReference](/reference/ern-383/collection-collection-reference) | A Composite containing a CollectionCollectionReference for a Collection (specific to this Message). |
+
+## Used in
+
+- [Collection](/reference/ern-383/collection) → `CollectionCollectionReferenceList`

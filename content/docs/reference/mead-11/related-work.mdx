@@ -1,0 +1,26 @@
+---
+title: "RelatedWork"
+description: "A Composite containing details of a related Work."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a related Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `WorkId` | 1 | Required | [MusicalWorkIdWithoutFlag](/reference/mead-11/musical-work-id-without-flag) | A Composite containing details of a MusicalWorkId. |
+| `WorkTitle` | 0–n | Optional, repeatable | [WorkTitle](/reference/mead-11/work-title) | A Composite containing details of a Title of the Work. |
+| `WorkRelationshipType` | 1 | Required | [WorkRelationshipType](/reference/mead-11/work-relationship-type) | A Type of relationship between the two Works. |
+| `Writer` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a writer of the Work for which information is provided. |
+
+## Used in
+
+- [WorkInformation](/reference/mead-11/work-information) → `RelatedWork`

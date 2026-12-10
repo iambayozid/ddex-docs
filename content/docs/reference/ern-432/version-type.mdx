@@ -1,0 +1,31 @@
+---
+title: "VersionType"
+description: "A Composite containing details of a VersionType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a VersionType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [VersionType](/reference/allowed-values/version-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the VersionType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the VersionType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Image](/reference/ern-432/image) → `VersionType`
+- [Release](/reference/ern-432/release) → `VersionType`
+- [SheetMusic](/reference/ern-432/sheet-music) → `VersionType`
+- [Software](/reference/ern-432/software) → `VersionType`
+- [SoundRecording](/reference/ern-432/sound-recording) → `VersionType`
+- [Text](/reference/ern-432/text) → `VersionType`
+- [Video](/reference/ern-432/video) → `VersionType`

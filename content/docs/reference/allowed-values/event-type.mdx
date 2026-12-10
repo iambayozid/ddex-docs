@@ -1,0 +1,34 @@
+---
+title: "EventType"
+description: "A Type of Event."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Event.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ActivityPeriod` | A Period for which a Party has been active. |
+| `Birth` | An Event in which a living being is born. |
+| `Conceptualize` | To create a Concept such as a Brand or an Anthropomorph. |
+| `Death` | An Event in which a living being dies. |
+| `Dissolution` | An Event in which an Organization is dissolved. |
+| `FirstPerformance` | A Performance that is the first one in a set of Performances relating to the Party. |
+| `Incorporation` | An Event in which an Organization is formed. |
+| `LastPerformance` | A Performance that is the last one in a set of Performances. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [EventType](/reference/pie-10/event-type) | `(value)` |

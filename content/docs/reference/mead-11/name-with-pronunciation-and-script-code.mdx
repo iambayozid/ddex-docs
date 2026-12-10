@@ -1,0 +1,33 @@
+---
+title: "NameWithPronunciationAndScriptCode"
+description: "A Composite containing details of a Name and its pronunciation."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Name and its pronunciation.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named NameWithPronunciationAndScriptCode to disambiguate it from the basic Name Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Name` | 1 | Required | [Name](/reference/mead-11/name) | The Name string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/mead-11/pronunciation) | The string describing the pronunciation. |
+
+## Used in
+
+- [Award](/reference/mead-11/award) → `AwardName`
+- [HistoricChartingInformation](/reference/mead-11/historic-charting-information) → `ChartName`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `AbbreviatedName`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `FullName`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `FullNameAsciiTranscribed`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `FullNameIndexed`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `KeyName`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `NamesAfterKeyName`
+- [PartyNameWithPronunciation](/reference/mead-11/party-name-with-pronunciation) → `NamesBeforeKeyName`

@@ -1,0 +1,29 @@
+---
+title: RIN (Recording Information Notification)
+description: Capturing studio data, such as sessions, performers, equipment and files, at the source, so that credits and neighbouring rights are right from day one.
+---
+
+**RIN** records what happens in the studio: every **studio event** (a new composition, an overdub, a mix) and who took part, with which instruments, equipment and files. It is designed for **machine-to-machine** use, between digital audio workstations, session-data apps and label systems.
+
+- Current version 2.1. Namespace `http://ddex.net/xml/rin/21`. Schema: [RIN reference](/reference/rin-21).
+- Why it matters: credits and performer data captured at the session feed ERN `Contributor`s and neighbouring-rights claims ([RDR](/standards/rdr)) without re-keying.
+
+## Message: RecordingInformationNotification
+
+| List | Holds |
+| --- | --- |
+| `PartyList` | Musicians, engineers, producers, studios |
+| `MusicalWorkList` | Works recorded |
+| `ResourceList` | Recordings (and versions) produced |
+| `RecordingComponentList` | Components such as takes and stems |
+| `ProjectList` / `SessionList` | Projects and sessions: when, where, who |
+| `EquipmentList` | Instruments, microphones, consoles… |
+| `DataCarrierList` / `FileList` / `TransferList` | Storage media, files, and their movements |
+| `ElementList` | Generic elements |
+| `ImportedRinFiles` | RIN files merged into this one |
+
+## Choreography
+
+- **Cloud storage:** RIN files plus `ManifestMessage`, acknowledged by `FtpAcknowledgementMessage`.
+- **Web service:** `POST RIN Message` to the recipient's endpoint (feed-based, similar to ERN-C WS).
+- **Digital signatures:** RIN messages can be signed (XML signature), so recipients can verify who created the data.

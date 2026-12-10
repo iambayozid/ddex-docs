@@ -1,0 +1,28 @@
+---
+title: "ClipType"
+description: "A Type of clip."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of clip.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Preview` | A Part of a Recording that a Service is recommended to use when preparing a preview. |
+| `StandaloneClip` | A shortened SoundRecording or Video that can be be used independently from the Recording it has been taken from. In a UGC context, a StandaloneClip can be used by user to create what is sometimes referred to as a 'short’. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [ClipType](/reference/ern-432/clip-type) | `(value)` |

@@ -1,0 +1,33 @@
+---
+title: "Fingerprint"
+description: "A Composite containing details of a Fingerprint and its governing algorithm."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Fingerprint and its governing algorithm.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Fingerprint` | 1 | Required | string | The value of the Fingerprint. |
+| `FingerprintAlgorithmType` | 1 | Required | [FingerprintAlgorithmType](/reference/ern-383/fingerprint-algorithm-type) | A Composite containing details of the Type of FingerprintAlgorithm governing the Fingerprint. |
+| `FingerprintAlgorithmVersion` | 0–1 | Optional | string | The Identifier of the Version of the FingerprintAlgorithm. |
+| `FingerprintAlgorithmParameter` | 0–1 | Optional | string | A parameter of the FingerprintAlgorithm. |
+| `FingerprintDataType` | 0–1 | Optional | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the Fingerprint. |
+
+## Used in
+
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `Fingerprint`
+- [TechnicalMidiDetails](/reference/ern-383/technical-midi-details) → `Fingerprint`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `Fingerprint`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `Fingerprint`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `Fingerprint`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `Fingerprint`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `Fingerprint`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `Fingerprint`

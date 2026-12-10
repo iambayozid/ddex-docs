@@ -1,0 +1,25 @@
+---
+title: "SessionType"
+description: "A Composite containing details of a SessionType."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a SessionType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [SessionType](/reference/allowed-values/session-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the SessionType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the SessionType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [LocationAndDateOfSession](/reference/mead-11/location-and-date-of-session) → `SessionType`

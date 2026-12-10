@@ -1,0 +1,26 @@
+---
+title: "SupplementalDocument"
+description: "A Composite containing details of a document."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a document.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DocumentType` | 0–1 | Optional | [DocumentType_LoD](/reference/allowed-values/document-type-lo-d) (allowed values) | A Type of document sent in this Message. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ReferencedDocumentId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of a previously sent document. |
+| ↳ `URL` | 1 | Required | string | A URL of the PDF File of the contract. |
+| ↳ `DocumentId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of the Identifier of the document sent in this Message, for future reference. |
+
+## Used in
+
+- [ConditionWithSupplementalDocument](/reference/lod-10/condition-with-supplemental-document) → `SupplementalDocument`

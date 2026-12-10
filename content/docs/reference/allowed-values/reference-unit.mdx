@@ -1,0 +1,23 @@
+---
+title: "ReferenceUnit"
+description: "A unit to which a Quantity refers."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A unit to which a Quantity refers.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `PerLicense` | A ReferenceUnit of a Quantity that refers to a whole License. |
+| `PerUse` | A ReferenceUnit of a Quantity that refers to a usage. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| US Musical Work Licensing Choreography 1.0.1 | [GuaranteedAmount](/reference/mwl-us-101/guaranteed-amount) | `@ReferenceUnit` |

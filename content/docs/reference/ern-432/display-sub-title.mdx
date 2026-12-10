@@ -1,0 +1,28 @@
+---
+title: "DisplaySubTitle"
+description: "A Composite containing details of a SubTitle."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a SubTitle.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DisplaySubTitle to disambiguate it from the basic SubTitle Composite.
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the SubTitle in a group of SubTitles. This is represented in an XML schema as an XML Attribute. |
+| `@IsDisplayedInTitle` | Optional | boolean (`true` / `false`) | A Flag indicating whether the SubTitle is displayed in the Title (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@SubTitleType` | Optional | [SubTitleType](/reference/allowed-values/sub-title-type) (allowed values) | A Type of the SubTitle which defines its origin or the function it fulfils. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DisplayTitle](/reference/ern-432/display-title) → `SubTitle`

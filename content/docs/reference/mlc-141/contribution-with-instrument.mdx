@@ -1,0 +1,28 @@
+---
+title: "ContributionWithInstrument"
+description: "A Composite containing details of a contribution."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a contribution.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Role` | 0–1 | Optional | [ResourceContributorRole](/reference/mlc-141/resource-contributor-role) | A Composite containing details of a Role played by the Contributor in the creation of the Resource. |
+| `IsPrimaryRole` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the contribution (role) is the primary contribution (role) that a Party makes in the creation of the Resource (=true) or not (=false). |
+| `HasMadeFeaturedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the contribution in the creation of the Resource is made by a Party that is a featured Artist (=true) or not (=false). |
+| `HasMadeContractedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the contribution in the creation of the Resource is made by a Party that is an Artist that has a contract for its part in creating a Resource (=true) or not (=false). |
+| `Event` | 0–1 | Optional | [EventDate](/reference/mlc-141/event-date) | A Composite containing details of the Date of the Event in which the contribution to the creation of the Resource was made. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `PrimaryInstrumentType` | 0–1 | Optional | [InstrumentType](/reference/mlc-141/instrument-type) | A Type of (musical) Instrument primarily played by the Artist. |
+| `InstrumentType` | 0–n | Optional, repeatable | [InstrumentType](/reference/mlc-141/instrument-type) | A Type of (musical) Instrument played by the Artist. |
+
+## Used in
+
+- [PerformingContributor](/reference/mlc-141/performing-contributor) → `Contribution`

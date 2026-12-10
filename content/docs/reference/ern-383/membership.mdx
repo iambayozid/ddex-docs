@@ -1,0 +1,25 @@
+---
+title: "Membership"
+description: "A Composite containing details of a membership in a collective rights management organization."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a membership in a collective rights management organization.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Organization` | 1 | Required | [PartyDescriptor](/reference/ern-383/party-descriptor) | A Composite containing details of the collective rights management organization. |
+| `MembershipType` | 1 | Required | [MembershipType](/reference/allowed-values/membership-type) (allowed values) | A Type of membership. |
+| `StartDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The StartDate of the membership. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `EndDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The EndDate of the membership. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Used in
+
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `Membership`

@@ -1,0 +1,24 @@
+---
+title: "ReleaseList"
+description: "A Composite containing details of one or more Releases."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Release` | 0–1 | Optional | [Release](/reference/ern-432/release) | A Composite containing details of a DDEX Release. |
+| `TrackRelease` | 0–n | Optional, repeatable | [TrackRelease](/reference/ern-432/track-release) | A Composite containing details of a DDEX TrackRelease. |
+| `ClipRelease` | 0–n | Optional, repeatable | [ClipRelease](/reference/ern-432/clip-release) | A Composite containing details of a DDEX clip Release. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `ReleaseList`

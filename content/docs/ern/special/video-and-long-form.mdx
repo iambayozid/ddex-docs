@@ -1,0 +1,51 @@
+---
+title: Music videos & long-form video
+description: Music video singles, video albums, concert films, chapters, cue sheets, and the profile rules for film and TV.
+---
+
+## Which profile?
+
+| Content | Profile | ReleaseType |
+| --- | --- | --- |
+| One music video (plus its audio, optionally) | `SimpleVideoSingle` | `VideoSingle` |
+| Several music videos | `Video` | `VideoAlbum` |
+| Album with audio **and** videos (deluxe with videos) | `MixedMedia` | `Album` |
+| Concert film, opera, musical | `LongFormMusicalWorkVideo` | `ConcertVideo`, `LongFormMusicalWorkVideoRelease`, `DramaticoMusicalVideoRelease` |
+| Film or TV | `LongFormMusicalWorkVideo` | `FeatureFilm`, `ShortFilm`, `LongFormNonMusicalWorkVideoRelease`… |
+
+See [Release profiles](/ern/release-profiles#which-profile-for-my-release-type) for the full mapping.
+
+## Music videos
+
+- A music video is a `Video` resource of type `ShortFormMusicalWorkVideo` with its **own ISRC**. It is **not** the audio recording's ISRC.
+- Link the video to its audio recording with `RelatedResource` if your partner wants it. Link the video single and the audio single with `RelatedRelease`.
+- Send a still image (`VideoScreenCapture` or a dedicated cover) as a secondary resource for the thumbnail.
+- `ParentalWarningType` applies to videos too. Add `AvRating` for age ratings where needed.
+- Streaming deals go on the **track release of the video**, just like audio.
+
+## Long-form video rules (profile)
+
+From the long-form profile, on top of the common rules:
+
+- **Identifiers:** primary resources use an ISRC if eligible, otherwise a `ProprietaryId`.
+- **Chapters** (optional): each primary video can reference chapters with `VideoChapterReference`. Chapters live in the top-level `ChapterList`. Each `Chapter` needs:
+  - a `ChapterReference` (`X…`) and a `ChapterId`;
+  - a `StartTime`;
+  - optionally a `RepresentativeImageReference` pointing to an `Image` of type `VideoScreenCapture` (the profile text calls it `ScreenCaptureImage`).
+- **Cue sheets:** each primary resource of type `LongFormMusicalWorkVideo` or `ConcertVideo` **must** have a `VideoCueSheetReference` (to a `CueSheet` in `CueSheetList`, prefix `Q…`) **or** a `ReasonForCueSheetAbsence`.
+- **Each `Cue`** needs a `StartTime` or `Duration`, an ISRC or ISWC where eligible, at least one `Contributor`, and a `PLine` if it has an ISRC.
+- **Feature films** must include an `Image` of type `Poster`.
+
+## Chapters vs. cues
+
+| | Chapter | Cue |
+| --- | --- | --- |
+| Purpose | **Navigation**: "jump to song 5 of the concert" | **Rights and reporting**: which music plays when |
+| Where | `ChapterList`, referenced from the video | `CueSheetList`, referenced from the video |
+| ID | `ChapterId` (for example `Namespace="ISRC"` if the chapter **is** that recording) | `ResourceId` + `WorkId` |
+
+⚠️ Only use an ISRC as a chapter ID if the chapter **is exactly** that recording. A live performance in a concert film is not the studio recording, so it is not that studio ISRC.
+
+## Chapters for audio
+
+Long audio (audiobooks, DJ mixes, live albums as one file) can use `AudioChapterReference` on the `SoundRecording` the same way.

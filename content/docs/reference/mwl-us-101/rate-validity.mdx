@@ -1,0 +1,27 @@
+---
+title: "RateValidity"
+description: "A Composite containing details of the Dates and/or quantity of Use constraints within which the RoyaltyRate is valid."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of the Dates and/or quantity of Use constraints within which the RoyaltyRate is valid. At least one Element must be present. If two or more RoyaltyRates apply to the same Use, Work or RightShare, their respective values for Date and NumberOfUsages data must not overlap.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `StartDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date from which the RoyaltyRate applies. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `EndDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date until which the RoyaltyRate applies. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `MaximumNumberOfUsages` | 0–1 | Optional | integer | The maximum number of Uses of a Resource for which this RoyaltyRate applies. Typically this refers to number of units sold, but the UseType is established by the UseType in the UseComposite. This element is used when there is a 'trigger' for a change in RoyaltyRate as a result of quantity of Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old RoyaltyRate Composite will include a MaxNumberOfUses of 99,999, and the new RoyaltyRate Composite a MinNumberOfUses of 100,000. |
+| `MinimumNumberOfUsages` | 0–1 | Optional | integer | The minimum number of Uses of a Resource for which this RoyaltyRate applies. Typically this refers to number of units sold, but the UseType is established by the UseType in the UseComposite. This element is used to show the 'trigger' point at which a change in Rate applies as a result of quantity of Use: for example, if a ReducedRate applies after sales of 100,000 units, then the old RoyaltyRate Composite will include a MaxNumberOfUses of 99,999, and the new RoyaltyRate Composite a MinNumberOfUses of 100,000. |
+| `MaxNumberOfRoyaltyPaidResources` | 0–1 | Optional | integer | The maximum number of Resources on a Product on which royalties are to be paid under the terms of the ControlledCompositionAgreement. |
+| `MinNumberOfRoyaltyPaidResources` | 0–1 | Optional | integer | The minimum number of Resources on a Product on which royalties are to be paid under the terms of the ControlledCompositionAgreement. |
+
+## Used in
+
+- [LicenseCondition](/reference/mwl-us-101/license-condition) → `RateValidity`

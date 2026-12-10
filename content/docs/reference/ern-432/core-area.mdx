@@ -1,0 +1,23 @@
+---
+title: "CoreArea"
+description: "A Composite containing details of the core part of a Video."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of the core part of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TopLeftCorner` | 1 | Required | string matching `[0-9]+,[0-9]+` | The position of the top left corner of the core area measured in Pixels. The position is given as two coordinate values separated by a comma, the top left pixel being 0,0. |
+| `BottomRightCorner` | 1 | Required | string matching `[0-9]+,[0-9]+` | The position of the bottom right corner of the core area measured in Pixels. The position is given as two coordinate values separated by a comma, the top left pixel being 0,0. |
+
+## Used in
+
+- [VideoDeliveryFile](/reference/ern-432/video-delivery-file) → `CoreArea`

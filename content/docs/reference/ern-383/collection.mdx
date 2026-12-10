@@ -1,0 +1,49 @@
+---
+title: "Collection"
+description: "A Composite containing details of a Collection."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Collection. Collections referenced from Video Resources are of CollectionType VideoChapter . Collections referenced from a Release composite are of CollectionType Series, Season or Episode.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CollectionId` | 1–n | Required, repeatable | [CollectionId](/reference/ern-383/collection-id) | A Composite containing details of an Identifier of the Collection. |
+| `CollectionType` | 0–n | Optional, repeatable | [CollectionType](/reference/ern-383/collection-type) | A Composite containing details of the Type of the Collection. |
+| `CollectionReference` | 1 | Required | ID matching `X[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Collection within the Release which contains it. This is a LocalCollectionAnchor starting with the letter X. |
+| `EquivalentReleaseReference` | 0–1 | Optional | ID reference matching `R[\d\-_a-zA-Z]+` | A Reference for a Release (specific to this Message) that is represented by the Collection. This is a LocalReleaseAnchorReference starting with the letter R. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the Collection. |
+| `SequenceNumber` | 0–1 | Optional | integer | The number indicating the order of the Collection within all Collections at this level. The default value is 1, and the value must be incremented by 1 for each Collection occurring at a particular level. |
+| `Contributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details a Contributor to the Collection. |
+| `Character` | 0–n | Optional, repeatable | [Character](/reference/ern-383/character) | A Composite containing details of a Character in the Collection. A Character may be described through Name, Identifier and Roles. |
+| `CollectionCollectionReferenceList` | 0–1 | Optional | [CollectionCollectionReferenceList](/reference/ern-383/collection-collection-reference-list) | A Composite containing a list of CollectionCollectionReferences for a Collection (specific to this Message). |
+| `IsComplete` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Collection is complete (=true) or not (=false). Only one of the Elements IsComplete here and in the CollectionDetailsByTerritory is valid for a given Collection. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The sum of the Durations of all Resources contained in the Collection (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `DurationOfMusicalContent` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the musical content (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Collection was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `ReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Collection was or will be first made available for Usage in its current form, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `OriginalReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Collection was or will be first made available for Usage, whether for physical or electronic/online distribution (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `OriginalLanguage` | 0–1 | Optional | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The orignal Language of the Collection (represented by an ISO 639-2 LanguageCode). |
+| `CollectionDetailsByTerritory` | 0–n | Optional, repeatable | [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) | A Composite containing details of Descriptors and other attributes of the Collection which may vary according to Territory of release. |
+| `CollectionResourceReferenceList` | 0–1 | Optional | [CollectionResourceReferenceList](/reference/ern-383/collection-resource-reference-list) | A Composite containing a list of CollectionResourceReferences for a Resource (specific to this Message). |
+| `CollectionWorkReferenceList` | 0–1 | Optional | [CollectionWorkReferenceList](/reference/ern-383/collection-work-reference-list) | A Composite containing a list of CollectionWorkReferences for a Work (specific to this Message). |
+| `RepresentativeImageReference` | 0–1 | Optional | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for an Image (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/ern-383/p-line) | A Composite containing details of the PLine for the Collection. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-383/c-line) | A Composite containing details of the CLine for the Collection. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Collection as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CollectionList](/reference/ern-383/collection-list) → `Collection`

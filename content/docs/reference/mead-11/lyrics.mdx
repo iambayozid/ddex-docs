@@ -1,0 +1,37 @@
+---
+title: "Lyrics"
+description: "A Composite containing details of Lyrics."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of Lyrics.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MetadataSourceReference` | 0–n | Optional, repeatable | [MetadataSourceReference](/reference/mead-11/metadata-source-reference) | A Reference for a Party (specific to this Message) that is the author of this metadata. This is a LocalMetadataSourceAnchorReference starting with the letter U. |
+| `Text` | 1 | Required | [LyricsText](/reference/mead-11/lyrics-text) | The text of the Lyrics. |
+| `LanguageAndScriptOfLyrics` | 0–n | Optional, repeatable | string | A Language and script of the name of the Lyrics as defined in IETF RfC 5646, provided as lang\[-script\]\[-region\]\[-variant\]. |
+| `TerritoryOfLyricsDescription` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Lyrics note applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/mead-11/pronunciation) | The string describing the pronunciation. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | A number indicating the order of the Lyrics in a group of Lyrics. This is represented in an XML schema as an XML Attribute. |
+| `@LyricsType` | Optional | [LyricsType](/reference/allowed-values/lyrics-type) (allowed values) | The Type of the Lyrics. |
+| `@LyricsTypeNamespace` | Optional | string | The Namespace of the user defined value for LyricsType. This is represented in an XML schema as an XML Attribute. |
+| `@LyricsTypeUserDefinedValue` | Optional | string | A UserDefined value of LyricsType This is represented in an XML schema as an XML Attribute. |
+| `@IsMisquoted` | Optional | boolean (`true` / `false`) | A Flag indicating whether the Lyrics are misquoted (=true) or not (=false). |
+
+## Used in
+
+- [ResourceInformation](/reference/mead-11/resource-information) → `Lyrics`
+- [WorkInformation](/reference/mead-11/work-information) → `Lyrics`

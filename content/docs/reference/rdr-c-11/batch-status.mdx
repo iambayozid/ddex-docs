@@ -1,0 +1,24 @@
+---
+title: "BatchStatus"
+description: "A Composite containing details of a Batch Status."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of a Batch Status.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Status` | 1 | Required | [Status](/reference/rdr-c-11/status) | A Composite containing details of the status of the Batch. |
+| `Information` | 0–1 | Optional | string | A Status text for the Batch. |
+| `ErrorDescription` | 0–1 | Optional | string | A Description of an Error that was found. |
+
+## Used in
+
+- [BatchAcknowledgement](/reference/rdr-c-11/batch-acknowledgement) → `BatchStatus`

@@ -1,0 +1,41 @@
+---
+title: "TechnicalMidiDetails"
+description: "A Composite containing technical details of a MIDI."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing technical details of a MIDI.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TechnicalResourceDetailsReference` | 1 | Required | ID matching `T[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the TechnicalMidiDetails within the Release which contains it. This is a LocalTechnicalResourceDetailsAnchor starting with the letter T. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the instantiation of the MIDI if this differs from the Duration provided for the MIDI itself (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). This element must only be used if and when there are no royalty reporting implications on this change in duration and when the specific technical instantiation is a clip taken from a technical instantiation representing the whole MIDI. |
+| `ResourceProcessingRequired` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the MIDI needs to be processed (=true) or not (=false) (typically: transcoded) by the MessageRecipient before being delivered to Consumers. |
+| `UsableResourceDuration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the MIDI that may be sold to a Consumer if the MIDI provided is not intended to be provided to Consumers 'as is' but will need to be transcoded into an appropriate format by the MessageRecipient or any other DSP handling the Release before it is sold (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `IsPreview` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the MIDI is technically a preview of the parent Resource (=true) or not (=false). Note that nothing can be implied from this element as to the conditions under which the preview can be made available. |
+| `PreviewDetails` | 0–1 | Optional | [SoundRecordingPreviewDetails](/reference/ern-383/sound-recording-preview-details) | A Composite containing details of a preview. |
+| `FulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| `ConsumerFulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of when a consumer is able to get hold of the MIDI. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `FileAvailabilityDescription` | 1–n | Required, repeatable | [Description](/reference/ern-383/description) | A Composite containing a Description providing details of how a DSP can obtain a File that contains the MIDI. |
+| ↳ `File` | 1–n | Required, repeatable | [File](/reference/ern-383/file) | A Composite containing details of a File containing the MIDI that a DSP can obtain. |
+| `NumberOfVoices` | 0–1 | Optional | integer | The number of voices. |
+| `SoundProcessorType` | 0–1 | Optional | [SoundProcessorType](/reference/ern-383/sound-processor-type) | A Type of sound processor. |
+| `Fingerprint` | 0–n | Optional, repeatable | [Fingerprint](/reference/ern-383/fingerprint) | A Composite containing details of a Fingerprint and its governing algorithm. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the TechnicalMidiDetails as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `TechnicalMidiDetails`

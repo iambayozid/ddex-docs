@@ -1,0 +1,26 @@
+---
+title: "RelatedCreation"
+description: "A Composite containing details of a related Creation (a Work, a Release or a Resource)."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a related Creation (a Work, a Release or a Resource).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `ReleaseId` | 1 | Required | [ReleaseId](/reference/mead-11/release-id) | A Composite containing details of a ReleaseId. |
+| ↳ `ResourceId` | 1 | Required | [ResourceIdWithoutFlag](/reference/mead-11/resource-id-without-flag) | A Composite containing details of a ResourceId. |
+| ↳ `MusicalWorkId` | 1 | Required | [MusicalWorkIdWithoutFlag](/reference/mead-11/musical-work-id-without-flag) | A Composite containing details of a MusicalWorkId. |
+| `Title` | 0–1 | Optional | [TitleWithPronunciation](/reference/mead-11/title-with-pronunciation) | A Composite containing details of a Title of the Creation. |
+
+## Used in
+
+- [Epoch](/reference/mead-11/epoch) → `RelatedCreation`

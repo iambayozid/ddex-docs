@@ -1,0 +1,28 @@
+---
+title: "BasisForRevenueAllocation"
+description: "A basis used for calculating a Revenue Allocation."
+---
+
+**Allowed value set** · 9 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A basis used for calculating a Revenue Allocation.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `FullCensus` | A distribution allocation made on the basis of a full census of the usage of Resources by the Licensee(s) that has generated the revenue, during the usage period. |
+| `FullUsageLog` | A distribution allocation made on the basis of the log(s) of usage of Resources over the usage period reported by the Licensee(s) that has generated the revenue. |
+| `MarketShare` | A distribution allocation made on the basis of the Allocated Party’s relative market share. |
+| `Proxy` | A distribution allocation made on the basis of proxy source(s) of usage of Resources, considered to be representative of that of the Licensee(s) over the usage period. |
+| `SalesFigures` | A distribution allocation made on the basis of reported sales of a Resource. |
+| `SampleCensus` | A distribution allocation made on the basis of a sample census of the usage of Resources by the Licensee(s) that has generated the revenue, during the usage period. The sample may be for a subset of the usage period, or a subset of the Licensee(s)’s output (e.g. a subset of broadcast channels). |
+| `SampleUsageLog` | A distribution allocation made on the basis of a sample of the log(s) of usage of Resources over the usage period reported by the Licensee(s) that has generated the revenue. The sample may be for a subset of the usage period, or a subset of the Licensee(s)’s output (e.g. a subset of broadcast channels). |
+| `UnitMultipliedByDuration` | A distribution allocation made on the basis of reported unit sales of a Resource multiplied by its duration. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

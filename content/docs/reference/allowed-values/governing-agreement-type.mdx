@@ -1,0 +1,29 @@
+---
+title: "GoverningAgreementType"
+description: "A Type of governing Agreement."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of governing Agreement.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `SessionMusicUnionAgreement` | An Agreement in which a session musicians union is an Asserter, e.g. a Convention Collective Nationale de l'Edition Phonographique (CCNEP) between session musicians unions and the music industry. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [GoverningAgreementType](/reference/ern-383/governing-agreement-type) | `(value)` |
+| MLC 1.4.1 | [GoverningAgreementType](/reference/mlc-141/governing-agreement-type) | `(value)` |
+| RDR-N 1.5 | [GoverningAgreementType](/reference/rdr-n-15/governing-agreement-type) | `(value)` |

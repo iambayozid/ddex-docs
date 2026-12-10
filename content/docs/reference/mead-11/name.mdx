@@ -1,0 +1,25 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Epoch](/reference/mead-11/epoch) → `Value`
+- [NameWithPronunciationAndScriptCode](/reference/mead-11/name-with-pronunciation-and-script-code) → `Name`

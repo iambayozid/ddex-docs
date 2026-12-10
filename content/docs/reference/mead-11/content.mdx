@@ -1,0 +1,29 @@
+---
+title: "Content"
+description: "A Composite containing details of a content."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a content. The Atom content construct is defined in section 4.1.3 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–n | Optional, repeatable | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | string | The type. This is represented in an XML schema as an XML Attribute. |
+| `@src` | Optional | URI | The source. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+
+## Used in
+
+- [Entry](/reference/mead-11/entry) → `content`

@@ -1,0 +1,53 @@
+---
+title: "SheetMusic"
+description: "A Composite containing details of a SheetMusic."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a SheetMusic.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Required | ID matching `A[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the SheetMusic within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `Type` | 1 | Required | [SheetMusicType](/reference/ern-432/sheet-music-type) | A Composite containing details of the Type of the SheetMusic. |
+| `ResourceId` | 1–n | Required, repeatable | [SheetMusicId](/reference/ern-432/sheet-music-id) | A Composite containing details of Identifiers of the SheetMusic. |
+| `WorkId` | 0–n | Optional, repeatable | [MusicalWorkId](/reference/ern-432/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork used in the SheetMusic. |
+| `DisplayTitleText` | 0–n | Optional, repeatable | [DisplayTitleText](/reference/ern-432/display-title-text) | A Composite containing details of a Title of the SheetMusic as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. One such element is required for each DisplayTitle element and its content typically provides the same information as the concatenation of the DisplayTitle's sub-elements. |
+| `DisplayTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a Title of the SheetMusic as the MessageSender suggests it should be shown to the Consumer. In many instances this is the only Title to be communicated for any given Creation. Multiple instances can be supplied with an ApplicableTerritoryCode and/or LanguageAndScriptCode. |
+| `FormalTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a FormalTitle of the SheetMusic. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `GroupingTitle` | 0–n | Optional, repeatable | [DisplayTitle](/reference/ern-432/display-title) | A Composite containing details of a GroupingTitle of the SheetMusic. If multiple instances with an ApplicableTerritoryCode are provided, then the first one provides the default that is then superseded by subsequent instances. |
+| `VersionType` | 0–n | Optional, repeatable | [VersionType](/reference/ern-432/version-type) | A Composite containing details of a Type of Version given by the releasing party to characterise and differentiate one SheetMusic from another with identical or similar Title metadata. VersionTypes may be used for disambiguating a SheetMusic that has been derived from another SheetMusic by using the value EditedVersion. EditedVersion value is often combined with another VersionType such as RadioVersion. |
+| `DisplayArtistName` | 1–n | Required, repeatable | [DisplayArtistNameWithOriginalLanguage](/reference/ern-432/display-artist-name-with-original-language) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [DisplayArtist](/reference/ern-432/display-artist) | A Composite containing details of the DisplayArtist for the SheetMusic. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `Contributor` | 0–n | Optional, repeatable | [Contributor](/reference/ern-432/contributor) | A Composite containing details of a Contributor to the SheetMusic. |
+| `ResourceRightsController` | 0–n | Optional, repeatable | [ResourceRightsController](/reference/ern-432/resource-rights-controller) | A Composite containing details of RightsController of Rights in the SheetMusic. |
+| `WorkRightsController` | 0–n | Optional, repeatable | [WorkRightsController](/reference/ern-432/work-rights-controller) | A Composite containing details of RightsController of Rights in the Work. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-432/c-line) | A Composite containing details of the CLine for the SheetMusic. |
+| `CourtesyLine` | 0–n | Optional, repeatable | [CourtesyLine](/reference/ern-432/courtesy-line) | A Composite containing an Annotation which acknowledges record companies and/or other Parties giving permission for Artists or others featured in the SheetMusic. |
+| `CreationDate` | 0–1 | Optional | [EventDateWithoutFlags](/reference/ern-432/event-date-without-flags) | A Composite containing details of the Date and Place of the Event in which the SheetMusic was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `FirstPublicationDate` | 0–n | Optional, repeatable | [FulfillmentDate](/reference/ern-432/fulfillment-date) | A Composite containing details of the Date and Place of the Event in which the SheetMusic was first published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningTypeWithStandard](/reference/ern-432/parental-warning-type-with-standard) | A Composite containing details of the classification of the SheetMusic according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `RelatedRelease` | 0–n | Optional, repeatable | [RelatedRelease](/reference/ern-432/related-release) | A Composite containing details of a Release (or a PhysicalProduct or a DigitalProduct derived from such a Release) which is related to current SheetMusic. |
+| `RelatedResource` | 0–n | Optional, repeatable | [RelatedResource](/reference/ern-432/related-resource) | A Composite containing details of a ResourceRelatedResourceReference referring to a Resource that is related to the current SheetMusic. |
+| `ContainsHiddenContent` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the SheetMusic contains content that is hidden in some way from the Consumer (=true) or not (=false). |
+| `LanguageOfLyrics` | 0–1 | Optional | string matching `[a-zA-Z]{2,3}(-[a-zA-Z]+){0,1}(-[a-zA-Z]{2}\|-[0-9]{3}){0,1}(-[a-zA-Z][a-zA-Z0-9]{4}[a-zA-Z0-9]*){0,1}` | The Language of the Lyrics of the SheetMusic as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | [ResourceContainedResourceReferenceList](/reference/ern-432/resource-contained-resource-reference-list) | A Composite containing details of ResourceContainedResourceReferences referring to a Resource that is contained in the current SheetMusic. |
+| `TechnicalDetails` | 0–n | Optional, repeatable | [TechnicalSheetMusicDetails](/reference/ern-432/technical-sheet-music-details) | A Composite containing technical details of the SheetMusic. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SheetMusic as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+| `@IsSupplemental` | Optional | boolean (`true` / `false`) | The Flag indicating whether the SheetMusic is provided in addition to the Resources that form part of the Release (=true) or not (=false). If the flag is set to false (or absent) the SheetMusic is part of at least one Release in the message. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/ern-432/resource-list) → `SheetMusic`

@@ -1,0 +1,34 @@
+---
+title: "AdministratingRecordCompany"
+description: "A Composite containing details of an AdministratingRecordCompany."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of an AdministratingRecordCompany.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the Role if it belongs to a proprietary scheme. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the Role. This is represented in an XML schema as an XML Attribute. |
+| `@Role` | Required | [AdministratingRecordCompanyRole](/reference/allowed-values/administrating-record-company-role) (allowed values) | The role played by the Party responsible for administering Rights in a Resource or a Release. |
+
+## Used in
+
+- [HostSoundCarrier](/reference/ern-383/host-sound-carrier) → `AdministratingRecordCompany`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `AdministratingRecordCompany`

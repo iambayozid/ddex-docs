@@ -1,0 +1,29 @@
+---
+title: "TechnicalSoundRecordingDetails"
+description: "A Composite containing technical details of a SoundRecording."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing technical details of a SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ContainerFormat` | 0–1 | Optional | [ContainerFormat](/reference/mlc-141/container-format) | A Composite containing details of a ContainerFormat. |
+| `AudioCodecType` | 0–1 | Optional | [AudioCodecType](/reference/mlc-141/audio-codec-type) | A Composite containing details of a Type of AudioCodec. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the TechnicalSoundRecordingDetails as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/mlc-141/sound-recording) → `TechnicalSoundRecordingDetails`

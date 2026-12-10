@@ -1,0 +1,35 @@
+---
+title: "DisplaySubTitle"
+description: "A Composite containing details of a SubTitle."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a SubTitle.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named DisplaySubTitle to disambiguate it from the basic SubTitle Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Title` | 1 | Required | string | The Title string. |
+| `Pronunciation` | 0–n | Optional, repeatable | [Pronunciation](/reference/mead-11/pronunciation) | The string describing the pronunciation. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the SubTitle in a group of SubTitles. This is represented in an XML schema as an XML Attribute. |
+| `@IsDisplayedInTitle` | Optional | boolean (`true` / `false`) | A Flag indicating whether the SubTitle is displayed in the Title (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the SubTitleType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the SubTitleType. This is represented in an XML schema as an XML Attribute. |
+| `@SubTitleType` | Optional | string | A Type of the SubTitle which defines its origin or the function it fulfils. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DisplayTitle](/reference/mead-11/display-title) → `SubTitle`

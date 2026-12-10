@@ -1,0 +1,54 @@
+---
+title: "ReleaseRelationshipType"
+description: "A Type of relationship between two Releases."
+---
+
+**Allowed value set** · 28 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Releases.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `HasArtistFromEnsemble` | A ReleaseRelationshipType of a Release where the related Release is by an Ensemble that contains the Artist of the present Release. |
+| `HasArtistFromSameEnsemble` | A ReleaseRelationshipType of a Release which is by an Artist of the same Ensemble as the Artist of another Release. |
+| `HasContentFrom` | A ReleaseRelationshipType of a Release that is closely related to another Release because some content (e.g. a song) has been taken from it. |
+| `HasEnsembleWithArtist` | A ReleaseRelationshipType of a Release where the related Release is by an Artist who is part of the Ensemble that created the present Release. |
+| `HasSameArtist` | A ReleaseRelationshipType of a Release which is by the same Artist as another Release. |
+| `HasSameRecordingProject` | A ReleaseRelationshipType of a Release which is from the same recording Project as another Release. |
+| `HasSimilarContent` | A ReleaseRelationshipType of a Release which is largely equivalent to one or more other Releases which may have a different ResourceType (e.g. a video Release corresponding to an AudioRelease). |
+| `IsAudioUsedFor` | A ReleaseRelationshipType of an AudioRelease that has been used for another Release. |
+| `IsDifferentEncoding` | A ReleaseRelationshipType of a Release that has a majority of Resources with a different encoding. |
+| `IsDigitalEquivalentToPhysical` | A ReleaseRelationshipType of a digital Release that is equivalent to a PhysicalProduct (i.e. it is materially the same, where any difference is not material for marketing a Release to the Consumer or for reporting). |
+| `IsEditedVersionOf` | A relationship Type of a Release, where it means that the Resources in the Release are edited versions of the Resources in the related Release. |
+| `IsEquivalentToAudio` | A ReleaseRelationshipType of a video Release that is equivalent to an AudioRelease (i.e. it is materially the same, where any difference is not material for marketing a Release to the Consumer or for reporting). |
+| `IsEquivalentToVideo` | A ReleaseRelationshipType of an AudioRelease that is equivalent to a video Release (i.e. it is materially the same, where any difference is not material for marketing a Release to the Consumer or for reporting). |
+| `IsExtendedFromAlbum` | A ReleaseRelationshipType of an Album that is a different version of another Album and that has additional Resources. |
+| `IsFromAudio` | A ReleaseRelationshipType of a Release that has been taken from a different AudioRelease. |
+| `IsFromVideo` | A ReleaseRelationshipType of a Release that has been taken from a different VideoRelease. |
+| `IsImmersiveEditionOf` | A relationship Type of a Release, where it means that the Resources in the Release are immersive editions of the Resources in the related Release. |
+| `IsNonImmersiveEditionOf` | A relationship Type of a Release, where it means that the Resources in the Release are non-immersive editions of the Resources in the related Release. |
+| `IsParentRelease` | A ReleaseRelationshipType of a Release that has been used for another Release. The reciprocal Relator is IsReleaseFromRelease. |
+| `IsPhysicalEquivalentToDigital` | A ReleaseRelationshipType of a PhysicalProduct that is equivalent to a digital Release (i.e. it is materially the same, where any difference is not material for marketing a Release to the Consumer or for reporting). |
+| `IsReleaseFromRelease` | A ReleaseRelationshipType of a Release that has been taken from a different Release. The reciprocal Relator is IsParentRelease. |
+| `IsShortenedFromAlbum` | A ReleaseRelationshipType of an Album that is a different version of another Album, but has less Resources. |
+| `IsSlowedDownOf` | A relationship Type of a Release, where it means that the Resources in the Release are slowed down versions of the Resources in the related Release. This is usually done to singles. |
+| `IsSourceOfEditedVersion` | A relationship Type of a Release, where it means that the Resources in the Release are sources for edited versions in the related Release. |
+| `IsSpedUpOf` | A relationship Type of a Release, where it means that the Resources in the Release are sped up versions of the Resources in the related Release. This is usually done to singles. |
+| `IsVideoUsedFor` | A ReleaseRelationshipType of a VideoRelease that has been used for another Release. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [ReleaseRelationshipType](/reference/ern-383/release-relationship-type) | `(value)` |
+| ERN 4.3.2 | [ReleaseRelationshipType](/reference/ern-432/release-relationship-type) | `(value)` |

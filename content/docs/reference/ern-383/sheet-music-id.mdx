@@ -1,0 +1,29 @@
+---
+title: "SheetMusicId"
+description: "A Composite containing details of Identifiers of a SheetMusic."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of Identifiers of a SheetMusic.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISMN` | 0–1 | Optional | string | The ISMN (International Standard Music Number defined in ISO 10957) for the SheetMusic. An ISMN is a thirteen-digit number. Pre-2008 ISMNs, which had 10 characters and are now deprecated, are converted by replacing the initial letter ('M') with '979-0'. DDEX will enforce the syntax 979\[0-9\]\{9\}\[X0-9\] using XML Schema in the future. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-383/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the SheetMusic. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsReplaced` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one. |
+
+## Used in
+
+- [SheetMusic](/reference/ern-383/sheet-music) → `SheetMusicId`

@@ -1,0 +1,8 @@
+{
+  "title": "ERN Choreography (cloud/SFTP) 1.8.1",
+  "pages": [
+    "index",
+    "ManifestMessage",
+    "AcknowledgementMessage"
+  ]
+}

@@ -1,0 +1,30 @@
+---
+title: "DisplayArtistName"
+description: "A Composite containing details of a DisplayArtistName."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a DisplayArtistName.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Name applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+
+## Used in
+
+- [Release](/reference/lod-10/release) → `DisplayArtistName`
+- [ReleaseForConfirmation](/reference/lod-10/release-for-confirmation) → `DisplayArtistName`
+- [SoundRecording](/reference/lod-10/sound-recording) → `DisplayArtistName`
+- [SoundRecordingForConfirmation](/reference/lod-10/sound-recording-for-confirmation) → `DisplayArtistName`
+- [Video](/reference/lod-10/video) → `DisplayArtistName`
+- [VideoForConfirmation](/reference/lod-10/video-for-confirmation) → `DisplayArtistName`

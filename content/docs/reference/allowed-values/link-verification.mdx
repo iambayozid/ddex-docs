@@ -1,0 +1,23 @@
+---
+title: "LinkVerification"
+description: "A Type describing if and how a link has been verified."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type describing if and how a link has been verified.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `VerifiedByHuman` | A link which has been verified by a human. |
+| `CrossChecked` | A link which has been cross-checked with independent sources. |
+| `NotVerified` | A link which has not been verified. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |

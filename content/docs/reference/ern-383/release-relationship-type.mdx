@@ -1,0 +1,25 @@
+---
+title: "ReleaseRelationshipType"
+description: "A Composite containing details of a ReleaseRelationshipType, e.g."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a ReleaseRelationshipType, e.g. between an AudioClipRelease and a VideoClipRelease.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [ReleaseRelationshipType](/reference/allowed-values/release-relationship-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the ReleaseRelationshipType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the ReleaseRelationshipType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RelatedRelease](/reference/ern-383/related-release) → `ReleaseRelationshipType`

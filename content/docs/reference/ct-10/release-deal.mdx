@@ -1,0 +1,23 @@
+---
+title: "ReleaseDeal"
+description: "A Composite containing details of one or more Deals pertaining to one or more Releases."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of one or more Deals pertaining to one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DealReleaseReference` | 1–n | Required, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of a Release in the Deal. This is a LocalReleaseAnchorReference starting with the letter R. |
+| `Deal` | 1–n | Required, repeatable | [Deal](/reference/ct-10/deal) | A Composite containing details of a Deal governing the Usage of all Releases identified in the ReleaseDeal Composite. |
+
+## Used in
+
+- [DealList](/reference/ct-10/deal-list) → `ReleaseDeal`

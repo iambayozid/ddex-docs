@@ -1,0 +1,29 @@
+---
+title: "Video"
+description: "A Composite containing details of a Video."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceId` | 1–n | Required, repeatable | [VideoId](/reference/lraw-11/video-id) | A Composite containing details of VideoIds. |
+| `ReferenceTitleText` | 1–n | Required, repeatable | [ReferenceTitleText](/reference/lraw-11/reference-title-text) | A Composite containing details of the Title of the SoundRecording. |
+| `ReferenceTitle` | 0–n | Optional, repeatable | [ReferenceTitle](/reference/lraw-11/reference-title) | A Composite containing details of a structured Title of the SoundRecording. |
+| `DisplayArtistName` | 0–1 | Optional | [Name](/reference/lraw-11/name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/lraw-11/artist) | A Composite containing details of the DisplayArtist for the SoundRecording. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the SoundRecording (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `PLineYear` | 0–1 | Optional | integer | The Year of the PLine. |
+
+## Used in
+
+- [AssertedLink](/reference/lraw-11/asserted-link) → `Video`
+- [LinkRequest](/reference/lraw-11/link-request) → `Video`

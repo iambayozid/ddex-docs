@@ -1,0 +1,73 @@
+---
+title: "MusicalWorkContributorRole"
+description: "A Role played by a Contributor in relation to a MusicalWork."
+---
+
+**Allowed value set** · 46 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Role played by a Contributor in relation to a MusicalWork.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Adapter` | An Author of an adapted Creation such as a MusicalWork or other Work. The adapted Creation may or may not result in a new copyright Creation. |
+| `Architect` | A Designer of a building. |
+| `Arranger` | A modifier of musical components of a Work. Note: The arranged MusicalWork may or may not result in a new copyright Creation. |
+| `Author` | A Creator of written or spoken words which form part of a Resource. |
+| `AuthorInQuotations` | A Party largely quoted in Works, but which is not a direct Contributor. |
+| `AuthorOfAfterword` | An Author of an afterword. |
+| `Compiler` | A Party creating a Work by selecting, arranging, aggregating, and editing other Works. |
+| `Composer` | A Creator of the musical elements of a MusicalWork. |
+| `ComposerLyricist` | A Creator that plays the roles of Composer and Lyricist of a MusicalWork. |
+| `Conceptor` | A Party on whose original idea a Work is based. |
+| `Creator` | A Maker of a Creation. |
+| `DialogueAuthor` | An Author of dialogues. |
+| `Dissertant` | A Person presenting a thesis for an academic degree. |
+| `Engraver` | A Creator of a print from an engraved printing plate. |
+| `Etcher` | A Creator of a print from an etched printing plate. |
+| `Journalist` | A Creator of an article for a magazine or a newspaper or other journalistic material. |
+| `LandscapeArchitect` | A Designer of a land features and structures (e.g. in a park). |
+| `Librettist` | A Creator of a libretto. |
+| `Lithographer` | A Creator of a print using lithography. |
+| `Lyricist` | A Creator of the Lyrics of a MusicalWork. |
+| `MetalEngraver` | A Creator of an engraved piece of metal (mainly for decorative purposes). |
+| `NonLyricAuthor` | A Creator of written or spoken words other than Lyrics. |
+| `PlateMaker` | A Creator of a print using a plate. |
+| `Playwright` | A Creator of a stageplay. |
+| `Reporter` | A Creator of an account of an Event. |
+| `Reviewer` | A Party who is responsible for the review of a Creation. |
+| `Rubricator` | A Facsimilist specializing in rubrication. |
+| `ScreenplayAuthor` | A Creator of a screenplay. |
+| `Sculptor` | A Creator of a sculpture. |
+| `SubArranger` | A Creator of arrangements made on behalf of a SubPublisher. |
+| `SubLyricist` | A Creator who substitutes or modifies the existing Lyrics of a MusicalWork. |
+| `Translator` | A Party that translates Lyrics and/or Text from one Language into another. This is also known as sub-Lyricist. |
+| `Woodcutter` | A Creator of a print using woodcuts. |
+| `WoodEngraver` | A Creator of a print using wood engravings. |
+| `WriterOfAccompanyingMaterial` | A Creator of textual material that accompanies audio or audiovisual material. |
+| `BookPublisher` | A Publisher of books. |
+| `CopyrightClaimant` | A Party listed as copyright owner at the time of registration. |
+| `CopyrightHolder` | A Party to whom copyright has been granted or transferred. |
+| `MusicPublisher` | A Party that enters into contracts and/or assignments with composer(s) in respect of their copyright MusicalWorks and in return for a proportion of the royalties generated from their use, undertakes work on behalf of the composer(s) including but not limited to promoting the usage of the Works, licensing their use, collecting and distributing royalties and developing writing partnerships with other composer(s). This term includes OriginalPublisher and SubPublisher. |
+| `NewspaperPublisher` | A Publisher of newspapers. |
+| `OriginalPublisher` | A RightsController who is assigned Rights directly by the writer (as opposed to by another publisher). Note that a writer may have zero, one or many OriginalPublishers. |
+| `PeriodicalPublisher` | A Publisher of periodicals (e.g. magazines, journals). |
+| `SubPublisher` | A Party which has acquired, by Agreement with a MusicPublisher, Rights in one or more MusicalWorks for a specified Territory and Period. Note: This includes Rights which are passed to subsidiaries or affiliates of a larger Organization. |
+| `SubstitutedPublisher` | A Party acting on behalf of a MusicPublisher or other controller of Rights in a MusicalWork. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [MusicalWorkContributorRole](/reference/ern-383/musical-work-contributor-role) | `(value)` |
+| LRAW 1.1 | [MusicalWorkContributorRole](/reference/lraw-11/musical-work-contributor-role) | `(value)` |
+| RIN 2.1 | [MusicalWorkContributorRole](/reference/rin-21/musical-work-contributor-role) | `(value)` |

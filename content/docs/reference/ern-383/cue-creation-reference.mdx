@@ -1,0 +1,24 @@
+---
+title: "CueCreationReference"
+description: "A Composite containing a CueCreationReference."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing a CueCreationReference.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `CueWorkReference` | 1 | Required | ID reference matching `W[\d\-_a-zA-Z]+` | A Reference for a Work (specific to this Message). This is a LocalMusicalWorkAnchorReference starting with the letter W. |
+| ↳ `CueResourceReference` | 1 | Required | ID reference matching `A[\d\-_a-zA-Z]+` | A Reference for a Resource (specific to this Message). This is a LocalResourceAnchorReference starting with the letter A. |
+
+## Used in
+
+- [Cue](/reference/ern-383/cue) → `CueCreationReference`

@@ -1,0 +1,45 @@
+---
+title: "VersionType"
+description: "A Type of Version."
+---
+
+**Allowed value set** · 17 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Version.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ACappellaVersion` | A Version performed without any Instrumental accompaniment, using vocals only. |
+| `AlbumVersion` | A Version produced as part of an Album. |
+| `AlternativeVersion` | A Version that offers a choice between other instances of a SoundRecording recorded by the same DisplayArtist and based on the same MusicalWork. |
+| `CleanVersion` | A Version that does not contain any offending elements. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2021-06. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `DemoVersion` | A Version produced for demonstration purposes. |
+| `EditedVersion` | A Version that has been edited (no details specified). <br/>*Note:* Deprecation: This allowed value has been deprecated in 2021-07. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `InstrumentalVersion` | A Version without any vocals included, using only Instrumental music. |
+| `KaraokeVersion` | A Version produced for karaoke. |
+| `LiveVersion` | A Version recorded at a live performance. |
+| `MixVersion` | A Version that recombines and changes existing elements from a SoundRecording to create an altered version. |
+| `MonoVersion` | A Version with mono sound. |
+| `RadioVersion` | A Version that has been modified, typically shortened to make a SoundRecording more suitable for airplay. |
+| `RemixVersion` | A Version that usually has been commissioned to significantly alter a SoundRecording by adding and/or removing elements. This usually involves a different producer and/or SoundEngineer. |
+| `SessionVersion` | A Version that was recorded in a particular venue or for a particular purpose, potentially with the rights ownership changing from/to the releasing or broadcasting entity. |
+| `SingleVersion` | A Version produced to be a Single. |
+| `StereoVersion` | A Version with stereo sound. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [VersionType](/reference/ern-432/version-type) | `(value)` |
+| MLC 1.4.1 | [VersionType](/reference/mlc-141/version-type) | `(value)` |
+| RDR-N 1.5 | [VersionType](/reference/rdr-n-15/version-type) | `(value)` |
+| RIN 2.1 | [VersionType](/reference/rin-21/version-type) | `(value)` |

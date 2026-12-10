@@ -1,0 +1,30 @@
+---
+title: "ReleaseDeal"
+description: "A Composite containing details of one or more Deals pertaining to one or more Releases."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more Deals pertaining to one or more Releases.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DealReleaseReference` | 1–n | Required, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of a Release in the Deal. This is a LocalReleaseAnchorReference starting with the letter R. |
+| `Deal` | 1–n | Required, repeatable | [Deal](/reference/ern-383/deal) | A Composite containing details of a Deal governing the Usage of all Releases identified in the ReleaseDeal Composite. |
+| `EffectiveDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The Date at which the MessageRecipient is expected to cancel all Deals for the Release and replace them with the Deals provided within the current Message. The EffectiveDate is typically the date on which the NewReleaseMessage is being sent. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the ReleaseDeal as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealList](/reference/ern-383/deal-list) → `ReleaseDeal`

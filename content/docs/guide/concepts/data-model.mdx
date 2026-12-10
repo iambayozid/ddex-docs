@@ -1,0 +1,89 @@
+---
+title: The data model
+description: Party, Work, Resource, Release, Deal, and the difference between primary and secondary resources.
+---
+
+All DDEX standards share one data model, defined in the DDEX Data Dictionary. Learn these six nouns and the rest of DDEX becomes much easier to read.
+
+```text
+ Musical Work ──embodied in──▶ Resource ──bundled into──▶ Release ──offered under──▶ Deal
+ (the song)                    (the recording,            (the album / single /       (who may sell or
+                                video, image…)             track product)              stream it, where,
+                                                                                       when, how)
+                 Parties (artists, writers, labels…) are linked to all of the above
+```
+
+## Musical Work
+
+A musical work is the *composition*: melody, harmony and lyrics as written. It is identified by an **ISWC**. Its rights are owned by songwriters and publishers. Works are the main subject of MWN, MWL, LoD and CDM. ERN mentions them only in passing.
+
+## Resource
+
+A resource is a *fixed creation*, something you can play or show. The main types in ERN 4:
+
+| Resource | Typical identifier | Examples |
+| --- | --- | --- |
+| `SoundRecording` | ISRC | Tracks, stems, ringtones |
+| `Video` | ISRC (music videos), ISAN | Music videos, concert films, lyric videos |
+| `Image` | Proprietary ID | Front cover, artist photo, booklet pages |
+| `Text` | Proprietary ID | Liner notes, lyrics document, PDF booklet |
+| `SheetMusic` | Proprietary ID | Scores |
+| `Software` | Proprietary ID | Apps, games |
+
+A resource is *abstract*: "the recording of Track 1". The *files* (an MP3, a FLAC, a Dolby Atmos ADM) are **technical instantiations** of it, described in `TechnicalDetails`.
+
+### Primary vs. secondary resources
+
+- **Primary resources** are what the customer is buying or streaming. They are the main content of the release: the tracks on an album, or the video in a video single.
+- **Secondary resources** support the primary ones: cover art, booklets, lyrics.
+
+Whether a resource is primary or secondary is decided by **how the release uses it**, in `ResourceGroup`. It is not decided by the resource type. A video is primary in a video single but might be a bonus (secondary) on an audio album. This matters because:
+
+- Primary resources carry an ISRC. Secondary resources usually carry a proprietary ID.
+- When you redeliver files, the rule is "all primaries or none" (per edition). See [Resource files](/ern/resources/files).
+- Track releases may contain only one primary resource and no secondaries.
+
+## Release
+
+A release is a *bundle of resources* that a label issues for distribution: an album, a single, an EP, a music video, or a single track. In DDEX, a release is **not** the thing for sale. The thing for sale is a *product*: a release plus deal terms.
+
+ERN 4 has three kinds of release composite:
+
+| Composite | What it is | Count per message |
+| --- | --- | --- |
+| `Release` | The *main release*: the album or single that is the subject of the message. | 0–1 (1 for a normal delivery) |
+| `TrackRelease` | One release per primary track, so that it can be streamed or sold as a single track in the album context. | 0–n |
+| `ClipRelease` | A standalone clip release (for example a ringtone cut, or a clip sold separately). | 0–n |
+
+Releases are identified by **GRid**, **ICPN** (UPC/EAN), or a **proprietary ID**. Never use an ISRC as the release ID for a main release. See [Identifiers](/guide/identifiers).
+
+## Deal
+
+A deal is the *commercial permission*: "you may offer this release **as a permanent download** under a **pay-as-you-go** model in **Germany** from **1 March**, at **price band X**." Deals live in the `DealList`. They point at releases, not at resources. See [ERN deals](/ern/deals).
+
+<Callout type="warn" title="No deal means no deal">
+A release with no valid deal may not be made available. The recipient must not invent permissions from earlier messages, from other territories, or from the release metadata.
+</Callout>
+
+## Party
+
+A party is any person or organisation: a main artist, featured artist, producer, songwriter, label or distributor. In ERN 4 every party is described **once** in the `PartyList` and then referenced wherever it plays a role. Parties are best identified by **ISNI** (public identity), **IPI** (rights holders), or **DPID** (companies in the DDEX supply chain).
+
+## Product (mostly implicit)
+
+Release + deal = product. ERN does not have a "product" composite. The recipient builds products from releases and deals.
+
+## Putting it together: a 2-track single
+
+```text
+PartyList:      P1 "Desmond Jones" (artist)   P2 "Martha Dear" (writer)   P3 "Example Records" (label)
+ResourceList:   A1 SoundRecording "She Loves You"   (ISRC GBAAA2400001)
+                A2 SoundRecording "She Loves You (Live)" (ISRC GBAAA2400002)
+                A3 Image FrontCoverImage
+ReleaseList:    R0 Release (UPC 5012345678900) → A1, A2 (primary), A3 (secondary)
+                R1 TrackRelease → A1          R2 TrackRelease → A2
+DealList:       ReleaseDeal R0  → PayAsYouGoModel/PermanentDownload, Worldwide, from 2025-03-01
+                ReleaseDeal R1,R2 → SubscriptionModel/OnDemandStream + AdvertisementSupportedModel/OnDemandStream
+```
+
+`P1`, `A1`, `R0` and similar are **references**. They are internal labels that only link things inside this one message. See [References vs. identifiers](/guide/concepts/references-and-identifiers).

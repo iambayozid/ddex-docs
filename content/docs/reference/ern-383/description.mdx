@@ -1,0 +1,43 @@
+---
+title: "Description"
+description: "A Composite containing details of an Description."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of an Description.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Description as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [AvRating](/reference/ern-383/av-rating) → `RatingSchemeDescription`
+- [Genre](/reference/ern-383/genre) → `GenreText`
+- [Genre](/reference/ern-383/genre) → `SubGenre`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `Description`
+- [MIDI](/reference/ern-383/midi) → `InstrumentationDescription`
+- [PreviewDetails](/reference/ern-383/preview-details) → `PartType`
+- [PriceInformation](/reference/ern-383/price-information) → `Description`
+- [RelatedReleaseOfferSet](/reference/ern-383/related-release-offer-set) → `ReleaseDescription`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `FileAvailabilityDescription`
+- [SoundRecording](/reference/ern-383/sound-recording) → `InstrumentationDescription`
+- [SoundRecordingPreviewDetails](/reference/ern-383/sound-recording-preview-details) → `PartType`
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `FileAvailabilityDescription`
+- [TechnicalMidiDetails](/reference/ern-383/technical-midi-details) → `FileAvailabilityDescription`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `FileAvailabilityDescription`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `FileAvailabilityDescription`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `FileAvailabilityDescription`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `FileAvailabilityDescription`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `FileAvailabilityDescription`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `FileAvailabilityDescription`
+- [Video](/reference/ern-383/video) → `InstrumentationDescription`

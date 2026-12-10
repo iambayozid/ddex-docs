@@ -1,0 +1,26 @@
+---
+title: "InstrumentModel"
+description: "The Name of the Instrument model."
+---
+
+**Allowed value set** · 1 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Name of the Instrument model.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| RIN 2.1 | [InstrumentModel](/reference/rin-21/instrument-model) | `(value)` |

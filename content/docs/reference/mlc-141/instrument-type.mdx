@@ -1,0 +1,26 @@
+---
+title: "InstrumentType"
+description: "A Composite containing details of an InstrumentType."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of an InstrumentType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [InstrumentType](/reference/allowed-values/instrument-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the InstrumentType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ContributionWithInstrument](/reference/mlc-141/contribution-with-instrument) → `InstrumentType`
+- [ContributionWithInstrument](/reference/mlc-141/contribution-with-instrument) → `PrimaryInstrumentType`

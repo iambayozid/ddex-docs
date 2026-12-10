@@ -1,0 +1,26 @@
+---
+title: "RelatedResourceType"
+description: "A Composite containing details of a RelatedResourceType."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a RelatedResourceType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [RelatedResourceType](/reference/allowed-values/related-resource-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the RelatedResourceType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the RelatedResourceType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DerivedRecording](/reference/mead-11/derived-recording) → `RelatedResourceType`
+- [ResourceRelationship](/reference/mead-11/resource-relationship) → `RelatedResourceType`

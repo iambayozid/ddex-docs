@@ -1,0 +1,25 @@
+---
+title: "CueSheet"
+description: "A Composite containing details of a CueSheet."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a CueSheet.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CueSheetId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a CueSheetId of the CueSheet. |
+| `CueSheetReference` | 1 | Required | ID matching `Q[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the CueSheet within the Release which contains it. This is a LocalCueSheetAnchor starting with the letter Q. |
+| `CueSheetType` | 1 | Required | [CueSheetType](/reference/ern-432/cue-sheet-type) | A Composite containing details of a Type of the CueSheet. |
+| `Cue` | 1–n | Required, repeatable | [Cue](/reference/ern-432/cue) | A Composite containing details of a Cue. |
+
+## Used in
+
+- [CueSheetList](/reference/ern-432/cue-sheet-list) → `CueSheet`

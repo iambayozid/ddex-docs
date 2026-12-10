@@ -1,0 +1,64 @@
+---
+title: Versions & compatibility
+description: Current versions of every DDEX standard, how version numbers work, and which version to implement.
+---
+
+## Current versions (as covered by this site)
+
+| Standard | Current version | Namespace / identifier |
+| --- | --- | --- |
+| ERN (release notification) | **4.3.2** | `http://ddex.net/xml/ern/432` |
+| ERN 3 (legacy) | 3.8.3 | `http://ddex.net/xml/ern/383` |
+| ERN Release Profiles | **2.3.1** | Set via the `ReleaseProfileVersionId` attribute |
+| ERN Choreography: cloud/SFTP | 1.8.1 | `http://ddex.net/xml/ern-c-sftp/181` |
+| ERN Choreography: web services | 1.8 | `http://ddex.net/xml/ern-c-ws/18` |
+| Allowed value sets | **AVS 12** | `http://ddex.net/xml/allowed-value-sets` |
+| MEAD | 1.1 | `http://ddex.net/xml/mead/11` |
+| PIE | 1.0 | `http://ddex.net/xml/pie/10` |
+| RIN | 2.1 | `http://ddex.net/xml/rin/21` |
+| MWN | 1.3.1 | `http://ddex.net/xml/mc-notif/131` |
+| MWL / US licensing choreography | 2.1.2 / 1.0.1 | `http://ddex.net/xml/mwl/212`, `http://ddex.net/xml/mc-us-lic/101` |
+| LoD (US) | 1.0 | `http://ddex.net/xml/mc-us-lod/10` |
+| RDR-N / RDR-C | 1.5 / 1.1 | `http://ddex.net/xml/rdr-n/15`, `http://ddex.net/xml/rdr-c/11` |
+| MLC (messages to music licensing companies) | 1.4.1 | `http://ddex.net/xml/mlc/141` |
+| LRAW | 1.1 | `http://ddex.net/xml/lraw/11` |
+| Catalogue Transfer | 1.0 | `http://ddex.net/xml/ct/10` |
+| DPID record format | 2.0 | `http://ddex.net/xml/dpid/20` |
+| DSR | Architecture 1.4, profiles in Parts 3–11 | flat file |
+| CDM | Parts 1–6 | flat file |
+| BWARM | 3.0 (Parquet), 2.1 (TSV) | flat file |
+
+The [Reference](/reference/overview) section has the exact namespace and XSD link for each.
+
+## How version numbers work
+
+- **Same major version** (4.1 → 4.2 → 4.3): *usually* backwards compatible. A 4.2 processor can usually read a 4.3 message, as long as the message does not use new 4.3 features.
+- **Different major version** (3.x → 4.x): **not compatible**. The structure changed fundamentally.
+- **Exceptions within a major version:** DDEX sometimes moves or removes rarely used tags in a minor version, and bug-fix releases (x.y.**z**) can break strict validators. ERN 4.1 → 4.2 moved visibility information into the `DealList`, for example.
+
+"Backwards compatible" here means **elements and allowed values are only added, never renamed or removed.** Messages remain namespaced by version, so a strict validator will still reject a 4.3 message checked against the 4.2 schema.
+
+## Which ERN version should I implement?
+
+| Situation | Implement |
+| --- | --- |
+| New sender or receiver, nothing legacy | **ERN 4.3.x** (4.3.2) with Release Profiles 2.3.1 and the latest AVS |
+| A major DSP's spec lists a specific version | That version. Most big DSPs accept 4.x, and many still accept 3.8.x. |
+| You need immersive audio editions, brands, or `DoNotDisplayDates` | **4.3+** |
+| Existing ERN 3.8 pipeline that works | Keep it, and plan a 4.x migration. See [ERN 3 vs 4](/ern/legacy/ern-3). |
+
+Which release-profile version goes with which ERN version:
+
+| Release profile | Business profile | Target ERN |
+| --- | --- | --- |
+| 1.0 | 1.0 | 3.3 / 3.4 |
+| 1.1 | 1.1 / 1.2 | 3.6 |
+| 1.2 | 1.2 | 3.7 |
+| 1.3 | 1.3 | 3.8 |
+| — | — | 4.0 |
+| 2.0 | — | 4.1 |
+| 2.3.x | — | 4.2 / 4.3 |
+
+## When DDEX does not cover your need
+
+Partners may **bilaterally agree** to deviate from a standard: an extra field, a user-defined value, or a separate proprietary file next to a conformant one. DDEX asks that such deviations are brought to DDEX so they can be standardised in the next version. Once a standard way exists, move to it.

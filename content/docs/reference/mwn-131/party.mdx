@@ -1,0 +1,26 @@
+---
+title: "Party"
+description: "A Composite containing details of a Party."
+---
+
+**MWN 1.3.1 (choreography)** · Composite · namespace `http://ddex.net/xml/mc-notif/131`
+
+> A Composite containing details of a Party.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PartyId` | 1 | Required | [PartyIdForNotification](/reference/mwn-131/party-id-for-notification) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `PartyReference` | 1 | Required | ID matching `P[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P. |
+| `PartyName` | 1–n | Required, repeatable | [PartyNameForNotification](/reference/mwn-131/party-name-for-notification) | A Composite containing details of the PartyName(s). |
+| `SocietyAffiliation` | 0–n | Optional, repeatable | [SocietyAffiliation](/reference/mwn-131/society-affiliation) | A Composite containing details of a society affiliation for the Party. |
+| `IsOrganization` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the Party is an Organization (=true) or a Person (=false). |
+
+## Used in
+
+- [PartyList](/reference/mwn-131/party-list) → `Party`

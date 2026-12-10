@@ -1,0 +1,37 @@
+---
+title: "GenreWithTerritory"
+description: "A Composite containing details of a Genre."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a Genre.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named GenreWithTerritory to disambiguate it from the basic Genre Composite.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `GenreText` | 1 | Required | string | A Description of a genre or style (such as Musical, literary or audio-visual) with which a Creation is associated. |
+| `SubGenre` | 0–1 | Optional | string | A Description of a secondary genre or style with which a Creation is associated. |
+| `GenreCategory` | 0–n | Optional, repeatable | [GenreCategory](/reference/rin-21/genre-category) | A Composite containing details of a Genre Category to which the Release belongs. |
+| `SubGenreCategory` | 0–n | Optional, repeatable | [SubGenreCategory](/reference/rin-21/sub-genre-category) | A Composite containing details of a sub-genre of the Release. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Genre as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the Genre applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Element](/reference/rin-21/element) → `Genre`
+- [Project](/reference/rin-21/project) → `Genre`
+- [SoundRecording](/reference/rin-21/sound-recording) → `Genre`

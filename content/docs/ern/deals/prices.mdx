@@ -1,0 +1,58 @@
+---
+title: Prices
+description: PriceCode vs WholesalePricePerUnit vs SuggestedRetailPrice, currencies, and price changes without outages.
+---
+
+```xml
+<PriceInformation>
+  <PriceCode Namespace="PADPIDA2011072101T">ALBUM_FRONTLINE</PriceCode>
+</PriceInformation>
+```
+
+| Element | Card. | What it means | Use it when |
+| --- | --- | --- | --- |
+| `PriceCode` | 0–1 | A **price band / tier** from a rate card agreed with the DSP | **The normal case** for digital stores |
+| `WholesalePricePerUnit` | 0–1 | The wholesale price per unit, with a `CurrencyCode` | Your agreement uses explicit wholesale prices |
+| `BulkOrderWholesalePricePerUnit` | 0–1 | Wholesale price for bulk orders | **Physical products only** |
+| `SuggestedRetailPrice` | 0–1 | A suggested consumer price | Informational |
+| Attributes | | `PriceType` (with `Namespace` / `UserDefinedValue`) | Classifies the price |
+
+## The rules
+
+- **`PriceCode` is a price band, not a price.** The DSP turns it into a consumer price per territory using the rate card you agreed. Its `Namespace` identifies whose code list it is, usually the DSP's DPID.
+- **Do not combine `PriceCode` with `WholesalePricePerUnit` or `BulkOrderWholesalePricePerUnit`** in the same `PriceInformation`. Choose one approach.
+- **`SuggestedRetailPrice` does not set the consumer price.** DSPs set retail prices themselves, so treat it as a hint.
+- A wholesale price applies to **every** `UseType` in that `DealTerms`. If different uses need different prices, split the deal.
+- **Physical-only elements** (`BulkOrderWholesalePricePerUnit`, `CarrierType`, `PhysicalReturns`, `NumberOfProductsPerCarton`) may only be used with `UseType` `PurchaseAsPhysicalProduct`.
+- Streaming deals normally carry **no price**. Royalties are governed by the streaming agreement.
+- Use ISO 4217 currency codes (`EUR`, `USD`…). For historic currencies, follow DDEX's guidance on old currency codes in your partner agreement.
+
+## Changing a price without an outage
+
+Prices are part of a deal, so a price change means **two consecutive deals**, both sent in one message:
+
+```xml
+<!-- Deal 1: the current price, still active. Repeat it with its ORIGINAL start. -->
+<Deal><DealTerms>
+  <TerritoryCode>GB</TerritoryCode>
+  <ValidityPeriod>
+    <StartDateTime>2025-03-07T00:00:00</StartDateTime>
+    <EndDateTime>2025-07-01T00:00:00</EndDateTime>
+  </ValidityPeriod>
+  <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+  <UseType>PermanentDownload</UseType>
+  <PriceInformation><PriceCode Namespace="PADPIDA2011072101T">ALBUM_FRONTLINE</PriceCode></PriceInformation>
+</DealTerms></Deal>
+<!-- Deal 2: the new price from 1 July -->
+<Deal><DealTerms>
+  <TerritoryCode>GB</TerritoryCode>
+  <ValidityPeriod><StartDateTime>2025-07-01T00:00:00</StartDateTime></ValidityPeriod>
+  <CommercialModelType>PayAsYouGoModel</CommercialModelType>
+  <UseType>PermanentDownload</UseType>
+  <PriceInformation><PriceCode Namespace="PADPIDA2011072101T">ALBUM_MIDLINE</PriceCode></PriceInformation>
+</DealTerms></Deal>
+```
+
+- With **date-times**, the old end and the new start are the **same** value. With **dates**, end the old deal the **day before** (dates are inclusive).
+- ⚠️ If you send only the new deal, the release **disappears** until 1 July. The current deal was left out, and leaving a deal out ends it.
+- For a **temporary promotion**, send three deals: normal price until the promotion, the promotion price, then the normal price again.

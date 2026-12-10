@@ -1,0 +1,28 @@
+---
+title: "GoverningAgreementType"
+description: "A Composite containing details of a GoverningAgreementType."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a GoverningAgreementType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [GoverningAgreementType](/reference/allowed-values/governing-agreement-type) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the GoverningAgreementType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the GoverningAgreementType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedArtist](/reference/rdr-n-15/detailed-artist) → `GoverningAgreementType`
+- [OtherContributor](/reference/rdr-n-15/other-contributor) → `GoverningAgreementType`
+- [PerformingContributor](/reference/rdr-n-15/performing-contributor) → `GoverningAgreementType`
+- [SoundRecordingDetailsByTerritory](/reference/rdr-n-15/sound-recording-details-by-territory) → `GoverningAgreementType`

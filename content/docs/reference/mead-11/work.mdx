@@ -1,0 +1,27 @@
+---
+title: "Work"
+description: "A Composite containing details of a Work."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a Work.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISWC` | 0–1 | Optional | string | The ISWC of the Work for which information is provided. |
+| `ProprietaryWorkId` | 0–1 | Optional | string | A ProprietaryIdentifier of the Work for which information is provided. |
+| `WorkTitle` | 1–n | Required, repeatable | [WorkTitle](/reference/mead-11/work-title) | The Title of the Work for which information is provided. |
+| `Writer` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/mead-11/party-descriptor-with-pronunciation) | A Composite containing details of a writer of the Work for which information is provided. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/mead-11/artistic-influence) → `Work`
+- [Entry](/reference/mead-11/entry) → `Work`
+- [SimilarWork](/reference/mead-11/similar-work) → `Work`

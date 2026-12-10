@@ -1,0 +1,35 @@
+---
+title: "ReleaseVisibility"
+description: "A Composite containing details of Dates specifying when a Release can be shown to Consumers."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of Dates specifying when a Release can be shown to Consumers.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VisibilityReference` | 1 | Required | ID matching `V[_0-9a-zA-Z-]+` | The Identifier (specific to the Message) of the visibility date. This is a LocalVisibilityAnchor starting with the letter V. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-432/current-territory-code) | A Territory in which the visibility dates apply. Either this Element or ExcludedTerritory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-432/current-territory-code) | A Territory in which the visibility dates do not apply. Either this Element or Territory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `ReleaseDisplayStartDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | A DateTime on which the Release is made first available for display. If no ReleaseDisplayStartDateTime is provided, the StartDate for the Deal is used instead. The ReleaseDisplayStartDateTime may not be later than the StartDate for the Deal. If the MessageRecipient is not able to cater for such granular display policies, the MessageRecipient may be forced to not display any Release information until a much later date. This is a string in ISO 8601 format: YYYY-MM-DDThh:mm:ss. |
+| `CoverArtPreviewStartDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | A DateTime on which the cover art is made first available for display (it overrides the generic ReleaseDisplayStartDate if supplied). If no CoverArtPreviewStartDateTime is provided, the StartDate for the Deal is used instead. The CoverArtPreviewStartDateTime shall not be later than the StartDate of the Deal allowing the general availability of the referenced Release. This is a string in ISO 8601 format: YYYY-MM-DDThh:mm:ss. |
+| `FullTrackListingPreviewStartDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | A DateTime on which the full Track list is made first available for display (it overrides the generic ReleaseDisplayStartDate if supplied). If no TrackListingPreviewStartDateTime is provided, the StartDate for the Deal is used instead. The TrackListingPreviewStartDateTime shall not be later than the StartDate of the Deal allowing the general availability of the referenced Release. This element is not applicable on Track Releases. This is a string in ISO 8601 format: YYYY-MM-DDThh:mm:ss. |
+| `ClipPreviewStartDateTime` | 0–1 | Optional | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | A DateTime on which an audio or video clip (of type preview only) is made first available for display (it overrides the generic ReleaseDisplayStartDate if supplied). This may only be used if there is no TrackRelease composite in the NewReleaseMessage. If no ClipPreviewStartDateTime is provided, the StartDate for the Deal is used instead. The ClipPreviewStartDateTime shall not be later than the StartDate of the Deal allowing the general availability of the referenced Release. This is a string in ISO 8601 format: YYYY-MM-DDThh:mm:ss. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@DoNotDisplayDates` | Optional | boolean (`true` / `false`) | A Flag indicating whether a DSP shall show the availability dates to Consumers (=false) or not (=true). Absence of a this Flag means that no restriction is communicated. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealList](/reference/ern-432/deal-list) → `ReleaseVisibility`

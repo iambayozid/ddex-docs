@@ -1,0 +1,46 @@
+---
+title: Genres
+description: DisplayGenre (the marketing genre) in ERN, and why other genres belong in MEAD.
+---
+
+```xml
+<DisplayGenre>
+  <GenreText>Electronic</GenreText>
+  <SubGenre>House</SubGenre>
+</DisplayGenre>
+```
+
+| Element | Card. | What it means |
+| --- | --- | --- |
+| `GenreText` | 1 | The genre, free text |
+| `SubGenre` | 0–1 | A sub-genre, free text |
+| `GenreCategory` / `SubGenreCategory` | 0–n | Coded genres from DDEX's genre allowed-value list |
+| Attributes | | `LanguageAndScriptCode`, `ApplicableTerritoryCode`, `IsDefault` |
+
+`DisplayGenre` is **required** (1–n) on `Release`, `TrackRelease` and `ClipRelease` in ERN 4.3.2. In older ERN 4 versions it was called `Genre`.
+
+## The rule: one marketing genre in ERN, everything else in MEAD
+
+DDEX agreed:
+
+- **ERN** carries the **marketing genre**: the one genre the label considers best for marketing the release. DDEX expects to rename the element `MarketingGenre` in ERN 4.4.
+- **All other genres**, from the label, distributor or third-party metadata providers, go in **[MEAD](/standards/mead)**.
+- Use ERN for additional genres **only** if you and the recipient have not implemented MEAD yet.
+
+When you send several genres, there is **no hierarchy** between them. The first is not "more important". If you need a hierarchy, use `SubGenre`, or MEAD.
+
+## Classical: genre vs. structure
+
+Do not use the genre "Classical" to trigger classical display. Signal structure separately:
+
+| ERN version | How to signal classical structure |
+| --- | --- |
+| 4.3+ | `ApplyClassicalProfileVariant="true"` on the resource, plus the [Classical variant](/ern/release-profiles#classical) |
+| 4.2 | A classified genre (`GenreCategory`) |
+| Older | Genre "Classical" |
+
+## Impact on the store
+
+- Genre drives **browse shelves and charts** on many services, and sometimes **editorial routing** (which team sees the release).
+- Each DSP maps your free-text genre to its own taxonomy. Coded values (`GenreCategory`) map more reliably.
+- ⚠️ Avoid "Pop/Rock/Dance" style compound strings. Send one genre per `DisplayGenre`.

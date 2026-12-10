@@ -1,0 +1,23 @@
+---
+title: "MessageStatus"
+description: "A Composite containing details of a Message Status."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Composite containing details of a Message Status.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Status` | 1 | Required | [Status](/reference/ern-c-ws-18/status) | A Composite containing details of the status of the Message. |
+| `Information` | 0–1 | Optional | string | A Status text for the Message. |
+
+## Used in
+
+- [Acknowledgement](/reference/ern-c-ws-18/acknowledgement) → `MessageStatus`

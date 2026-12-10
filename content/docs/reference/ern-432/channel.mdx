@@ -1,0 +1,23 @@
+---
+title: "Channel"
+description: "A Composite containing details of a channel provided by a Service."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a channel provided by a Service.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-432/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the channel. |
+| `URL` | 0–n | Optional, repeatable | string | A URL for the channel. |
+
+## Used in
+
+- [ServiceException](/reference/ern-432/service-exception) → `Channel`

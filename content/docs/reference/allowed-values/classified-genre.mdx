@@ -1,0 +1,44 @@
+---
+title: "ClassifiedGenre"
+description: "A Type of Genre."
+---
+
+**Allowed value set** · 17 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Genre.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Blues` | A Genre characterized by a loose narrative lyrical style, use of call-and-response, the blues scale and blue notes, a small set of common chord progressions, and trance-like walking basslines. Originated in African-American communities in the Deep South of the United States in the late 19th century. |
+| `ClassicalMusic` | Traditional western art music. Though wide-ranging in sound and style, it is largely characterized by its system of staff notation, and often by its musical complexity. |
+| `CountryMusic` | A Genre characterized by the use of Guitar and twangy vocals. Instrumentation traditionally includes any of drums, bass, Banjo, Fiddle, Harmonica, ElectricOrgan, or steel guitar, though much modern music makes heavier use of Pop and Rock instrumentation. Originated in the Southern United States in the 1920s and influenced by southern Folk music tradition, including Blues and descendant styles of Scottish, Irish, and English folk traditions. |
+| `ElectronicMusic` | Music created primarily by electronic Instruments and methods, including manipulation of both digital and circuitry-based forms of audio technology. |
+| `Folk` | A term that refers both to the traditional folk music of the British Isles and of North America (typically the music of the people, as opposed to ClassicalMusic - the music of royal courts, aristocracy, and the well-to-do) and to modern genres which primarily take influence from those traditions (particularly during and after the 20th century folk music revival). |
+| `Gospel` | Sung Christian music with roots in traditional Hymns and early African-American spirituals. Often features call and response, and often performed a cappella, with FootStomps and HandClaps for rhythmic accompaniment. Gospel can also feature Piano, Organ, Guitar, drums, and other Instruments. |
+| `HipHop` | A Genre that typically features rapped vocals (emphasis on rhythm over melody, characteristically verbose compared to other musical styles) over beats. It emerged out of neighborhood block parties as part of a broader hip-hop culture among African-American communities in the Bronx in New York City in the late 1970s. |
+| `Jazz` | Wide-ranging Genre characterized by the use of swung rhythms, blue notes, polyrhythms, and particularly, extensive improvisation. It incorporates a wide range of influences, from Blues, Ragtime, and ClassicalMusic (particularly that of Impressionist composers such as Debussy), to spirituals and West African cultural and musical traditions. It first emerged as the Dixieland style of music among the African-American communities of New Orleans in the late 19th and early 20th centuries. Throughout the 20th century, it developed stylistically across the entire United States, from Kansas City to New York City. |
+| `Latin` | An umbrella Genre that encompasses most music from Spanish or Portuguese speaking areas of the world. |
+| `Pop` | Popular music, for lack of a better term. Consists almost entirely of short-to-medium length songs, with heavy use of verse-chorus structures and a strong emphasis on melodicism and catchiness. Has no singular sound - often incorporates the popular sounds of the day (thus pop was synonymous with Rock through the 60s, picked up elements of EDM in the late 2000s/early 2010s, and often features trap beats in the late 2010s). |
+| `R'n'B` | Originally a marketing term for popular African-American music with a strong beat, R&B has since come to define a few specific styles that are perhaps as much sonic as racial categories. The term has several distinct associated sounds, depending on the era. In the early 50s, R&B described popular Blues, records, and in the mid-50s, the term came to denote Gospel and Soul music, as well as popular styles with elements of electric blues, acoustically similar to contemporary RockNRoll (which itself grew out of early R&B). In the 70s, it largely referred to Soul and Funk, and in the 80s, the term began to refer to a sonic hybrid of earlier R&B, Pop, Soul, Funk, rap, and ElectronicMusic. It has morphed and evolved while maintaining this hybrid identity to the present day, taking on newer production and performance styles as time passes. |
+| `Reggae` | A Genre that features an offbeat staccato feel, halftime one drop drum grooves, and socially conscious lyrics. Influenced by mid-century American RAndB and Jazz, Jamaican Ska, and traditional Jamaican music such as mento. Emerged in Jamaica, particularly around Kingston, in the late 1960s. |
+| `Rock` | Song-focused, typically ElectricGuitar-centric and beat-driven Genre that emerged in the 1940s and 50s from Blues, RAndB and CountryMusic. Many variants and styles exist, though most feature at least ElectricGuitar, bass, drums, and a lead singer. |
+| `Spoken` | Primarily non-musical and focused on the spoken word. |
+| `Traditional` | Folk and court music traditions outside of North America and the British Isles. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WorldMusic` | A fusion of various western popular music Genres with different global Folk music styles. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [GenreCategoryValue](/reference/ern-432/genre-category-value) | `(value)` |
+| MEAD 1.1 | [GenreCategoryValue](/reference/mead-11/genre-category-value) | `(value)` |
+| RIN 2.1 | [GenreCategoryValue](/reference/rin-21/genre-category-value) | `(value)` |

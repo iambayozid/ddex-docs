@@ -1,0 +1,27 @@
+---
+title: "Resource"
+description: "A Composite containing details of a DDEX Resource."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a DDEX Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISRC` | 0–1 | Optional | string | The ISRC of the Resource for which information is provided. |
+| `CatalogNumber` | 0–1 | Optional | string | The catalogue number of the Resource for which information is provided. |
+| `ProprietaryResourceId` | 0–1 | Optional | string | A ProprietaryIdentifier of the Resource for which information is provided. |
+| `ResourceTitle` | 1–n | Required, repeatable | [ResourceTitle](/reference/pie-10/resource-title) | The Title of the Resource for which information is provided. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithPronunciation](/reference/pie-10/display-artist-name-with-pronunciation) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [PartyDescriptorWithPronunciation](/reference/pie-10/party-descriptor-with-pronunciation) | A Composite containing details of a DisplayArtist of the Resource for which information is provided. |
+
+## Used in
+
+- [ArtisticInfluence](/reference/pie-10/artistic-influence) → `Resource`

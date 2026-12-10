@@ -1,0 +1,42 @@
+---
+title: "SheetMusicDetailsByTerritory"
+description: "A Composite containing details of Descriptors, Dates and other attributes of a SheetMusic which may vary according to Territory of release."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of Descriptors, Dates and other attributes of a SheetMusic which may vary according to Territory of release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the SheetMusic details apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/ern-383/current-territory-code) | A Territory to which the SheetMusic details do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the SheetMusic. |
+| `ResourceContributor` | 0–n | Optional, repeatable | [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) | A Composite containing details of a Contributor to the SheetMusic. |
+| `IndirectResourceContributor` | 0–n | Optional, repeatable | [IndirectResourceContributor](/reference/ern-383/indirect-resource-contributor) | A Composite containing details of an indirect Contributor to the SheetMusic. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [Name](/reference/ern-383/name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `CLine` | 0–n | Optional, repeatable | [CLine](/reference/ern-383/c-line) | A Composite containing details of the CLine for the SheetMusic. |
+| `CourtesyLine` | 0–1 | Optional | [CourtesyLine](/reference/ern-383/courtesy-line) | A Composite containing an Annotation which acknowledges record companies and/or other Parties giving permission for Artists or others featured in the SheetMusic. |
+| `ResourceReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SheetMusic was published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `OriginalResourceReleaseDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the SheetMusic was originally published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `FulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/ern-383/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/ern-383/genre) | A Composite containing details of a Genre to which the SheetMusic belongs. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningType](/reference/ern-383/parental-warning-type) | A Composite containing details of the classification of the SheetMusic according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `TechnicalSheetMusicDetails` | 0–n | Optional, repeatable | [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) | A Composite containing technical details of the SheetMusic. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SheetMusicDetailsByTerritory as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SheetMusic](/reference/ern-383/sheet-music) → `SheetMusicDetailsByTerritory`

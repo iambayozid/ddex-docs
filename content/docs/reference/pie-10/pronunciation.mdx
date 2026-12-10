@@ -1,0 +1,31 @@
+---
+title: "Pronunciation"
+description: "A Composite containing details of a pronunciation of a Name."
+---
+
+**PIE 1.0** · Composite · namespace `http://ddex.net/xml/pie/10`
+
+> A Composite containing details of a pronunciation of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsCanonical` | Optional | boolean (`true` / `false`) | A Flag indicating whether the pronunciation is canonical (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@LanguageCode` | Optional | string | The Language for which the pronunciation is valid, as defined in IETF RfC 5646. This is provided as lang\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@EncodingType` | Optional | [EncodingType](/reference/allowed-values/encoding-type) (allowed values) | A Type of encoding system used for the pronunciation respelling. If this attribute is missing, then the International Phonetic Alphabet without opening or closing dashes or brackets is used. |
+| `@EncodingNamespace` | Optional | string | The Namespace of the EncodingType. This is represented in an XML schema as an XML Attribute. |
+| `@EncodingUserDefinedValue` | Optional | string | A UserDefined value of the EncodingType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DisplayArtistNameWithPronunciation](/reference/pie-10/display-artist-name-with-pronunciation) → `Pronunciation`
+- [DisplaySubTitle](/reference/pie-10/display-sub-title) → `Pronunciation`
+- [NameWithPronunciationAndScriptCode](/reference/pie-10/name-with-pronunciation-and-script-code) → `Pronunciation`
+- [TitleText](/reference/pie-10/title-text) → `Pronunciation`

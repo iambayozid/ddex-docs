@@ -1,0 +1,24 @@
+---
+title: "SoundRecordingCollectionReferenceList"
+description: "A Composite containing a list of SoundRecordingCollectionReferences."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing a list of SoundRecordingCollectionReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `NumberOfCollections` | 0–1 | Optional | integer | The number of referenced Collections (typically Chapters). |
+| `SoundRecordingCollectionReference` | 1–n | Required, repeatable | [SoundRecordingCollectionReference](/reference/rdr-n-15/sound-recording-collection-reference) | A Composite containing a SoundRecordingCollectionReference for a Collection (specific to this Message). |
+
+## Used in
+
+- [SoundRecording](/reference/rdr-n-15/sound-recording) → `SoundRecordingCollectionReferenceList`
+- [Video](/reference/rdr-n-15/video) → `VideoCollectionReferenceList`

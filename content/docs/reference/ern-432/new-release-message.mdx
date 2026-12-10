@@ -1,0 +1,37 @@
+---
+title: "NewReleaseMessage"
+description: "A Message in the Release Notification Message Suite Standard, containing details of a new Release."
+---
+
+**ERN 4.3.2** · Message · namespace `http://ddex.net/xml/ern/432`
+
+> A Message in the Release Notification Message Suite Standard, containing details of a new Release.
+>
+> — official DDEX definition
+
+**Note from the schema:** Further Reading: [https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-message-exchange-protocols-and-choreographies](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-message-exchange-protocols-and-choreographies)
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/ern-432/message-header) | The MessageHeader for the NewReleaseMessage. |
+| `ReleaseAdmin` | 0–n | Optional, repeatable | [ReleaseAdmin](/reference/ern-432/release-admin) | A Composite containing details of Release administration. |
+| `PartyList` | 1 | Required | [PartyList](/reference/ern-432/party-list) | A Composite containing details of one or more Parties relating to the reported Creations. |
+| `CueSheetList` | 0–1 | Optional | [CueSheetList](/reference/ern-432/cue-sheet-list) | A Composite containing details of one or more CueSheets contained in Releases for which data is provided in the NewReleaseMessage. |
+| `ResourceList` | 1 | Required | [ResourceList](/reference/ern-432/resource-list) | A Composite containing details of one or more Resources. |
+| `ChapterList` | 0–1 | Optional | [ChapterList](/reference/ern-432/chapter-list) | A Composite containing details of one or more Chapters contained in Releases for which data is provided in the NewReleaseMessage. |
+| `ReleaseList` | 1 | Required | [ReleaseList](/reference/ern-432/release-list) | A Composite containing details of one or more DDEX Releases contained in the NewReleaseMessage. |
+| `DealList` | 0–1 | Optional | [DealList](/reference/ern-432/deal-list) | A Composite containing details of one or more Deals governing the Usage of the Releases in the Message. |
+| `SupplementalDocumentList` | 0–1 | Optional | [SupplementalDocumentList](/reference/ern-432/supplemental-document-list) | A Composite containing details of one or more XML documents communicated with the Message. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ReleaseProfileVersionId` | Optional | [ReleaseProfileVersionId](/reference/allowed-values/release-profile-version-id) (allowed values) | The Identifier of the Version of the release profile used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@ReleaseProfileVariantVersionId` | Optional | [ReleaseProfileVariantVersionId](/reference/allowed-values/release-profile-variant-version-id) (allowed values) | The Identifier of the Version of the release profile variant used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |

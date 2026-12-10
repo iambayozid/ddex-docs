@@ -1,0 +1,27 @@
+---
+title: "SalesReportMessage"
+description: "A Message in the Recording Data and Rights Notification Standard used by one Music Licensing Company to inform a second Music Licensing Company about unit sales of Releases in…"
+---
+
+**RDR-N 1.5** · Message · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Message in the Recording Data and Rights Notification Standard used by one Music Licensing Company to inform a second Music Licensing Company about unit sales of Releases in electronic or physical formats.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rdr-n-15/message-header) | The MessageHeader for the SalesReportMessage. |
+| `SalesReport` | 1–n | Required, repeatable | [SalesReport](/reference/rdr-n-15/sales-report) | A Composite containing details of SalesTransactions by a distribution partner reported to a record company. |
+| `NumberOfSalesTransactionRecords` | 1 | Required | integer | The check number which identifies the number of SalesTransaction records contained in the SalesReportMessage. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

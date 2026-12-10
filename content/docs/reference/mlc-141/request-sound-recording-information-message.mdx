@@ -1,0 +1,26 @@
+---
+title: "RequestSoundRecordingInformationMessage"
+description: "A Message in the Music Licensing Company Message Suite Standard containing a request for a declaration of SoundRecordings."
+---
+
+**MLC 1.4.1** · Message · namespace `http://ddex.net/xml/mlc/141`
+
+> A Message in the Music Licensing Company Message Suite Standard containing a request for a declaration of SoundRecordings.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/mlc-141/message-header) | The MessageHeader for the RequestSoundRecordingInformationMessage. |
+| `MessageNotificationPeriod` | 0–1 | Optional | [MessageNotificationPeriod](/reference/mlc-141/message-notification-period) | A Composite containing details of a reporting Period covered by the Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `RequestedSoundRecording` | 0–n | Optional, repeatable | [RequestedSoundRecording](/reference/mlc-141/requested-sound-recording) | A Composite containing details of a requested SoundRecording. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

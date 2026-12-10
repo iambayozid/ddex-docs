@@ -1,0 +1,24 @@
+---
+title: "ConsumerRentalPeriod"
+description: "A Composite containing details of a Period a DSP may rent something to a Customer."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Period a DSP may rent something to a Customer.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: duration (ISO 8601, e.g. `PT3M25S`).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsExtensible` | Optional | boolean (`true` / `false`) | A Flag indicating whether a Period can be extended after the end of a Deal (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DealTerms](/reference/ern-383/deal-terms) → `ConsumerRentalPeriod`

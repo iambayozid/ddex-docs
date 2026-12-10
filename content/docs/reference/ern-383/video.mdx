@@ -1,0 +1,67 @@
+---
+title: "Video"
+description: "A Composite containing details of a Video."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VideoType` | 0–1 | Optional | [VideoType](/reference/ern-383/video-type) | A Composite containing details of the Type of the Video. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is related to an Artist (=true) or not (=false). |
+| `VideoId` | 0–n | Optional, repeatable | [VideoId](/reference/ern-383/video-id) | A Composite containing details of an Identifier of the Video. |
+| `IndirectVideoId` | 0–n | Optional, repeatable | [MusicalWorkId](/reference/ern-383/musical-work-id) | A Composite containing details of a MusicalWorkId of a MusicalWork used in the Video. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Video within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `VideoCueSheetReference` | 1–n | Required, repeatable | [VideoCueSheetReference](/reference/ern-383/video-cue-sheet-reference) | A Composite containing a VideoCueSheetReference for a CueSheet (specific to this Message). |
+| ↳ `ReasonForCueSheetAbsence` | 1 | Required | [Reason](/reference/ern-383/reason) | A Composite containing the textual Description of the reason for the Identifier being used as a proxy. |
+| `ReferenceTitle` | 0–1 | Optional | [ReferenceTitle](/reference/ern-383/reference-title) | A Composite containing details of the ReferenceTitle of the Video. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/ern-383/title) | A Composite containing details of a Title of the Video. |
+| `InstrumentationDescription` | 0–1 | Optional | [Description](/reference/ern-383/description) | A Composite containing a Description of the Type of instrumentation of the MusicalWork(s) in the Video. |
+| `IsMedley` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is a Medley (=true) or not (=false). |
+| `IsPotpourri` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is a Potpourri (=true) or not (=false). |
+| `IsInstrumental` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is instrumental (=true) or not (=false). |
+| `IsBackground` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is used as background to other audio or audiovisual material (=true) or not (=false). |
+| `IsHiddenResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is hidden in some way from the Consumer (=true) or not (=false). |
+| `IsBonusResource` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is additional to those on the original Release of which this is a Version (=true) or not (=false). This element is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. The IsBonusResource element in ResourceGroupContentItem should be used instead. |
+| `HasPreOrderFulfillment` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a DSP shall (=true) or shall not (=false) make the Video available during the pre-oder period. If the Flag is not set or set to false, the Video shall not be made available. |
+| `IsRemastered` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is remastered (=true) or not (=false). |
+| `NoSilenceBefore` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is preceded by a period of silence (=false) or not (=true). |
+| `NoSilenceAfter` | 0–1 | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video is followed by a period of silence (=false) or not (=true). |
+| `PerformerInformationRequired` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether performer information is required (=true) or not (=false) when communicating details of the Video. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The original Language of the Performance recorded in the Video (represented by an ISO 639-2 LanguageCode). |
+| `LanguageOfDubbing` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The Language of dubbing used in the Video (represented by an ISO 639-2 LanguageCode). |
+| `SubTitleLanguage` | 0–n | Optional, repeatable | [IsoLanguageCode](/reference/allowed-values/iso-language-code) (allowed values) | The Language of SubTitles in the Video (represented by an ISO 639-2 LanguageCode). |
+| `Duration` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the Video (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+| `RightsAgreementId` | 0–1 | Optional | [RightsAgreementId](/reference/ern-383/rights-agreement-id) | A Composite containing details of Identifiers of a License, Claim, RightShare or contract for the MusicalWork(s) used in the Video. |
+| `VideoCollectionReferenceList` | 0–1 | Optional | [SoundRecordingCollectionReferenceList](/reference/ern-383/sound-recording-collection-reference-list) | A Composite containing details of one or more Collections. The referenced Collection has to be of CollectionType VideoChapter. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | [ResourceMusicalWorkReferenceList](/reference/ern-383/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the Video. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | [ResourceContainedResourceReferenceList](/reference/ern-383/resource-contained-resource-reference-list) | A Composite containing details of ResourceContainedResourceReferences referring to a Resource that is contained in the current Video. |
+| `CreationDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Video was created. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `MasteredDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Video was originally mastered (in either analogue or digital form). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `RemasteredDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the Video was re-mastered (usually digitally). This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `VideoDetailsByTerritory` | 1–n | Required, repeatable | [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) | A Composite containing details of Descriptors and other attributes of the Video which may vary according to Territory of release. |
+| `TerritoryOfCommissioning` | 0–1 | Optional | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The country of commissioning. |
+| `NumberOfFeaturedArtists` | 0–1 | Optional | integer | The number of FeaturedArtists associated with the Video. |
+| `NumberOfNonFeaturedArtists` | 0–1 | Optional | integer | The number of NonFeaturedArtists associated with the Video. |
+| `NumberOfContractedArtists` | 0–1 | Optional | integer | The number of ContractedArtists associated with the Video. |
+| `NumberOfNonContractedArtists` | 0–1 | Optional | integer | The number of NonContractedArtists associated with the Video. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Video Element was updated (=true) or not (=false). When this Boolean Flag is set to true, the MessageRecipient is expected to replace any previously provided Video data with the now provided data. This attribute is deprecated. DDEX advises that it may be removed at a future date and therefore recommends against using it. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the Video as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ResourceList](/reference/ern-383/resource-list) → `Video`

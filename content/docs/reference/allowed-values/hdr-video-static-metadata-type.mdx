@@ -1,0 +1,23 @@
+---
+title: "HdrVideoStaticMetadataType"
+description: "A Type of HDR video static metadata."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of HDR video static metadata.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `MaxCLL` | Maximum Content Light Level - indicates the maximum light level of any single pixel (in nits) of the associated HDR video as defined in CEA Standard, HDR Static Metadata Extensions, CEA-861.3, January 2015. |
+| `MaxFALL` | Maximum Frame Average Light Level - indicates the maximum value of the frame average light level (in nits) of the associated HDR video as defined in CEA Standard, HDR Static Metadata Extensions, CEA-861.3, January 2015. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [VideoDeliveryFile](/reference/ern-432/video-delivery-file) | `HdrVideoStaticMetadataType` |

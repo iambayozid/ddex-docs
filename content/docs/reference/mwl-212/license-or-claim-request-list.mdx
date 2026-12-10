@@ -1,0 +1,22 @@
+---
+title: "LicenseOrClaimRequestList"
+description: "A ddex:Composite containing details of one or more requests for a ddex:License or ddex:Claim."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of one or more requests for a ddex:License or ddex:Claim.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimRequest` | 1–n | Required, repeatable | [LicenseOrClaimRequest](/reference/mwl-212/license-or-claim-request) | A ddex:Composite containing details of a request for a ddex:License or ddex:Claim. |
+
+## Used in
+
+- [LicenseOrClaimRequestMessage](/reference/mwl-212/license-or-claim-request-message) → `LicenseOrClaimRequestList`

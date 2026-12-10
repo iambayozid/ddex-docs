@@ -1,0 +1,28 @@
+---
+title: "RightsClaimPolicyReason"
+description: "A Reason for a rights claim Policy."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Reason for a rights claim Policy.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `PreReleaseTime` | The Policy is in place because the Release has not been published yet, but some of the Resources have been made available to consumers. |
+| `ThirdPartyRequest` | The Policy is in place based on a request/condition of a third party RightsHolder. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [RightsClaimPolicyReason](/reference/ern-432/rights-claim-policy-reason) | `(value)` |

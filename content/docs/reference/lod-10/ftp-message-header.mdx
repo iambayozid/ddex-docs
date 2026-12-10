@@ -1,0 +1,27 @@
+---
+title: "FtpMessageHeader"
+description: "A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation time stamp."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite placed at the beginning of each Message providing information about the Message such as MessageSender, MessageRecipient and a Message creation time stamp.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageSender` | 1 | Required | [MessagingParty](/reference/lod-10/messaging-party) | A Composite containing details of the MessageSender. |
+| `MessageRecipient` | 1 | Required | [MessagingParty](/reference/lod-10/messaging-party) | A Composite containing details of the MessageRecipient. |
+| `MessageCreatedDateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime on which the Message was created (the only allowed format is ISO 8601: YYYY-MM-DDThh:mm:ssTZD). |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `HashSum` | 1 | Required | [HashSum](/reference/lod-10/hash-sum) | A Composite containing a HashSum and information about the algorithm with which it has been generated. |
+| ↳ `Signature` | 1 | Required | [DdexDigitalSignature](/reference/lod-10/ddex-digital-signature) | A digital signature in accordance with DDEX-DSIG. |
+
+## Used in
+
+- [ManifestMessage](/reference/lod-10/manifest-message) → `MessageHeader`

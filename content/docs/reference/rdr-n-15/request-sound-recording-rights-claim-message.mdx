@@ -1,0 +1,28 @@
+---
+title: "RequestSoundRecordingRightsClaimMessage"
+description: "A Message in the Recording Data and Rights Notification Standard containing a request for a declaration of SoundRecordings."
+---
+
+**RDR-N 1.5** · Message · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Message in the Recording Data and Rights Notification Standard containing a request for a declaration of SoundRecordings.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rdr-n-15/message-header) | The MessageHeader for the RequestSoundRecordingInformationMessage. |
+| `MessageNotificationPeriod` | 0–1 | Optional | [MessageNotificationPeriod](/reference/rdr-n-15/message-notification-period) | A Composite containing details of a reporting Period covered by the Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `RequestedSoundRecording` | 0–n | Optional, repeatable | [RequestedSoundRecording](/reference/rdr-n-15/requested-sound-recording) | A Composite containing details of a requested SoundRecording. |
+| `RequestedVideo` | 0–n | Optional, repeatable | [RequestedVideo](/reference/rdr-n-15/requested-video) | A Composite containing details of a requested Video. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

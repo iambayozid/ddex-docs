@@ -1,0 +1,29 @@
+---
+title: "VisualPerceptionType"
+description: "A Type of MusicalCreation according to how it is experienced in an audio-visual Creation."
+---
+
+**Allowed value set** · 3 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of MusicalCreation according to how it is experienced in an audio-visual Creation.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Background` | Music which is dubbed in for effect. It is not heard by the Actors or Performers in an audio-visual Creation. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Visual` | A Type of a MusicalCreation that is visibly experienced by the characters in the containing Resource, Collection or Release (e.g. a character sings a song or actively listens to a song played on the radio). |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [CueVisualPerceptionType](/reference/ern-383/cue-visual-perception-type) | `(value)` |
+| ERN 4.3.2 | [CueVisualPerceptionType](/reference/ern-432/cue-visual-perception-type) | `(value)` |

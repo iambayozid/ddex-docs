@@ -1,0 +1,25 @@
+---
+title: "UseType"
+description: "A Composite containing details of a UseType."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a UseType.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [UseType_ERN](/reference/allowed-values/use-type-ern) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UseType. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UseType. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DelegatedUsageRights](/reference/ern-432/delegated-usage-rights) → `UseType`

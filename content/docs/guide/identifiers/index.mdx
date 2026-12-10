@@ -1,0 +1,65 @@
+---
+title: Identifiers
+description: Which identifier to use for each kind of thing, their exact syntax, and the mistakes that get messages rejected.
+---
+
+## Which identifier for what
+
+| Thing | Use | Also allowed | Never |
+| --- | --- | --- | --- |
+| Sound recording | **ISRC** | Catalogue number, proprietary ID | — |
+| Music video | **ISRC** | ISAN / V-ISAN, catalogue number, proprietary ID | The *audio* ISRC (a video needs its own ISRC, even when it uses the same audio) |
+| Release (album / single) | **ICPN** (UPC/EAN) or **GRid** | Catalogue number, proprietary ID | ISRC |
+| Track release | GRid, ICPN or **proprietary ID** | — | A bare ISRC as `ICPN`/`GRid` |
+| Musical work | **ISWC** | Proprietary ID (publisher/society code) | — |
+| Person / band (public identity) | **ISNI** | IPI (rights holders), proprietary ID | — |
+| Company in the supply chain | **DPID** | ISNI | — |
+| Chapter (for example a song inside a concert film) | ISRC or ISWC in `ChapterId` with `Namespace="ISRC"` | Proprietary ID | An ISRC from a *different* recording, such as the studio version for a live chapter |
+
+Industry identifiers must be used whenever they exist. Proprietary identifiers are for things that have no industry identifier yet. The exception is sales reports: there you should send **every** identifier you have, to help matching.
+
+## Syntax
+
+Always send identifiers in their **canonical form**: no hyphens, spaces or dots. The separators people print are for human readability only. An identifier with the wrong syntax or a wrong check character makes the message invalid, and the recipient may reject it.
+
+| ID | Format | Printed form | In the XML |
+| --- | --- | --- | --- |
+| **ISRC** | 2-letter country + 3 alphanumeric registrant + 2-digit year + 5-digit designation (12 characters) | `JM-K40-14-00212` | `JMK401400212` |
+| **ISWC** | `T` + 9 digits + 1 check digit | `T-034.524.680-1` | `T0345246801` |
+| **ICPN** (UPC/EAN/JAN/GTIN) | Digits, usually 12 (UPC) or 13 (EAN). **Keep leading zeros**: it is a string, not a number. | `0 12345 67890 5` | `012345678905` |
+| **GRid** | 2-character scheme (`A1`) + 5-character issuer + 10-character release number + 1 check character (18 characters) | `A1-2425G-ABC1234002-M` | `A12425GABC1234002M` |
+| **ISNI** | 16 characters, last may be `X` | `0000 0001 2103 2683` | `0000000121032683` |
+| **IPI** | 11 digits (IPI name number) | | `00052210040` |
+| **DPID** | `PADPIDA` + 10 characters + 1 check character (18 characters) | `PA-DPIDA-3897722461-G` | `PADPIDA3897722461G` |
+| **ISAN** | 24 hex digits (root + episode + version), with check characters when printed | | Per the ISAN spec |
+
+<Callout type="info" title="Bar codes longer than 13 digits">
+Older DDEX schemas restrict `ICPN` to 12 or 13 characters. DDEX's guidance is that `ICPN` may carry bar codes of any length. If you send codes longer than 13 digits (for example GTIN-14), check with the partner first.
+</Callout>
+
+## Common questions
+
+<Accordions>
+<Accordion title="Can a release be identified by its ISRC?">
+No. An ISRC identifies a *recording*, and a release is a bundle (even a 1-track single has cover art). Using the ISRC of the only track as the release ID is called a *displaced identifier*. It is deprecated and may be removed from `ReleaseId`.
+
+The exception is **track releases**. These are often identified by a proprietary ID made from the album's UPC and the track's ISRC, for example `5012345678900_GBAAA2400001`.
+</Accordion>
+<Accordion title="Can I use the ISRC as my database primary key?">
+No. Senders make mistakes (wrong or duplicated ISRCs). One ISRC may legitimately have several encodings or dynamic-range masters. The duration may differ by up to 10 seconds between releases while the ISRC stays the same. Key your database on your own IDs and treat the ISRC as an attribute.
+</Accordion>
+<Accordion title="The same audio is used in the track and in the music video. Same ISRC?">
+No. Under the ISRC rules, the sound recording and the music video need *different* ISRCs, even though the video contains the same audio.
+</Accordion>
+<Accordion title="Stereo and Dolby Atmos mixes: same ISRC?">
+No. An immersive mix is a different recording and gets its own ISRC. In ERN 4.3 you can put both in one `SoundRecording` as separate `SoundRecordingEdition`s. See [Immersive audio](/ern/special/immersive-audio).
+</Accordion>
+<Accordion title="Opus and composer catalogue numbers (classical)">
+Send `OpusNumber` and `ComposerCatalogNumber` (BWV, K., Hob.) as separate fields where you have them, even if they also appear in the title. If your system only has them inside the title, you do not have to split them out. See [Classical](/ern/special/classical).
+</Accordion>
+</Accordions>
+
+## Pages in this section
+
+- [DPID: DDEX Party ID](/guide/identifiers/dpid). The ID every DDEX company needs.
+- [Proprietary identifiers](/guide/identifiers/proprietary-ids). Namespaces, multiple ID systems, MusicBrainz, and the limits of proprietary IDs.

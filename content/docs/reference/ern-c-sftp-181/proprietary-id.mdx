@@ -1,0 +1,27 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedPartyId](/reference/ern-c-sftp-181/detailed-party-id) → `ProprietaryId`
+- [MusicalWorkId](/reference/ern-c-sftp-181/musical-work-id) → `ProprietaryId`
+- [ReleaseId](/reference/ern-c-sftp-181/release-id) → `ProprietaryId`
+- [ResourceId](/reference/ern-c-sftp-181/resource-id) → `ProprietaryId`

@@ -1,0 +1,28 @@
+---
+title: "MusicalWorkForConfirmation"
+description: "A Composite containing details of a MusicalWork."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a MusicalWork.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named MusicalWorkForConfirmation to disambiguate it from the basic MusicalWork Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MusicalWorkReference` | 1 | Required | ID matching `W[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the MusicalWork within the Release which contains it. This is a LocalMusicalWorkAnchor starting with the letter W. |
+| `MusicalWorkId` | 1 | Required | [MusicalWorkId](/reference/lod-10/musical-work-id) | A Composite containing details of a MusicalWorkId of the MusicalWork. |
+| `Title` | 0–1 | Optional | [ReferenceTitle](/reference/lod-10/reference-title) | A Composite containing details of a ReferenceTitle of the MusicalWork. |
+| `DisambiguationDescription` | 0–1 | Optional | string | A Description that contains information for disambiguating MusicalWorks. |
+| `Status` | 0–n | Optional, repeatable | [Status](/reference/lod-10/status) | A Status of the MusicalWork. |
+
+## Used in
+
+- [WorkListForConfirmation](/reference/lod-10/work-list-for-confirmation) → `MusicalWork`

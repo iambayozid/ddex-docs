@@ -1,0 +1,58 @@
+---
+title: Which standard do I need?
+description: Find the DDEX standard for your job by asking who sends what to whom.
+---
+
+Every DDEX standard answers the same question: who is sending what information to whom? Find your situation below.
+
+## By job
+
+| I want to… | Sender → Recipient | Standard | Format |
+| --- | --- | --- | --- |
+| Deliver releases (audio, video, artwork, metadata, prices, availability) to stores and streaming services | Label / distributor → DSP | [**ERN**](/ern/overview) | XML |
+| Take a release down, change its price, or change its territories | Label / distributor → DSP | [**ERN**](/ern/lifecycle/takedowns) (same message as a delivery) | XML |
+| Send moods, lyrics, alternative titles, extra genres, awards or focus tracks | Label / metadata provider → DSP | [**MEAD**](/standards/mead) | XML |
+| Send artist biographies, photos, social links or identifiers | Label / metadata provider → DSP | [**PIE**](/standards/pie) | XML |
+| Capture studio session credits: who played what, where and when | Studio software → label | [**RIN**](/standards/rin) | XML |
+| Report streams, downloads and revenue | DSP → label / publisher / society | [**DSR**](/standards/dsr) | Tab-separated (TSV) |
+| Claim royalties on a sales report, or dispute those claims | Publisher / society ↔ DSP | [**CDM**](/standards/cdm) | Tab-separated (TSV) |
+| Share who owns which percentage of a song (work registration, right shares) | Publisher ↔ society / DSP / label | [**MWN**](/standards/mwn) | XML |
+| Request or grant a licence for a musical work (including US mechanicals) | Label / DSP ↔ publisher | [**MWL**](/standards/mwl) | XML |
+| Tell licensees that a publishing catalogue has changed hands (US) | Publisher → label / DSP | [**LoD**](/standards/lod) | XML |
+| Send bulk work and recording data (for example to The MLC) | Publisher / label → MLC | [**BWARM**](/standards/bwarm) | Parquet (v3) / TSV (v2) |
+| Claim neighbouring rights in recordings and receive revenue reports | Label ↔ music licensing company (CMO) | [**RDR**](/standards/rdr) (N, R, C, RCC) | XML + TSV |
+| Say which recordings embody which songs | Anyone → anyone | [**LRAW**](/standards/lraw) | XML |
+| Group duplicate ISRCs or recordings of the same work | DSP / data company ↔ label / publisher | [**ECM**](/standards/ecm) | XML |
+| Report suspicious streaming activity (fraud) | DSP ↔ label / distributor | [**AR**](/standards/ar) | XML |
+| Move a catalogue from one label or distributor to another without losing streams or playlists | Acquiring label → DSP → relinquishing label | [**Catalogue Transfer**](/standards/catalogue-transfer) | XML |
+| Describe a music NFT | Minter → marketplace / wallet | [**Web3 / NFT**](/standards/nft) | JSON |
+
+## By who you are
+
+<Tabs items={["Label or distributor", "DSP / streaming service", "Publisher or society", "Studio / tooling"]}>
+  <Tab value="Label or distributor">
+    - **Must have:** [ERN](/ern/overview) to deliver releases, and a [delivery protocol](/ern/delivery/cloud-and-sftp) (SFTP batch or web service).
+    - **You will receive:** [DSR](/standards/dsr) sales reports, usually the Financial Reporting to Record Companies profile, or a partner's own format.
+    - **Nice to have:** [MEAD](/standards/mead) and [PIE](/standards/pie) for richer store pages, and [Catalogue Transfer](/standards/catalogue-transfer) when you acquire catalogue.
+    - **Neighbouring rights:** [RDR](/standards/rdr) to talk to CMOs such as PPL or SoundExchange.
+  </Tab>
+  <Tab value="DSP / streaming service">
+    - **You will receive:** [ERN](/ern/overview) from every label and distributor. Write an ingestion pipeline that follows the [statement-of-truth](/guide/concepts/statements-of-truth) rules.
+    - **You will send:** [DSR](/standards/dsr) to publishers and societies (Basic Audio, UGC or Audiovisual profiles), and ERN acknowledgements.
+    - **You may receive:** [CDM](/standards/cdm) claims from publishers, [MWN](/standards/mwn) work data, and [LoD](/standards/lod) (US).
+  </Tab>
+  <Tab value="Publisher or society">
+    - **You will send:** [MWN](/standards/mwn) work and share data, and [CDM](/standards/cdm) claims in reply to sales reports.
+    - **You will receive:** [DSR](/standards/dsr) sales reports and [MWL](/standards/mwl) licence requests.
+    - **US only:** [LoD](/standards/lod) for catalogue acquisitions, and [BWARM](/standards/bwarm) for The MLC.
+  </Tab>
+  <Tab value="Studio / tooling">
+    - [RIN](/standards/rin) captures session data such as performers, instruments, engineers, locations and dates. That data later feeds credits in ERN.
+  </Tab>
+</Tabs>
+
+## Formats at a glance
+
+- **XML standards** (ERN, MEAD, PIE, RIN, MWN, MWL, LoD, RDR-N, LRAW, ECM, AR, CT). Each has an XSD. The [Reference](/reference/overview) section documents every element.
+- **Flat-file standards** (DSR, CDM, RDR-R, BWARM 2). These are tab-separated text with typed *records*. Each line starts with a record type such as `HEAD`, `SY01`, `SU02` or `FOOT`. See [DSR record types](/standards/dsr/records).
+- **Choreographies** are not message formats. They define *how* files move between companies: folder names, batch-complete files, acknowledgements and web-service calls. ERN has its own ([cloud/SFTP](/ern/delivery/cloud-and-sftp) and [web services](/ern/delivery/web-services)), and so do RDR, MWN and ECM.

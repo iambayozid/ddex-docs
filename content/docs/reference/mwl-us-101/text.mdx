@@ -1,0 +1,39 @@
+---
+title: "Text"
+description: "A Composite containing details of a text."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a text. The Atom text construct is defined in section 3.1 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| *any element* | 0–1 | Optional | from namespace `http://www.w3.org/1999/xhtml` | Extension point for elements from other schemas. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@type` | Optional | [TextType_ATOM](/reference/allowed-values/text-type-atom) (allowed values) | The type. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/mwl-us-101/entry) → `rights`
+- [Entry](/reference/mwl-us-101/entry) → `summary`
+- [Entry](/reference/mwl-us-101/entry) → `title`
+- [EntryType](/reference/mwl-us-101/entry-type) → `rights`
+- [EntryType](/reference/mwl-us-101/entry-type) → `summary`
+- [EntryType](/reference/mwl-us-101/entry-type) → `title`
+- [Feed](/reference/mwl-us-101/feed) → `rights`
+- [Feed](/reference/mwl-us-101/feed) → `subtitle`
+- [Feed](/reference/mwl-us-101/feed) → `title`
+- [Source](/reference/mwl-us-101/source) → `rights`
+- [Source](/reference/mwl-us-101/source) → `subtitle`
+- [Source](/reference/mwl-us-101/source) → `title`

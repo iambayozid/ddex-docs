@@ -1,0 +1,33 @@
+---
+title: "VideoForConfirmation"
+description: "A Composite containing details of a Video."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a Video.
+>
+> — official DDEX definition
+
+**Note from the schema:** Explanatory Note: This Composite is named VideoForConfirmation to disambiguate it from the basic Video Composite. The name indicates that it is specific for the LoD Confirmation Message.
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Video within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `VideoType` | 0–1 | Optional | [VideoType](/reference/lod-10/video-type) | A Composite containing details of the Type of the Video. |
+| `VideoId` | 1 | Required | [VideoId](/reference/lod-10/video-id) | A Composite containing details of an Identifier of the Video. |
+| `Title` | 0–1 | Optional | [ReferenceTitle](/reference/lod-10/reference-title) | A Composite containing details of the ReferenceTitle of the Video. |
+| `DisambiguationDescription` | 0–1 | Optional | string | A Description that contains information for disambiguating Resources. |
+| `DisplayArtistName` | 0–1 | Optional | [DisplayArtistName](/reference/lod-10/display-artist-name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `ResourceMusicalWorkReferenceList` | 1 | Required | [ResourceMusicalWorkReferenceList](/reference/lod-10/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the Video. |
+| `PLine` | 0–1 | Optional | [PLineWithTerritory](/reference/lod-10/p-line-with-territory) | A Composite containing details of the PLine for the Video. |
+| `CLine` | 0–1 | Optional | [CLineWithTerritory](/reference/lod-10/c-line-with-territory) | A Composite containing details of the CLine for the Video. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the Video (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [ResourceListForConfirmation](/reference/lod-10/resource-list-for-confirmation) → `Video`

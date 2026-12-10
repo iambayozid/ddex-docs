@@ -1,0 +1,28 @@
+---
+title: "RevokeSoundRecordingRightsClaimMessage"
+description: "A Message in the Recording Data and Rights Notification Standard in which a claim, typically communicated via a DeclarationOfSoundRecordingRightsClaimMessage, is revoked."
+---
+
+**RDR-N 1.5** · Message · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Message in the Recording Data and Rights Notification Standard in which a claim, typically communicated via a DeclarationOfSoundRecordingRightsClaimMessage, is revoked.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [MessageHeader](/reference/rdr-n-15/message-header) | The MessageHeader for the RevokeSoundRecordingRightsClaimMessage. |
+| `MessageNotificationPeriod` | 0–1 | Optional | [MessageNotificationPeriod](/reference/rdr-n-15/message-notification-period) | A Composite containing details of a reporting Period covered by the Message. It must contain at least one out of StartDate or EndDate. The StartDate must be earlier than the EndDate if both are provided. |
+| `SoundRecordingId` | 0–n | Optional, repeatable | [SoundRecordingId](/reference/rdr-n-15/sound-recording-id) | A Composite containing details of a SoundRecordingId. |
+| `VideoId` | 0–n | Optional, repeatable | [VideoId](/reference/rdr-n-15/video-id) | A Composite containing details of a VideoId. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Required | string | The Language and script for the Elements of this Message as defined in IETF RfC 5646. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |

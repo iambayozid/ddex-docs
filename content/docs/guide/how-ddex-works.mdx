@@ -1,0 +1,73 @@
+---
+title: How DDEX works
+description: Messages, choreographies, profiles and bilateral agreements, and how they fit together.
+---
+
+A DDEX integration has four layers. Mixing them up causes most of the confusion in the official documentation.
+
+| Layer | Question it answers | Example |
+| --- | --- | --- |
+| **Message standard** | What does the file look like? | ERN 4.3.2 `NewReleaseMessage` XSD |
+| **Profile** | Which subset of that message do I use for this kind of product? | Release Profile "Audio Album" (Release Profiles 2.3.1) |
+| **Choreography** | How do files move, and how do I know they arrived? | ERN-C batch profile: `BatchComplete_*.xml`, `ACK_*.xml` |
+| **Bilateral agreement** | What has *this* partner agreed with me? | "We only accept ERN 4.3, AAC 256 and FLAC, and price codes from our list." |
+
+## 1. Message standards
+
+A message is one self-contained XML (or TSV) document. The standard defines:
+
+- **The structure.** This is the XSD: which elements exist, in what order, and how many times.
+- **The meaning** of every element. This comes from the DDEX *Data Dictionary*, and the definitions are copied into the XSD.
+- **The allowed values** for coded fields, held in one shared [allowed-value-set file](/guide/concepts/allowed-value-sets).
+- **Conformance rules** that the XSD cannot express, such as "if you send a visibility date you must send all four".
+
+## 2. Profiles
+
+The full ERN schema can describe anything from a ringtone to a 10-disc classical box set. A **profile** narrows it down for one type of product. It turns optional fields into required ones and adds rules.
+
+- **Release profiles** (ERN 4): Audio, Video, MixedMedia, SimpleAudioSingle, SimpleVideoSingle, Ringtone, LongFormMusicalWorkVideo, DjMix and AudioDramaOrBook, plus the *variants* BoxedSet and Classical. See [Release profiles](/ern/release-profiles).
+- **Business profiles** (ERN 3 era) describe commercial models, such as subscription or ad-supported streaming.
+- **DSR profiles**: Basic Audio, UGC, Audiovisual, Royalty Reporting, Radio Broadcast, Financial Reporting to Record Companies, Masterlist and MLC.
+- **CDM profiles**: Claims, Claims Amounts, Corrections, Data Discrepancies and Overclaim Discrepancies.
+
+You declare a profile in the message (for example `ReleaseProfileVersionId="Audio"`) so the recipient knows which rules to check against.
+
+## 3. Choreographies
+
+A choreography is the delivery protocol. DDEX deliberately does not run a central API: files move company to company. A choreography defines:
+
+- Where files go (SFTP folder layout, cloud bucket, or an Atom feed of URLs).
+- How the recipient knows a delivery is complete. Examples are the `BatchComplete_<id>.xml` semaphore file or the order of folders.
+- How the recipient confirms what it did with each message, using an **acknowledgement message** (`ACK_…xml` or a status `POST`).
+
+Acknowledgements give you **non-repudiation**: proof that a takedown was received. DDEX strongly encourages them even where they are optional (for example, in the SFTP profile).
+
+## 4. Bilateral agreements
+
+Almost every DDEX standard says "as agreed between sender and recipient" somewhere. Typical points a partner will specify:
+
+- Which ERN version(s) and release profiles they accept.
+- Which [commercial model and use type](/ern/deals/commercial-models) pairs they support.
+- Price codes (price *bands*), not prices.
+- File formats and minimum quality: codecs, sample rates, artwork dimensions.
+- Which optional fields they treat as mandatory. DDEX calls these *contractually mandatory*.
+- How fast they process priority deliveries, takedowns and back-fills.
+
+<Callout type="info" title="Rule of thumb">
+DDEX tells you what a field **means**. Your partner tells you what they **need**. When you build a sender, generate the richest valid message you can, then apply each partner's rules as a filter.
+</Callout>
+
+## The message flow in the music industry
+
+```text
+ Studio ──RIN──▶ Label ──ERN (+MEAD, PIE)──▶ DSP ──DSR──▶ Label
+                   │                          │  ▲
+                   │                          │  └──CDM── Publisher / Society
+                   │                          └───DSR───▶ Publisher / Society
+                   └──RDR-N──▶ Neighbouring-rights CMO ──RDR-R──▶ Label
+ Publisher ──MWN / MWL / LoD / BWARM──▶ Societies, labels, DSPs, The MLC
+```
+
+## Statelessness
+
+DDEX messages are **stateless**. The newest message about something replaces everything previously said about it. There are no "update" or "delete field" operations. This one rule shapes how you build both senders and receivers. Read [Statements of truth](/guide/concepts/statements-of-truth) before writing any code.

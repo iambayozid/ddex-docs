@@ -1,0 +1,28 @@
+---
+title: "ArtistDelegatedUsageRights"
+description: "A Composite containing details of the kinds of usage for which Rights have been delegated by an Artist."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of the kinds of usage for which Rights have been delegated by an Artist.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/mlc-141/use-type) | A Composite containing details of the use for which Rights are delegated. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/mlc-141/user-interface-type) | A Composite containing details of a physical interface by which a Consumer uses a Service or Release. |
+| `PeriodOfRightsDelegation` | 1 | Required | [Period](/reference/mlc-141/period) | A Composite containing details about a Period of Time for which the delegation of usage Rights applies. Periods are typically described by at least a StartDate or EndDate. |
+| `TerritoryOfRightsDelegation` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | A Territory for which the delegation of usage rights applies. |
+| `MembershipType` | 1 | Required | [MembershipType](/reference/allowed-values/membership-type) (allowed values) | A Type of membership of the Artist. |
+
+## Used in
+
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `ArtistDelegatedUsageRights`
+- [OtherContributor](/reference/mlc-141/other-contributor) → `ContributorDelegatedUsageRights`
+- [PerformingContributor](/reference/mlc-141/performing-contributor) → `ContributorDelegatedUsageRights`

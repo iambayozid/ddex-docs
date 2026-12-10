@@ -1,0 +1,50 @@
+---
+title: "CurrentTerritoryCode"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IdentifierType` | Optional | [TerritoryCodeType](/reference/allowed-values/territory-code-type) (allowed values) | A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 Alpha 2 standard (or Worldwide). |
+
+## Used in
+
+- [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) → `ExcludedTerritoryCode`
+- [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) → `TerritoryCode`
+- [DSP](/reference/ern-383/dsp) → `TerritoryCode`
+- [DealTerms](/reference/ern-383/deal-terms) → `ExcludedTerritoryCode`
+- [DealTerms](/reference/ern-383/deal-terms) → `TerritoryCode`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `ExcludedTerritoryCode`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `TerritoryCode`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `ExcludedTerritoryCode`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `TerritoryCode`
+- [MusicalWorkDetailsByTerritory](/reference/ern-383/musical-work-details-by-territory) → `ExcludedTerritoryCode`
+- [MusicalWorkDetailsByTerritory](/reference/ern-383/musical-work-details-by-territory) → `TerritoryCode`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `ExcludedTerritoryCode`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `TerritoryCode`
+- [ReleaseSummaryDetailsByTerritory](/reference/ern-383/release-summary-details-by-territory) → `ExcludedTerritoryCode`
+- [ReleaseSummaryDetailsByTerritory](/reference/ern-383/release-summary-details-by-territory) → `TerritoryCode`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `ExcludedTerritoryCode`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `TerritoryCode`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `ExcludedTerritoryCode`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `TerritoryCode`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `ExcludedTerritoryCode`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `TerritoryCode`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `ExcludedTerritoryCode`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `TerritoryCode`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `ExcludedTerritoryCode`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `TerritoryCode`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `ExcludedTerritoryCode`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `TerritoryCode`

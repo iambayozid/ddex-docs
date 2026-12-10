@@ -1,0 +1,29 @@
+---
+title: "WorkRelationshipType_MWDR"
+description: "A Type of relationship between two Works."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of relationship between two Works.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Contains` | A Flag indicating whether a Work contains (all or a part of) another Work (=true) or not (=false). |
+| `IsContainedIn` | A Flag indicating whether a Work is (fully or partly) contained in another Work (=true) or not (=false). |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MWN 1.3.1 (choreography) | [MusicalWorkReference](/reference/mwn-131/musical-work-reference) | `@WorkRelationshipType` |

@@ -1,0 +1,34 @@
+---
+title: "File"
+description: "A Composite containing details of a File."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a File.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `FileName` | 1 | Required | string | The Name of the File representing the Resource. The FileName should conform to the relevant choreography standard (if one is used). It may not contain any path information and the concatenation of FilePath and FileName shall be the a complete valid path to the Resource File. |
+| ↳ `FilePath` | 0–1 | Optional | string | The location of the File representing the Resource relative to the XML file containing the NewReleaseMessage. The FilePath may not contain any FileName information and the concatenation of FilePath and FileName shall be a complete valid path to the Resource File. |
+| ↳ `URL` | 1 | Required | string | A URL of the File. |
+| `HashSum` | 0–1 | Optional | [HashSum](/reference/ern-383/hash-sum) | A Composite containing a HashSum of the File and information about the algorithm with which it has been generated. |
+
+## Used in
+
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `File`
+- [TechnicalImageDetails](/reference/ern-383/technical-image-details) → `File`
+- [TechnicalMidiDetails](/reference/ern-383/technical-midi-details) → `File`
+- [TechnicalSheetMusicDetails](/reference/ern-383/technical-sheet-music-details) → `File`
+- [TechnicalSoftwareDetails](/reference/ern-383/technical-software-details) → `File`
+- [TechnicalSoundRecordingDetails](/reference/ern-383/technical-sound-recording-details) → `File`
+- [TechnicalTextDetails](/reference/ern-383/technical-text-details) → `File`
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `File`
+- [TechnicalVideoDetails](/reference/ern-383/technical-video-details) → `File`

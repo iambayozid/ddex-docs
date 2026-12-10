@@ -1,0 +1,22 @@
+---
+title: "DealTechnicalResourceDetailsReferenceList"
+description: "A Composite containing a list of DealTechnicalResourceDetailsReferences."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing a list of DealTechnicalResourceDetailsReferences.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `DealTechnicalResourceDetailsReference` | 1–n | Required, repeatable | ID reference matching `T[_0-9a-zA-Z-]+` | A Reference for a Composite specifying technical details of a Resource (specific to this Message). This is a LocalTechnicalResourceDetailsAnchorReference starting with the letter T. |
+
+## Used in
+
+- [Deal](/reference/ern-432/deal) → `DealTechnicalResourceDetailsReferenceList`

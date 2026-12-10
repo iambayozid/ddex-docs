@@ -1,0 +1,65 @@
+---
+title: Other metadata & flags
+description: AI disclosure, keywords, language, cover/instrumental flags, crossfade and search controls, hi-res, soundtrack, courtesy lines and more.
+---
+
+ERN 4.2 and 4.3 added a set of small elements that change how a DSP treats a release or track. Each entry below covers when to send it and what it changes.
+
+## Generative AI: `ContainsAI` and `AiContribution`
+
+| Element | Where | Values |
+| --- | --- | --- |
+| `ContainsAI` | `Release`, `SoundRecording`, `Video`, `Image`, `Text`… | `None`, `Partly`, `All` |
+| `AiContribution` | `Contributor`, `EditionContributor` | `None`, `Partly`, `All` |
+| `SpecialContributor` = `GenerativeAI` | `Contributor` | Names the AI as a contributor |
+
+Rules from the schema definitions: if a resource has `ContainsAI` `All`, only contributors of type `GenerativeAI` should be listed. If it is `None`, no contributor should have an AI contribution. Several DSPs now require AI disclosure, so send it.
+
+## Search and discovery
+
+| Element | What it does | Use it for |
+| --- | --- | --- |
+| `Keywords` | Search keywords. **One keyword per element.** Keywords may contain spaces and may be territory-specific. | "Christmas", "NYPD Choir"… Never a comma-separated list in one element. |
+| `Synopsis` | Description text | Audiobooks, video, podcasts-like content |
+| `DisableSearch` | Exclude the recording from **search and recommendations** | Interludes, skits, silence tracks |
+| `LanguageOfPerformance` | Sung or spoken language (ISO 639) | **Recommended for every track.** Drives language shelves and lyrics. |
+| `TargetURL` | A sub-site or channel in the DSP where the release belongs | Agreed special storefronts |
+| `MarketingComment` | A note to the DSP's editorial team | Pitch notes, focus tracks (consider [PIE/MEAD](/standards/mead) for focus tracks) |
+
+## Playback
+
+| Element | What it does |
+| --- | --- |
+| `DisableCrossfade` | Do not crossfade into or out of this track (gapless live albums, continuous mixes) |
+| `HasImmersiveAudioMetadata` | The file carries spatial audio metadata |
+| `IsHiResMusic` / `HiResMusicDescription` | Eligible for the Hi-Res Music logo |
+
+## Content descriptors
+
+| Element | Meaning |
+| --- | --- |
+| `IsCover` | A cover version of someone else's song |
+| `IsInstrumental` | No vocals |
+| `HasVocalPerformance` / `HasForegroundVocalPerformance` | Vocals present / vocals in the foreground |
+| `CompositeMusicalWorkType` | `Medley`, `Potpourri` or `Neither` |
+| `IsRemastered` | A remastered recording |
+| `ContainsHiddenContent` | Hidden content (DDEX advises unhiding hidden tracks instead) |
+| `IsSoundtrack` | The release is a soundtrack |
+| `IsSingleArtistCompilation` / `IsMultiArtistCompilation` | Best-of vs. various-artists compilation |
+| `Raga`, `Tala`, `Deity` | Indian classical and devotional metadata |
+
+## Credits and rights text
+
+| Element | Meaning |
+| --- | --- |
+| `CourtesyLine` | "X appears courtesy of Y Records" |
+| `DisplayCredits` | Free-form credit text |
+| `PLine` / `CLine` | See [℗ and © lines](/ern/metadata/copyright-lines) |
+
+## Animated cover art
+
+Send a `Video` of type `FrontCoverVideo` **in addition to** the static `FrontCoverImage`, both as secondary resources. DSPs that do not support motion art fall back to the image.
+
+## Lyrics
+
+Lyrics, including time-synced lyrics, go in [MEAD](/standards/mead), not in ERN. `LanguageOfLyrics` exists in some composites for the language only.

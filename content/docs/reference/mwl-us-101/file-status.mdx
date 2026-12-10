@@ -1,0 +1,25 @@
+---
+title: "FileStatus"
+description: "A Composite containing details of a File Status."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a File Status.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [MwnlFileStatus](/reference/allowed-values/mwnl-file-status) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the File Status. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the File Status. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [FtpAcknowledgementMessage](/reference/mwl-us-101/ftp-acknowledgement-message) → `FileStatus`

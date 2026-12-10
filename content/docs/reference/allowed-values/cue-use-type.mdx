@@ -1,0 +1,36 @@
+---
+title: "CueUseType"
+description: "A Type of use of a Cue."
+---
+
+**Allowed value set** · 10 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of use of a Cue.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AudioLogo` | Music which is used as an audible logo within the containing Resource, Collection or Release. |
+| `Background` | Music which is dubbed in for effect. It is not heard by the Actors or Performers in an audio-visual Creation. |
+| `Bumper` | A Creation used during the transition from a containing Resource, Collection or Release to a different program, including Advertisements. |
+| `EssentialPart` | An essential Part of a Resource, e.g. a Creation that is an essential part of a scene in the containing Resource, Collection or Release. |
+| `FilmTheme` | A Theme for a motion picture. |
+| `IndistinguishableBackground` | Music which is used as background in the containing Resource, Collection or Release and it is not or just barely audible to the audience. |
+| `OnScreenMusic` | Music which is used in an on-screen Performance. |
+| `RolledUpCue` | A Cue in which the information about authorship and ownership is the same, but the individual constituent cue Titles are not the same. |
+| `Theme` | A piece of music associated by design and often by the public, to a containing Resource, Collection or Release, often written specifically for that Resource, Collection or Release. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [CueUseType](/reference/ern-383/cue-use-type) | `(value)` |
+| ERN 4.3.2 | [CueUseType](/reference/ern-432/cue-use-type) | `(value)` |

@@ -1,0 +1,36 @@
+---
+title: Web3 / Simple music NFTs
+description: DDEX's first Web3 standard, covering how an NFT issuer tells an NFT minting service what to put on-chain, with Immutable and Updatable profiles.
+---
+
+**Web3 Part 1: Simple Music NFTs** sits between an **NFT issuer** (typically a label or artist) and an **NFT minting service**. It defines which data a music NFT carries, where that data lives (on-chain, decentralised store or centralised store), and how the two parties exchange it.
+
+## Background
+
+A recording or video involves several layers of rights: the **recording** (usually the label), the **performers**, and the **musical work** (usually publishers). A music NFT should identify all of them. Owning the token does **not** by itself transfer copyright.
+
+## Data sets (taken from ERN)
+
+The data sets are defined as XPaths into a `NewReleaseMessage` describing the NFT's content:
+
+| Data set | Examples |
+| --- | --- |
+| Identifiers | `Release/ReleaseId`, `SoundRecordingEdition/ResourceId` (ideally ISRC), `SoundRecording/WorkId` (ideally ISWC) |
+| Descriptive metadata | Titles, artists, contributors, with names and IDs |
+| Rights metadata | Rights controllers, with names and IDs |
+
+## Profiles
+
+| | **Immutable** | **Updatable** |
+| --- | --- | --- |
+| Use when | All data should be fixed and every rights controller has its own wallet | Metadata may change, and rights controllers must be able to update it or take down primary resources |
+| NFT data and identifiers | On-chain or a decentralised store | On-chain or a decentralised store |
+| Descriptive and rights metadata | On-chain or a decentralised store | A **centralised** store that the issuer (or named parties) can update later |
+| Files | Decentralised store | As agreed, with takedown possible |
+| Royalty wallets | Each rights controller's own wallet | Can be a multi-signatory or escrow wallet run by the minting service |
+
+## Data exchange
+
+Web-service commands: **`POST MusicNftNotification`** (issuer → minting service), **`POST MusicNftConfirmationRequest`** and **`POST MusicNftConfirmation`** (confirming the minted result). Authentication follows the same "bring your own" approach as ERN-C WS.
+
+DDEX expects to publish further Web3 standards later.

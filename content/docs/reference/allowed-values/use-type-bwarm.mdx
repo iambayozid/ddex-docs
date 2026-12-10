@@ -1,0 +1,74 @@
+---
+title: "UseType_BWARM"
+description: "A Type of a nature of a Service, or a Release, as used by a Consumer."
+---
+
+**Allowed value set** · 55 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of a nature of a Service, or a Release, as used by a Consumer.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `All` | A value that describes all usages, including future usages not envisaged yet. |
+| `AsPerContract` | A Type of an Entity used when a MessageSender wishes to indicate that the value within the allowed value set is defined by the contractual relationship between MessageSender and MessageRecipient. |
+| `Broadcast` | To Deliver a Resource using radio waves on the radio frequency portion of the electromagnetic spectrum. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `ConditionalDownload` | To Download under a condition (e.g. tethered to a Service or device). |
+| `ContentInfluencedStream` | To Stream where the only interactivity provided allows the Consumer to start, stop, pause, fast forward and rewind the Stream, and where there is limited flexibility to influence the content of the Stream. |
+| `Display` | To display a Resource on a device where it will disappear when the device is switched off. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Download` | To transfer a Release from a Service's Computer to a Consumer's Computer for later consumption. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `DubForAdvertisement` | To Copy an AudioResource in the creation of the soundtrack of an audio or audiovisual Advertisement. Note: this use does not include the public performance of the included Resource. |
+| `DubForLivePerformance` | To reproduce a Resource to enable a LivePerformance event. Note: this includes dramatic performances, dance shows and fashion exhibitions. |
+| `DubForMovies` | To reproduce an AudioResource in the creation of a soundtrack of an audio-visual Work. Note: this use does not include the public Performance of the included Resource. |
+| `DubForMusicOnHold` | To reproduce an AudioResource in the creation of a music on hold system. Note: this use does not include the public Performance of the included Resource. |
+| `DubForPublicPerformance` | To reproduce an AudioResource to enable a public Performance. Note: this use does not include the public Performance of the included Resource. |
+| `DubForRadio` | To reproduce an AudioResource to enable any form of radio transmission. Note: this use does not include the public Performance of the included Resource. |
+| `DubForTV` | To reproduce an AudioResource to enable any form of television transmission. Note: this use does not include the public Performance of the included Resource. |
+| `ExtractForInternet` | To reproduce and perform an excerpt from a Resource in an on demand internet service. |
+| `KioskDownload` | To Download directly from a Kiosk to a consumer device. |
+| `LiveStream` | To Stream a Resource of a Performance that is being recorded while being streamed. Once the recording (and thus the stream) has ended, the Resource may be made available to Consumers independent from the stream. |
+| `Narrowcast` | To Deliver a Resource to a specific list of recipients, by terrestrial or satellite transmission. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `NonInteractiveStream` | To Stream a Release as part of a scheduled program that has been a-priori arranged. Consumers cannot directly influence the content or order of a NonInteractiveStream. NonInteractiveStreams are often referred to as web casts or pre-programmed Streams. |
+| `OnDemandStream` | To Stream a Release with full interactivity. |
+| `PerformAsMusicOnHold` | To Perform a Resource in a music on hold service. |
+| `PerformInLivePerformance` | To Perform a Resource as part of a live Performance event. Note: this includes dramatic performances, dance shows and fashion exhibitions. |
+| `PerformInPublic` | To Perform publicly. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `PermanentDownload` | To Download for permanent storage and subsequent consumption by the Consumer. |
+| `Playback` | To play a Resource in a Release as an analogue signal for listening and/or viewing by an individual or small group. |
+| `PlayInPublic` | To play a Resource in a Release publicly. This UseType is typically used when reporting such usages to RightsHolders. |
+| `Podcast` | To Deliver a series of Resources as a download via web syndication. |
+| `Print` | To Copy a Resource on paper or an another permanent Medium where it can be seen. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `PrivateCopy` | To Copy a Resource for private use. This UseType is typically used when reporting revenues related to private copying levies. |
+| `ProgrammedContentStream` | To Stream a Resource whose content has been pre-programmed, usually by the DSP. |
+| `PurchaseAsPhysicalProduct` | To purchase a PhysicalProduct. |
+| `Rent` | To allow access to a Release for a limited Period of Time. |
+| `Simulcast` | To Stream simultaneously over two or more different media systems or channels. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `Stream` | To stream a Resource. |
+| `TetheredDownload` | To Download to a tethered download host (a device which must be connected to a DSP's service through a broadband connection whenever a downloaded Resource is played). |
+| `TimeInfluencedStream` | To Stream where the only interactivity provided allows the Consumer to start, stop, pause, fast forward and rewind the Stream. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+| `UseAsAlertTone` | To use a Resource in a Release as an alert primarily on a MobileTelephone for an event other than an incoming phone call. Examples: an incoming text message or a new voice mail. |
+| `UseAsDevice` | To Use a Resource in a Release that has been provided to a Consumer as part of a hardware purchase. |
+| `UseAsKaraoke` | The use of a Release for a form of entertainment in which an amateur singer or singers sing along with recorded music on microphone. |
+| `UseAsRingbackTone` | To Use a Resource in a Release as the audible ringing that is heard primarily on a MobileTelephone by the calling party after dialing and prior to the call being answered at the receiving end. |
+| `UseAsRingbackTune` | To Use a Resource in a Release as ringbacktune. |
+| `UseAsRingtone` | To Use a Resource in a Release as an alert for an incoming phone call primarily on a MobileTelephone. |
+| `UseAsRingtune` | To Use a Resource in a Release as ringtune. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |
+| `UseAsScreensaver` | To use a Resource in a Release as a Screensaver for an idling device. |
+| `UseAsVoiceMail` | To Use a Resource as a voice greeting that contains an audio master clip in the background. Such a greeting can be used for outgoing and/or incoming voicemails. |
+| `UseAsWallpaper` | \[missing definition\] |
+| `UseForIdentification` | To use a Resource in a Release to aid identification processes (e.g. to support rights management operations where a record company provides sound recordings to a service provider for fingerprinting or watermarking). For the avoidance of doubt: this UseType does not include making the Release available to Consumers. |
+| `UseForUgcCreation` | To use a Resource for creating UserGeneratedContent and uploading the UserGeneratedContent to a UGC service. |
+| `UseInMobilePhoneMessaging` | To reproduce and perform a Resource in a phone messaging system. |
+| `UseInPhoneListening` | To reproduce and perform a Resource in a Service for phone based listening. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `UserMakeAvailableLabelProvided` | A UseType in which Consumers use a Release as part of their own Creation (e.g. a web site) only when the Release is provided by the ReleaseCreator to the service provider (e.g. the web site hosting company) and where the ReleaseCreator has stipulated to the service provider the ways in which the Release may be used by Consumers and these stipulations are conveyed to Consumers. |
+| `UserMakeAvailableUserProvided` | A UseType in which Consumers use a Release as part of their own Creation (e.g. a web site) when the Release is not provided by the ReleaseCreator to the service provider (e.g. the web site hosting company) but by the Consumer or by other Consumers making the Release available through the service provider. |
+| `Webcast` | To Deliver a Resource over the Internet using streaming technology. <br/>*Note:* Deprecation: This allowed value has been deprecated in 2017-11. DDEX advises that this value will be removed at a future date and therefore recommends against using it. |

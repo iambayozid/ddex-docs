@@ -1,0 +1,37 @@
+---
+title: "AudioDeliveryFile"
+description: "A Composite containing details of one or more audio delivery Files."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more audio delivery Files.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Type` | 1 | Required | string matching `AudioFile` | A Type of delivery File. |
+| `ContainerFormat` | 0–1 | Optional | [ContainerFormat](/reference/ern-432/container-format) | A Composite containing details of a ContainerFormat. |
+| `AudioCodecType` | 0–1 | Optional | [AudioCodecType](/reference/ern-432/audio-codec-type) | A Composite containing details of a Type of AudioCodec. |
+| `BitRate` | 0–1 | Optional | [BitRate](/reference/ern-432/bit-rate) | A Composite containing the BitRate for the audio data and a UnitOfMeasure (the default is kbps). |
+| `OriginalBitRate` | 0–1 | Optional | [BitRate](/reference/ern-432/bit-rate) | A Composite containing the BitRate for the audio data recording and a UnitOfMeasure (the default is kbps). |
+| `NumberOfChannels` | 0–1 | Optional | string | A number of audio channels. The value may be a string, e.g. '5.1' for surround with six channels one of which is a subwoofer. |
+| `NumberOfAudioObjects` | 0–1 | Optional | integer | A number of audio objects used to create the auditory experience. |
+| `SamplingRate` | 0–1 | Optional | [SamplingRate](/reference/ern-432/sampling-rate) | A Composite containing the sampling rate of the SoundRecording and a UnitOfMeasure (the default is Hz). |
+| `OriginalSamplingRate` | 0–1 | Optional | [SamplingRate](/reference/ern-432/sampling-rate) | A Composite containing the sampling rate of the SoundRecording during the recording, and a UnitOfMeasure (the default is Hz). |
+| `BitsPerSample` | 0–1 | Optional | integer | An amount of audio data in a sample. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the instantiation of the SoundRecording if this differs from the Duration provided for the SoundRecording itself (using the ISO 8601 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). This element must only be used if and when there are no royalty reporting implications on this change in duration and when the specific technical instantiation is a clip taken from a technical instantiation representing the whole SoundRecording. |
+| `BitDepth` | 0–1 | Optional | integer | The BitDepth of the File. |
+| `File` | 0–1 | Optional | [File](/reference/ern-432/file) | A Composite containing details of a File containing the SoundRecording that a DSP can obtain. |
+| `Fingerprint` | 0–n | Optional, repeatable | [Fingerprint](/reference/ern-432/fingerprint) | A Composite containing details of a fingerprint and its governing algorithm. |
+| `IsProvidedInDelivery` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the File containing the SoundRecording is a provided in a delivery (=true) or not (=false). |
+
+## Used in
+
+- [SoundRecordingClipDetails](/reference/ern-432/sound-recording-clip-details) → `DeliveryFile`
+- [TechnicalSoundRecordingDetails](/reference/ern-432/technical-sound-recording-details) → `DeliveryFile`

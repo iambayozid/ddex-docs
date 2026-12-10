@@ -1,0 +1,32 @@
+---
+title: "MessageHeader"
+description: "A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message creation time stamp.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageThreadId` | 0–1 | Optional | string | A xs:string used to uniquely identify the thread of Messages of which the current Message is a part. The MessageThreadId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageThreadId. One example of such a 'thread' is the chain of NewReleaseMessages being sent from ReleaseCreator to wholesale ReleaseDistributor 1 to retail DSP when communicating information about the same Release(s). A common MessageThreadId will allow all these messages to be tied together. |
+| `MessageId` | 1 | Required | string | A xs:string used to uniquely identify the current Message. The MessageId shall be, in combination with the DdexPartyId (DPID) of the MessageSender, globally unique. Thus, a MessageSender shall never re-use a MessageId. |
+| `MessageFileName` | 0–1 | Optional | string | The FileName, possibly including the FilePath, of the File containing the current Message. |
+| `MessageSender` | 1 | Required | [MessagingPartyWithoutCode](/reference/ern-432/messaging-party-without-code) | A Composite containing details of the MessageSender. |
+| `SentOnBehalfOf` | 0–1 | Optional | [MessagingPartyWithoutCode](/reference/ern-432/messaging-party-without-code) | A Composite containing details of the Party on whose behalf the Message is sent. |
+| `MessageRecipient` | 1–n | Required, repeatable | [MessagingPartyWithoutCode](/reference/ern-432/messaging-party-without-code) | A Composite containing details of the MessageRecipient. Note that if multiple MessageRecipients are provided, all of them will be able to read this information. |
+| `SentAsRequestedBy` | 0–1 | Optional | [MessagingPartyWithoutCode](/reference/ern-432/messaging-party-without-code) | A Composite containing details of the Party on whose request the Message is sent. |
+| `MessageCreatedDateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime on which the Message was created (the only allowed format is RFC 3339: YYYY-MM-DDThh:mm:ssTZD, where TZD stands for time zone designator, which can be the letter Z or an offset from UTC in the format +hh:mm or -hh:mm). |
+| `MessageAuditTrail` | 0–1 | Optional | [MessageAuditTrail](/reference/ern-432/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| `MessageControlType` | 0–1 | Optional | [MessageControlType](/reference/allowed-values/message-control-type) (allowed values) | The indicator used to distinguish a live Message from a test Message. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `MessageHeader`
+- [PurgeReleaseMessage](/reference/ern-432/purge-release-message) → `MessageHeader`

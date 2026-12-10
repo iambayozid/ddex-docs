@@ -1,0 +1,37 @@
+---
+title: "EventDate"
+description: "A Composite containing details of the Date and Place of an Event."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of the Date and Place of an Event.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsApproximate` | Optional | boolean (`true` / `false`) | The Flag indicating whether the reported Date is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsBefore` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime before the reported Date (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsAfter` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime after the reported Date (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@ApplicableTerritoryCode` | Optional | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | The Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LocationDescription` | Optional | string | A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MusicalWork](/reference/rin-21/musical-work) → `CreationDate`
+- [Party](/reference/rin-21/party) → `DateAndPlaceOfBirth`
+- [Party](/reference/rin-21/party) → `DateAndPlaceOfDeath`
+- [Project](/reference/rin-21/project) → `CreationDate`
+- [RecordingComponent](/reference/rin-21/recording-component) → `CreationDate`
+- [SoundRecording](/reference/rin-21/sound-recording) → `CreationDate`
+- [SoundRecording](/reference/rin-21/sound-recording) → `MasteredDate`
+- [ValidityPeriod](/reference/rin-21/validity-period) → `EndDate`
+- [ValidityPeriod](/reference/rin-21/validity-period) → `StartDate`

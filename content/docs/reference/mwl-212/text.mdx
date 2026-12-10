@@ -1,0 +1,39 @@
+---
+title: "Text"
+description: "A ddex:Composite containing details of a ddex:Text."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:Text.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TextType` | 0–1 | Optional | TextType | A ddex:Composite containing details of the ddex:Type of the ddexC:Text. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddexC:Text is related to an ddex:Artist (=True) or not (=False). |
+| `TextId` | 0–n | Optional, repeatable | TextId | A ddex:Composite containing details of an ddex:Identifier of the ddexC:Text. |
+| `IndirectTextId` | 0–n | Optional, repeatable | MusicalWorkId | A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the ddexC:Text. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddexC:Text within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | ResourceMusicalWorkReferenceList | A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the ddexC:Text. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | ResourceContainedResourceReferenceList | A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current ddexC:Text. |
+| `Title` | 0–n | Optional, repeatable | Title | A ddex:Composite containing details of a ddex:Title of the ddexC:Text. |
+| `CreationDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the ddexC:Text was created. |
+| `TextDetailsByTerritory` | 1–n | Required, repeatable | TextDetailsByTerritory | A ddex:Composite containing details of the ddexC:Text which may vary according to ddex:Territory of release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:Text as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Text ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Text data with the now provided data. |
+
+## Used in
+
+- [ResourceList](/reference/mwl-212/resource-list) → `Text`

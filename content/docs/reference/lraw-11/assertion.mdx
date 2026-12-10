@@ -1,0 +1,26 @@
+---
+title: "Assertion"
+description: "A Composite containing details of an Assertion."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of an Assertion.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Asserter` | 1 | Required | [Asserter](/reference/lraw-11/asserter) | A Reference for a Party (specific to this Message) asserting the link between a sound recording and the work(s) it uses. This is a LocalPartyAnchorReference starting with the letter P. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsTrue` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the Assertion is positive (=true) or not (=false). |
+| ↳ `MissingLinkReason` | 1 | Required | [MissingLinkReason](/reference/lraw-11/missing-link-reason) | An element that allows the sender to indicate why they do not have a link. |
+| `AssertionDateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime of the Assertion, in ISO 8601 format: YYYY-MM-DDThh:mm:ssTZD. |
+
+## Used in
+
+- [AssertedLink](/reference/lraw-11/asserted-link) → `Assertion`

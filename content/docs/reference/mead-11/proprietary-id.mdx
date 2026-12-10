@@ -1,0 +1,28 @@
+---
+title: "ProprietaryId"
+description: "A Composite containing details of a ProprietaryIdentifier."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a ProprietaryIdentifier.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Required | string | The Namespace of the ProprietaryIdentifier. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DetailedPartyId](/reference/mead-11/detailed-party-id) → `ProprietaryId`
+- [MusicalWorkIdWithoutFlag](/reference/mead-11/musical-work-id-without-flag) → `ProprietaryId`
+- [Party](/reference/mead-11/party) → `ProprietaryId`
+- [ReleaseId](/reference/mead-11/release-id) → `ProprietaryId`
+- [ResourceIdWithoutFlag](/reference/mead-11/resource-id-without-flag) → `ProprietaryId`

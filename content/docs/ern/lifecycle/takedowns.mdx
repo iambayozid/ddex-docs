@@ -1,0 +1,90 @@
+---
+title: Takedowns
+description: Global, territorial, partial and future takedowns, takedown before release date, and PurgeReleaseMessage.
+---
+
+A **takedown** tells a DSP to stop offering a release. In ERN 4 there is no "takedown" element. You take a release down by **removing its deals**.
+
+## Global takedown
+
+Send a `NewReleaseMessage` for the release **with no `DealList`**, or with no deal for that release:
+
+```xml
+<NewReleaseMessage …>
+  <MessageHeader>…</MessageHeader>
+  <PartyList>…</PartyList>
+  <ResourceList>…</ResourceList>
+  <ReleaseList>…</ReleaseList>
+  <!-- no DealList: nothing may be offered any more -->
+</NewReleaseMessage>
+```
+
+Optionally, to be explicit, send the deal with an **end in the past**:
+
+```xml
+<ValidityPeriod>
+  <StartDateTime>2025-03-07T00:00:00</StartDateTime>
+  <EndDateTime>2025-10-01T00:00:00</EndDateTime>   <!-- at least 2 days before sending -->
+</ValidityPeriod>
+```
+
+- Use an end **at least two days in the past**, so it is already past in every time zone.
+- Remember the **track releases** too. If the album download deal is gone but the track streaming deals remain, the tracks stay streamable.
+
+## Partial takedown (reduce rights)
+
+Leave out the deals that should stop: a use (for example streaming only), a commercial model, or some track releases. Everything you still send stays live.
+
+## Territorial takedown
+
+⚠️ Simply omitting a territory is **not enough** once it has been live. DDEX requires you to say explicitly that it has **no deal**:
+
+| Message | Deals sent | Result |
+| --- | --- | --- |
+| 1 (initial) | DE, FR, GB | Live in DE, FR, GB |
+| 2 | DE, FR only | ❌ **Invalid.** Nothing said about GB. |
+| 3 | DE, FR active + **GB with an end in the past** | ✅ Live in DE, FR only |
+| 4 | DE active + FR, GB ended | Live in DE only |
+| 5 | Global takedown (no deals) | Live nowhere |
+| 6 | GB, FR active | Live in GB, FR. **No need to mention DE** after a global takedown. |
+
+After a global takedown, you start from a clean slate.
+
+## Future takedown
+
+Send the deals with an `EndDateTime` at the future moment the release should disappear. Keep sending that end date in every later message, or the end is lost.
+
+## Takedown before the release date
+
+Same as a global takedown: send the release with no deals, or with a deal whose start and end are both at least two days in the past. The DSP ingests nothing live, and the release never appears.
+
+To **cancel one territory before street date**, split the deal: one deal for the remaining territories with the original dates, and one for the cancelled territory with an end in the past.
+
+## No takedown in the first message
+
+A first delivery **never** needs a takedown. "No deal means no deal": if a territory or use should not be offered, simply do not send a deal for it.
+
+## Purge vs takedown
+
+| | Takedown (NewReleaseMessage without deals) | `PurgeReleaseMessage` |
+| --- | --- | --- |
+| Purpose | Stop offering a release that the DSP holds correctly | Remove a release whose record is **corrupt** or cannot be updated normally, or remove it permanently from the catalogue |
+| Content | Full release metadata | Just `MessageHeader` + `PurgedRelease` (`ReleaseId`, `Title`, `Contributor`) |
+| Reversible? | Yes. Send deals again. | Treat as **permanent**. Deliver again from scratch if needed. |
+| DSP check | Normal ingestion | The DSP should check that **you** sent the active deals before purging |
+
+```xml
+<ern:PurgeReleaseMessage xmlns:ern="http://ddex.net/xml/ern/432"
+    AvsVersionId="12" LanguageAndScriptCode="en">
+  <MessageHeader>…</MessageHeader>
+  <PurgedRelease>
+    <ReleaseId><ICPN>5012345678900</ICPN></ReleaseId>
+  </PurgedRelease>
+</ern:PurgeReleaseMessage>
+```
+
+**Prefer the normal takedown.** Use purge only when a takedown does not work, and agree with the DSP that it supports `PurgeReleaseMessage`.
+
+## Catalogue transfers
+
+When a release moves to another label or distributor, the **relinquishing** party's takedown must be coordinated with the **acquiring** party's delivery, or the release drops out. See [Catalogue transfer](/standards/catalogue-transfer).

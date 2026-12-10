@@ -1,0 +1,64 @@
+---
+title: "MWL 2.1.2 reference"
+description: "Musical Works Licensing: requesting and granting licences or claims for musical works."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/mwl/212` |
+| Schema (XSD) | [works-licensing.xsd](https://service.ddex.net/xml/mwl/212/works-licensing.xsd) |
+| Plain-language guide | [/standards/mwl](/standards/mwl) |
+| Composites | 37 |
+
+## Messages (root elements)
+
+- [LicenseOrClaimRequestMessage](/reference/mwl-212/license-or-claim-request-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about a request for a ddex:License or ddex:Claim.
+- [LicenseOrClaimRequestCancellationMessage](/reference/mwl-212/license-or-claim-request-cancellation-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which cancels a request for a ddex:License or ddex:Claim.
+- [LicenseOrClaimMessage](/reference/mwl-212/license-or-claim-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which includes a ddex:License or ddex:Claim or a refusal thereof.
+- [LicenseOrClaimConfirmationMessage](/reference/mwl-212/license-or-claim-confirmation-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys that a ddex:Licensee confirms or rejects a ddex:License or ddex:Claim received from a…
+- [LicensingProcessStatusRequestMessage](/reference/mwl-212/licensing-process-status-request-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys a request for information about the status within the licensing process that a ddex:License or…
+- [LicensingProcessStatusMessage](/reference/mwl-212/licensing-process-status-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about the status within the licensing process that a ddex:License or ddex:Claim…
+- [LicensingInformationRequestMessage](/reference/mwl-212/licensing-information-request-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, in which a (prospective) ddex:Licensee asks a (prospective) ddex:Licensor to provide additional information…
+- [LicenseOrClaimRevocationMessage](/reference/mwl-212/license-or-claim-revocation-message): A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys information about a ddex:License or ddex:Claim being invalidated.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [ControlledCompositionClause](/reference/mwl-212/controlled-composition-clause) |  |
+| [Image](/reference/mwl-212/image) | A ddex:Composite containing details of an ddex:Image. |
+| [InvoiceSupportInformation](/reference/mwl-212/invoice-support-information) | A ddex:Composite containing details to support invoicing. |
+| [InvoiceSupportInformationList](/reference/mwl-212/invoice-support-information-list) | A ddex:Composite containing a list of details to support invoicing. |
+| [LicenseOrClaim](/reference/mwl-212/license-or-claim) | A ddex:Composite containing details of a ddex:License or ddex:Claim. |
+| [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) | A ddex:Composite containing details of conditions and/or limitations for Usages. |
+| [LicenseOrClaimConditionList](/reference/mwl-212/license-or-claim-condition-list) | A ddex:Composite containing details of a list of conditions and/or limitations for Usages. |
+| [LicenseOrClaimConditionReferenceList](/reference/mwl-212/license-or-claim-condition-reference-list) | A ddex:Composite containing a list of ddex:References in a mwl:LicenseOrClaimCondition. |
+| [LicenseOrClaimList](/reference/mwl-212/license-or-claim-list) | A ddex:Composite containing details of ddex:Licenses or ddex:Claims. |
+| [LicenseOrClaimRequest](/reference/mwl-212/license-or-claim-request) | A ddex:Composite containing details of a request for a ddex:License or ddex:Claim. |
+| [LicenseOrClaimRequestList](/reference/mwl-212/license-or-claim-request-list) | A ddex:Composite containing details of one or more requests for a ddex:License or ddex:Claim. |
+| [LicenseOrClaimRevocationItem](/reference/mwl-212/license-or-claim-revocation-item) | A ddex:Composite containing details of a ddex:License or ddex:Claim that is revoked. |
+| [LicensingInformationRequestItem](/reference/mwl-212/licensing-information-request-item) | A ddex:Composite containing details of a request for licensing information to be provided to augment any information previously communicated. |
+| [LicensingProcessStatusItem](/reference/mwl-212/licensing-process-status-item) | A ddex:Composite containing details of the status of a licensing process. |
+| [MIDI](/reference/mwl-212/midi) | A ddex:Composite containing details of a ddex:Set of computer instructions which enables a sound processor to generate generate sound (using the Musical… |
+| [MusicalWork](/reference/mwl-212/musical-work) | A ddex:Composite containing details of a ddex:MusicalWork. |
+| [PercentageRate](/reference/mwl-212/percentage-rate) | A ddex:Composite containing details of a ddex:PercentageRate. |
+| [RateValidity](/reference/mwl-212/rate-validity) | A ddex:Composite containing details of the Dates and/or quantity of ddex:Use constraints within which the ddex:RoyaltyRate is valid. |
+| [RefusedLicenseOrClaim](/reference/mwl-212/refused-license-or-claim) | A ddex:Composite containing details of a ddex:License or ddex:Claim that is refused. |
+| [RefusedLicenseOrClaimList](/reference/mwl-212/refused-license-or-claim-list) | A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are refused. |
+| [RejectedLicenseOrClaim](/reference/mwl-212/rejected-license-or-claim) | A ddex:Composite containing details of a ddex:License or ddex:Claim that is rejected. |
+| [RejectedLicenseOrClaimList](/reference/mwl-212/rejected-license-or-claim-list) | A ddex:Composite containing details of ddex:Licenses or ddex:Claims that are rejected. |
+| [Release](/reference/mwl-212/release) | A ddex:Composite containing details of a ddex:DDEX ddex:Release. |
+| [ReleaseDetailsByTerritory](/reference/mwl-212/release-details-by-territory) | A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Release which may vary according to ddex:Territory of release. |
+| [ReleaseList](/reference/mwl-212/release-list) | A ddex:Composite containing details of one or more ddex:Releases. |
+| [ResourceList](/reference/mwl-212/resource-list) | A ddex:Composite containing details of one or more ddex:Resources. |
+| [RightShare](/reference/mwl-212/right-share) | A ddex:Composite containing details of a ddex:RightShare. |
+| [RightShareList](/reference/mwl-212/right-share-list) | A ddex:Composite containing details of one or more ddex:RightShares. |
+| [RoyaltyRate](/reference/mwl-212/royalty-rate) | A ddex:Composite containing details of a ddex:RoyaltyRate. |
+| [SheetMusic](/reference/mwl-212/sheet-music) | A ddex:Composite containing details of a ddex:SheetMusic. |
+| [Software](/reference/mwl-212/software) | A ddex:Composite containing details of an item of ddex:Software. |
+| [SoundRecording](/reference/mwl-212/sound-recording) | A ddex:Composite containing details of a ddex:SoundRecording. |
+| [Text](/reference/mwl-212/text) | A ddex:Composite containing details of a ddex:Text. |
+| [UserDefinedResource](/reference/mwl-212/user-defined-resource) | A ddex:Composite containing details of ddex:Descriptors and other attributes of a ddex:Resource whose ddex:Type is ddex:UserDefined. |
+| [Video](/reference/mwl-212/video) | A ddex:Composite containing details of a ddex:Video. |
+| [WorkList](/reference/mwl-212/work-list) | A ddex:Composite containing details of one or more ddex:Works. |
+| [WorkRightShareReferenceList](/reference/mwl-212/work-right-share-reference-list) | A ddex:Composite containing a list of ddex:WorkRightShareReferences. |

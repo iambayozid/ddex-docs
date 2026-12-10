@@ -1,0 +1,27 @@
+---
+title: "LyricsText"
+description: "A Composite containing details of Lyrics."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of Lyrics.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Format` | Required | [TextCodecType](/reference/allowed-values/text-codec-type) (allowed values) | The format of the Lyrics. This is represented in an XML schema as an XML Attribute. |
+| `@FormatNamespace` | Optional | string | The Namespace of the Format. This is represented in an XML schema as an XML Attribute. |
+| `@FormatUserDefinedValue` | Optional | string | A UserDefined value of the Format. This is represented in an XML schema as an XML Attribute. |
+| `@IsComplete` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Lyrics text is complete (=true) or not (=false). |
+
+## Used in
+
+- [Lyrics](/reference/mead-11/lyrics) → `Text`

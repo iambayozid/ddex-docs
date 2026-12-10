@@ -1,0 +1,25 @@
+---
+title: "CatalogTransferException"
+description: "A Composite containing details of an exception of a CatalogTransfer."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of an exception of a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogTransferId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of the CatalogTransfer. |
+| `ExceptionReason` | 1 | Required | [ExceptionReason](/reference/lod-10/exception-reason) | A Type of reason for the exception. |
+| `Reason` | 0–1 | Optional | [Reason](/reference/lod-10/reason) | A Composite containing the textual Description of the reason. |
+| `Exception` | 0–1 | Optional | [ExceptionFromDispute](/reference/lod-10/exception-from-dispute) | A Composite containing details of one or more RightShares that are confirmed and hence excluded from the exceptions. |
+
+## Used in
+
+- [CatalogTransferListForConfirmation](/reference/lod-10/catalog-transfer-list-for-confirmation) → `CatalogTransferException`

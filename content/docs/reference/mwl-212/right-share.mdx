@@ -1,0 +1,56 @@
+---
+title: "RightShare"
+description: "A ddex:Composite containing details of a ddex:RightShare."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:RightShare.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `RightShareId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers for the ddexC:RightShare. |
+| `RightShareReference` | 1 | Required | ID matching `S[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the ddexC:RightShare within the ddex:Release which contains it. This is a ddex:LocalRightShareAnchor starting with the letter S. |
+| `RightShareCreationReferenceList` | 0–1 | Optional | RightShareCreationReferenceList | A ddex:Composite containing details of one or more ddex:Creations contained in the ddexC:RightShare. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddexC:RightShare applies (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:ExcludedTerritory shall be present, but not both. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | TerritoryCode | A ddex:Territory to which the ddexC:RightShare does not apply (represented by an ISO 3166-1 iso3166a2:TerritoryCode). Either this ddex:Element or ddex:Territory shall be present, but not both. |
+| `RightsType` | 0–n | Optional, repeatable | RightsType | A ddex:Type of ddex:Right covered by the ddexC:RightShare. One of the ddex:Elements RightsType and ddex:UseType must be present. The RightsType is defined according to the jurisdiction of the ddex:Territory indicated in the iso3166a2:TerritoryCode ddex:XmlAttribute. |
+| `UseType` | 0–n | Optional, repeatable | UseType | A ddex:Composite containing details of a nature of a ddex:Service, or a ddex:Release, as used by a ddex:Consumer. One of the ddex:Elements RightsType and ddex:UseType must be present. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | UserInterfaceType | A ddex:Composite containing details of a physical interface by which a ddex:Consumer uses a ddex:Service or ddex:Release. |
+| `DistributionChannelType` | 0–n | Optional, repeatable | DistributionChannelType | A ddex:Composite containing details of a distribution channel used to disseminate a ddex:Service or ddex:Release to a ddex:Consumer. |
+| `CarrierType` | 0–n | Optional, repeatable | CarrierType | A ddex:Composite containing details of a ddex:Carrier. |
+| `CommercialModelType` | 0–n | Optional, repeatable | CommercialModelType | A ddex:Composite containing details of the fundamental business model which applies (e.g. ddex:SubscriptionModel and ddex:PayAsYouGoModel). The ddex:CommercialModelType indicates how the ddex:Consumer pays for the ddex:Service or ddex:Release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+| `RightsController` | 0–n | Optional, repeatable | RightsController | A ddex:Composite containing details of a ddex:RightsController of Rights in a ddex:Creation. |
+| `ValidityPeriod` | 1 | Required | Period | A ddex:Composite containing details about the ddex:Period of ddex:Time for which the ddexC:RightShare is valid. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddex:RightSharePercentage is unknown (=True) or not (=False). |
+| ↳ `RightSharePercentage` | 0–1 | Optional | string | The share of the licensed Rights owned by the ddex:RightsController. ddexC:RightShare information is given as a xs:decimal value (e.g. '0.125' represents 12.5%) or as a fraction (e.g. '1/8' represents 12.5%). |
+| `TariffReference` | 0–1 | Optional | TariffReference | A ddex:Composite containing details of a ddex:Reference to a ddex:TextDocument containing details of a ddex:Tariff (in the form of an ddex:Identifier, ddex:Name or ddex:Description) that is to be applied to the ddexC:RightShare. |
+| `LicenseStatus` | 0–1 | Optional | LicenseStatus | The legal status of a ddex:License for the ddexC:RightShare. |
+| `HasFirstLicenseRefusal` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether a ddex:RightsController retains the right of refusal regarding the granting of the first licence for creating a ddex:SoundRecording of a Musical ddex:Work (=True) or not (=False). |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `IsAssumedPublicDomainWork` | 1 | Required | boolean (`true` / `false`) | A ddex:Flag indicating whether the ddex:MessageSender assumes that the ddex:Work is in the ddex:PublicDomain (=Yes) or not (=No) for the specified ddex:Territory. |
+| ↳ `AssumedDateOfTransitionIntoPublicDomain` | 1 | Required | date (`YYYY-MM-DD`) | The Date at which the the ddex:MessageSender assumes that the ddex:Work will be in the ddex:PublicDomain (in ISO 8601:2004 format: YYYY-MM-DD). |
+| `IsBestKnowledge` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether the ddex:RightShare description is provided as best knowledge by ddex:MessageSender (=Yes) or not (=No) in order to help the ddex:MessageRecipient in its licensing activities. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `HasRightsInDispute` | 1 | Required | boolean (`true` / `false`) | A ddex:Flag indicating whether some rights in a ddex:Creation are in dispute as to ownership and/or share percentage (=True) or not (=False). |
+| ↳ `RightShareRightShareReference` | 1–n | Required, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the ddexC:RightShare as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the ddex:RightShare ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided ddex:RightShare data with the now provided data. |
+
+## Used in
+
+- [RightShareList](/reference/mwl-212/right-share-list) → `RightShare`

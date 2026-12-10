@@ -1,0 +1,53 @@
+---
+title: "SoundRecordingDetailsByTerritory"
+description: "A Composite containing details of Descriptors and other attributes of a SoundRecording which may vary according to Territory of release."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of Descriptors and other attributes of a SoundRecording which may vary according to Territory of release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | A Territory to which the SoundRecording details apply. Either this Element or ExcludedTerritory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | A Territory to which the SoundRecording details do not apply. Either this Element or Territory shall be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/mlc-141/title) | A Composite containing details of a Title of the SoundRecording. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/mlc-141/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/mlc-141/artist) | A Composite containing details of a DisplayArtist for the SoundRecording. A DisplayArtist may be described through Name, Identifier and Roles. |
+| `DisplayConductor` | 0–n | Optional, repeatable | [DetailedArtist](/reference/mlc-141/detailed-artist) | A Composite containing details of a DisplayConductor for the SoundRecording. A DisplayConductor may be described through Name, Identifier and Roles. |
+| `DisplayComposer` | 0–n | Optional, repeatable | [DetailedArtist](/reference/mlc-141/detailed-artist) | A Composite containing details of a DisplayComposer for the SoundRecording. A DisplayComposer may be described through Name, Identifier and Roles. |
+| `PerformingContributor` | 0–n | Optional, repeatable | [PerformingContributor](/reference/mlc-141/performing-contributor) | A Composite containing details of a performing Contributor to the SoundRecording, as defined in the International Treaties. While there is a semantic difference between a performing and a non-performing Contributor, some MLCs may classify a specific contribution as one while other MLCs may classify the same contribution as the other. Therefore, it is necessary to carry some of the attributes specific to performances (esp. the flags) on both composites while in theory they make no sense for non-performing contributions. |
+| `OtherContributor` | 0–n | Optional, repeatable | [OtherContributor](/reference/mlc-141/other-contributor) | A Composite containing details of a Contributor that is not a performing Contributor to the SoundRecording, according to the International Treaties. While there is a semantic difference between a performing and a non-performing Contributor, some MLCs may classify a specific contribution as one while other MLCs may classify the same contribution as the other. Therefore, it is necessary to carry some of the attributes specific to performances (esp. the flags) on both composites while in theory they make no sense for non-performing contributions. |
+| `LabelName` | 0–n | Optional, repeatable | [LabelName](/reference/mlc-141/label-name) | A Composite containing the Name of the primary releasing Label (not the original one) under which this SoundRecording is marketed. The use of multiple LabelNames is discouraged unless used to communicate LabelNames in different languages and/or scripts. This field is solely for matching and not to signal rights claims. |
+| `ResourceReleaseDate` | 0–1 | Optional | [EventDateWithTerritoryCode](/reference/mlc-141/event-date-with-territory-code) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `OriginalResourceReleaseDate` | 0–n | Optional, repeatable | [EventDateWithTerritoryCode](/reference/mlc-141/event-date-with-territory-code) | A Composite containing details of the Date and Place of the Event in which the SoundRecording was originally published, whether for physical or electronic/online distribution. This is a string with the syntax YYYY\[-MM\[-DD\]\]. If one OriginalResourceReleaseDate is specified, the TerritoryCode attribute is not mandatory, but if more than one OriginalResourceReleaseDate is provided, all of these need to have a TerritoryCode attribute. |
+| `PLine` | 0–n | Optional, repeatable | [PLine](/reference/mlc-141/p-line) | A Composite containing details of the PLine for the SoundRecording. |
+| `Licensor` | 0–1 | Optional | [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Composite containing details of the Party granting the permission for Usage. |
+| `RightsController` | 1–n | Required, repeatable | [RightsController](/reference/mlc-141/rights-controller) | A Composite containing details of RightsController of Rights in the SoundRecording. |
+| `CourtesyLine` | 0–1 | Optional | [CourtesyLine](/reference/mlc-141/courtesy-line) | A Composite containing an Annotation which acknowledges record companies and/or other Parties giving permission for guests Artists or others featured on the SoundRecording. |
+| `SequenceNumber` | 0–1 | Optional | string | The number indicating the order of the SoundRecording in a group of SoundRecordings in a Release. |
+| `HostSoundCarrier` | 0–n | Optional, repeatable | [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) | A Composite containing details of a HostSoundCarrier on which the SoundRecording appears (e.g., the CD on which it was originally released). This Composite exists in the Release Notification Message Suite Standard, to support the identification and matching of SoundRecording information. |
+| `MarketingComment` | 0–1 | Optional | [Comment](/reference/mlc-141/comment) | A Composite containing a Comment about the promotion and marketing of the SoundRecording. |
+| `Genre` | 0–n | Optional, repeatable | [GenreWithClassical](/reference/mlc-141/genre-with-classical) | A Composite containing details of a Genre to which the SoundRecording belongs. |
+| `ParentalWarningType` | 0–n | Optional, repeatable | [ParentalWarningType](/reference/mlc-141/parental-warning-type) | A Composite containing details of the classification of the SoundRecording according to advice which it carries about the level of explicitness or offensiveness of its content. |
+| `AvRating` | 0–n | Optional, repeatable | [AvRating](/reference/mlc-141/av-rating) | A Composite containing details of a rating for the SoundRecording. |
+| `FulfillmentDate` | 0–1 | Optional | [FulfillmentDate](/reference/mlc-141/fulfillment-date) | A Composite containing details of a FulfillmentDate. |
+| `GoverningAgreementType` | 0–1 | Optional | [GoverningAgreementType](/reference/mlc-141/governing-agreement-type) | A Composite containing details of a Type of an agreement that covers the making of the SoundRecording. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the SoundRecordingDetailsByTerritory as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecording](/reference/mlc-141/sound-recording) → `SoundRecordingDetailsByTerritory`
+- [Video](/reference/mlc-141/video) → `VideoDetailsByTerritory`

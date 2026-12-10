@@ -1,0 +1,30 @@
+---
+title: "Name"
+description: "A Composite containing details of a Name."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of a Name.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Name as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. A list of common language/script combinations has been published in the Language Metadata Table (LMT) at [https://www.mesaonline.org/lmt](https://www.mesaonline.org/lmt) by the Media & Entertainment Services Alliance. Other language/script combinations allowed by IETF RfC 5646 are also valid. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [MessagingParty](/reference/rdr-c-11/messaging-party) → `TradingName`
+- [PartyName](/reference/rdr-c-11/party-name) → `AbbreviatedName`
+- [PartyName](/reference/rdr-c-11/party-name) → `FullName`
+- [PartyName](/reference/rdr-c-11/party-name) → `FullNameIndexed`
+- [PartyName](/reference/rdr-c-11/party-name) → `KeyName`
+- [PartyName](/reference/rdr-c-11/party-name) → `NamesAfterKeyName`
+- [PartyName](/reference/rdr-c-11/party-name) → `NamesBeforeKeyName`

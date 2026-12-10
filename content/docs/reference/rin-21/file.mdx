@@ -1,0 +1,30 @@
+---
+title: "File"
+description: "A Composite containing details of a File."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of a File.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FileId` | 0–n | Optional, repeatable | [FileId](/reference/rin-21/file-id) | A Composite containing details of FileIds. |
+| `FileReference` | 1 | Required | ID matching `F[\d\-_a-zA-Z]+` | The Identifier (specific to the File) of the File. This is a LocalFileAnchor starting with the letter F. |
+| `FileType` | 1 | Required | [FileType](/reference/allowed-values/file-type) (allowed values) | The Type of File. |
+| `URI` | 0–1 | Optional | string | A URI of the File (this can be a URL or another type of Identifier using a scheme identifier, e.g. http or ftp, as defined in RFC 3986). |
+| `HashSum` | 0–1 | Optional | [DetailedHashSum](/reference/rin-21/detailed-hash-sum) | A Composite containing a HashSum of the File and information about the algorithm with which it has been generated. |
+| `Size` | 0–1 | Optional | decimal number | The Size of the File in bytes. |
+| `BitDepth` | 0–1 | Optional | integer | The BitDepth of the File. |
+| `SamplingRate` | 0–1 | Optional | decimal number | The sample rate of the File in kHz. |
+| `Comment` | 0–1 | Optional | [Comment](/reference/rin-21/comment) | A Composite containing a human-readable Comment about the File. |
+
+## Used in
+
+- [FileList](/reference/rin-21/file-list) → `File`

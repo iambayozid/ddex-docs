@@ -1,0 +1,54 @@
+---
+title: "Video"
+description: "A ddex:Composite containing details of a ddex:Video."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a ddex:Video.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `VideoType` | 0–1 | Optional | VideoType | A ddex:Composite containing details of the ddex:Type of the mwl:Video. |
+| `IsArtistRelated` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is related to an ddex:Artist (=True) or not (=False). |
+| `VideoId` | 0–n | Optional, repeatable | VideoId | A ddex:Composite containing details of an ddex:Identifier of the mwl:Video. |
+| `IndirectVideoId` | 0–n | Optional, repeatable | MusicalWorkId | A ddex:Composite containing details of a ddex:MusicalWorkId of a ddex:MusicalWork used in the mwl:Video. |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The ddex:Identifier (specific to the ddex:Message) of the mwl:Video within the ddex:Release which contains it. This is a ddex:LocalResourceAnchor starting with the letter A. |
+| `VideoCueSheetReferenceList` | 0–1 | Optional | VideoCueSheetReferenceList |  |
+| `ReferenceTitle` | 1 | Required | ReferenceTitle | A ddex:Composite containing details of the ddex:ReferenceTitle of the mwl:Video. |
+| `Title` | 0–n | Optional, repeatable | Title | A ddex:Composite containing details of a ddex:Title of the mwl:Video. |
+| `InstrumentationDescription` | 0–1 | Optional | Description | A ddex:Composite containing a ddex:Description of the ddex:Type of instrumentation of the MusicalWork(s) in the mwl:Video. |
+| `IsMedley` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether a ddex:Work used in the ddex:Video is a ddex:Medley (=True) or not (=False). |
+| `IsPotpourri` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is a ddex:Potpourri (=True) or not (=False). |
+| `IsInstrumental` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is instrumental (=True) or not (=False). |
+| `IsBackground` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is used as background to other audio or audiovisual material (=True) or not (=False). |
+| `IsHiddenResource` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is hidden in some way from the ddex:Consumer (=True) or not (=False). |
+| `IsBonusResource` | 0–1 | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video is additional to those on the original ddex:Release of which this is a ddex:Version (=True) or not (=False). |
+| `PerformerInformationRequired` | 0–1 | Optional | boolean (`true` / `false`) | A ddex:Flag indicating whether performer information is required (=True) or not (=False) when communicating details of the ern:Video. |
+| `LanguageOfPerformance` | 0–n | Optional, repeatable | LanguageCode | The ddex:Language of the ddex:Performance recorded in the mwl:Video (represented by an ISO 639-2 iso639a2:LanguageCode). |
+| `Duration` | 1 | Required | duration (ISO 8601, e.g. `PT3M25S`) | The ddex:Duration of the mwl:Video (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). |
+| `RightsAgreementId` | 0–1 | Optional | RightsAgreementId | A ddex:Composite containing details of ddex:Identifiers of a ddex:License, ddex:Claim, ddex:RightShare or contract for the MusicalWork(s) used in the mwl:Video. |
+| `VideoCollectionReferenceList` | 0–1 | Optional | SoundRecordingCollectionReferenceList | A ddex:Composite containing details of one or more ddex:Collections. The referenced ddex:Collection has to be of ddex:CollectionType ddex:VideoChapter. |
+| `ResourceMusicalWorkReferenceList` | 0–1 | Optional | ResourceMusicalWorkReferenceList | A ddex:Composite containing details of one or more ddex:MusicalWorks contained in the mwl:Video. |
+| `ResourceContainedResourceReferenceList` | 0–1 | Optional | ResourceContainedResourceReferenceList | A ddex:Composite containing details of ddex:ResourceContainedResourceReferences referring to a ddex:Resource that is contained in the current mwl:Video. |
+| `CreationDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the mwl:Video was created. |
+| `MasteredDate` | 0–1 | Optional | EventDate | A ddex:Composite containing details of the Date and ddex:Place of the ddex:Event in which the mwl:Video was originally mastered (either in analogue or digital form). |
+| `VideoDetailsByTerritory` | 1–n | Required, repeatable | VideoDetailsByTerritory | A ddex:Composite containing details of ddex:Descriptors and other attributes of the mwl:Video which may vary according to ddex:Territory of release. |
+| `MusicalWorkRightsClaimType` | 0–n | Optional, repeatable | MusicalWorkRightsClaimType | A ddex:Type of the ddex:RightsClaim related to a ddex:MusicalWork. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:Video as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@IsUpdated` | Optional | boolean (`true` / `false`) | The ddex:Flag indicating whether the mwl:Video ddex:Element was updated (=True) or not (=False). The ddex:Flag may only be used when the ddex:UpdateIndicator is set to ddex:UpdateMessage. When this ddex:Boolean ddex:Flag is set to true, the ddex:MessageRecipient is expected to replace any previously provided mwl:Video data with the now provided data. |
+
+## Used in
+
+- [ResourceList](/reference/mwl-212/resource-list) → `Video`

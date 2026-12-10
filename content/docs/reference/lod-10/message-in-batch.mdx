@@ -1,0 +1,27 @@
+---
+title: "MessageInBatch"
+description: "A Composite containing details of a Message in a Batch."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a Message in a Batch.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageType` | 1 | Required | [MessageType](/reference/allowed-values/message-type) (allowed values) | The Type of Message. |
+| `MessageId` | 1 | Required | string | An Identifier of the Message. |
+| `URL` | 1 | Required | string | A URL of the Message. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `HashSum` | 1 | Required | [HashSum](/reference/lod-10/hash-sum) | A Composite containing a HashSum of the File and information about the algorithm with which it has been generated. |
+| ↳ `Signature` | 1 | Required | string | A digital signature in accordance with DDEX-DSIG. |
+
+## Used in
+
+- [ManifestMessage](/reference/lod-10/manifest-message) → `MessageInBatch`

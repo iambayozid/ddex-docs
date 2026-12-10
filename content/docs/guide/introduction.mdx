@@ -1,0 +1,50 @@
+---
+title: Introduction
+description: DDEX explained for developers. This guide is unofficial and written in plain language.
+---
+
+DDEX (Digital Data Exchange) is the set of message formats the music industry uses to move data between companies. Labels use it to send releases to Spotify and Apple Music. Services use it to report plays back to labels and publishers. Publishers use it to tell everyone who owns which share of a song.
+
+The official documentation is complete, but it is hard to use. It is spread across about 40 spec sites, a knowledge base with hundreds of articles, and XSD files with thousands of definitions. This site puts all of that into one place, written for the developer who has to build the integration.
+
+<Callout type="warn" title="Unofficial">
+This site is not published or endorsed by DDEX. The official standards at [ddex.net](https://ddex.net) and the [DDEX Knowledge Base](https://kb.ddex.net) are the source of truth. Where this guide gives advice, it follows DDEX's own published best practice. When a business partner's delivery spec disagrees with this guide, follow the partner's spec.
+</Callout>
+
+## How this site is organised
+
+<Cards>
+  <Card title="Guide" href="/guide/which-standard">
+    The basics that apply to every standard: the data model, identifiers, dates, territories, versions, validation and licensing.
+  </Card>
+  <Card title="ERN: release delivery" href="/ern/overview">
+    The standard most developers need first. It covers every section and every common tag, when to use or skip each one, and how each choice affects the release on the store.
+  </Card>
+  <Card title="Other standards" href="/standards/overview">
+    MEAD, PIE, RIN, DSR sales reports, CDM, MWN, MWL, LoD, BWARM, RDR, ECM, AR, LRAW, Catalogue Transfer and NFT, each explained.
+  </Card>
+  <Card title="Reference" href="/reference/overview">
+    Every message, composite, element, attribute and allowed value of every current DDEX XML standard, generated from the official XSDs.
+  </Card>
+</Cards>
+
+## The five-minute version
+
+1. **DDEX defines messages, not APIs.** A message is an XML file (or a tab-separated file for sales reports) that one company puts somewhere the other company can collect it: an SFTP server, a cloud bucket or a web-service feed.
+2. **Each standard covers one business process.** Delivering releases is [ERN](/ern/overview). Reporting sales is [DSR](/standards/dsr). Describing songwriting shares is [MWN](/standards/mwn). See [Which standard do I need?](/guide/which-standard).
+3. **Messages are statements of truth.** Every release message replaces everything you said before about that release. You never send a diff. See [Statements of truth](/guide/concepts/statements-of-truth).
+4. **Most fields use controlled vocabularies.** Values such as `PermanentDownload`, `MainArtist` and `Explicit` come from DDEX's [allowed value sets](/guide/concepts/allowed-value-sets).
+5. **The XSD is only the minimum.** A message that passes schema validation can still be rejected. *Release profiles* and each partner's own rules add more requirements. See [Validation](/guide/validation).
+6. **You need a free licence and a DPID.** Each company that sends or receives DDEX messages registers with DDEX and gets a DDEX Party ID. See [Licensing & DPID](/guide/licensing).
+
+## Conventions used on this site
+
+| Symbol | Meaning |
+| --- | --- |
+| `TagName` | An XML element or attribute name, exactly as it appears in the message. |
+| **Required** | The XSD or the release profile says you must send it. |
+| **Contractually required** | The XSD allows you to leave it out, but recipients expect it in practice. |
+| 💡 | A practical tip that is not part of the formal standard. |
+| ⚠️ | A mistake that commonly gets deliveries rejected or makes releases display wrongly. |
+
+Unless a page says otherwise, examples use **ERN 4.3.2** (the latest ERN) and **AVS version 12** (the latest allowed-value-set file).

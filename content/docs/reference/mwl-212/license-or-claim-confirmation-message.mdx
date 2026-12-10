@@ -1,0 +1,39 @@
+---
+title: "LicenseOrClaimConfirmationMessage"
+description: "A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys that a ddex:Licensee confirms or rejects a ddex:License or ddex:Claim received from a…"
+---
+
+**MWL 2.1.2** · Message · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Message in the Musical Work Licensing Message Suite Standard, which conveys that a ddex:Licensee confirms or rejects a ddex:License or ddex:Claim received from a ddex:Licensor.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | MessageHeader | The MessageHeader for the mwl:LicenseOrClaimConfirmationMessage. |
+| `UpdateIndicator` | 1 | Required | UpdateIndicator | The indicator which distinguishes whether the ddex:Message contains original data or updates to previously sent data. |
+| `ConfirmedLicenseOrClaimList` | 0–1 | Optional | [LicenseOrClaimList](/reference/mwl-212/license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are confirmed. |
+| `PendingLicenseOrClaimList` | 0–1 | Optional | [LicenseOrClaimList](/reference/mwl-212/license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are pending. |
+| `RejectedLicenseOrClaimList` | 0–1 | Optional | [RejectedLicenseOrClaimList](/reference/mwl-212/rejected-license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are rejected. |
+| `LicenseOrClaimForNegotiationList` | 0–1 | Optional | [RejectedLicenseOrClaimList](/reference/mwl-212/rejected-license-or-claim-list) | A ddex:Composite containing details of the ddex:Licenses or ddex:Claims that are pending because the ddex:Licensee wishes to negotiate T&Cs. |
+| `WorkList` | 0–1 | Optional | [WorkList](/reference/mwl-212/work-list) | A ddex:Composite containing details of one or more ddex:Works being part of the Release(s) for which a ddex:License or ddex:Claim is rejected. |
+| `CueSheetList` | 0–1 | Optional | CueSheetList | A ddex:Composite containing details of one or more ddex:CueSheets contained in ddex:Releases for which sales data is provided in the ddex:Message. |
+| `ResourceList` | 0–1 | Optional | [ResourceList](/reference/mwl-212/resource-list) | A ddex:Composite containing details of one or more ddex:Resources being part of the Release(s) for which a ddex:License or ddex:Claim is rejected. |
+| `CollectionList` | 0–1 | Optional | CollectionList | A ddex:Composite containing details of one or more ddex:Collections contained in ddex:Releases for which sales data is provided in the ddex:Message. |
+| `ReleaseList` | 0–1 | Optional | [ReleaseList](/reference/mwl-212/release-list) | A ddex:Composite containing details of one or more ddex:Releases for which a ddex:License or ddex:Claim is rejected. |
+| `RightShareList` | 0–1 | Optional | [RightShareList](/reference/mwl-212/right-share-list) | A ddex:Composite containing details of ddex:RightShares for which a ddex:License or ddex:Claim is rejected. |
+| `LicenseOrClaimConditionList` | 0–1 | Optional | [LicenseOrClaimConditionList](/reference/mwl-212/license-or-claim-condition-list) | A ddex:Composite containing details of conditions and/or limitations for Usages for which a ddex:License or ddex:Claim is rejected. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@BusinessProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimConfirmationMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |

@@ -1,0 +1,23 @@
+---
+title: "PhysicalReturns"
+description: "A Composite containing details of physical returns."
+---
+
+**Catalogue Transfer 1.0** · Composite · namespace `http://ddex.net/xml/ct/10`
+
+> A Composite containing details of physical returns.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `PhysicalReturnsAllowed` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether physical returns are allowed (=true) or not (=false). |
+| `LatestDateForPhysicalReturns` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | A Date which is the latest one for physical returns (in ISO 8601 format: YYYY-MM-DD). |
+
+## Used in
+
+- [DealTerms](/reference/ct-10/deal-terms) → `PhysicalReturns`

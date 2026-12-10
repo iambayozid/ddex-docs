@@ -1,0 +1,28 @@
+---
+title: "DealList"
+description: "A Composite containing details of one or more Deals."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more Deals.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseDeal` | 0–n | Optional, repeatable | [ReleaseDeal](/reference/ern-383/release-deal) | A Composite containing details of one or more Deals pertaining to one or more Releases. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the DealList as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `DealList`

@@ -1,0 +1,27 @@
+---
+title: "MessageInBatch"
+description: "A Composite containing details of a Recording Data and Rights Message in a Batch."
+---
+
+**RDR-C 1.1** · Composite · namespace `http://ddex.net/xml/rdr-c/11`
+
+> A Composite containing details of a Recording Data and Rights Message in a Batch.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageType` | 1 | Required | [RdrMessageType](/reference/allowed-values/rdr-message-type) (allowed values) | The Type of Message. |
+| `MessageId` | 1 | Required | string | An Identifier of the Message. |
+| `URL` | 1 | Required | string | A URL of the Message. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `HashSum` | 1 | Required | [HashSum](/reference/rdr-c-11/hash-sum) | A Composite containing a hash sum of the File and information about the Algorithm with which it has been generated. |
+| ↳ `Signature` | 1 | Required | string | A digital signature in accordance with DDEX-DSIG. |
+
+## Used in
+
+- [ManifestMessage](/reference/rdr-c-11/manifest-message) → `MessageInBatch`

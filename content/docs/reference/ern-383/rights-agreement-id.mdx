@@ -1,0 +1,36 @@
+---
+title: "RightsAgreementId"
+description: "A Composite containing details of Identifiers of a License, Claim, RightShare or contract."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of Identifiers of a License, Claim, RightShare or contract.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MWLI` | 0–n | Optional, repeatable | string | A MusicalWork License Identifier identifying a License. If the Composite is meant to describe a Claim, RightShare or contract, then the License relates to that Claim, RightShare or contract. A MWLI comprises four parts: one of the xs:strings 'M1' or 'M2' or 'M3' or 'M4', followed by five alphanumeric characters, ten alphanumeric characters and one alphanumeric check character. |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-383/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the License, Claim, RightShare or contract. |
+
+## Used in
+
+- [HostSoundCarrier](/reference/ern-383/host-sound-carrier) → `RightsAgreementId`
+- [MIDI](/reference/ern-383/midi) → `RightsAgreementId`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `RightsAgreementId`
+- [MusicalWork](/reference/ern-383/musical-work) → `RightsAgreementId`
+- [RelatedRelease](/reference/ern-383/related-release) → `RightsAgreementId`
+- [Release](/reference/ern-383/release) → `RightsAgreementId`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `RightsAgreementId`
+- [ReleaseSummaryDetailsByTerritory](/reference/ern-383/release-summary-details-by-territory) → `RightsAgreementId`
+- [RightShare](/reference/ern-383/right-share) → `RightShareId`
+- [SheetMusic](/reference/ern-383/sheet-music) → `RightsAgreementId`
+- [SoundRecording](/reference/ern-383/sound-recording) → `RightsAgreementId`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `RightsAgreementId`
+- [Video](/reference/ern-383/video) → `RightsAgreementId`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `RightsAgreementId`

@@ -1,0 +1,47 @@
+---
+title: "OtherContributor"
+description: "A Composite containing details of the Name, Identifier and role(s) of a Contributor."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of the Name, Identifier and role(s) of a Contributor. This Composite is not used for Parties that are performing Contributors or that contribute indirectly to a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| `ContributorDelegatedUsageRights` | 0–1 | Optional | [ArtistDelegatedUsageRights](/reference/mlc-141/artist-delegated-usage-rights) | A Composite containing details of the kinds of usage for which rights have been delegated by the Contributor. |
+| `Gender` | 0–1 | Optional | [Gender](/reference/allowed-values/gender) (allowed values) | The gender of the Contributor. |
+| `Nationality` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | The nationality of the Contributor. |
+| `DateAndPlaceOfBirth` | 0–1 | Optional | [EventDate](/reference/mlc-141/event-date) | A Composite containing details of the Date and Place of birth. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `DateAndPlaceOfDeath` | 0–1 | Optional | [EventDate](/reference/mlc-141/event-date) | A Composite containing details of the Date and Place of death. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `GoverningAgreementType` | 0–1 | Optional | [GoverningAgreementType](/reference/mlc-141/governing-agreement-type) | A Composite containing details of a Type of an agreement that covers the Contributor's participation in making a SoundRecording. |
+| `ContactInformation` | 0–1 | Optional | [ContactId](/reference/mlc-141/contact-id) | A Composite containing details of contact Identifiers of the Contributor. |
+| `TerritoryOfResidency` | 0–1 | Optional | [AllTerritoryCode](/reference/mlc-141/all-territory-code) | The country of main residency of the Contributor. |
+| `Citizenship` | 0–1 | Optional | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | The country of whose citizenship the Contributor has. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/mlc-141/genre) | A Composite containing details of a typical or main Genre relating to the Contributor. |
+| `Contribution` | 0–n | Optional, repeatable | [Contribution](/reference/mlc-141/contribution) | A Composite containing details of a contribution. Each contribution must have one role in one country with one set of flags and with 0-n instruments. If multiple roles or set of flags need to be communicated, multiple contribution composites need to be used. |
+| `DisplayCredits` | 0–n | Optional, repeatable | [DisplayCredits](/reference/mlc-141/display-credits) | A Role for which the Contributor is credited. |
+| `Membership` | 0–n | Optional, repeatable | [Membership](/reference/mlc-141/membership) | A Composite containing details of a membership in a collective rights management organization. |
+| **Choose one of:** | 0–n | Optional, repeatable | | |
+| ↳ `CharacterType` | 0–1 | Optional | [CharacterType](/reference/allowed-values/character-type) (allowed values) | A Type of the Character. |
+| ↳ `Character` | 0–1 | Optional | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the Name of the role played by a Contributor. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [SoundRecordingDetailsByTerritory](/reference/mlc-141/sound-recording-details-by-territory) → `OtherContributor`

@@ -1,0 +1,46 @@
+---
+title: "SessionType"
+description: "A Type of Session."
+---
+
+**Allowed value set** · 19 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Session.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `ArtistVocals` | A Session focusing on Artist vocals. |
+| `Demo` | A Session that leads to a demo tape. |
+| `DigitalEditing` | A Session focusing on digital editing. |
+| `Editing` | A Session focusing on general editing. |
+| `LivePerformance` | A live Performance. |
+| `Mastering` | A mastering Session. |
+| `Mixing` | A mixing Session. |
+| `Overdub` | An overdub Session. |
+| `PreProduction` | A Session focusing on the pre-production of a Recording. |
+| `Preservation` | A Session in which archive engineers are doing hi-res ‘flat transfers’ from analogue to digital to preserve assets at risk. |
+| `Production` | A Session focusing on the production of a Recording. |
+| `Project` | A group of Events with a particular goal. |
+| `Recording` | A Session focusing on the recording. |
+| `Remixing` | A Session focussing on the remixing of an existing Recording. |
+| `Tracking` | A tracking Session (normally the initial Session of a recording). |
+| `Transfer` | A Session focusing on the transfer of audio from one format to another. |
+| `TransfersAndSafeties` | A Session focusing on the transfer of audio from one format to another and the creation of safety copies or master recordings. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `Vocal` | A Session focusing on Vocal Performances. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [SessionType](/reference/ern-432/session-type) | `(value)` |
+| MEAD 1.1 | [SessionType](/reference/mead-11/session-type) | `(value)` |
+| RIN 2.1 | [Session](/reference/rin-21/session) | `SessionType` |

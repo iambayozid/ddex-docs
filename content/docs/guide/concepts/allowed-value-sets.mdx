@@ -1,0 +1,76 @@
+---
+title: Allowed value sets
+description: DDEX code lists, the AvsVersionId attribute, UserDefined values and how to extend values safely.
+---
+
+Many DDEX fields take a value from a **controlled list**. DDEX calls these *allowed value sets* (AVS); elsewhere they are known as code lists or enums. Examples:
+
+| Field | Some allowed values |
+| --- | --- |
+| [`UseType`](/reference/allowed-values/use-type) | `PermanentDownload`, `OnDemandStream`, `NonInteractiveStream`, `ConditionalDownload` |
+| [`CommercialModelType`](/reference/allowed-values/commercial-model-type) | `PayAsYouGoModel`, `SubscriptionModel`, `AdvertisementSupportedModel` |
+| [`DisplayArtistRole`](/reference/allowed-values/display-artist-role) | `MainArtist`, `FeaturedArtist`, `Brand` |
+| [`ParentalWarningType`](/reference/allowed-values/parental-warning-type) | `Explicit`, `NotExplicit`, `ExplicitContentEdited`, `Unknown` |
+| [`ReleaseType`](/reference/allowed-values/release-type) | `Album`, `Single`, `EP`, `VideoSingle`, `DjMix`, `Playlist` |
+
+Each value has a precise definition, so sender and recipient mean the same thing. `TerritoryCode` `DE` means Germany and nothing else. The [Allowed values reference](/reference/allowed-values) lists all 291 sets with their definitions and the places they are used.
+
+## One shared AVS file, with a version
+
+All current DDEX XML standards import a single file:
+
+```text
+Namespace:  http://ddex.net/xml/allowed-value-sets
+Location:   http://ddex.net/xml/allowed-value-sets/allowed-value-sets.xsd
+Prefix:     avs:
+```
+
+The file carries a version number, and every message must say which version it was built against:
+
+```xml
+<ern:NewReleaseMessage … AvsVersionId="12" LanguageAndScriptCode="en">
+```
+
+New AVS versions *add* values. This lets DDEX publish new codes (a new role, a new territory, a new release type) without publishing a new version of each message standard. If a partner's validator uses an older AVS file, a value from a newer AVS version will fail validation. Agree the AVS version with each partner.
+
+<Callout type="info" title="Older standards">
+ERN 3.x and other older standards used a per-standard AVS file such as `avs411.xsd` or `avs.xsd`. Those files kept the generic namespace `http://ddex.net/xml/avs/avs` and had no `AvsVersionId`. If you maintain ERN 3, keep the matching AVS file next to the schema.
+</Callout>
+
+## UserDefined values
+
+When no listed value fits, use the value `UserDefined` and put your own term in the `UserDefinedValue` attribute. Use `Namespace` to say whose term it is, normally your DPID:
+
+```xml
+<UseType UserDefinedValue="AccessOnMondays" Namespace="PADPIDA2014120301U">UserDefined</UseType>
+```
+
+<Callout type="warn" title="⚠️ User-defined values hurt compatibility">
+A recipient cannot know what your term means unless you have agreed it with them in advance. Many recipients silently ignore user-defined values. A user-defined `UseType` in a deal may simply mean the deal does nothing. Use these values only after agreeing them with the partner, and ask DDEX to add the value to the official list.
+</Callout>
+
+## Specialising a DDEX value (preferred over pure user-defined)
+
+If your term is a *more specific kind* of an existing value, send the DDEX value as the element content and your term as the attribute. Recipients that do not know your term still understand the general value:
+
+```xml
+<!-- A bell lyre is a kind of glockenspiel -->
+<InstrumentType UserDefinedValue="BellLyre" Namespace="PADPIDA2014120301U">Glockenspiel</InstrumentType>
+```
+
+The order of preference is:
+
+1. The DDEX value.
+2. A specialised DDEX value.
+3. `UserDefined`.
+
+## Values to stop using
+
+Some values remain in the list for backwards compatibility but are deprecated in practice:
+
+| Field | Avoid | Use instead |
+| --- | --- | --- |
+| `DisplayArtistRole` | `Artist` | `MainArtist` |
+| `ParentalWarningType` | `NoAdviceAvailable` | `Unknown` |
+| `UseType` | A parent *and* its child together (for example `Stream` + `OnDemandStream`) | Just one of them. Prefer the parent. See [Use types](/ern/deals/commercial-models). |
+| `TerritoryCode` | CISAC TIS numeric codes in ERN | ISO 3166-1 alpha-2 codes or `Worldwide` |

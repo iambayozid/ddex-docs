@@ -1,0 +1,30 @@
+---
+title: "SoundRecording"
+description: "A Composite containing details of a SoundRecording."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a SoundRecording.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceReference` | 1 | Required | ID matching `A[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the SoundRecording within the Release which contains it. This is a LocalResourceAnchor starting with the letter A. |
+| `SoundRecordingId` | 1 | Required | [SoundRecordingId](/reference/mwl-us-101/sound-recording-id) | A Composite containing details of SoundRecordingIds. |
+| `Title` | 1 | Required | [ReferenceTitle](/reference/mwl-us-101/reference-title) | A Composite containing details of the ReferenceTitle of the SoundRecording. |
+| `DisambiguationDescription` | 0–1 | Optional | string | A Description that contains information for disambiguating Resources. |
+| `DisplayArtistName` | 0–1 | Optional | [DisplayArtistName](/reference/mwl-us-101/display-artist-name) | A Composite containing the Name to be used by a DSP when presenting Artist details of the Resource to a Consumer. A Resource-level DisplayArtistName shall only be provided if it differs from the DisplayArtistName for a Release that contains the Resource and is communicated in the same XML message. |
+| `Label` | 0–n | Optional, repeatable | [Label](/reference/mwl-us-101/label) | A Composite containing a Label under which the Release is to be marketed. |
+| `ResourceMusicalWorkReferenceList` | 1 | Required | [ResourceMusicalWorkReferenceList](/reference/mwl-us-101/resource-musical-work-reference-list) | A Composite containing details of one or more MusicalWorks contained in the SoundRecording. |
+| `PLine` | 0–1 | Optional | [PLineWithTerritory](/reference/mwl-us-101/p-line-with-territory) | A Composite containing details of the PLine for the SoundRecording. |
+| `Duration` | 0–1 | Optional | duration (ISO 8601, e.g. `PT3M25S`) | The Duration of the SoundRecording (using the ISO 8601:2004 PT\[\[hhH\]mmM\]ssS format, where lower case characters indicate variables, upper case characters are part of the xs:string, e.g. one hour, two minutes and three seconds would be PT1H2M3S). The seconds section ss may include fractions (e.g. one minute and 30.5 seconds would be PT1M30.5S). |
+
+## Used in
+
+- [ResourceList](/reference/mwl-us-101/resource-list) → `SoundRecording`

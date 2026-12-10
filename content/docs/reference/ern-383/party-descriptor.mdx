@@ -1,0 +1,28 @@
+---
+title: "PartyDescriptor"
+description: "A Composite containing details of a Party."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Party. Parties are typically described through Names and/or Identifiers.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+
+## Used in
+
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `TransferringFrom`
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `TransferringTo`
+- [Membership](/reference/ern-383/membership) → `Organization`
+- [SocietyAffiliation](/reference/ern-383/society-affiliation) → `MusicRightsSociety`

@@ -1,0 +1,29 @@
+---
+title: "ManifestMessage"
+description: "A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage) that is sent to document the cloud-based file transfer of a batch of Release Notification Messages,…"
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Message · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Message in the ERN Standard (Part 3: Choreography for Cloud-based Storage) that is sent to document the cloud-based file transfer of a batch of Release Notification Messages, potentially accompanied by Resource or Release files.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | [FtpMessageHeader](/reference/ern-c-sftp-181/ftp-message-header) | The MessageHeader for the ManifestMessage. |
+| `IsTestFlag` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the Message is a TestMessage (=true) or a LiveMessage (=false). |
+| `RootDirectory` | 1 | Required | string | An Identifier of the root directory of all Messages in the batch communicated through the ManifestMessage. |
+| `NumberOfMessages` | 1 | Required | integer | The number of Messages in the batch communicated through the ManifestMessage. |
+| `MessageInBatch` | 1–n | Required, repeatable | [ErnMessageInBatch](/reference/ern-c-sftp-181/ern-message-in-batch) | A Composite containing details of a Release Notification Message in the batch. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageVersionId` | Required | string | The Version of the Message. This is represented in an XML schema as an XML Attribute. |
+| `@AvsVersionId` | Required | string | The Identifier of the Version of the AllowedValueSets used for the Message. This is represented in an XML schema as an XML Attribute. |

@@ -1,0 +1,14 @@
+{
+  "title": "MWL 2.1.2",
+  "pages": [
+    "index",
+    "LicenseOrClaimRequestMessage",
+    "LicenseOrClaimRequestCancellationMessage",
+    "LicenseOrClaimMessage",
+    "LicenseOrClaimConfirmationMessage",
+    "LicensingProcessStatusRequestMessage",
+    "LicensingProcessStatusMessage",
+    "LicensingInformationRequestMessage",
+    "LicenseOrClaimRevocationMessage"
+  ]
+}

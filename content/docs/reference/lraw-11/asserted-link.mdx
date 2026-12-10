@@ -1,0 +1,29 @@
+---
+title: "AssertedLink"
+description: "A Composite containing details of a link between a SoundRecording and one or more MusicalWorks that it uses."
+---
+
+**LRAW 1.1** · Composite · namespace `http://ddex.net/xml/lraw/11`
+
+> A Composite containing details of a link between a SoundRecording and one or more MusicalWorks that it uses.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LinkId` | 1 | Required | [LinkId](/reference/lraw-11/link-id) | A Composite containing details of Identifiers of the link. |
+| `LinkRequestId` | 0–1 | Optional | string | An Identifier of a link request relating to the asserted link. |
+| `Assertion` | 1–n | Required, repeatable | [Assertion](/reference/lraw-11/assertion) | A Composite containing details of an assertion about the link between the SoundRecording and one or more MusicalWorks that it uses. |
+| `ResourceWorkRelationshipType` | 0–1 | Optional | [ResourceWorkRelationshipType](/reference/allowed-values/resource-work-relationship-type) (allowed values) | A Type of the relationship between the Resource and the work(s). If the Resource is a MultipleWorkResource (e.g. it contains samples, it is a medley or an interpellation), more than one MusicalWork may be specified. |
+| **Choose one of:** | 0–1 | Optional | | |
+| ↳ `SoundRecording` | 1 | Required | [SoundRecording](/reference/lraw-11/sound-recording) | A Composite containing details of the SoundRecording for which the link to the MusicalWorks is asserted. |
+| ↳ `Video` | 1 | Required | [Video](/reference/lraw-11/video) | A Composite containing details of the Video for which the link to the MusicalWorks is asserted. |
+| `MusicalWork` | 0–n | Optional, repeatable | [MusicalWork](/reference/lraw-11/musical-work) | A Composite containing details of a MusicalWork used by the SoundRecording. |
+
+## Used in
+
+- [LinkResourceAndWorkMessage](/reference/lraw-11/link-resource-and-work-message) → `AssertedLink`

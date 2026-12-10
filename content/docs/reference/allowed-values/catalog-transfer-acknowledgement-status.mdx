@@ -1,0 +1,23 @@
+---
+title: "CatalogTransferAcknowledgementStatus"
+description: "A Status for an Acknowledgement of a CatalogTransfer."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Status for an Acknowledgement of a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Error` | A Status reporting that a File has been downloaded and that an Error has been found. |
+| `FileReceived` | A Status reporting that a File has been downloaded, but not checked for compliance. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| Catalogue Transfer 1.0 | [AcknowledgementMessage](/reference/ct-10/acknowledgement-message) | `Status` |

@@ -1,0 +1,30 @@
+---
+title: "LicenseOrClaimConditionList"
+description: "A ddex:Composite containing details of a list of conditions and/or limitations for Usages."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing details of a list of conditions and/or limitations for Usages.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimCondition` | 1–n | Required, repeatable | [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) | A ddex:Composite containing details of conditions and/or limitations for Usages. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:LicenseOrClaimConditionList as defined in IETF RfC 4646. The default is the same as indicated for the containing composite. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |
+
+## Used in
+
+- [LicenseOrClaimConfirmationMessage](/reference/mwl-212/license-or-claim-confirmation-message) → `LicenseOrClaimConditionList`
+- [LicenseOrClaimMessage](/reference/mwl-212/license-or-claim-message) → `LicenseOrClaimConditionList`
+- [LicenseOrClaimRequestMessage](/reference/mwl-212/license-or-claim-request-message) → `LicenseOrClaimConditionList`

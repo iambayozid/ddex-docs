@@ -1,0 +1,36 @@
+---
+title: "BinaryDataType"
+description: "A Format of a fingerprint."
+---
+
+**Allowed value set** · 2 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Format of a fingerprint.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Binary64` | Base64-encoded binary data. |
+| `HexBinary` | Hexadecimal-encoded binary data. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 3.8.3 | [Fingerprint](/reference/ern-383/fingerprint) | `FingerprintDataType` |
+| ERN 3.8.3 | [HashSum](/reference/ern-383/hash-sum) | `HashSumDataType` |
+| ERN 4.3.2 | [DetailedHashSum](/reference/ern-432/detailed-hash-sum) | `DataType` |
+| ERN 4.3.2 | [Fingerprint](/reference/ern-432/fingerprint) | `DataType` |
+| ERN Choreography (cloud/SFTP) 1.8.1 | [HashSum](/reference/ern-c-sftp-181/hash-sum) | `HashSumDataType` |
+| US Letters of Direction 1.0 | [HashSum](/reference/lod-10/hash-sum) | `HashSumDataType` |
+| MEAD 1.1 | [DetailedHashSum](/reference/mead-11/detailed-hash-sum) | `DataType` |
+| MLC 1.4.1 | [HashSum](/reference/mlc-141/hash-sum) | `HashSumDataType` |
+| US Musical Work Licensing Choreography 1.0.1 | [HashSum](/reference/mwl-us-101/hash-sum) | `HashSumDataType` |
+| MWN 1.3.1 (choreography) | [HashSum](/reference/mwn-131/hash-sum) | `HashSumDataType` |
+| PIE 1.0 | [DetailedHashSum](/reference/pie-10/detailed-hash-sum) | `DataType` |
+| RDR-C 1.1 | [HashSum](/reference/rdr-c-11/hash-sum) | `HashSumDataType` |
+| RIN 2.1 | [DetailedHashSum](/reference/rin-21/detailed-hash-sum) | `DataType` |
+| RIN 2.1 | [HashSum](/reference/rin-21/hash-sum) | `HashSumDataType` |

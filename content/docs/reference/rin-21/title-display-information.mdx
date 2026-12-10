@@ -1,0 +1,30 @@
+---
+title: "TitleDisplayInformation"
+description: "A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to displaying the…"
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to displaying the DisplayArtist information).
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `IsDisplayedInTitle` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the information is displayed in the Title of a Resource (=true) or not (=false). |
+| `Prefix` | 0–n | Optional, repeatable | [Prefix](/reference/rin-21/prefix) | A Descriptor that precedes the display artist name when multiple display artist names are given. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Information as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+| `@SequenceNumber` | Optional | integer | A number indicating the order of the display artist name in a group of display artist names, to allow sequencing different display artists. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [DisplayArtist](/reference/rin-21/display-artist) → `TitleDisplayInformation`

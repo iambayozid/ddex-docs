@@ -1,0 +1,22 @@
+---
+title: "CueSheetList"
+description: "A Composite containing details of one or more CueSheets."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of one or more CueSheets.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CueSheet` | 1–n | Required, repeatable | [CueSheet](/reference/ern-383/cue-sheet) | A Composite containing details of a CueSheet contained in a Resource. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `CueSheetList`

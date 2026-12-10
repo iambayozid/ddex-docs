@@ -1,0 +1,28 @@
+---
+title: "LicensingInformationRequestMessage"
+description: "A ddex:Message in the Musical Work Licensing Message Suite Standard, in which a (prospective) ddex:Licensee asks a (prospective) ddex:Licensor to provide additional information…"
+---
+
+**MWL 2.1.2** · Message · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Message in the Musical Work Licensing Message Suite Standard, in which a (prospective) ddex:Licensee asks a (prospective) ddex:Licensor to provide additional information in order to enable the (prospective) ddex:Licensee to grant a ddex:License or make a ddex:Claim.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessageHeader` | 1 | Required | MessageHeader | The MessageHeader for the mwl:LicensingInformationRequestMessage. |
+| `LicensingInformationRequestItem` | 1–n | Required, repeatable | [LicensingInformationRequestItem](/reference/mwl-212/licensing-information-request-item) | A ddex:Composite containing details of a request for additional information not previously contained in a mwl:LicenseOrClaimRequestMessage. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@MessageSchemaVersionId` | Required | string | The ddex:Identifier of the ddex:Version of the XML schema used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@BusinessProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the business profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@ReleaseProfileVersionId` | Optional | string | The ddex:Identifier of the ddex:Version of the release profile used for the ddex:Message. This is represented in an XML schema as an XML ddex:Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The ddex:Language and script for the ddex:Elements of the mwl:LicensingInformationRequestMessage as defined in IETF RfC 4646. ddex:Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML ddex:Attribute. |

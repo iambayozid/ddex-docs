@@ -1,0 +1,23 @@
+---
+title: "MessageAuditTrailEvent"
+description: "A Composite containing details of a Party handling a Message and the Time at which the handling took place."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a Party handling a Message and the Time at which the handling took place.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `MessagingPartyDescriptor` | 1 | Required | [MessagingParty](/reference/ern-383/messaging-party) | A Composite containing details of a MessagingParty. |
+| `DateTime` | 1 | Required | date-time (`YYYY-MM-DDThh:mm:ss`, add a time zone) | The DateTime at which the Message was handled by the MessagingParty (the only allowed format is ISO 8601:2004: YYYY-MM-DDThh:mm:ssTZD). |
+
+## Used in
+
+- [MessageAuditTrail](/reference/ern-383/message-audit-trail) → `MessageAuditTrailEvent`

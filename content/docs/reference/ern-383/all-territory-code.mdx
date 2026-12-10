@@ -1,0 +1,39 @@
+---
+title: "AllTerritoryCode"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IdentifierType` | Optional | [TerritoryCodeTypeIncludingDeprecatedCodes](/reference/allowed-values/territory-code-type-including-deprecated-codes) (allowed values) | A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 Alpha 2 standard (or Worldwide). |
+
+## Used in
+
+- [Artist](/reference/ern-383/artist) → `Nationality`
+- [ArtistDelegatedUsageRights](/reference/ern-383/artist-delegated-usage-rights) → `TerritoryOfRightsDelegation`
+- [CatalogItem](/reference/ern-383/catalog-item) → `TerritoryCode`
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `ExcludedTerritoryCode`
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `TerritoryCode`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `Citizenship`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `Nationality`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `TerritoryOfResidency`
+- [Performance](/reference/ern-383/performance) → `Territory`
+- [RightShare](/reference/ern-383/right-share) → `ExcludedTerritoryCode`
+- [RightShare](/reference/ern-383/right-share) → `TerritoryCode`
+- [SocietyAffiliation](/reference/ern-383/society-affiliation) → `ExcludedTerritoryCode`
+- [SocietyAffiliation](/reference/ern-383/society-affiliation) → `TerritoryCode`
+- [SoundRecording](/reference/ern-383/sound-recording) → `TerritoryOfCommissioning`
+- [TypedRightsController](/reference/ern-383/typed-rights-controller) → `TerritoryOfRegistration`
+- [Video](/reference/ern-383/video) → `TerritoryOfCommissioning`

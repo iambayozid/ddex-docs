@@ -1,0 +1,26 @@
+---
+title: "DigitizationMode"
+description: "A Digitization mode of a Resource."
+---
+
+**Allowed value set** · 4 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Digitization mode of a Resource.
+>
+> — official DDEX definition
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `AAD` | A Digitization in which a Resource is created by analogue recording, analogue mixing and digital mastering. |
+| `ADD` | A Digitization in which a Resource is created by analogue recording, digital mixing and digital mastering. |
+| `DDD` | A Digitization in which a Resource is created by digital recording, digital mixing and digital mastering. |
+| `Unknown` | A Type of an Entity used when a sender of a DdexMessage wishes to indicate that the value within the allowed value set is unknown. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MLC 1.4.1 | [HostSoundCarrier](/reference/mlc-141/host-sound-carrier) | `DigitizationMode` |
+| RDR-N 1.5 | [HostSoundCarrier](/reference/rdr-n-15/host-sound-carrier) | `DigitizationMode` |

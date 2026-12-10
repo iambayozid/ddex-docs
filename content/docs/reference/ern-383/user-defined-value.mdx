@@ -1,0 +1,28 @@
+---
+title: "UserDefinedValue"
+description: "A Composite containing details of a UserDefinedValue."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a UserDefinedValue.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the UserDefinedValue. This is represented in an XML schema as an XML Attribute. |
+| `@Description` | Optional | string | A textual Description of the Type or function of the UserDefinedValue. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script of the Description as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [TechnicalUserDefinedResourceDetails](/reference/ern-383/technical-user-defined-resource-details) → `UserDefinedValue`
+- [UserDefinedResource](/reference/ern-383/user-defined-resource) → `UserDefinedValue`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `UserDefinedValue`

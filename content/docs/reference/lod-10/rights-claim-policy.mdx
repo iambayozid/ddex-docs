@@ -1,0 +1,24 @@
+---
+title: "RightsClaimPolicy"
+description: "A Composite containing details of a rights claim policy."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of a rights claim policy.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Condition` | 0–n | Optional, repeatable | [ConditionForRightsClaimPolicy](/reference/lod-10/condition-for-rights-claim-policy) | A Composite containing details of Conditions. If more than one Condition is specified, then all of them have to be fulfilled (i.e. they are combined using the logical operator AND). |
+| `RightsClaimPolicyType` | 1 | Required | [RightsClaimPolicyType](/reference/allowed-values/rights-claim-policy-type) (allowed values) | A Type of rights claim policy. |
+
+## Used in
+
+- [RightShare](/reference/lod-10/right-share) → `RightsClaimPolicy`
+- [RightShareWithoutReference](/reference/lod-10/right-share-without-reference) → `RightsClaimPolicy`

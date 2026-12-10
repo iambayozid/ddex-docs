@@ -1,0 +1,32 @@
+---
+title: "VideoType_ERN43"
+description: "A Type of Video."
+---
+
+**Allowed value set** · 7 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Type of Video.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Clip` | A Video that contains only clips. |
+| `FrontCoverVideo` | A moving Image representing and accompanying a Release. |
+| `LongFormMusicalWorkVideo` | A Video of an extended duration typically containing multiple Tracks embodying at least one MusicalWork. Example: a ConcertVideo. LongFormMusicalWorkVideos are typically identified by an ISRC. |
+| `LongFormNonMusicalWorkVideo` | A Video of an extended duration not embodying a MusicalWork. |
+| `ShortFormMusicalWorkVideo` | A Video whose audio content corresponds exactly or approximately to that of an audio-only Single which embodies at least one MusicalWork. ShortFormMusicalWorkVideos are typically identified by an ISRC. |
+| `ShortFormNonMusicalWorkVideo` | A Video of a short ended duration not specifically embodying a MusicalWork. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| ERN 4.3.2 | [VideoType](/reference/ern-432/video-type) | `(value)` |

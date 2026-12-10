@@ -1,0 +1,24 @@
+---
+title: "SalesReport"
+description: "A Composite containing details of SalesTransactions."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of SalesTransactions.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `TerritoryCode` | 1–n | Required, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | A Territory for which SalesTransactions are reported. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `MessageNotificationPeriod` | 1 | Required | [MessageNotificationPeriod](/reference/mlc-141/message-notification-period) | A Composite containing details of the reporting Period covered by the SalesReportMessage. |
+| `SalesTransaction` | 1–n | Required, repeatable | [SalesTransaction](/reference/mlc-141/sales-transaction) | A Composite containing details of a SalesTransaction for specified Usages of the Release or Resource. |
+
+## Used in
+
+- [SalesReportMessage](/reference/mlc-141/sales-report-message) → `SalesReport`

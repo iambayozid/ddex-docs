@@ -1,0 +1,26 @@
+---
+title: "CurrentTerritoryCode"
+description: "A Composite containing details of a TerritoryCode."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing details of a TerritoryCode.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IdentifierType` | Optional | [TerritoryCodeType](/reference/allowed-values/territory-code-type) (allowed values) | A standard used for the TerritoryCode. This is represented in an XML schema as an XML Attribute. If this Attribute is not provided, it is assumed that the code is a TerritoryCode in accordance with ISO 3166-1 or 3166-2 standard (or Worldwide). |
+
+## Used in
+
+- [RightShare](/reference/mwl-us-101/right-share) → `TerritoryCode`
+- [SocietyAffiliation](/reference/mwl-us-101/society-affiliation) → `ExcludedTerritoryCode`
+- [SocietyAffiliation](/reference/mwl-us-101/society-affiliation) → `TerritoryCode`

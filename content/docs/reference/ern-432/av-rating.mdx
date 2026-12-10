@@ -1,0 +1,32 @@
+---
+title: "AvRating"
+description: "A Composite containing details of a rating for an audio-visual Creation."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a rating for an audio-visual Creation.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Rating` | 1 | Required | string | The text of the AvRating. |
+| `Agency` | 1 | Required | [RatingAgency](/reference/ern-432/rating-agency) | A Composite containing details of an Organization that issues the AvRating. |
+| `Reason` | 0–1 | Optional | [RatingReason](/reference/ern-432/rating-reason) | A Composite containing details of a Reason for a rating being applied. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@ApplicableTerritoryCode` | Optional | [CurrentTerritoryCode](/reference/allowed-values/current-territory-code) (allowed values) | A Territory to which the AvRating applies. The use of ISO TerritoryCodes (or the term 'Worldwide') is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. This is represented in an XML schema as an XML Attribute. |
+| `@IsDefault` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Composite provides default values (=true). This Flag should not be set if this is not the case. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Release](/reference/ern-432/release) → `AvRating`
+- [Video](/reference/ern-432/video) → `AvRating`

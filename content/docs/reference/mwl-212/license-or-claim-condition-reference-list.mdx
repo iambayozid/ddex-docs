@@ -1,0 +1,25 @@
+---
+title: "LicenseOrClaimConditionReferenceList"
+description: "A ddex:Composite containing a list of ddex:References in a mwl:LicenseOrClaimCondition."
+---
+
+**MWL 2.1.2** · Composite · namespace `http://ddex.net/xml/mwl/212`
+
+> A ddex:Composite containing a list of ddex:References in a mwl:LicenseOrClaimCondition.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `LicenseOrClaimConditionReleaseReference` | 0–n | Optional, repeatable | ID reference matching `R[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Release (specific to this ddex:Message). This is a ddex:LocalReleaseAnchorReference starting with the letter R. |
+| `LicenseOrClaimConditionResourceReference` | 0–n | Optional, repeatable | ID reference matching `A[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Resource (specific to this ddex:Message). This is a ddex:LocalResourceAnchorReference starting with the letter A. |
+| `LicenseOrClaimConditionWorkReference` | 0–n | Optional, repeatable | ID reference matching `W[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:Work (specific to this ddex:Message). This is a ddex:LocalMusicalWorkAnchorReference starting with the letter W. |
+| `LicenseOrClaimConditionRightShareReference` | 0–n | Optional, repeatable | ID reference matching `S[\d\-_a-zA-Z]+` | A ddex:Reference for a ddex:RightShare (specific to this ddex:Message). This is a ddex:LocalRightShareAnchorReference starting with the letter S. |
+
+## Used in
+
+- [LicenseOrClaimCondition](/reference/mwl-212/license-or-claim-condition) → `LicenseOrClaimConditionReferenceList`

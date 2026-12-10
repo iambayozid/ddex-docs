@@ -1,0 +1,24 @@
+---
+title: "ProprietaryIdMapping"
+description: "A Composite containing details of a ProprietaryIdentifier mapping."
+---
+
+**ERN Choreography (web services) 1.8** · Composite · namespace `http://ddex.net/xml/ern-c-ws/18`
+
+> A Composite containing details of a ProprietaryIdentifier mapping.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `FormalIdentifier` | 1 | Required | [FormalIdentifier](/reference/ern-c-ws-18/formal-identifier) | A Composite containing details of an Identifier that is formally used. |
+| `ProprietaryId` | 1 | Required | [ProprietaryIdWithOptionalAttribute](/reference/ern-c-ws-18/proprietary-id-with-optional-attribute) | A Composite containing details of a ProprietaryIdentifier for the above Identifier. |
+| `LandingPage` | 0–n | Optional, repeatable | string | A URL for the WebPage where the item identified by the Identifier can be found on the DSP's system. |
+
+## Used in
+
+- [ReleaseStatus](/reference/ern-c-ws-18/release-status) → `ProprietaryIdMapping`

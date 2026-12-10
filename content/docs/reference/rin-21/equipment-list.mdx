@@ -1,0 +1,30 @@
+---
+title: "EquipmentList"
+description: "A Composite containing details of Equipment."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of Equipment.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Equipment` | 0–n | Optional, repeatable | [Equipment](/reference/rin-21/equipment) | A Composite containing details of a piece of Equipment. |
+| `Instrument` | 0–n | Optional, repeatable | [Instrument](/reference/rin-21/instrument) | A Composite containing details of an Instrument. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the Elements of the EquipmentList as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-script\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [RecordingInformationNotification](/reference/rin-21/recording-information-notification) → `EquipmentList`
+- [RecordingInformationNotificationType](/reference/rin-21/recording-information-notification-type) → `EquipmentList`

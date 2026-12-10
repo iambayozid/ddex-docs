@@ -1,0 +1,63 @@
+---
+title: "DetailedResourceContributor"
+description: "A Composite containing details of the Name, Identifier and role(s) of a Contributor to a Resource."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of the Name, Identifier and role(s) of a Contributor to a Resource.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| `ResourceContributorRole` | 0–n | Optional, repeatable | [ResourceContributorRole](/reference/ern-383/resource-contributor-role) | A Composite containing details of a role played by the Contributor. |
+| `IsFeaturedArtist` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is a featured Artist (=true) or not (=false). |
+| `IsContractedArtist` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is an Artist that has a contract for its part in creating the Resource (=true) or not (=false). |
+| `InstrumentType` | 0–n | Optional, repeatable | string | A Type of musical instrument played by the Artist. |
+| `ArtistDelegatedUsageRights` | 0–1 | Optional | [ArtistDelegatedUsageRights](/reference/ern-383/artist-delegated-usage-rights) | A Composite containing details of the kinds of usage for which rights have been delegated by the Artist. |
+| `Sex` | 0–1 | Optional | Sex (allowed values) | The sex of the Contributor. |
+| `Nationality` | 0–n | Optional, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The nationality of the Contributor. |
+| `DateAndPlaceOfBirth` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of birth. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `DateAndPlaceOfDeath` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of death. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `PrimaryRole` | 0–1 | Optional | [ArtistRole](/reference/ern-383/artist-role) | A Composite containing details of the primary role played by the Artist in relation to other Artists. |
+| `Performance` | 0–n | Optional, repeatable | [Performance](/reference/ern-383/performance) | A Composite containing details of the Date and Place of a Performance. |
+| `PrimaryInstrumentType` | 0–1 | Optional | string | A Type of (musical) instrument primarily played by the Artist. |
+| `GoverningAgreementType` | 0–1 | Optional | [GoverningAgreementType](/reference/ern-383/governing-agreement-type) | A Composite containing details of a Type of an agreement that covers the Artist's participation in making a SoundRecording. |
+| `ContactInformation` | 0–1 | Optional | [ContactId](/reference/ern-383/contact-id) | A Composite containing details of contact Identifiers of the Artist. |
+| `TerritoryOfResidency` | 0–1 | Optional | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The country of main residency of the Artist. |
+| `Citizenship` | 0–1 | Optional | [AllTerritoryCode](/reference/ern-383/all-territory-code) | The country of whose citizenship the Artist has. |
+| `AdditionalRoles` | 0–n | Optional, repeatable | [ArtistRole](/reference/ern-383/artist-role) | A Composite containing details of the additional roles played by the Artist. |
+| `Genre` | 0–n | Optional, repeatable | [Genre](/reference/ern-383/genre) | A Composite containing details of a typical or main Genre relating to the Artist. |
+| `Membership` | 0–n | Optional, repeatable | [Membership](/reference/ern-383/membership) | A Composite containing details of a membership in a collective rights management organization. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@SequenceNumber` | Optional | integer | The number indicating the order of the ResourceContributor in a group of ResourceContributors that have contributed to a Resource. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Character](/reference/ern-383/character) → `ResourceContributor`
+- [Collection](/reference/ern-383/collection) → `Contributor`
+- [CollectionDetailsByTerritory](/reference/ern-383/collection-details-by-territory) → `Contributor`
+- [Cue](/reference/ern-383/cue) → `ReferencedCreationContributor`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `ResourceContributor`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `ResourceContributor`
+- [PurgedRelease](/reference/ern-383/purged-release) → `ResourceContributor`
+- [ResourceGroup](/reference/ern-383/resource-group) → `ResourceContributor`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `ResourceContributor`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `ResourceContributor`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `ResourceContributor`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `ResourceContributor`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `ResourceContributor`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `ResourceContributor`

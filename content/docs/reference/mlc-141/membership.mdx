@@ -1,0 +1,27 @@
+---
+title: "Membership"
+description: "A Composite containing details of a membership in a collective rights management organization."
+---
+
+**MLC 1.4.1** · Composite · namespace `http://ddex.net/xml/mlc/141`
+
+> A Composite containing details of a membership in a collective rights management organization.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Organization` | 1 | Required | [PartyDescriptor](/reference/mlc-141/party-descriptor) | A Composite containing details of the collective rights management organization. |
+| `MembershipType` | 1 | Required | [MembershipType](/reference/allowed-values/membership-type) (allowed values) | A Type of membership. |
+| `StartDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The StartDate of the membership. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `EndDate` | 0–1 | Optional | string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}` | The EndDate of the membership. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+
+## Used in
+
+- [DetailedArtist](/reference/mlc-141/detailed-artist) → `Membership`
+- [OtherContributor](/reference/mlc-141/other-contributor) → `Membership`
+- [PerformingContributor](/reference/mlc-141/performing-contributor) → `Membership`

@@ -1,0 +1,30 @@
+---
+title: "SimpleHostSoundCarrier"
+description: "A Composite containing details of a HostSoundCarrier of a SoundRecording."
+---
+
+**RDR-N 1.5** · Composite · namespace `http://ddex.net/xml/rdr-n/15`
+
+> A Composite containing details of a HostSoundCarrier of a SoundRecording. This Composite exists to support the identification and matching of SoundRecording information.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseId` | 0–n | Optional, repeatable | [ReleaseId](/reference/rdr-n-15/release-id) | A Composite containing details of ReleaseIds of the HostSoundCarrier. If available, a GRid has to be used. If the HostSoundCarrier contains only one SoundRecording, the ISRC of the SoundRecording may be used instead. |
+| `Title` | 0–n | Optional, repeatable | [Title](/reference/rdr-n-15/title) | A Composite containing details of a Title of the HostSoundCarrier. |
+| `DisplayArtistName` | 0–n | Optional, repeatable | [DisplayArtistNameWithDefault](/reference/rdr-n-15/display-artist-name-with-default) | A Composite containing the Name to be used by a DSP when presenting Artist details of the HostSoundCarrier to a Consumer. |
+| `DisplayArtist` | 0–n | Optional, repeatable | [Artist](/reference/rdr-n-15/artist) | A Composite containing details of the DisplayArtist for the HostSoundCarrier. The DisplayArtist may be described through Name, Identifier and Roles. |
+| `TrackNumber` | 0–1 | Optional | string | The TrackNumber of the SoundRecording within the HostSoundCarrier. |
+| `VolumeNumberInSet` | 0–1 | Optional | string | The SequenceNumber within the Set of the volume containing the SoundRecording, where the HostSoundCarrier is a Set (such as a 'box set' of CDs). |
+| `SideNumber` | 0–1 | Optional | string | The SideNumber of the SoundRecording within the Release. |
+| `LabelName` | 0–1 | Optional | [LabelName](/reference/rdr-n-15/label-name) | A Composite containing the Name of the primary releasing Label (not the original one) under which this HostSoundCarrier is marketed. The use of multiple LabelNames is discouraged unless used to communicate LabelNames in different languages and/or scripts. This field is solely for matching and not to signal rights claims. |
+
+## Used in
+
+- [RequestedSoundRecording](/reference/rdr-n-15/requested-sound-recording) → `HostSoundCarrier`
+- [RequestedVideo](/reference/rdr-n-15/requested-video) → `HostSoundCarrier`

@@ -1,0 +1,24 @@
+---
+title: "DealList"
+description: "A Composite containing details of one or more Deals."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of one or more Deals.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ReleaseDeal` | 1–n | Required, repeatable | [ReleaseDeal](/reference/ern-432/release-deal) | A Composite containing details of one or more Deals pertaining to one or more Releases. |
+| `ReleaseVisibility` | 0–n | Optional, repeatable | [ReleaseVisibility](/reference/ern-432/release-visibility) | A Composite containing details of a set of Dates specifying when a Release can be shown to Consumers. |
+| `TrackReleaseVisibility` | 0–n | Optional, repeatable | [TrackReleaseVisibility](/reference/ern-432/track-release-visibility) | A Composite containing details of a set of Dates specifying when a TrackRelease can be shown to Consumers. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-432/new-release-message) → `DealList`

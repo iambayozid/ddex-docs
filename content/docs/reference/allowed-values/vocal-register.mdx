@@ -1,0 +1,44 @@
+---
+title: "VocalRegister"
+description: "The Type of vocal register."
+---
+
+**Allowed value set** · 18 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> The Type of vocal register.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Alto` | A Performer with an alto voice. |
+| `Baritone` | A Performer with a baritone voice. |
+| `BassBaritone` | A Performer with a bass-baritone voice. |
+| `Bass` | A Performer with a bass voice. |
+| `Castrati` | \[missing definition\] |
+| `Contrabass` | A Performer with a contrabass voice. |
+| `Contralto` | A Performer with a contralto voice. |
+| `Countertenor` | A Performer with a countertenor voice. |
+| `Falsetto` | \[missing definition\] |
+| `MezzoSoprano` | A Performer with a mezzo-sprano voice. |
+| `Paradon` | \[missing definition\] |
+| `Piccolo` | A Performer with a piccolo voice. |
+| `Sopranino` | A Performer with a sopranino voice. |
+| `Soprano` | A Performer with a soprano voice. |
+| `Tenor` | A Performer with a tenor voice. |
+| `Treble` | \[missing definition\] |
+| `ViolaParadon` | \[missing definition\] |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| MEAD 1.1 | [VocalRegisterValue](/reference/mead-11/vocal-register-value) | `(value)` |
+| PIE 1.0 | [VocalRegisterValue](/reference/pie-10/vocal-register-value) | `(value)` |

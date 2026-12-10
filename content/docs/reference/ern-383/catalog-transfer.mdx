@@ -1,0 +1,29 @@
+---
+title: "CatalogTransfer"
+description: "A Composite containing details of a CatalogTransfer."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of a CatalogTransfer.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `CatalogTransferCompleted` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether the CatalogTransfer has been made (=true) or still needs to be made (=false). |
+| `EffectiveTransferDate` | 0–1 | Optional | [EventDate](/reference/ern-383/event-date) | A Composite containing details of the Date and Place of the Event in which the catalog is or was transferred. This is a string with the syntax YYYY\[-MM\[-DD\]\]. |
+| `CatalogReleaseReferenceList` | 1 | Required | [CatalogReleaseReferenceList](/reference/ern-383/catalog-release-reference-list) | A Composite containing details of one or more Releases contained in the catalog that is or was transferred. |
+| **Choose one of:** | 1 | Required | | |
+| ↳ `TerritoryCode` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory to which the CatalogTransfer applies. Either this Element or ExcludedTerritory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| ↳ `ExcludedTerritoryCode` | 1–n | Required, repeatable | [AllTerritoryCode](/reference/ern-383/all-territory-code) | A Territory to which the CatalogTransfer does not apply. Either this Element or Territory must be present, but not both. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `TransferringFrom` | 1 | Required | [PartyDescriptor](/reference/ern-383/party-descriptor) | A Composite containing details of the old RightsController. |
+| `TransferringTo` | 1 | Required | [PartyDescriptor](/reference/ern-383/party-descriptor) | A Composite containing details of the new RightsController. |
+
+## Used in
+
+- [NewReleaseMessage](/reference/ern-383/new-release-message) → `CatalogTransfer`

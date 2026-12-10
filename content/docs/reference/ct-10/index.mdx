@@ -1,0 +1,78 @@
+---
+title: "Catalogue Transfer 1.0 reference"
+description: "Transferring catalogues between rights controllers by reassigning rights-controller information."
+---
+
+| | |
+| --- | --- |
+| Namespace | `http://ddex.net/xml/ct/10` |
+| Schema (XSD) | [catalog-transfer.xsd](https://service.ddex.net/xml/ct/10/catalog-transfer.xsd) |
+| Plain-language guide | [/standards/catalogue-transfer](/standards/catalogue-transfer) |
+| Composites | 56 |
+
+## Messages (root elements)
+
+- [CatalogTransferMessage](/reference/ct-10/catalog-transfer-message): A Message in the Catalog Transfer Standard that is sent as a request to transfer a Catalog.
+- [CatalogTransferConfirmation](/reference/ct-10/catalog-transfer-confirmation): A Message in the Catalog Transfer Standard that is sent to confirm a CatalogTransfer.
+- [AcknowledgementMessage](/reference/ct-10/acknowledgement-message): A Message in the Catalog Transfer Standard that is sent as an acknowledgement.
+
+## All composites (A–Z)
+
+| Composite | What it is |
+| --- | --- |
+| [BitRate](/reference/ct-10/bit-rate) | A Composite containing a BitRate and a UnitOfMeasure. |
+| [CarrierType](/reference/ct-10/carrier-type) | A Composite containing details of a CarrierType. |
+| [CatalogNumber](/reference/ct-10/catalog-number) | A Composite containing details of a CatalogNumber. |
+| [Channel](/reference/ct-10/channel) | A Composite containing details of a channel provided by a Service. |
+| [CommercialModelType](/reference/ct-10/commercial-model-type) | A Composite containing details of a CommercialModelType. |
+| [ConditionForRightsClaimPolicy](/reference/ct-10/condition-for-rights-claim-policy) | A Composite containing details of a Condition. |
+| [ConfirmedRelease](/reference/ct-10/confirmed-release) | A Composite containing details of a DDEX Release that is confirmed to be included in a CatalogTransfer. |
+| [ConfirmedReleaseList](/reference/ct-10/confirmed-release-list) | A Composite containing details of one or more Releases that are confirmed to be included in a CatalogTransfer. |
+| [ContainedPrimaryResource](/reference/ct-10/contained-primary-resource) | A Composite containing details of a primary Resource contained in a Release. |
+| [CurrentTerritoryCode](/reference/ct-10/current-territory-code) | A Composite containing details of a TerritoryCode. |
+| [DSP](/reference/ct-10/dsp) | A Composite containing details of a DSP acting as a Licensee in a commercial relationship. |
+| [Deal](/reference/ct-10/deal) | A Composite containing details (in full or in summary) of a Deal made between a DSP (as Licensee) and a Licensor of Works or Releases. |
+| [DealList](/reference/ct-10/deal-list) | A Composite containing details of one or more Deals. |
+| [DealResourceReferenceList](/reference/ct-10/deal-resource-reference-list) | A Composite containing details of one or more Resources relating to a Deal. |
+| [DealTechnicalResourceDetailsReferenceList](/reference/ct-10/deal-technical-resource-details-reference-list) | A Composite containing a list of DealTechnicalResourceDetailsReferences. |
+| [DealTerms](/reference/ct-10/deal-terms) | A Composite containing details of the terms of a Deal. |
+| [DealTermsTechnicalInstantiation](/reference/ct-10/deal-terms-technical-instantiation) | A Composite containing technical details of a Release. |
+| [DetailedPartyId](/reference/ct-10/detailed-party-id) | A Composite containing details of a PartyId. |
+| [DiscoverableUseType](/reference/ct-10/discoverable-use-type) | A Composite containing details of a UseType. |
+| [DisplayArtistNameWithDefault](/reference/ct-10/display-artist-name-with-default) | A Composite containing details of a DisplayArtistName. |
+| [DisplaySubTitle](/reference/ct-10/display-sub-title) | A Composite containing details of a SubTitle. |
+| [DisplayTitle](/reference/ct-10/display-title) | A Composite containing details of a Title as the MessageSender suggests it should be shown to the Consumer. |
+| [DistributionChannelPage](/reference/ct-10/distribution-channel-page) | A Composite containing details of a WebPage for a DistributionChannel. |
+| [EventDateTimeWithoutFlags](/reference/ct-10/event-date-time-without-flags) | A Composite containing details of the DateTime and Place of an Event. |
+| [EventDateWithCurrentTerritory](/reference/ct-10/event-date-with-current-territory) | A Composite containing details of the Date and Place of an Event. |
+| [MessageAuditTrail](/reference/ct-10/message-audit-trail) | A Composite containing information about Parties in between the original MessageSender and ultimate MessageRecipient. |
+| [MessageAuditTrailEvent](/reference/ct-10/message-audit-trail-event) | A Composite containing details of a Party handling a Message and the Time at which the handling took place. |
+| [MessageHeader](/reference/ct-10/message-header) | A Composite placed at the beginning of each DdexMessage providing information about the Message, such as MessageSender, MessageRecipient and a Message… |
+| [MessagingPartyWithoutCode](/reference/ct-10/messaging-party-without-code) | A Composite containing details of a MessagingParty. |
+| [Name](/reference/ct-10/name) | A Composite containing details of a Name. |
+| [PartyDescriptor](/reference/ct-10/party-descriptor) | A Composite containing details of a Party. |
+| [PartyName](/reference/ct-10/party-name) | A Composite containing details of a PartyName. |
+| [PartyNameWithoutCode](/reference/ct-10/party-name-without-code) | A Composite containing details of a PartyName. |
+| [PendingReason](/reference/ct-10/pending-reason) | A Composite containing details of a PendingReason. |
+| [PendingRelease](/reference/ct-10/pending-release) | A Composite containing details of a DDEX Release that is still being processed. |
+| [PendingReleaseList](/reference/ct-10/pending-release-list) | A Composite containing details of one or more Releases that are still being processed. |
+| [PeriodWithStartDate](/reference/ct-10/period-with-start-date) | A Composite containing details about a Period of Time with a mandatory StartDate or StartDateTime. |
+| [PhysicalReturns](/reference/ct-10/physical-returns) | A Composite containing details of physical returns. |
+| [Price](/reference/ct-10/price) | A Composite containing details of a Price. |
+| [PriceInformationWithType](/reference/ct-10/price-information-with-type) | A Composite containing details of a Price. |
+| [PriceType](/reference/ct-10/price-type) | A Composite containing details of a PriceType. |
+| [PromotionalCode](/reference/ct-10/promotional-code) | A Composite containing details of a PromotionalCode. |
+| [ProprietaryId](/reference/ct-10/proprietary-id) | A Composite containing details of a ProprietaryIdentifier. |
+| [RejectedRelease](/reference/ct-10/rejected-release) | A Composite containing details of a DDEX Release that is rejected from inclusion in a CatalogTransfer. |
+| [RejectedReleaseList](/reference/ct-10/rejected-release-list) | A Composite containing details of one or more Releases that are rejected from inclusion in a CatalogTransfer. |
+| [RejectionReason](/reference/ct-10/rejection-reason) | A Composite containing details of a RejectionReason. |
+| [Release](/reference/ct-10/release) | A Composite containing details of a DDEX Release. |
+| [ReleaseDeal](/reference/ct-10/release-deal) | A Composite containing details of one or more Deals pertaining to one or more Releases. |
+| [ReleaseId](/reference/ct-10/release-id) | A Composite containing details of a ReleaseId. |
+| [ReleaseList](/reference/ct-10/release-list) | A Composite containing details of one or more Releases. |
+| [ResourceId](/reference/ct-10/resource-id) | A Composite containing details of ResourceIds. |
+| [RightsClaimPolicy](/reference/ct-10/rights-claim-policy) | A Composite containing details of a rights claim policy. |
+| [Segment](/reference/ct-10/segment) | A Composite containing details of a segment of a Resource. |
+| [ServiceException](/reference/ct-10/service-exception) | A Composite containing details of a Service run by a Party that is an exception to a Condition. |
+| [UserInterfaceType](/reference/ct-10/user-interface-type) | A Composite containing details of a UserInterfaceType. |
+| [VideoDefinitionType](/reference/ct-10/video-definition-type) | A Composite containing details of a VideoDefinitionType. |

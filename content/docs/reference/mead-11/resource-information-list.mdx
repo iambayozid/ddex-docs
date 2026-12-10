@@ -1,0 +1,22 @@
+---
+title: "ResourceInformationList"
+description: "A Composite containing detailed information about one or more Resources."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing detailed information about one or more Resources.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ResourceInformation` | 1–n | Required, repeatable | [ResourceInformation](/reference/mead-11/resource-information) | A Composite containing detailed information about a Resource. |
+
+## Used in
+
+- [MeadMessage](/reference/mead-11/mead-message) → `ResourceInformationList`

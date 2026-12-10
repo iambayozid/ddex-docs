@@ -1,0 +1,27 @@
+---
+title: "Usage"
+description: "A Composite containing Types and number of Usages of a Release."
+---
+
+**US Musical Work Licensing Choreography 1.0.1** · Composite · namespace `http://ddex.net/xml/mc-us-lic/101`
+
+> A Composite containing Types and number of Usages of a Release.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `UseType` | 1–n | Required, repeatable | [UseType](/reference/mwl-us-101/use-type) | A Composite containing details of a nature of a Service, or a Release, as used by a Consumer. |
+| `UserInterfaceType` | 0–n | Optional, repeatable | [UserInterfaceType](/reference/mwl-us-101/user-interface-type) | A Composite containing details of a physical interface by which a Consumer is intended to use a Service or Release. |
+| `DistributionChannelType` | 0–n | Optional, repeatable | [DistributionChannelType](/reference/mwl-us-101/distribution-channel-type) | A Composite containing details of a distribution channel intended to be used to disseminate a Service or Release to a Consumer. |
+| `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/mwl-us-101/carrier-type) | A Composite containing details of a Carrier. |
+| `TechnicalInstantiation` | 0–1 | Optional | [TechnicalInstantiation](/reference/mwl-us-101/technical-instantiation) | A Composite containing technical details of the Release. |
+| `NumberOfUsages` | 0–1 | Optional | integer | The number of times a Release can be used under the terms of the Deal. |
+
+## Used in
+
+- [LicenseCondition](/reference/mwl-us-101/license-condition) → `Usage`

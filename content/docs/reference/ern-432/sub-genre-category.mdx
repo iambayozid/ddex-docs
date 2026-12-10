@@ -1,0 +1,23 @@
+---
+title: "SubGenreCategory"
+description: "A Composite containing details of a SubGenre within the classical genre."
+---
+
+**ERN 4.3.2** · Composite · namespace `http://ddex.net/xml/ern/432`
+
+> A Composite containing details of a SubGenre within the classical genre.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `Value` | 1–n | Required, repeatable | [SubGenreCategoryValue](/reference/ern-432/sub-genre-category-value) | The text of the SubGenre. |
+| `Description` | 0–n | Optional, repeatable | [TextWithoutTerritory](/reference/ern-432/text-without-territory) | A Composite containing a Description of the SubGenre Category. |
+
+## Used in
+
+- [GenreWithTerritory](/reference/ern-432/genre-with-territory) → `SubGenreCategory`

@@ -1,0 +1,27 @@
+---
+title: "Duration"
+description: "A Composite containing details of an entry in the charts."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of an entry in the charts.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@UnitOfDuration` | Required | [UnitOfDuration](/reference/allowed-values/unit-of-duration) (allowed values) | The unit of the Duration. This is represented in an XML schema as an XML Attribute. |
+| `@Namespace` | Optional | string | The Namespace of the UnitOfDuration. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the UnitOfDuration. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [ChartEntry](/reference/mead-11/chart-entry) → `Duration`
+- [HistoricChartingInformation](/reference/mead-11/historic-charting-information) → `DurationInCharts`

@@ -1,0 +1,33 @@
+---
+title: "PartyNamePurpose"
+description: "A Purpose for which a PartyName is used."
+---
+
+**Allowed value set** · 8 values · namespace `http://ddex.net/xml/allowed-value-sets`
+
+> A Purpose for which a PartyName is used.
+>
+> — official DDEX definition
+
+<Callout title="Need a value that is not listed?">
+Use `UserDefined` together with the `UserDefinedValue` and `Namespace` attributes (the namespace is usually your DPID). Only do this when no listed value fits: many recipients ignore user-defined values. See [Allowed value sets](/guide/concepts/allowed-value-sets).
+</Callout>
+
+## Values
+
+| Value | Meaning |
+| --- | --- |
+| `Correspondence` | A written Communication, e.g by means of letters. |
+| `Contract` | A TextDocument in which the details of an agreement are described. |
+| `LyricistCredits` | An Annotation which acknowledges Lyricists. |
+| `Payment` | An Event in which money is given in exchange for a Product or a Service. |
+| `PublicCommunication` | Communication to the public, e.g. by means of press releases. |
+| `RecordingCredits` | An Annotation which acknowledges recording contributions. |
+| `UserDefined` | A Type of an Entity which is defined by a sender of a DdexMessage in a manner acceptable to its recipient. |
+| `WriterCredits` | An Annotation which acknowledges writers. |
+
+## Where this list is used
+
+| Standard | Composite | Element / attribute |
+| --- | --- | --- |
+| PIE 1.0 | [PartyNamePurpose](/reference/pie-10/party-name-purpose) | `(value)` |

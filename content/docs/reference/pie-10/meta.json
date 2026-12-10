@@ -1,0 +1,9 @@
+{
+  "title": "PIE 1.0",
+  "pages": [
+    "index",
+    "PieMessage",
+    "PieRequestMessage",
+    "Feed"
+  ]
+}

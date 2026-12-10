@@ -1,0 +1,24 @@
+---
+title: "Category"
+description: "A Composite containing details of a category."
+---
+
+**MEAD 1.1** · Composite · namespace `http://ddex.net/xml/mead/11`
+
+> A Composite containing details of a category. The Atom cagegory construct is defined in section 4.2.2 of the format spec.
+>
+> — official DDEX definition
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@term` | Required | string | The term. This is represented in an XML schema as an XML Attribute. |
+| `@scheme` | Optional | URI | The scheme. This is represented in an XML schema as an XML Attribute of type AnyURI. |
+| `@label` | Optional | string | The label. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Entry](/reference/mead-11/entry) → `category`
+- [Feed](/reference/mead-11/feed) → `category`
+- [Source](/reference/mead-11/source) → `category`

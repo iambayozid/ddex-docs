@@ -1,0 +1,80 @@
+---
+title: "EventDate"
+description: "A Composite containing details of the Date and Place of an Event."
+---
+
+**ERN 3.8.3** · Composite · namespace `http://ddex.net/xml/ern/383`
+
+> A Composite containing details of the Date and Place of an Event.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: string matching `[0-9]{4}(-[0-9]{2}){0,1}(-[0-9]{2}){0,1}`.
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsApproximate` | Optional | boolean (`true` / `false`) | The Flag indicating whether the reported Date is approximate (=true) or exact (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsBefore` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime before the reported Date (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@IsAfter` | Optional | boolean (`true` / `false`) | The Flag indicating whether the Event being described occurred sometime after the reported Date (=true) or not (=false). This is represented in an XML schema as an XML Attribute. |
+| `@TerritoryCode` | Optional | [AllTerritoryCode](/reference/allowed-values/all-territory-code) (allowed values) | The Territory in which the Event occurred. This is represented in an XML schema as an XML Attribute. The use of ISO TerritoryCodes (or the term 'Worldwide”) is strongly encouraged; TIS TerritoryCodes should only be used if both MessageSender and MessageRecipient are familiar with this standard. |
+| `@LocationDescription` | Optional | string | A Description of the location in which the Event occurred. It offers the opportunity to describe a place more precisely than using the TerritoryCode. This is represented in an XML schema as an XML Attribute. |
+| `@LanguageAndScriptCode` | Optional | string | The Language and script for the LocationDescription as defined in IETF RfC 5646. The default is the same as indicated for the containing composite. Language and Script are provided as lang\[-scipt\]\[-region\]\[-variant\]. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [CatalogItem](/reference/ern-383/catalog-item) → `ReleaseDate`
+- [CatalogTransfer](/reference/ern-383/catalog-transfer) → `EffectiveTransferDate`
+- [Collection](/reference/ern-383/collection) → `CreationDate`
+- [Collection](/reference/ern-383/collection) → `OriginalReleaseDate`
+- [Collection](/reference/ern-383/collection) → `ReleaseDate`
+- [DealTerms](/reference/ern-383/deal-terms) → `PreOrderPreviewDate`
+- [DealTerms](/reference/ern-383/deal-terms) → `PreOrderReleaseDate`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `DateAndPlaceOfBirth`
+- [DetailedResourceContributor](/reference/ern-383/detailed-resource-contributor) → `DateAndPlaceOfDeath`
+- [Image](/reference/ern-383/image) → `CreationDate`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `OriginalResourceReleaseDate`
+- [ImageDetailsByTerritory](/reference/ern-383/image-details-by-territory) → `ResourceReleaseDate`
+- [MIDI](/reference/ern-383/midi) → `CreationDate`
+- [MIDI](/reference/ern-383/midi) → `MasteredDate`
+- [MIDI](/reference/ern-383/midi) → `RemasteredDate`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `OriginalResourceReleaseDate`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `RemasteredDate`
+- [MidiDetailsByTerritory](/reference/ern-383/midi-details-by-territory) → `ResourceReleaseDate`
+- [Performance](/reference/ern-383/performance) → `Date`
+- [Period](/reference/ern-383/period) → `EndDate`
+- [Period](/reference/ern-383/period) → `StartDate`
+- [RelatedRelease](/reference/ern-383/related-release) → `OriginalReleaseDate`
+- [RelatedRelease](/reference/ern-383/related-release) → `ReleaseDate`
+- [Release](/reference/ern-383/release) → `GlobalOriginalReleaseDate`
+- [Release](/reference/ern-383/release) → `GlobalReleaseDate`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `OriginalDigitalReleaseDate`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `OriginalReleaseDate`
+- [ReleaseDetailsByTerritory](/reference/ern-383/release-details-by-territory) → `ReleaseDate`
+- [SheetMusic](/reference/ern-383/sheet-music) → `CreationDate`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `OriginalResourceReleaseDate`
+- [SheetMusicDetailsByTerritory](/reference/ern-383/sheet-music-details-by-territory) → `ResourceReleaseDate`
+- [Software](/reference/ern-383/software) → `CreationDate`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `OriginalResourceReleaseDate`
+- [SoftwareDetailsByTerritory](/reference/ern-383/software-details-by-territory) → `ResourceReleaseDate`
+- [SoundRecording](/reference/ern-383/sound-recording) → `CreationDate`
+- [SoundRecording](/reference/ern-383/sound-recording) → `MasteredDate`
+- [SoundRecording](/reference/ern-383/sound-recording) → `RemasteredDate`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `OriginalResourceReleaseDate`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `RemasteredDate`
+- [SoundRecordingDetailsByTerritory](/reference/ern-383/sound-recording-details-by-territory) → `ResourceReleaseDate`
+- [Text](/reference/ern-383/text) → `CreationDate`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `OriginalResourceReleaseDate`
+- [TextDetailsByTerritory](/reference/ern-383/text-details-by-territory) → `ResourceReleaseDate`
+- [UserDefinedResource](/reference/ern-383/user-defined-resource) → `CreationDate`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `OriginalResourceReleaseDate`
+- [UserDefinedResourceDetailsByTerritory](/reference/ern-383/user-defined-resource-details-by-territory) → `ResourceReleaseDate`
+- [Video](/reference/ern-383/video) → `CreationDate`
+- [Video](/reference/ern-383/video) → `MasteredDate`
+- [Video](/reference/ern-383/video) → `RemasteredDate`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `OriginalResourceReleaseDate`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `RemasteredDate`
+- [VideoDetailsByTerritory](/reference/ern-383/video-details-by-territory) → `ResourceReleaseDate`

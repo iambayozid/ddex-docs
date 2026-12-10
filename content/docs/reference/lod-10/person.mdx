@@ -1,0 +1,33 @@
+---
+title: "Person"
+description: "A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource."
+---
+
+**US Letters of Direction 1.0** · Composite · namespace `http://ddex.net/xml/mc-us-lod/10`
+
+> A Composite containing details of the Name, Identifier and Role(s) of a Party related to a Resource. The Atom person construct is defined in section 3.2 of the format spec.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| **Choose one of:** | 1–n | Required, repeatable | | |
+| ↳ `name` | 1 | Required | string | A Name of the person. |
+| ↳ `uri` | 0–1 | Optional | [URI](/reference/lod-10/uri) | A Composite containing details of a URI. |
+| ↳ `email` | 0–1 | Optional | string matching `\w+@(\w+\.)+\w+` | A Composite containing details of an Email address. This is a NormalizedString. |
+| ↳ *any element* | 1 | Required | from namespace `##other` | Extension point for elements from other schemas. |
+
+## Used in
+
+- [Entry](/reference/lod-10/entry) → `author`
+- [Entry](/reference/lod-10/entry) → `contributor`
+- [EntryType](/reference/lod-10/entry-type) → `author`
+- [EntryType](/reference/lod-10/entry-type) → `contributor`
+- [Feed](/reference/lod-10/feed) → `author`
+- [Feed](/reference/lod-10/feed) → `contributor`
+- [Source](/reference/lod-10/source) → `author`
+- [Source](/reference/lod-10/source) → `contributor`

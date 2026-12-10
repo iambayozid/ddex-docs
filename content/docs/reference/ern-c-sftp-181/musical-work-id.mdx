@@ -1,0 +1,31 @@
+---
+title: "MusicalWorkId"
+description: "A Composite containing details of a MusicalWorkId."
+---
+
+**ERN Choreography (cloud/SFTP) 1.8.1** · Composite · namespace `http://ddex.net/xml/ern-c-sftp/181`
+
+> A Composite containing details of a MusicalWorkId.
+>
+> — official DDEX definition
+
+## Elements
+
+Elements must appear in the order listed (XML Schema sequence).
+
+| Element | Card. | Required? | Type | What it means |
+| --- | --- | --- | --- | --- |
+| `ISWC` | 0–1 | Optional | string | The ISWC (International Standard Musical Work Code defined in ISO 15707) identifying the MusicalWork. An ISWC comprises three parts: the letter 'T', followed by nine digits and then one check digit. DDEX will enforce the syntax \[a-zA-Z\]\[0-9\]\{10\} in the future. |
+| `OpusNumber` | 0–1 | Optional | string | The MusicalWorkId identifying the MusicalWork within the catalog of its Composer (typically of classical music) as an opus number. |
+| `ComposerCatalogNumber` | 0–n | Optional, repeatable | string | A MusicalWorkId identifying a MusicalWork within the catalog of its Composer (typically of classical music) according to a standardized numbering (e.g. 'K' numbers for Koechel's catalog of Mozart). |
+| `ProprietaryId` | 0–n | Optional, repeatable | [ProprietaryId](/reference/ern-c-sftp-181/proprietary-id) | A Composite containing details of a ProprietaryIdentifier of the MusicalWork. |
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@IsReplaced` | Optional | boolean (`true` / `false`) | The Flag indicating whether this Identifier is old and has been replaced by a new one (=true) or not (=false). The Flag may only be set to True when the new Identifier is also provided. If the Flag is not set, this Identifier is deemed to be the current one. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [FormalIdentifier](/reference/ern-c-sftp-181/formal-identifier) → `WorkId`

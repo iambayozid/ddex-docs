@@ -1,0 +1,25 @@
+---
+title: "EquipmentModel"
+description: "A Composite containing details of an equipment model."
+---
+
+**RIN 2.1** · Composite · namespace `http://ddex.net/xml/rin/21`
+
+> A Composite containing details of an equipment model.
+>
+> — official DDEX definition
+
+## Value
+
+The element's text content is: [EquipmentModel](/reference/allowed-values/equipment-model) (allowed values).
+
+## Attributes
+
+| Attribute | Required? | Type | What it means |
+| --- | --- | --- | --- |
+| `@Namespace` | Optional | string | The Namespace of the equipment model. This is represented in an XML schema as an XML Attribute. |
+| `@UserDefinedValue` | Optional | string | A UserDefined value of the equipment model. This is represented in an XML schema as an XML Attribute. |
+
+## Used in
+
+- [Equipment](/reference/rin-21/equipment) → `ModelName`
