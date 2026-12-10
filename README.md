@@ -24,10 +24,29 @@ bun run dev      # http://localhost:3000
 | `bun run generate:reference` | Rebuild `content/docs/reference/` from `data/schemas/*.json` |
 | `bun run generate:dsr` | Rebuild `content/docs/standards/dsr/records.mdx` from `data/dsr/records.json` |
 
+## Environment
+
+Copy `.env.example` to `.env.local` (or set these in your host):
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Production URL, no trailing slash. Used for canonical links, Open Graph, `sitemap.xml` and `robots.txt`. |
+| `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console token. |
+
+## SEO and monitoring
+
+- **Metadata:** every page gets a title, description, canonical URL, Open Graph and Twitter tags, plus schema.org `TechArticle` and `BreadcrumbList` data. Reference pages add the standard to the title (e.g. "Brand · ERN 4.3.2") so titles stay unique.
+- **Social images:** `/og/docs/<page>/image.png` (`app/og/docs/[...slug]/route.tsx`). Hand-written pages are rendered at build time; reference pages on first request, then cached.
+- **Crawling:** `sitemap.xml` lists all pages; `robots.txt` allows everything except `/api/`.
+- **Icons:** `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts`.
+- **Web vitals:** LCP, CLS, INP, FCP and TTFB are sent from the browser (production only) to `/api/web-vitals`, which logs one JSON line per metric. Point a log drain at it or forward them to your analytics in `app/api/web-vitals/route.ts`.
+- **Security headers:** set in `next.config.ts` (HSTS, nosniff, frame options, referrer and permissions policy).
+
 ## Project structure
 
 ```text
-app/                   Next.js routes: docs pages, search API, Markdown export for LLMs
+app/                   Next.js routes: docs pages, OG images, sitemap, robots, search and web-vitals APIs
+assets/fonts/          Geist fonts for OG images (SIL Open Font License)
 components/            Site UI: header, page footer and credit, sponsor box, code blocks
 content/docs/
   guide/               Plain-language concepts (data model, identifiers, dates, territories, ...)
@@ -38,7 +57,8 @@ data/
   schemas/             Official XSDs converted to JSON (input for the reference generator)
   dsr/records.json     DSR record definitions (input for the DSR generator)
 lib/
-  site-config.ts       Site name, description, URL, nav, credit and sponsors
+  site-config.ts       Site name, description, URL, keywords, nav, credit and sponsors
+  seo.ts               Page titles, OG image paths and structured data
   docs-collections.ts  Top-level sections shown in the header
 public/brand/          Dev Burg logos
 scripts/               Python generators and converters
@@ -61,7 +81,8 @@ Sidebar order inside each folder is set by its `meta.json`.
 
 ## Before publishing
 
-- Replace the placeholder production URL (`ddex-docs.vercel.app`) in `lib/site-config.ts`.
+- Set `NEXT_PUBLIC_SITE_URL` to the real domain (the fallback is the placeholder `ddex-docs.vercel.app`).
+- After launch, submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Check the DDEX licence terms for redistributing schema definitions.
 
 ## License

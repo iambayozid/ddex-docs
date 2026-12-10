@@ -38,10 +38,27 @@ export const siteConfig = {
     "An unofficial, developer-first guide to the DDEX music-industry standards: ERN, MEAD, PIE, DSR, CDM, MWN, RDR and more, with plain-language explanations and a complete element reference.",
   /** Tagline shown on the home page hero. */
   tagline: "DDEX explained for developers",
-  /** Production URL (used for metadata). */
-  url: "https://ddex-docs.vercel.app",
-  /** Base path of the documentation. */
-  docsBase: "/",
+  /**
+   * Production URL, used for canonical links, Open Graph, the sitemap and robots.txt.
+   * Set NEXT_PUBLIC_SITE_URL in the hosting environment (no trailing slash).
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddex-docs.vercel.app").replace(/\/$/, ""),
+  /** Search keywords for the whole site. */
+  keywords: [
+    "DDEX",
+    "ERN",
+    "Electronic Release Notification",
+    "DDEX ERN 4.3",
+    "NewReleaseMessage",
+    "MEAD",
+    "DSR",
+    "music metadata",
+    "music distribution",
+    "DSP delivery",
+    "ISRC",
+    "UPC",
+    "DDEX XML",
+  ],
 
   /** Credit shown at the bottom of every page. */
   credit: {

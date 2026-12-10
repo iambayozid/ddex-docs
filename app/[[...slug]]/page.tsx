@@ -11,6 +11,13 @@ import { getDocsRedirect } from "@/lib/docs-collections";
 import { DocsPageActions } from "@/components/docs-page-actions";
 import { Footer } from "@/components/docs-footer";
 import { Sponsors } from "@/components/sponsors";
+import { siteConfig } from "@/lib/site-config";
+import {
+  getOgImagePath,
+  getPageJsonLd,
+  getSeoText,
+  jsonLdScript,
+} from "@/lib/seo";
 
 export default async function Page({
   params,
@@ -38,6 +45,10 @@ export default async function Page({
       tableOfContentPopover={{ enabled: false }}
       slots={{ footer: Footer }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(getPageJsonLd(page)) }}
+      />
       <div className="flex w-full flex-row items-start justify-between gap-2">
         <div className="flex flex-col gap-2">
           <DocsTitle>{page.data.title}</DocsTitle>
@@ -73,13 +84,35 @@ export async function generateMetadata({
   const page = source.getPage(slug);
   if (!page) notFound();
 
+  const { title, description } = getSeoText(page);
+  const image = {
+    url: getOgImagePath(page.slugs),
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
+
   return {
-    title: page.data.title,
-    description: page.data.description,
+    title,
+    description,
+    alternates: {
+      canonical: page.url,
+      types: { "text/markdown": getPageMarkdownUrl(page).url },
+    },
     openGraph: {
-      title: page.data.title,
-      description: page.data.description,
       type: "article",
+      siteName: siteConfig.name,
+      locale: "en_US",
+      url: page.url,
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
     },
   };
 }
