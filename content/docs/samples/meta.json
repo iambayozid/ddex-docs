@@ -1,0 +1,24 @@
+{
+  "title": "Samples",
+  "description": "Sample DDEX files to download",
+  "root": true,
+  "icon": "FileArchive",
+  "pages": [
+    "overview",
+    "---Release delivery---",
+    "ern",
+    "ern-choreography",
+    "---Rich metadata---",
+    "rin",
+    "---Sales & usage reporting---",
+    "dsr",
+    "cdm",
+    "---Musical works & publishing---",
+    "mwn",
+    "mwl",
+    "lod",
+    "bwarm",
+    "---Recording rights---",
+    "rdr"
+  ]
+}

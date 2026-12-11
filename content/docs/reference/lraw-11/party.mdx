@@ -18,8 +18,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | `PartyReference` | 1 | Required | ID matching `P[\d\-_a-zA-Z]+` | The Identifier (specific to the Message) of the Party. This is a LocalPartyAnchor starting with the letter P. |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/lraw-11/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
-| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/lraw-11/party-name) | A Composite containing details of the PartyName(s). |
-| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/lraw-11/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/lraw-11/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/lraw-11/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
 
 ## Used in
 

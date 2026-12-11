@@ -1,0 +1,474 @@
+<?xml version="1.0"?>
+<rdr:DeclarationOfSoundRecordingRightsClaimMessage xmlns:rdr="http://ddex.net/xml/rdr-n/15"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" 
+  xs:schemaLocation="http://ddex.net/xml/rdr-n/15 http://ddex.net/xml/rdr-n/15/rdr-notification.xsd"
+  LanguageAndScriptCode="en" AvsVersionId="1">
+  <MessageHeader>
+    <MessageId>20200224211016877</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDA2019092007A</PartyId>
+      <PartyName>
+        <FullName>IFPI Data Source 3</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDA2019062107O</PartyId>
+      <PartyName>
+        <FullName>Repertoire Data Exchange Limited</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2020-02-24T21:10:16</MessageCreatedDateTime>
+  </MessageHeader>
+  <ResourceList>
+    <SoundRecording>
+      <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+      <SoundRecordingId>
+        <ISRC>JMK402000020</ISRC>
+        <ProprietaryId Namespace="PADPIDA2019092007A">0021341146499_1_1_JMK402000020</ProprietaryId>
+      </SoundRecordingId>
+      <ResourceReference>A1</ResourceReference>
+      <ReferenceTitle>
+        <TitleText>Richard's Theme (part 1)</TitleText>
+      </ReferenceTitle>
+      <LanguageOfPerformance>fr</LanguageOfPerformance>
+      <Duration>PT3M45S</Duration>
+      <CreationDate>2020</CreationDate>
+      <OriginalResourceReleaseDate>2020</OriginalResourceReleaseDate>      
+      <SoundRecordingDetailsByTerritory>
+        <TerritoryCode>Worldwide</TerritoryCode>
+        <Title>
+          <TitleText>Richard's Theme (part 1)</TitleText>
+        </Title>
+        <DisplayArtistName>Richard</DisplayArtistName>
+        <DisplayArtist SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+          </PartyId>
+          <DisplayArtistRole>MainArtist</DisplayArtistRole>
+        </DisplayArtist>
+        <DisplayComposer SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard G</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">009</ProprietaryId>
+          </PartyId>
+          <PrimaryRole>ComposerLyricist</PrimaryRole>
+        </DisplayComposer>
+        <PLine>
+          <Year>2020</Year>
+          <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+        </PLine>
+        <HostSoundCarrier>
+          <ReleaseId>
+            <ICPN>0021341146499</ICPN>
+            <ProprietaryId Namespace="PADPIDA2019092007A">IFPI567</ProprietaryId>
+          </ReleaseId>
+          <Title>
+            <TitleText>Richard's EP</TitleText>
+          </Title>
+          <DisplayArtistName>Richard</DisplayArtistName>
+          <DisplayArtist SequenceNumber="1">
+            <PartyName>
+              <FullName>Richard</FullName>
+            </PartyName>
+            <DisplayArtistRole>MainArtist</DisplayArtistRole>
+          </DisplayArtist>
+          <TrackNumber>1</TrackNumber>
+          <VolumeNumberInSet>1</VolumeNumberInSet>
+          <LabelName>IFPIUAT-3</LabelName>
+          <NumberOfSoundRecordingsClaimedInCarrier>10</NumberOfSoundRecordingsClaimedInCarrier>
+          <PLine>
+            <Year>2020</Year>
+            <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+          </PLine>
+          <ReleaseDate>2020</ReleaseDate>
+        </HostSoundCarrier>
+        <Genre IsClassical="false">
+          <GenreText>Electronic</GenreText>
+        </Genre>
+      </SoundRecordingDetailsByTerritory>
+      <InitialProducer>
+        <PartyName>
+          <FullName>IFPIUAT-3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+        </PartyId>
+        <TerritoryCode>GB</TerritoryCode>
+      </InitialProducer>
+      <RightsController>
+        <PartyName>
+          <FullName>IFPI Data Source 3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+          <ProprietaryId Namespace="PADPIDA2019062107O">RdxPartyId:999999998</ProprietaryId>
+        </PartyId>
+        <RightsControlType>OriginalOwner</RightsControlType>
+        <RightSharePercentage>100</RightSharePercentage>
+        <RightsStatement>
+          <UseType Namespace="PADPIDA2019062107O" UserDefinedValue="AllUseTypes">UserDefined</UseType>
+          <Period>
+            <StartDate>2020-01-01</StartDate>
+          </Period>
+          <Territory>BB</Territory>
+          <Territory>TT</Territory>
+          <Territory>PY</Territory>
+          <Territory>EC</Territory>
+        </RightsStatement>
+      </RightsController>
+    </SoundRecording>
+    <SoundRecording>
+      <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+      <SoundRecordingId>
+        <ISRC>JMK402000021</ISRC>
+        <ProprietaryId Namespace="PADPIDA2019092007A">0021341146499_1_2_JMK402000021</ProprietaryId>
+      </SoundRecordingId>
+      <ResourceReference>A2</ResourceReference>
+      <ReferenceTitle>
+        <TitleText>Richard's Theme (part 2)</TitleText>
+      </ReferenceTitle>
+      <LanguageOfPerformance>fr</LanguageOfPerformance>
+      <Duration>PT4M53S</Duration>
+      <CreationDate>2020</CreationDate>
+      <OriginalResourceReleaseDate>2020</OriginalResourceReleaseDate>      
+      <SoundRecordingDetailsByTerritory>
+        <TerritoryCode>Worldwide</TerritoryCode>
+        <Title>
+          <TitleText>Richard's Theme (part 2)</TitleText>
+        </Title>
+        <DisplayArtistName>Richard</DisplayArtistName>
+        <DisplayArtist SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+          </PartyId>
+          <DisplayArtistRole>MainArtist</DisplayArtistRole>
+        </DisplayArtist>
+        <DisplayComposer SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard G</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">009</ProprietaryId>
+          </PartyId>
+          <PrimaryRole>ComposerLyricist</PrimaryRole>
+        </DisplayComposer>
+        <PLine>
+          <Year>2020</Year>
+          <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+        </PLine>
+        <HostSoundCarrier>
+          <ReleaseId>
+            <ICPN>0021341146499</ICPN>
+            <ProprietaryId Namespace="PADPIDA2019092007A">IFPI567</ProprietaryId>
+          </ReleaseId>
+          <Title>
+            <TitleText>Richard's EP</TitleText>
+          </Title>
+          <DisplayArtistName>Richard</DisplayArtistName>
+          <DisplayArtist SequenceNumber="1">
+            <PartyName>
+              <FullName>Richard</FullName>
+            </PartyName>
+            <DisplayArtistRole>MainArtist</DisplayArtistRole>
+          </DisplayArtist>
+          <TrackNumber>1</TrackNumber>
+          <VolumeNumberInSet>2</VolumeNumberInSet>
+          <LabelName>IFPIUAT-3</LabelName>
+          <NumberOfSoundRecordingsClaimedInCarrier>10</NumberOfSoundRecordingsClaimedInCarrier>
+          <PLine>
+            <Year>2020</Year>
+            <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+          </PLine>
+          <ReleaseDate>2020</ReleaseDate>
+        </HostSoundCarrier>
+        <Genre IsClassical="false">
+          <GenreText>Electronic</GenreText>
+        </Genre>
+      </SoundRecordingDetailsByTerritory>
+      <PerformingContributor SequenceNumber="1">
+        <PartyName LanguageAndScriptCode="en">
+          <FullName LanguageAndScriptCode="en">Richard</FullName>
+        </PartyName>
+        <PartyId>
+          <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+        </PartyId>
+        <Contribution>
+          <Role>Musician</Role>
+          <HasMadeFeaturedContribution>true</HasMadeFeaturedContribution>
+          <HasMadeContractedContribution>true</HasMadeContractedContribution>
+          <InstrumentType>Voice</InstrumentType>
+        </Contribution>
+      </PerformingContributor>
+      <InitialProducer>
+        <PartyName>
+          <FullName>IFPIUAT-3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+        </PartyId>
+        <TerritoryCode>GB</TerritoryCode>
+      </InitialProducer>
+      <RightsController>
+        <PartyName>
+          <FullName>IFPI Data Source 3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+          <ProprietaryId Namespace="PADPIDA2019062107O">RdxPartyId:999999998</ProprietaryId>
+        </PartyId>
+        <RightsControlType>OriginalOwner</RightsControlType>
+        <RightSharePercentage>100</RightSharePercentage>
+        <RightsStatement>
+          <UseType Namespace="PADPIDA2019062107O" UserDefinedValue="AllUseTypes">UserDefined</UseType>
+          <Period>
+            <StartDate>2020-01-01</StartDate>
+          </Period>
+          <Territory>BB</Territory>
+          <Territory>TT</Territory>
+          <Territory>PY</Territory>
+          <Territory>EC</Territory>
+        </RightsStatement>
+      </RightsController>
+    </SoundRecording>
+    <SoundRecording>
+      <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+      <SoundRecordingId>
+        <ISRC>JMK402000022</ISRC>
+        <ProprietaryId Namespace="PADPIDA2019092007A">0021341146499_1_3_JMK402000022</ProprietaryId>
+      </SoundRecordingId>
+      <ResourceReference>A3</ResourceReference>
+      <ReferenceTitle>
+        <TitleText>Richard's (reprise)</TitleText>
+      </ReferenceTitle>
+      <LanguageOfPerformance>fr</LanguageOfPerformance>
+      <Duration>PT5M27S</Duration>
+      <CreationDate>2020</CreationDate>
+      <OriginalResourceReleaseDate>2020</OriginalResourceReleaseDate>      
+      <SoundRecordingDetailsByTerritory>
+        <TerritoryCode>Worldwide</TerritoryCode>
+        <Title>
+          <TitleText>Richard's (reprise)</TitleText>
+        </Title>
+        <DisplayArtistName>Richard</DisplayArtistName>
+        <DisplayArtist SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+          </PartyId>
+          <DisplayArtistRole>MainArtist</DisplayArtistRole>
+        </DisplayArtist>
+        <DisplayComposer SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard G</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">009</ProprietaryId>
+          </PartyId>
+          <PrimaryRole>ComposerLyricist</PrimaryRole>
+        </DisplayComposer>
+        <PLine>
+          <Year>2020</Year>
+          <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+        </PLine>
+        <HostSoundCarrier>
+          <ReleaseId>
+            <ICPN>0021341146499</ICPN>
+            <ProprietaryId Namespace="PADPIDA2019092007A">IFPI567</ProprietaryId>
+          </ReleaseId>
+          <Title>
+            <TitleText>Richard's EP</TitleText>
+          </Title>
+          <DisplayArtistName>Richard</DisplayArtistName>
+          <DisplayArtist SequenceNumber="1">
+            <PartyName>
+              <FullName>Richard</FullName>
+            </PartyName>
+            <DisplayArtistRole>MainArtist</DisplayArtistRole>
+          </DisplayArtist>
+          <TrackNumber>1</TrackNumber>
+          <VolumeNumberInSet>3</VolumeNumberInSet>
+          <LabelName>IFPIUAT-3</LabelName>
+          <NumberOfSoundRecordingsClaimedInCarrier>10</NumberOfSoundRecordingsClaimedInCarrier>
+          <PLine>
+            <Year>2020</Year>
+            <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+          </PLine>
+          <ReleaseDate>2020</ReleaseDate>
+        </HostSoundCarrier>
+        <Genre IsClassical="false">
+          <GenreText>Electronic</GenreText>
+        </Genre>
+      </SoundRecordingDetailsByTerritory>
+      <PerformingContributor SequenceNumber="1">
+        <PartyName LanguageAndScriptCode="en">
+          <FullName LanguageAndScriptCode="en">Richard</FullName>
+        </PartyName>
+        <PartyId>
+          <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+        </PartyId>
+        <Contribution>
+          <Role>Musician</Role>
+          <HasMadeFeaturedContribution>true</HasMadeFeaturedContribution>
+          <HasMadeContractedContribution>true</HasMadeContractedContribution>
+          <InstrumentType>Voice</InstrumentType>
+        </Contribution>
+      </PerformingContributor>      
+      <InitialProducer>
+        <PartyName>
+          <FullName>IFPIUAT-3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+        </PartyId>
+        <TerritoryCode>GB</TerritoryCode>
+      </InitialProducer>
+      <RightsController>
+        <PartyName>
+          <FullName>IFPI Data Source 3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+          <ProprietaryId Namespace="PADPIDA2019062107O">RdxPartyId:999999998</ProprietaryId>
+        </PartyId>
+        <RightsControlType>OriginalOwner</RightsControlType>
+        <RightSharePercentage>100</RightSharePercentage>
+        <RightsStatement>
+          <UseType Namespace="PADPIDA2019062107O" UserDefinedValue="AllUseTypes">UserDefined</UseType>
+          <Period>
+            <StartDate>2020-01-01</StartDate>
+          </Period>
+          <Territory>BB</Territory>
+          <Territory>TT</Territory>
+          <Territory>PY</Territory>
+          <Territory>EC</Territory>
+        </RightsStatement>
+      </RightsController>
+    </SoundRecording>
+    <SoundRecording>
+      <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+      <SoundRecordingId>
+        <ISRC>JMK402000023</ISRC>
+        <ProprietaryId Namespace="PADPIDA2019092007A">0021341146499_1_4_JMK402000023</ProprietaryId>
+      </SoundRecordingId>
+      <ResourceReference>A4</ResourceReference>
+      <ReferenceTitle>
+        <TitleText>Richard's (radio edit)</TitleText>
+      </ReferenceTitle>
+      <LanguageOfPerformance>fr</LanguageOfPerformance>
+      <Duration>PT3M42S</Duration>
+      <CreationDate>2020</CreationDate>
+      <OriginalResourceReleaseDate>2020</OriginalResourceReleaseDate>      
+      <SoundRecordingDetailsByTerritory>
+        <TerritoryCode>Worldwide</TerritoryCode>
+        <Title>
+          <TitleText>Richard's (radio edit)</TitleText>
+        </Title>
+        <DisplayArtistName>Richard</DisplayArtistName>
+        <DisplayArtist SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+          </PartyId>
+          <DisplayArtistRole>MainArtist</DisplayArtistRole>
+        </DisplayArtist>
+        <DisplayComposer SequenceNumber="1">
+          <PartyName>
+            <FullName>Richard G</FullName>
+          </PartyName>
+          <PartyId>
+            <ProprietaryId Namespace="PADPIDA2019092007A">009</ProprietaryId>
+          </PartyId>
+          <PrimaryRole>ComposerLyricist</PrimaryRole>
+        </DisplayComposer>
+        <PLine>
+          <Year>2020</Year>
+          <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+        </PLine>
+        <HostSoundCarrier>
+          <ReleaseId>
+            <ICPN>0021341146499</ICPN>
+            <ProprietaryId Namespace="PADPIDA2019092007A">IFPI567</ProprietaryId>
+          </ReleaseId>
+          <Title>
+            <TitleText>Richard's EP</TitleText>
+          </Title>
+          <DisplayArtistName>Richard</DisplayArtistName>
+          <DisplayArtist SequenceNumber="1">
+            <PartyName>
+              <FullName>Richard</FullName>
+            </PartyName>
+            <DisplayArtistRole>MainArtist</DisplayArtistRole>
+          </DisplayArtist>
+          <TrackNumber>1</TrackNumber>
+          <VolumeNumberInSet>4</VolumeNumberInSet>
+          <LabelName>IFPIUAT-3</LabelName>
+          <NumberOfSoundRecordingsClaimedInCarrier>10</NumberOfSoundRecordingsClaimedInCarrier>
+          <PLine>
+            <Year>2020</Year>
+            <PLineText>Richard Records Ltd, a IFPI UAT Group Company</PLineText>
+          </PLine>
+          <ReleaseDate>2020</ReleaseDate>
+        </HostSoundCarrier>
+        <Genre IsClassical="false">
+          <GenreText>Electronic</GenreText>
+        </Genre>
+      </SoundRecordingDetailsByTerritory>
+      <PerformingContributor SequenceNumber="1">
+        <PartyName LanguageAndScriptCode="en">
+          <FullName LanguageAndScriptCode="en">Richard</FullName>
+        </PartyName>
+        <PartyId>
+          <ProprietaryId Namespace="PADPIDA2019092007A">004</ProprietaryId>
+        </PartyId>
+        <Contribution>
+          <Role>Musician</Role>
+          <HasMadeFeaturedContribution>true</HasMadeFeaturedContribution>
+          <HasMadeContractedContribution>true</HasMadeContractedContribution>
+          <InstrumentType>Voice</InstrumentType>
+        </Contribution>
+      </PerformingContributor>
+      <InitialProducer>
+        <PartyName>
+          <FullName>IFPIUAT-3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+        </PartyId>
+        <TerritoryCode>GB</TerritoryCode>
+      </InitialProducer>
+      <RightsController>
+        <PartyName>
+          <FullName>IFPI Data Source 3</FullName>
+        </PartyName>
+        <PartyId>
+          <DPID>PADPIDA2019092007A</DPID>
+          <ProprietaryId Namespace="PADPIDA2019062107O">RdxPartyId:999999998</ProprietaryId>
+        </PartyId>
+        <RightsControlType>OriginalOwner</RightsControlType>
+        <RightSharePercentage>100</RightSharePercentage>
+        <RightsStatement>
+          <UseType Namespace="PADPIDA2019062107O" UserDefinedValue="AllUseTypes">UserDefined</UseType>
+          <Period>
+            <StartDate>2020-01-01</StartDate>
+          </Period>
+          <Territory>BB</Territory>
+          <Territory>TT</Territory>
+          <Territory>PY</Territory>
+          <Territory>EC</Territory>
+        </RightsStatement>
+      </RightsController>
+    </SoundRecording>
+  </ResourceList>
+</rdr:DeclarationOfSoundRecordingRightsClaimMessage>

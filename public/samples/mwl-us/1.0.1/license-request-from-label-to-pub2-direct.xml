@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   This is an example XML file.
+   The file and its content should be viewed as test data solely for the purpose
+   of demonstrating how the message is populated with data to help implementing the standard.
+
+   (c) 2020 Digital Data Exchange, Ltd.
+-->
+
+<mwl:LicenseRequestMessage xmlns:mwl="http://ddex.net/xml/mc-us-lic/101"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://ddex.net/xml/mc-us-lic/101 http://ddex.net/xml/mc-us-lic/101/us-works-licensing-choreography.xsd"
+  LanguageAndScriptCode="en">
+
+  <MessageHeader>
+    <MessageId>1aa7e07e-cc3a-4d03-8b22-e292f1b89245</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDALLLLLLLLLLLL</PartyId>
+      <PartyName>
+        <FullName>Label 1</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient> 
+      <PartyId>PADPIDAPPPPPPPPPPP</PartyId>
+      <PartyName>
+        <FullName>Publisher 1</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2019-08-08T16:56:29.094+02:00</MessageCreatedDateTime>
+    <MessageControlType>TestMessage</MessageControlType>
+  </MessageHeader>
+
+  <MessagePurpose>LicenseRequest</MessagePurpose>
+
+  <PartyList>
+    <Party>
+      <PartyId>
+        <IpiNameNumber>00343892736</IpiNameNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropId1414</ProprietaryId>
+      </PartyId>
+      <PartyReference>P0001</PartyReference>
+      <PartyName>
+        <FullName>Horrible Music Ltd</FullName>
+      </PartyName>
+      <IsOrganization>true</IsOrganization>
+    </Party>
+    <Party>
+      <PartyId>
+        <IpiNameNumber>00803536751</IpiNameNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropId1515</ProprietaryId>
+      </PartyId>
+      <PartyReference>P0002</PartyReference>
+      <PartyName>
+        <FullName>Johnny Bottle</FullName>
+      </PartyName>
+      <IsOrganization>false</IsOrganization>
+    </Party>
+    <Party>
+      <PartyId>
+        <IpiNameNumber>00675280621</IpiNameNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">009</ProprietaryId>
+      </PartyId>
+      <PartyReference>P0003</PartyReference>
+      <PartyName>
+        <FullName>Publisher 1</FullName>
+      </PartyName>
+      <IsOrganization>true</IsOrganization>
+    </Party>
+  </PartyList>
+  <WorkList>
+    <MusicalWork>
+      <MusicalWorkReference>W0001</MusicalWorkReference>
+      <MusicalWorkId>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropIdKKKK</ProprietaryId>
+      </MusicalWorkId>
+      <Title>
+        <TitleText>Give Up</TitleText>
+      </Title>
+      <Writer>
+        <WriterPartyReference>P0002</WriterPartyReference>
+      </Writer>
+    </MusicalWork>
+  </WorkList>
+  <ResourceList>
+    <SoundRecording>
+      <ResourceReference>A0001</ResourceReference>
+      <SoundRecordingId>
+        <ISRC>DETST1111111</ISRC>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">31153421820180615;!!</ProprietaryId>
+      </SoundRecordingId>
+      <Title>
+        <TitleText>Give Up</TitleText>
+      </Title>
+      <DisplayArtistName>John Bottle</DisplayArtistName>
+      <ResourceMusicalWorkReferenceList>
+        <ResourceMusicalWorkReference>
+          <SequenceNumber>3</SequenceNumber>
+          <DurationUsed>PT3M48S</DurationUsed>
+          <ResourceMusicalWorkReference>W0001</ResourceMusicalWorkReference>
+        </ResourceMusicalWorkReference>
+      </ResourceMusicalWorkReferenceList>
+      <PLine>
+        <Year>2018</Year>
+        <PLineCompany>Label 1 UK Limited</PLineCompany>
+        <PLineText>(P) 2018 Some Random Record Company under exclusive licence to Label 1 UK Limited</PLineText>
+      </PLine>
+      <Duration>PT3M48S</Duration>
+    </SoundRecording>
+  </ResourceList>
+  <ReleaseList>
+    <Release>
+      <ReleaseReference>R0001</ReleaseReference>
+      <ReleaseType>Album</ReleaseType>
+      <ReleaseId>
+        <ICPN>PropIdLLLL3</ICPN>
+        <CatalogNumber Namespace="PADPIDALLLLLLLLLLLL">PropIdLLLL</CatalogNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropIdMMMM</ProprietaryId>
+      </ReleaseId>
+      <Title>
+        <TitleText>Dead and Alive</TitleText>
+      </Title>
+      <ReleaseResourceReferenceList>
+        <ReleaseResourceReference>A0001</ReleaseResourceReference>
+      </ReleaseResourceReferenceList>
+      <DisplayArtistName>John Bottle</DisplayArtistName>
+      <Label LabelNameType="DisplayLabelName">P0002</Label>
+      <ReleaseDate>2019-03-01</ReleaseDate>
+    </Release>
+  </ReleaseList>
+  <RightShareList>
+    
+    <RightShare>
+      <RightShareReference>S000011</RightShareReference>
+      <RightShareType>MusicalWorkManuscriptShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0002</RightsControllerPartyReference>
+      </RightsController>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+    </RightShare>
+  
+    <RightShare>
+      <RightShareReference>S000012</RightShareReference>
+      <RightShareType>OriginalPublisherShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0001</RightsControllerPartyReference>
+      </RightsController>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+      <IsFollowerInTitleOf>
+        <BaseRightShare>S000011</BaseRightShare>
+        <RightSharePercentage>100.00</RightSharePercentage>
+        <ManuscriptShare>
+          <BaseRightShare>S000011</BaseRightShare>
+          <RightSharePercentage>100.00</RightSharePercentage>
+        </ManuscriptShare>
+      </IsFollowerInTitleOf>
+    </RightShare>
+    
+    <RightShare>
+      <RightShareReference>S000013</RightShareReference>
+      <RightShareType>MusicalWorkCollectionShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0003</RightsControllerPartyReference>
+      </RightsController>
+      <PublisherCredits>credit line goes here... 
+      </PublisherCredits>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+      <HasOriginalPublisherShare>
+        <OriginalPublisherShare>S000012</OriginalPublisherShare>
+      </HasOriginalPublisherShare>
+      <IsFollowerInTitleOf>
+        <BaseRightShare>S000012</BaseRightShare>
+        <RightSharePercentage>100.00</RightSharePercentage>
+        <ManuscriptShare>
+          <BaseRightShare>S000011</BaseRightShare>
+          <RightSharePercentage>100.00</RightSharePercentage>
+        </ManuscriptShare>
+      </IsFollowerInTitleOf>
+    </RightShare>
+    </RightShareList>
+  <ConditionList>
+    <Condition>
+      <LicenseConditionReference>E0001</LicenseConditionReference>
+      <RightsType>MechanicalRight</RightsType>
+      <Usage>
+        <UseType>PurchaseAsPhysicalProduct</UseType>
+        <DistributionChannelType>Physical</DistributionChannelType>
+        <CarrierType>CD</CarrierType>
+      </Usage>
+      <RoyaltyRate>
+        <RoyaltyRateCalculationType>StatutoryRoyaltyRate</RoyaltyRateCalculationType>
+        <PercentageRate PercentageType="PercentageOfStatutoryRoyaltyRate">100.00</PercentageRate>
+      </RoyaltyRate>
+    </Condition>
+  </ConditionList>
+  <LicenseRequestList>
+    <LicenseRequest>
+      <LicenseRequestId Namespace="PADPIDALLLLLLLLLLLL">000115816</LicenseRequestId>
+      <RequestRightShareReference>S000013</RequestRightShareReference>
+      <RequestConditionReference>E0001</RequestConditionReference>
+    </LicenseRequest>
+  </LicenseRequestList>
+
+</mwl:LicenseRequestMessage>

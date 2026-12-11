@@ -1,0 +1,24 @@
+HEAD	dsrf/1.3/1.4.1/1.4	Basic Audio Profile	1.3	1234567890	2019-10-25T15:43:11Z	1	1	2019-09-01	2019-09-30	PADPIDA00123456743	DSP1	DSP1MusicService	PADPIDA0123456766K		
+#HEAD	MessageVersion	Profile	ProfileVersion	MessageId	MessageCreatedDateTime	FileNumber	NumberOfFiles	UsageStartDate	UsageEndDate	SenderPartyID	SenderName	ServiceDescription	RecipientPartyID	RecipientName	RepresentedRepertoire								
+#SY01.02	SummaryRecordId	DistributionChannel	DistributionChannelDPID	CommercialModel	UseType	Territory	ServiceDescription	TotalUsages	Subscribers	CurrencyOfReporting	NetRevenue	IndirectValue	CurrencyOfTransaction	ExchangeRate									
+#RE01.02	BlockId	ReleaseReference	DspReleaseId	ProprietaryReleaseId	ReleaseCatalogueNumber	ReleaseICPN	ReleaseDisplayArtistName	ReleaseDisplayArtistPartyId	ReleaseTitle	ReleaseSubTitle	ReleaseType	ReleaseLabelName	ReleasePLine	DataProviderName	ReleaseDate								
+#AS02.03	BlockId	ResourceReference	DspResourceId	ResourceISRC	ResourceTitle	ResourceSubTitle	ResourceDisplayArtistName	ResourceDisplayArtistPartyID	ResourceDuration	ResourceType	MusicalWorkISWC	MusicalWorkComposerAuthorName	MusicalWorkComposerAuthorPartyID	MusicalWorkArrangerName	MusicalWorkArrangerPartyID	MusicPublisherName	MusicPublisherPartyID	MusicalWorkWorkContributorName	MusicalWorkContributorPartyID	ProprietaryMusicalWorkID	IsMasterRecording	IsSubjectToOwnershipConflict	LastConflictCheck
+#SU02.02	BlockId	SummaryRecordId	SalesTransactionId	TransactedRelease	TransactedResource	IsRoyaltyBearing	NumberOfStreams	PriceConsumerPaidExcSalesTax	PromotionalActivity	UseType													
+#FOOT	NumberOfLinesInFile	NumberOfLinesInReport 	NumberOfSummaryRecords	NumberOfBlocksInFile	NumberOfBlocksInReport																		
+SY01.02	1	DSP1		SubscriptionModel	OnDemandStream	GB	DSP1MusicService	1180	100	GBP	1000	0		
+RE01.02	1	B002X46CDK	B002X46CDK				Enya		The Very Best Of Enya (Deluxe)		Album	WM UK		WEAX	
+AS02.03	1	B002X426VM	B002X426VM	GBAHT0900445	Aniron		Enya		PT164S	SoundRecording								Roma Ryan|Tom Whalley|Enya|Nicky Ryan|Nicky Ryan|Enya					
+SU02.02	1	1	1B002X426VM2136987030000001		B002X426VM	TRUE	4			
+RE01.02	2	B0026TSY0Q	B0026TSY0Q				The Mormon Tabernacle Choir		Joy to the World		Album	Sony Classical/Legacy		SONR	
+AS02.03	2	B0026TWJWA	B0026TWJWA	USSM16900682	We Wish You a Merry Christmas		The Mormon Tabernacle Choir		PT117S	SoundRecording		The Mormon Tabernacle Choir|Traditional		David Nelson				The Mormon Tabernacle Choir|The Mormon Tabernacle Choir|The Mormon Tabernacle Choir|Richard P. Condie|Alexander Schreiner|The Philadelphia Brass Ensemble & Percussion|The Mormon Tabernacle Choir|Thomas Frost|The Mormon Tabernacle Choir					
+AS02.03	2	B0026TPGES	B0026TPGES	USSM16900677	Silent Night	A cappella Version	The Mormon Tabernacle Choir		PT272S	SoundRecording		Franz Xaver Gruber|Franz Xavier Grüber (1787-1863)|Franz Grüber|Franz Xaver Grüber|Joseph Mohr|J. Mohr (1792-1849)|The Mormon Tabernacle Choir						J. Mohr (1792-1849)|Joseph Mohr|The Mormon Tabernacle Choir|Franz Grüber|Franz Xavier Grüber (1787-1863)|The Mormon Tabernacle Choir|Franz Xaver Gruber|Franz Xaver Grüber|The Mormon Tabernacle Choir|Thomas Frost|The Mormon Tabernacle Choir					
+SU02.02	2	1	1B0026TWJWA2039119760000001		B0026TWJWA	TRUE	425			
+SU02.02	2	1	1B0026TPGES2039119730000001		B0026TPGES	TRUE	26			
+RE01.02	3	B0023B44JM	B0023B44JM				The Beach Boys		The Very Best Of The Beach Boys: Sounds Of Summer		Album	Capitol Records		UMGR	
+AS02.03	3	B0023B68YG	B0023B68YG	USCA20100360	Good Vibrations (2001 - Remaster)		The Beach Boys		PT217S	SoundRecording		Brian Wilson|Michael Edward Love|Mike Love		Brian Wilson				The Beach Boys|Bill Green|Larry Knechtel|The Beach Boys|Al Casey|Jay Migliori|Brian Wilson|Hal Blaine|Frank Capp|Lyle Ritz|Billy Strange|Plas Johnson|Don Randi|Carl Wilson|Steve Douglas					
+AS02.03	3	B0023AY8FI	B0023AY8FI	USCA20100337	Barbara Ann (2001 - Remaster)		The Beach Boys		PT133S	SoundRecording		Fred Fassert						Dean Torrence|Brian Wilson|Brian Wilson|The Beach Boys					
+AS02.03	3	B0023AU8XO	B0023AU8XO	USCA20001686	California Girls (2001 Stereo Remix)		The Beach Boys		PT166S	SoundRecording		Mike Love|Brian Wilson		Brian Wilson				Brian Wilson|The Beach Boys					
+SU02.02	3	1	1B0023B68YG2019867870000001		B0023B68YG	TRUE	345			
+SU02.02	3	1	1B0023AU8XO2019867580000001		B0023AU8XO	TRUE	34			
+SU02.02	3	1	1B0023AY8FI2019867780000001		B0023AY8FI	TRUE	346			
+FOOT	24	24	1	3	3																		

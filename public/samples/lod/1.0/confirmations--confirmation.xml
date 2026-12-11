@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+    Confirmation of a full catalogue transfer for a catalogue containing five works.
+-->
+
+
+<lod:LoDConfirmationMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+    LanguageAndScriptCode="en">
+        
+<MessageHeader>        
+        <MessageId>Conf123</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA9999999999</PartyId>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA000000000</PartyId>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2020-11-09T11:11:10Z</MessageCreatedDateTime>
+
+    </MessageHeader>
+
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W0001</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdAAAA</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA0987654321">1143198</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Title for Singin'</TitleText>
+            </Title>    
+        </MusicalWork>
+        
+        <MusicalWork>
+            <MusicalWorkReference>W0002</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA0987654321">1213171</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdBBBB</ProprietaryId>             
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Equality</TitleText>
+            </Title>
+        </MusicalWork>
+        
+        <MusicalWork>
+            <MusicalWorkReference>W0003</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA0987654321">680924</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdDDDD</ProprietaryId>                
+            </MusicalWorkId>
+            <Title>
+                <TitleText>My Love Song</TitleText>
+            </Title>
+        </MusicalWork>
+        
+        <MusicalWork>
+            <MusicalWorkReference>W0004</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA2e007040502I">680910</ProprietaryId>            
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdFFFF</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Cluster</TitleText>
+            </Title>
+        </MusicalWork>        
+        
+        <MusicalWork>
+            <MusicalWorkReference>W0005</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA0987654321">680910</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdGGGG</ProprietaryId>                
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Working Man</TitleText>
+            </Title>
+        </MusicalWork>
+        </WorkList>
+   
+    
+    <ResourceList>
+        <SoundRecording>
+            <ResourceReference>A0001</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USSM10500591</ISRC>
+                <ProprietaryId Namespace="PADPIDA0987654321">Z1935232220050407;!!</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Title for Singin'</TitleText>
+            </Title>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>7</SequenceNumber>
+                    <DurationUsed>PT3M32S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0001</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2005</Year>
+                <PLineCompany>Label</PLineCompany>
+                <PLineText>(P) 2005 Label Company</PLineText>
+            </PLine>
+            <Duration>PT3M32S</Duration>
+        </SoundRecording>
+        
+       
+        <SoundRecording>
+            <ResourceReference>A0002</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USSM10501535</ISRC>
+                <ProprietaryId Namespace="PADPIDA0987654321">R0947029820050630;!!</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Equality</TitleText>
+            </Title>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>4</SequenceNumber>
+                    <DurationUsed>PT3M52S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0002</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2005</Year>
+                <PLineCompany>Label</PLineCompany>
+                <PLineText>(P) 2005 Label Company</PLineText>
+            </PLine>
+            <Duration>PT3M52S</Duration>
+        </SoundRecording>
+ 
+        <SoundRecording>
+            <ResourceReference>A0003</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USSM10500587</ISRC>
+                <ProprietaryId Namespace="PADPIDA0987654321">X1935184320050407;!!</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>My Love Song</TitleText>
+            </Title>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>3</SequenceNumber>
+                    <DurationUsed>PT4M49S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0003</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2005</Year>
+                <PLineCompany>Label</PLineCompany>
+                <PLineText>(P) 2005 Label Company</PLineText>
+            </PLine>
+            <Duration>PT4M49S</Duration>
+        </SoundRecording>
+        
+        
+        <SoundRecording>
+            <ResourceReference>A0004</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USSM10500589</ISRC>
+                <ProprietaryId Namespace="PADPIDA0987654321">M1935199120050407:!!</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Cluster</TitleText>
+            </Title>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>5</SequenceNumber>
+                    <DurationUsed>PT4M06S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0004</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2005</Year>
+                <PLineCompany>Label</PLineCompany>
+                <PLineText>(P) 2005 Label Company</PLineText>
+            </PLine>
+            <Duration>PT4M06S</Duration>
+        </SoundRecording>
+        
+        
+        
+        <SoundRecording>
+            <ResourceReference>A0005</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USSM10500592</ISRC>
+                <ProprietaryId Namespace="PADPIDA0987654321">W1935235220050407:!!</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Working Man</TitleText>
+            </Title>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>8</SequenceNumber>
+                    <DurationUsed>PT3M39S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0005</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2005</Year>
+                <PLineCompany>Label</PLineCompany>
+                <PLineText>(P) 2005 Label Company</PLineText>
+            </PLine>
+            <Duration>PT3M39S</Duration>
+        </SoundRecording>
+       
+    </ResourceList>
+    <ReleaseList>
+        <Release>
+            <ReleaseReference>R0001</ReleaseReference>
+            <ReleaseType>Album</ReleaseType>
+            <ReleaseId>
+                <ICPN>888880894991</ICPN>
+                <CatalogNumber Namespace="PADPIDA0987654321">G010000802705F</CatalogNumber>
+                <ProprietaryId Namespace="PADPIDA0987654321">PropIdSSSS</ProprietaryId>
+            </ReleaseId>
+            <Title>
+                <TitleText>John Cider</TitleText>
+            </Title>
+            <ReleaseResourceReferenceList>
+                <ReleaseResourceReference>A0001</ReleaseResourceReference>
+                <ReleaseResourceReference>A0002</ReleaseResourceReference>
+                <ReleaseResourceReference>A0003</ReleaseResourceReference>
+                <ReleaseResourceReference>A0004</ReleaseResourceReference>
+                <ReleaseResourceReference>A0005</ReleaseResourceReference>                
+            </ReleaseResourceReferenceList>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ReleaseDate>2005-05-03</ReleaseDate>
+        </Release>
+        
+        <Release>
+            <ReleaseReference>R0002</ReleaseReference>
+            <ReleaseType>Single</ReleaseType>
+            <ReleaseId>
+                <GRid>A10301A0000614277D</GRid>
+                <ProprietaryId Namespace="PADPIDA0987654321">G010000614277D</ProprietaryId>
+            </ReleaseId>
+            <Title>
+                <TitleText>My Love Song</TitleText>
+            </Title>
+            <ReleaseResourceReferenceList>
+                <ReleaseResourceReference>A0003</ReleaseResourceReference>
+            </ReleaseResourceReferenceList>
+            <DisplayArtistName>John Cider</DisplayArtistName>
+            <ReleaseDate>2005-05-02</ReleaseDate>
+        </Release>
+    </ReleaseList>
+
+    
+    <CatalogTransferList>
+        <ConfirmedCatalogTransfer>
+            <CatalogTransferId Namespace="PADPIDA1234567890">CatTransfer1234567890
+            </CatalogTransferId>
+            <ResourceList>
+                <CatalogResourceReference>A0001</CatalogResourceReference>
+                <CatalogResourceReference>A0002</CatalogResourceReference>
+                <CatalogResourceReference>A0003</CatalogResourceReference>
+                <CatalogResourceReference>A0004</CatalogResourceReference>
+                <CatalogResourceReference>A0005</CatalogResourceReference>      
+            </ResourceList>
+            <ReleaseList>
+                <CatalogReleaseReference>R0001</CatalogReleaseReference>
+                <CatalogReleaseReference>R0002</CatalogReleaseReference>
+            </ReleaseList>            
+        </ConfirmedCatalogTransfer>
+ 
+    </CatalogTransferList>
+
+</lod:LoDConfirmationMessage>
+
+

@@ -17,8 +17,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyId` | 1–n | Required, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
-| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
-| ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/rdr-n-15/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ ↳ `PartyId` | 0–n | Optional, repeatable | [ExtendedPartyId](/reference/rdr-n-15/extended-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
 | `RightsControlType` | 1 | Required | [RightsControlType](/reference/allowed-values/rights-control-type) (allowed values) | A role or a type of the RightsController. |
 | **Choose one of:** | 0–1 | Optional | | |
 | ↳ `RightShareUnknown` | 1 | Required | boolean (`true` / `false`) | The Flag indicating whether the RightSharePercentage is unknown (=true) or not (=false). |

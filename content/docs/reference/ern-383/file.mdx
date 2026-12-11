@@ -16,8 +16,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | Element | Card. | Required? | Type | What it means |
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
-| ↳ `FileName` | 1 | Required | string | The Name of the File representing the Resource. The FileName should conform to the relevant choreography standard (if one is used). It may not contain any path information and the concatenation of FilePath and FileName shall be the a complete valid path to the Resource File. |
-| ↳ `FilePath` | 0–1 | Optional | string | The location of the File representing the Resource relative to the XML file containing the NewReleaseMessage. The FilePath may not contain any FileName information and the concatenation of FilePath and FileName shall be a complete valid path to the Resource File. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `FileName` | 1 | Required | string | The Name of the File representing the Resource. The FileName should conform to the relevant choreography standard (if one is used). It may not contain any path information and the concatenation of FilePath and FileName shall be the a complete valid path to the Resource File. |
+| ↳ ↳ `FilePath` | 0–1 | Optional | string | The location of the File representing the Resource relative to the XML file containing the NewReleaseMessage. The FilePath may not contain any FileName information and the concatenation of FilePath and FileName shall be a complete valid path to the Resource File. |
 | ↳ `URL` | 1 | Required | string | A URL of the File. |
 | `HashSum` | 0–1 | Optional | [HashSum](/reference/ern-383/hash-sum) | A Composite containing a HashSum of the File and information about the algorithm with which it has been generated. |
 

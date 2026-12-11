@@ -1,0 +1,55 @@
+HEAD	dsrf/1.1/1.4/1.3	BasicAudioProfile	1.3	3a5c2d49	2020-10-28T20:00:00Z	1	1	2020-09-01	2020-09-30	PADPIDA20110217043	SenderName	ServiceDescription			
+#HEAD	MessageVersion	Profile	ProfileVersion	MessageId	MessageCreatedDateTime	FileNumber	NumberOfFiles	UsageStartDate	UsageEndDate	SenderPartyId	SenderName	ServiceDescription	RecipientPartyId	RecipientName	RepresentedRepertoire
+#SY01.02	SummaryRecordId	DistributionChannel	DistributionChannelDPID	CommercialModel	UseType	Territory	ServiceDescription	TotalUsages	Subscribers	CurrencyOfReporting	NetRevenue	IndirectValue	CurrencyOfTransaction	ExchangeRate
+#RE01.02	BlockId	ReleaseReference	DspReleaseId	ProprietaryReleaseId	ReleaseCatalogNumber	ReleaseICPN	ReleaseDisplayArtistName	ReleaseDisplayArtistPartyId	ReleaseTitle	ReleaseSubTitle	ReleaseType	ReleaseLabelName	ReleasePLine	DataProviderName	ReleaseDate
+#AS02.03	BlockId	ResourceReference	DspResourceId	ResourceISRC	ResourceTitle	ResourceSubTitle	ResourceDisplayArtistName	ResourceDisplayArtistPartyId	ResourceDuration	ResourceType	MusicalWorkISWC	MusicalWorkComposerAuthorName	MusicalWorkComposerAuthorPartyId	MusicalWorkArrangerName	MusicalWorkArrangerPartyId	MusicPublisherName	MusicPublisherPartyId	MusicalWorkContributorName	MusicalWorkContributorPartyId	ProprietaryMusicalWorkId	IsMasterRecording	IsSubjectToOwnershipConflict	LastConflictCheck
+#SU02.02	BlockId	SummaryRecordId	SalesTransactionId	TransactedRelease	TransactedResource	IsRoyaltyBearing	NumberOfStreams	PriceConsumerPaidExcSalesTax	PromotionalActivity	UseType
+#FOOT	NumberOfLinesInFile	NumberOfLinesInReport	NumberOfSummaryRecords	NumberOfBlocksInFile	NumberOfBlocksInReport
+SY01.02	1			SubscriptionModel		AT	ServiceDescription	143459		EUR	1.00	0.00	EUR	1.00
+RE01.02	1	RRELEASE01	DSPRELEASE01				Coolio		Gangsta's Paradise		Album	X-Ray Records		XOYO	
+AS02.03	1	ARESOURCE01	DSPRESOURCE01	USA560841485	Gangsta's Paradise		Coolio		PT237S	SoundRecording								Coolio					
+SU02.02	1	1	tx-8f8e		ARESOURCE01	true	16			OnDemandStream
+RE01.02	2	RB001KKEY0G	DSPRELEASE02				Kaiser Chiefs		Employment		Album	Polydor Records		XOYO	
+AS02.03	2	ARESOURCE02	DSPRESOURCE02	GBDVX0400056	Everyday I Love You Less and Less		Kaiser Chiefs		PT217S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE03	DSPRESOURCE03	GBDVX0400055	Oh My God		Kaiser Chiefs		PT214S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE04	DSPRESOURCE04	GBDVX0400066	What Did I Ever Give You		Kaiser Chiefs		PT249S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE05	DSPRESOURCE05	GBDVX0400069	Team Mate		Kaiser Chiefs		PT203S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE06	DSPRESOURCE06	GBDVX0400062	Na Na Na Na Naa		Kaiser Chiefs		PT180S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE07	DSPRESOURCE07	GBDVX0400064	Born To Be A Dancer		Kaiser Chiefs		PT210S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE08	DSPRESOURCE08	GBDVX0400061	Modern Way		Kaiser Chiefs		PT243S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE09	DSPRESOURCE09	GBDVX0400063	You Can Have It All		Kaiser Chiefs		PT275S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE10	DSPRESOURCE10	GBDVX0400065	Saturday Night		Kaiser Chiefs		PT207S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE11	DSPRESOURCE11	GBDVX0400068	Caroline, Yes		Kaiser Chiefs		PT250S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE12	DSPRESOURCE12	GBDVX0400067	Time Honoured Tradition		Kaiser Chiefs		PT165S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+AS02.03	2	ARESOURCE13	DSPRESOURCE13	GBDVX0400045	I Predict A Riot		Kaiser Chiefs		PT233S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+SU02.02	2	1	tx-938e		ARESOURCE02	true	20			ContentInfluencedStream
+SU02.02	2	1	tx-a1cb		ARESOURCE02	true	63			OnDemandStream
+SU02.02	2	1	tx-92eb		ARESOURCE02	true	64			ProgrammedContentStream
+SU02.02	2	1	tx-83ae		ARESOURCE03	true	33			ContentInfluencedStream
+SU02.02	2	1	tx-bee5		ARESOURCE03	true	48			OnDemandStream
+SU02.02	2	1	tx-8099		ARESOURCE03	true	80			ProgrammedContentStream
+SU02.02	2	1	tx-934b		ARESOURCE04	true	6			ContentInfluencedStream
+SU02.02	2	1	tx-833b		ARESOURCE04	true	7			OnDemandStream
+SU02.02	2	1	tx-8bbc		ARESOURCE05	true	8			ContentInfluencedStream
+SU02.02	2	1	tx-a8a6		ARESOURCE05	true	18			OnDemandStream
+SU02.02	2	1	tx-9865		ARESOURCE06	true	91			ContentInfluencedStream
+SU02.02	2	1	tx-8603		ARESOURCE06	true	23			OnDemandStream
+SU02.02	2	1	tx-bf8d		ARESOURCE06	true	10			ProgrammedContentStream
+SU02.02	2	1	tx-a956		ARESOURCE07	true	15			ContentInfluencedStream
+SU02.02	2	1	tx-92d3		ARESOURCE07	true	9			OnDemandStream
+SU02.02	2	1	tx-9ee3		ARESOURCE08	true	7			ContentInfluencedStream
+SU02.02	2	1	tx-81e3		ARESOURCE08	true	21			OnDemandStream
+SU02.02	2	1	tx-8a8a		ARESOURCE08	true	1			ProgrammedContentStream
+SU02.02	2	1	tx-aa9a		ARESOURCE09	true	1			ContentInfluencedStream
+SU02.02	2	1	tx-9305		ARESOURCE09	true	91			OnDemandStream
+SU02.02	2	1	tx-b9d4		ARESOURCE10	true	85			ContentInfluencedStream
+SU02.02	2	1	tx-8d26		ARESOURCE10	true	7			OnDemandStream
+SU02.02	2	1	tx-8d94		ARESOURCE11	true	7			ContentInfluencedStream
+SU02.02	2	1	tx-bd78		ARESOURCE11	true	85			OnDemandStream
+SU02.02	2	1	tx-9962		ARESOURCE12	true	6			ContentInfluencedStream
+SU02.02	2	1	tx-8073		ARESOURCE12	true	83			OnDemandStream
+SU02.02	2	1	tx-89ed		ARESOURCE12	true	1			ProgrammedContentStream
+SU02.02	2	1	tx-9b91		ARESOURCE13	true	28647			ContentInfluencedStream
+SU02.02	2	1	tx-a6e0		ARESOURCE13	true	28469			OnDemandStream
+SU02.02	2	1	tx-8daa		ARESOURCE13	true	85437			ProgrammedContentStream
+FOOT	55	55	1	2	2

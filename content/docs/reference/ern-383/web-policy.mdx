@@ -18,12 +18,13 @@ Elements must appear in the order listed (XML Schema sequence).
 | `Condition` | 1 | Required | [Condition](/reference/ern-383/condition) | A Composite containing details of conditions. |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `AccessBlockingRequested` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a MessageRecipient shall block all access to the Release (=true) or not (=false). |
-| ↳ `AccessLimitation` | 0–1 | Optional | AccessLimitation (allowed values) | A Type of limitation on the access of the UgcSite. This governs whether the content of UgcSites is only accessible to members/friends of the site or not. |
-| ↳ `EmbeddingAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to embed a Release on his website outside the UgcSite (=true) or not (=false). |
-| ↳ `UserRatingAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a rating for the Release on the UgcSite (=true) or not (=false). |
-| ↳ `UserCommentAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a Comment for the Release on the UgcSite (=true) or not (=false). |
-| ↳ `UserResponsesAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a response to a Comment for the Release on the UgcSite (=true) or not (=false). |
-| ↳ `SyndicationAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether syndication is allowed (=true) or not (=false). |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `AccessLimitation` | 0–1 | Optional | AccessLimitation (allowed values) | A Type of limitation on the access of the UgcSite. This governs whether the content of UgcSites is only accessible to members/friends of the site or not. |
+| ↳ ↳ `EmbeddingAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to embed a Release on his website outside the UgcSite (=true) or not (=false). |
+| ↳ ↳ `UserRatingAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a rating for the Release on the UgcSite (=true) or not (=false). |
+| ↳ ↳ `UserCommentAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a Comment for the Release on the UgcSite (=true) or not (=false). |
+| ↳ ↳ `UserResponsesAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether a user is allowed to provide a response to a Comment for the Release on the UgcSite (=true) or not (=false). |
+| ↳ ↳ `SyndicationAllowed` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether syndication is allowed (=true) or not (=false). |
 
 ## Used in
 

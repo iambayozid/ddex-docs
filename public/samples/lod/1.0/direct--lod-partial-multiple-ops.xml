@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+    Catalogue Transfer for a catalogue containing a work with three original publishers.
+-->
+
+
+<lod:LoDMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+    LanguageAndScriptCode="en">
+    <MessageHeader>
+        <MessageId>123</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA1234567890</PartyId>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA0987654321</PartyId>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2020-03-09T10:10:10Z</MessageCreatedDateTime>
+    </MessageHeader>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId5555</ProprietaryId>
+            </PartyId>
+            <PartyReference>P503442592</PartyReference>
+            <PartyName>
+                <FullName>Ben Miller</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId6666</ProprietaryId>
+            </PartyId>
+            <PartyReference>P515661656</PartyReference>
+            <PartyName>
+                <FullName>Kat Kit</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId7777</ProprietaryId>
+            </PartyId>
+            <PartyReference>P348784121</PartyReference>
+            <PartyName>
+                <FullName>Sara Meyer</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId8888</ProprietaryId>
+            </PartyId>
+            <PartyReference>P584974392</PartyReference>
+            <PartyName>
+                <FullName>Sven Svensson</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId9999</ProprietaryId>
+            </PartyId>
+            <PartyReference>P585355908</PartyReference>
+            <PartyName>
+                <FullName>Label A</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId0000</ProprietaryId>
+            </PartyId>
+            <PartyReference>P624885911</PartyReference>
+            <PartyName>
+                <FullName>Spaniards</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropID3333</ProprietaryId>
+            </PartyId>
+            <PartyReference>P55244054</PartyReference>
+            <PartyName>
+                <FullName>Publisher A</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId4444</ProprietaryId>
+            </PartyId>
+            <PartyReference>P5160187388</PartyReference>
+            <PartyName>
+                <FullName>Publisher B</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+    </PartyList>
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W556682198</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdEEEE</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Green Scot</TitleText>
+            </Title>
+            <Writer>
+                <WriterPartyReference>P503442592</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>P515661656</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>P348784121</WriterPartyReference>
+            </Writer>
+        </MusicalWork>        
+    </WorkList>
+    
+    <RightShareList>
+        <RightShare>
+            <RightShareReference>S55244041</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P55244054</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2020-01-01</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>16.67</RightSharePercentage>
+            <HasOriginalPublisherShare>
+				<OriginalPublisherShare>S55244047</OriginalPublisherShare>
+			</HasOriginalPublisherShare>
+		</RightShare>
+		<RightShare>
+			<RightShareReference>S55244047</RightShareReference>
+			<RightShareType>OriginalPublisherShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>	
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P584974392</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2019-01-01</StartDate>
+            </ValidityPeriod>
+			<RightSharePercentage>0</RightSharePercentage>
+		</RightShare>		
+        <RightShare>
+            <RightShareReference>S55244042</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P55244054</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2020-01-01</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>20</RightSharePercentage>
+            <HasOriginalPublisherShare>
+				<OriginalPublisherShare>S55244048</OriginalPublisherShare>
+			</HasOriginalPublisherShare>
+        </RightShare> 
+		<RightShare>
+			<RightShareReference>S55244048</RightShareReference>
+			<RightShareType>OriginalPublisherShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>	
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P585355908</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2019-01-01</StartDate>
+            </ValidityPeriod>
+			<RightSharePercentage>0</RightSharePercentage>
+		</RightShare>		
+		<RightShare>
+            <RightShareReference>S55244043</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P55244054</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2020-01-01</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>10</RightSharePercentage>
+            <HasOriginalPublisherShare>
+				<OriginalPublisherShare>S55244049</OriginalPublisherShare>
+			</HasOriginalPublisherShare>
+        </RightShare>
+		<RightShare>
+			<RightShareReference>S55244049</RightShareReference>
+			<RightShareType>OriginalPublisherShare</RightShareType>
+            <RightShareWorkReference>W556682198</RightShareWorkReference>	
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P624885911</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2019-01-01</StartDate>
+            </ValidityPeriod>
+			<RightSharePercentage>0</RightSharePercentage>
+		</RightShare>				
+    </RightShareList>
+    
+    <CatalogTransferList>
+        <CatalogTransfer>
+            <CatalogTransferId Namespace="PADPIDA1234567890">CatTransfer1234567897</CatalogTransferId>
+            <CatalogTransferType>StandardCatalogTransfer</CatalogTransferType>
+            <CatalogName Namespace="PADPIDA1234567890">
+                <Name>Apothecary Songs</Name>
+            </CatalogName>
+			<RelinquishingPublisher>P5160187388</RelinquishingPublisher>
+            <TransferredRightShareList>
+                <IsPartial>true</IsPartial>
+                <TransferredRightShare>
+                    <PostTransfer>S55244041</PostTransfer>
+                    <PostTransfer>S55244042</PostTransfer> 
+					<PostTransfer>S55244043</PostTransfer>
+                </TransferredRightShare>
+            </TransferredRightShareList>
+            <Condition>
+                <TerritoryCode>US</TerritoryCode>
+                <EffectiveTransferDate>2020-04-01</EffectiveTransferDate>
+                <RightsType>MechanicalRight</RightsType>
+            </Condition>
+        </CatalogTransfer>
+    </CatalogTransferList>
+</lod:LoDMessage>

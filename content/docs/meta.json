@@ -1,4 +1,10 @@
 {
   "title": "DDEX Docs",
-  "pages": ["guide", "ern", "standards", "reference"]
+  "pages": [
+    "guide",
+    "ern",
+    "standards",
+    "samples",
+    "reference"
+  ]
 }

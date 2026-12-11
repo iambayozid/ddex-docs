@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rin:RecordingInformationNotification xmlns:rin="http://ddex.net/xml/f-rin/10"
+    xmlns:avs="http://ddex.net/xml/avs/avs" xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/f-rin/10 http://ddex.net/xml/rin/10/full-recording-information-notification.xsd"
+    SchemaVersionId="rin/10" LanguageAndScriptCode="en">
+
+    <!-- 
+        (c) 2015 DDEX. 
+        
+        This sample file is formed in accordance with the current draft of the RIN XML Schema Definition. 
+        It serves, at this stage, solely to demonstrate the capabilities of Recording Information Notifications. 
+        For further information please go to  http://ddex.net/rin.
+        
+        This sample RIN file contains only the minimal metadata set as defined by The Recording Academy.
+        In this file, one would find details about the session itself (date, time, venue, location), the parties 
+        involved in the session (be they artists, producers, engineers or “teaboy”), the recordings of musical works 
+        (in this case, ten recordings (takes) of one musical work) and the overall project information.
+        
+        Sources: "The Bealtes Recording Sessions" by Mark Lewisohn and "Remastering The Beatles" published in 
+        "Sound On Sound Magazine" in October 2009        
+    -->
+
+    <FileHeader>
+        <FileId>TestMessage1</FileId>
+        <FileName>Studio-1251 - Sample 1 (Minimal).xml</FileName>
+        <FileCreatedDateTime>2017-07-07T10:00:00.0</FileCreatedDateTime>
+        <FileControlType>TestMessage</FileControlType>
+    </FileHeader>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <ISNI>0000000114738741</ISNI>
+            </PartyId>
+            <PartyReference>P-00001</PartyReference>
+            <PartyName>
+                <FullName>George Martin</FullName>
+                <FullNameIndexed>Martin, George</FullNameIndexed>
+                <NamesBeforeKeyName>George</NamesBeforeKeyName>
+                <KeyName>Martin</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000000109924566</ISNI>
+            </PartyId>
+            <PartyReference>P-00002</PartyReference>
+            <PartyName>
+                <FullName>Geoff Emerick</FullName>
+                <FullNameIndexed>Emerick, Geoff</FullNameIndexed>
+                <NamesBeforeKeyName>Geoff</NamesBeforeKeyName>
+                <KeyName>Emerick</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00003</PartyReference>
+            <PartyName>
+                <FullName>John Kurlander</FullName>
+                <FullNameIndexed>Kurlander, John</FullNameIndexed>
+                <NamesBeforeKeyName>John</NamesBeforeKeyName>
+                <KeyName>Kurlander</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000000121174585</ISNI>
+            </PartyId>
+            <PartyReference>P-00004</PartyReference>
+            <PartyName>
+                <FullName>John Lennon</FullName>
+                <FullNameIndexed>Lennon, John</FullNameIndexed>
+                <NamesBeforeKeyName>John</NamesBeforeKeyName>
+                <KeyName>Lennon</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000000121452530</ISNI>
+            </PartyId>
+            <PartyReference>P-00005</PartyReference>
+            <PartyName>
+                <FullName>Paul McCartney</FullName>
+                <FullNameIndexed>McCartney, Paul</FullNameIndexed>
+                <NamesBeforeKeyName>Paul</NamesBeforeKeyName>
+                <KeyName>McCartney</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+            <PostalAddress SequenceNumber="0">
+                <PostalAddressLine>7 Cavendish Avenue</PostalAddressLine>
+                <CityName>London</CityName>
+                <DistrictName>St. John's Wood</DistrictName>
+                <PostCode>NW8 9AY</PostCode>
+                <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            </PostalAddress>
+            <PhoneNumber SequenceNumber="0">4402072667000 </PhoneNumber>
+            <EmailAddress SequenceNumber="0">info@paulmccartney.com</EmailAddress>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000000121707484</ISNI>
+            </PartyId>
+            <PartyReference>P-00006</PartyReference>
+            <PartyName>
+                <FullName>The Beatles</FullName>
+                <FullNameIndexed>Beatles, The</FullNameIndexed>
+                <KeyName>Beatles</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00007</PartyReference>
+            <PartyName>
+                <FullName>Apple Records</FullName>
+                <FullNameIndexed>Apple Records</FullNameIndexed>
+                <KeyName>Apple</KeyName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00008</PartyReference>
+            <PartyName>
+                <FullName>Mal Evans</FullName>
+                <FullNameIndexed>Evans, Mal</FullNameIndexed>
+                <NamesBeforeKeyName>Mal</NamesBeforeKeyName>
+                <KeyName>Evans</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00009</PartyReference>
+            <PartyName>
+                <FullName>Steve Rooke</FullName>
+                <FullNameIndexed>Rooke, Steve</FullNameIndexed>
+                <NamesBeforeKeyName>Steve</NamesBeforeKeyName>
+                <KeyName>Rooke</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00010</PartyReference>
+            <PartyName>
+                <FullName>Guy Massey</FullName>
+                <FullNameIndexed>Massey, Guy</FullNameIndexed>
+                <NamesBeforeKeyName>Guy</NamesBeforeKeyName>
+                <KeyName>Massey</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00011</PartyReference>
+            <PartyName>
+                <FullName>Paul Hicks</FullName>
+                <FullNameIndexed>Hicks, Paul</FullNameIndexed>
+                <NamesBeforeKeyName>Paul</NamesBeforeKeyName>
+                <KeyName>Hicks</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+    </PartyList>
+    <MusicalWorkList>
+        <MusicalWork IsUpdated="false">
+            <MusicalWorkReference>W-00001</MusicalWorkReference>
+            <Title TitleType="FormalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+            </Title>
+            <Comment>Written by John. Shared as usual betwen John and Paul</Comment>
+            <MusicalWorkType>OriginalMusicalWork</MusicalWorkType>
+            <ContributorReference SequenceNumber="0">
+                <MusicalWorkContributorReference>P-00004</MusicalWorkContributorReference>
+                <Role>ComposerLyricist</Role>
+            </ContributorReference>
+            <ContributorReference SequenceNumber="1">
+                <MusicalWorkContributorReference>P-00005</MusicalWorkContributorReference>
+                <Role>ComposerLyricist</Role>
+            </ContributorReference>
+        </MusicalWork>
+    </MusicalWorkList>
+    <ResourceList>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00001</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 1 - Complete</Version>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00002</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 2 - Breakdown</Version>
+            <Comment>Lennon says "Un string avec caput, Mal!" at breakdown</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00003</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 3 - Breakdown</Version>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00004</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 4 - Breakdown</Version>
+            <Comment>Prior to start of take, John says to drumming Paul "Go a bit faster Ringo" to which Paul replies "OK, George". Breakdown with Paul erroneously adding an extra drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00005</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 5 - Breakdown</Version>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00006</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 6 - Breakdown</Version>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00007</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 7 - Complete</Version>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00008</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 8 - False Start and Take 9 - Breakdown</Version>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <SoundRecordingId>
+                <ISRC>GBAYE0000942</ISRC>
+            </SoundRecordingId>
+            <ResourceReference>A-00009</ResourceReference>
+            <Title TitleType="FormalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+            </Title>
+            <Version>Take 10 - Complete MASTER Take</Version>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>PercussionInstrument</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Bass</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType UserDefinedValue="Piano">UserDefined</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Backgrounds</InstrumentType>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Maracas</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00002</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00003</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00004</SoundRecordingSessionReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00010</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 11 - Complete</Version>
+            <Comment>One take in a higher key</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+        </SoundRecording>
+    </ResourceList>
+    <ProjectList>
+        <Project>
+            <ProjectReference>J-00001</ProjectReference>
+            <MainArtist>P-00006</MainArtist>
+            <ProjectArtist>The Beatles</ProjectArtist>
+            <Title>The Ballad Of John And Yoko</Title>
+            <Label>P-00007</Label>
+            <Comment>This will be the fisrt stereo relaese of a Beatles single in the UK. No mono mix made</Comment>
+            <ContributorReference>
+                <ProjectContributorReference>P-00008</ProjectContributorReference>
+                <Role>ProductionManager</Role>
+            </ContributorReference>
+        </Project>
+    </ProjectList>
+    <SessionList>
+        <Session>
+            <SessionReference>O-00001</SessionReference>
+            <SessionType>Tracking</SessionType>
+            <StartDateTime>1969-04-14T14:30:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T21:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>11 Takes of Basic Track</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SessionSoundRecordingReference>A-00001</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00002</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00003</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00004</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00005</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00006</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00007</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00008</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00010</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionReference>O-00002</SessionReference>
+            <SessionType>Overdub</SessionType>
+            <StartDateTime>1969-04-14T14:30:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T21:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>Overdubs onto Take 10</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>PercussionInstrument</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType UserDefinedValue="Piano">UserDefined</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Backgrounds</InstrumentType>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Maracas</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Bass</InstrumentType>
+            </ContributorReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionReference>O-00003</SessionReference>
+            <SessionType>Mixing</SessionType>
+            <StartDateTime>1969-04-14T21:00:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>Stereo Mixing from Take 10 onto Analog 1/4"</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionReference>O-00004</SessionReference>
+            <SessionType>Transfer</SessionType>
+            <StartDateTime>2009-04-14T21:00:00.0</StartDateTime>
+            <EndDateTime>2009-04-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Steve Rooke's Matering Room</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>false</IsAnalogSession>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <Comment>Digitize analog reels for iTunes Remastering, Rock Band video game and archiving</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00009</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00010</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00011</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <SessionSoundRecordingReference>A-00001</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00002</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00003</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00004</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00005</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00006</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00007</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00008</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00010</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionReference>O-00005</SessionReference>
+            <SessionType>Mastering</SessionType>
+            <StartDateTime>2009-06-14T21:00:00.0</StartDateTime>
+            <EndDateTime>2009-06-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Steve Rooke's Matering Room</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>false</IsAnalogSession>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>96</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <Comment>Mastering for iTunes</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00009</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00010</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00011</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+    </SessionList>
+</rin:RecordingInformationNotification>

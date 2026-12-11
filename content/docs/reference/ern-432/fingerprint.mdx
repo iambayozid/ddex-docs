@@ -20,8 +20,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | `Parameter` | 0–1 | Optional | string | A parameter of the FingerprintAlgorithm. |
 | **Choose one of:** | 0–1 | Optional | | |
 | ↳ `File` | 1 | Required | [File](/reference/ern-432/file) | A Composite containing details of a File containing the Fingerprint. |
-| ↳ `DataType` | 1 | Required | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the Fingerprint. |
-| ↳ `FingerprintValue` | 1 | Required | string | The value of the Fingerprint. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `DataType` | 1 | Required | [BinaryDataType](/reference/allowed-values/binary-data-type) (allowed values) | The datatype of the Fingerprint. |
+| ↳ ↳ `FingerprintValue` | 1 | Required | string | The value of the Fingerprint. |
 
 ## Used in
 

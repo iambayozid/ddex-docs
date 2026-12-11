@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+    Full catalogue transfer (statutory reversion) for a catalogue with one work.
+-->
+
+
+<lod:LoDMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+    LanguageAndScriptCode="en">
+    <MessageHeader>
+        <MessageId>1232345</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA1234567890</PartyId>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA0987654321</PartyId>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2020-03-09T10:10:10Z</MessageCreatedDateTime>
+    </MessageHeader>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId1212</ProprietaryId>
+            </PartyId>
+            <PartyReference>P18873266</PartyReference>
+            <PartyName>
+                <FullName>James Fitz</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+		<Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId1313</ProprietaryId>
+            </PartyId>
+            <PartyReference>P18873267</PartyReference>
+            <PartyName>
+                <FullName>Publisher C</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropID3333</ProprietaryId>
+            </PartyId>
+            <PartyReference>P55244054</PartyReference>
+            <PartyName>
+                <FullName>Publisher A</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropId4444</ProprietaryId>
+            </PartyId>
+            <PartyReference>P5160187388</PartyReference>
+            <PartyName>
+                <FullName>Publisher B</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+    </PartyList>
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W4445598</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdHHHH</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Hooker</TitleText>
+            </Title>
+            <Writer>
+                <WriterPartyReference>P18873266</WriterPartyReference>
+            </Writer>
+        </MusicalWork>
+    </WorkList>
+    <RightShareList>
+        <RightShare>
+            <RightShareReference>S55244020</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+            <RightShareWorkReference>W4445598</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P55244054</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2020-03-10</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>50</RightSharePercentage>
+            <HasOriginalPublisherShare>
+				<OriginalPublisherShare>S55244021</OriginalPublisherShare>
+			</HasOriginalPublisherShare>
+		</RightShare>
+		<RightShare>
+			<RightShareReference>S55244021</RightShareReference>
+			<RightShareType>OriginalPublisherShare</RightShareType>
+            <RightShareWorkReference>W4445598</RightShareWorkReference>	
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>P18873267</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>2019-01-01</StartDate>
+            </ValidityPeriod>
+			<RightSharePercentage>0</RightSharePercentage>
+		</RightShare>	
+    </RightShareList>
+    
+    <CatalogTransferList>
+        <CatalogTransfer>
+            <CatalogTransferId Namespace="PADPIDA1234567890">CatTransfer1234567</CatalogTransferId>
+            <CatalogTransferType>UsStatutoryReversion</CatalogTransferType>
+            <CatalogName Namespace="PADPIDA1234567890">
+                <Name>FitzMusic</Name>
+            </CatalogName>
+            <RelinquishingPublisher>P5160187388</RelinquishingPublisher>
+            <TransferredRightShareList>
+                <IsPartial>true</IsPartial>
+                <TransferredRightShare>
+                    <PostTransfer>S55244020</PostTransfer>
+                </TransferredRightShare>
+            </TransferredRightShareList>
+            <Condition>
+                <TerritoryCode>US</TerritoryCode>
+                <EffectiveTransferDate>2020-03-10</EffectiveTransferDate>
+                <RightsType>MechanicalRight</RightsType>
+            </Condition>
+        </CatalogTransfer>
+    </CatalogTransferList>
+</lod:LoDMessage>

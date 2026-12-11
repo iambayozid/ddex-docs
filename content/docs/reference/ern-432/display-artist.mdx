@@ -16,8 +16,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | Element | Card. | Required? | Type | What it means |
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
-| ↳ `ArtistPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
-| ↳ `DisplayArtistRole` | 1 | Required | [DisplayArtistRole](/reference/ern-432/display-artist-role) | A Composite containing details of a Role played by the DisplayArtist. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `ArtistPartyReference` | 1 | Required | ID reference matching `P[_0-9a-zA-Z-]+` | A Reference for a Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
+| ↳ ↳ `DisplayArtistRole` | 1 | Required | [DisplayArtistRole](/reference/ern-432/display-artist-role) | A Composite containing details of a Role played by the DisplayArtist. |
 | ↳ `SpecialDisplayArtist` | 1 | Required | [SpecialContributorType](/reference/ern-432/special-contributor-type) | A special Type of DisplayArtist. |
 | `ArtisticRole` | 0–n | Optional, repeatable | [ContributorRole](/reference/ern-432/contributor-role) | A Composite containing details of a ContributorRole played by the DisplayArtist. |
 | `TitleDisplayInformation` | 0–n | Optional, repeatable | [TitleDisplayInformation](/reference/ern-432/title-display-information) | A Composite containing information on how a RecordCompany wishes Artist information to be presented to Consumers as part of the Title (and in addition to displaying the DisplayArtist information). |

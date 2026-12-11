@@ -26,8 +26,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | `CarrierType` | 0–n | Optional, repeatable | [CarrierType](/reference/mwl-us-101/carrier-type) | A Composite containing details of a Carrier. |
 | `CommercialModelType` | 0–n | Optional, repeatable | [CommercialModelType](/reference/mwl-us-101/commercial-model-type) | A Composite containing details of the fundamental business model which applies (e.g. SubscriptionModel and PayAsYouGoModel). The CommercialModelType indicates how the Consumer pays for the Service or Release. |
 | **Choose one of:** | 1 | Required | | |
-| ↳ `RightsController` | 1 | Required | [RightsController](/reference/mwl-us-101/rights-controller) | A Composite containing details of a RightsController of Rights in a Creation. |
-| ↳ `LicensingAgent` | 0–1 | Optional | [RightsController](/reference/mwl-us-101/rights-controller) | A Composite containing details of an agent that acts, for this RightShare, for the RightsController when it comes to licensing. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `RightsController` | 1 | Required | [RightsController](/reference/mwl-us-101/rights-controller) | A Composite containing details of a RightsController of Rights in a Creation. |
+| ↳ ↳ `LicensingAgent` | 0–1 | Optional | [RightsController](/reference/mwl-us-101/rights-controller) | A Composite containing details of an agent that acts, for this RightShare, for the RightsController when it comes to licensing. |
 | ↳ `RightsControllerUnknown` | 1 | Required | boolean (`true` / `false`) | A Flag indicating whether a RightsController is unknown (=true) or not (=false). |
 | `RightsControllerDisplayName` | 0–1 | Optional | string | A Name of a RightsController that is displayed. |
 | `PublisherCredits` | 0–1 | Optional | string | An Annotation which acknowledges the RightsController. |

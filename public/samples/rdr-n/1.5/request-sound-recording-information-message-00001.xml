@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<rdr:RequestSoundRecordingRightsClaimMessage xmlns:rdr="http://ddex.net/xml/rdr-n/15"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" 
+  xs:schemaLocation="http://ddex.net/xml/rdr-n/15 http://ddex.net/xml/rdr-n/15/rdr-notification.xsd"
+  LanguageAndScriptCode="en" AvsVersionId="1">
+  <MessageHeader>
+    <MessageId>20200228103641704</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDA2019092003I</PartyId>
+      <PartyName>
+        <FullName>IFPI BE</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDA2019062107O</PartyId>
+      <PartyName>
+        <FullName>Repertoire Data Exchange Limited</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2020-02-28T10:36:41</MessageCreatedDateTime>
+  </MessageHeader>
+  <RequestedSoundRecording>
+    <SoundRecordingId>
+      <ISRC>JMK402000020</ISRC>
+    </SoundRecordingId>
+  </RequestedSoundRecording>
+</rdr:RequestSoundRecordingRightsClaimMessage>

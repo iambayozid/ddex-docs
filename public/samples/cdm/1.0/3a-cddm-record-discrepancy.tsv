@@ -1,0 +1,14 @@
+CDMH	CDM/1.0/1.0/1.4.1	201998760	2019-01-01T10:00:00Z	RecordDiscrepancy	1.0	2019012350	1234567890	2019-09-01	2019-09-30	PADPIDA00123456743	DSP1	DSP1MusicService	PADPIDA0123456766K	Licensor1	
+#CDMH	MessageVersion	MessageId	MessageCreatedDateTime	Profile	ProfileVersion	RelatedCDM	SalesReportId	StartDate	EndDate	SenderPartyId	SenderName	ServiceDescription	RecipientPartyId	RecipientName	ClaimingRound																																												
+#CDS1	SummaryRecordId	DiscrepancyDescription	NumberOfDiscrepancies	CurrencyOfInvoicing	EstimatedRoyaltyImpact	CommercialModel	UseType	Territory	ServiceDescription																																																		
+#CDD1	ClaimDiscrepancyId	ClaimId	SummaryRecordId	DiscrepancyType	DiscrepantRecordType	DiscrepancyDescription	DiscrepantCellName	DiscrepantRecordId	DiscrepantRecordLine	ActionTaken	ValueFound	ValueExpected	RoyaltyImpactInCurrencyOfInvoicing																																														
+#SRFO	NumberOfLines 	NumberOfSummaryRecords 																																																									
+CDS1	1	CalculationError 	3	EUR	184.66	SubscriptionModel	OnDemandStream	GB	DSP1MusicService
+CDS1	2	TechnicalError	4	EUR	68.69	SubscriptionModel	OnDemandStream	GB	DSP1MusicService
+CDD1	Disc101		1	CalculationError 	CS01	CalculationError 	ExchangeRate	1			1.122435236	1.14725653	111.42
+CDD1	Disc102	4	2	SalesDataIncorrect	CD01	Technical Error	DspResourceId	4			B0023AU	B0023AU8XO	32.91
+CDD1	Disc103	5	1	CalculationError 	CD01	CalculationError 	ClaimedAmount	5			40.42	20.21	40.42
+CDD1	Disc103	3	2	MissingMandatoryValue	CD01	Technical Error	LicensorWorkId	3					32.82
+CDD1	Disc104	3	1	CalculationError 	CD01	CalculationError 	TariffParameterType	3			 RatePayable 	AmountMinimum	32.82
+CDD1	Disc105	6	2	OverclaimBySameLicensor	CD01	Technical Error	BlendedShareClaimedForMechAndPerf	6			120		2.96
+SRFO	14	2

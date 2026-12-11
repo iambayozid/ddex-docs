@@ -1,0 +1,8 @@
+CHEA	10	4	29025cf2-b5b9-43e9-98ac-9f2265aaf333	2020-12-31T10:05:00Z	PADPIDA2019062107O	LabelB	PADPIDA20121010029	MLC1
+#CHEA	MessageVersion	AvsVersionId	MessageId	MessageCreateDateTime	SenderPartyId	SenderName	RecipientPartyId	RecipientName
+#RCRR	RecordId	NotificationMessageId	NotificationConflictRecordId	ISRC	ResourceProprietaryId	ResourceTitle	ResourceSubTitle	DisplayArtistName	Duration	PLineYear	ConflictingPartyDPID	ConflictingPartyPartyId	ConflictingPartyName	ContactEmailAddress	ClaimProprietaryResourceId	ResponseType	TerritoryCode	StartDate	EndDate	RightSharePercentage
+RCRR	RCCR_001	29024cf2-b5b9-43e9-98ac-9f2265aaf385	RCCN_001	AA6Q72000047	yourns::SX007564	Dance with a Stranger	Live at Abbey Road Studios	#unknown#	PT3M20S	1998	PADPIDA2019062107O	PADPIDA2019062107O	LabelB	f.for-label.b@facilitator.com	AA6Q72000047	Maintain	DE	1998-01-00	2022-02-28	50
+RCRR	RCCR_002	29024cf2-b5b9-43e9-98ac-9f2265aaf386	RCCN_002	USS1Z1412345		Roll Over Beethoven	Radio Mix	Boys to Girls	PT4M50S	1994	PADPIDA2019062107O	PADPIDA2019062107O	LabelB	f.for-label.b@facilitator.com		Revoke	FR	1994-07-25	1999-12-30	
+RCRR	RCCR_003	29024cf2-b5b9-43e9-98ac-9f2265aaf387	RCCN_003	FRS1Z0515546		Move to the Beat	MTV	Foxy	PT5M10S	1982	PADPIDA2019062107O	PADPIDA2019062107O	LabelB	f.for-label.b@facilitator.com		Pending	GB	1982-12-31	2000-12-12	75
+#CFOO	NumberOfConflicts	NumberOfLines
+CFOO	3	5

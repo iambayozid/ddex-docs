@@ -1,0 +1,38 @@
+#MusicalWorkRightShareRecordId	MusicalWorkRecordId	PartyRecordId	PartyRole	RightSharePercentage	RightShareType	RightsType	ValidityStartDate	ValidityEndDate	PrecedingMusicalWorkRightShareRecordId	TerritoryCode	UseType
+PSC_1708374	0C9DHE	655430	OriginalPublisher	0					PSC_156421844	US	
+PSC_1708425	0C788E	790513	OriginalPublisher	0						US	
+PSC_1708458	0C2665	664863	OriginalPublisher	0					PSC_33961909	US	
+PSC_344421302	0C2427	862142	OriginalPublisher	0						US	
+PSC_1708477	0C2427	921509	OriginalPublisher	0						US	
+PSC_184978205	0C2432	916760	OriginalPublisher	0						US	
+PSC_1708528	0CAZ53	863932	OriginalPublisher	0					PSC_154711353	US	
+PSC_1708542	0C8NMS	621663	OriginalPublisher	0					PSC_153551536	US	
+PSC_1708552	0C7EUD	906396	OriginalPublisher	0					PSC_152573217	US	
+PSC_1708565	0C033L	725384	OriginalPublisher	0					PSC_33808993	US	
+PSC_344421303	0C224T	862142	OriginalPublisher	0						US	
+PSA_894509	0C9DHE	716372	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708374	US	
+PSA_894534	0C788E	930118	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708425	US	
+PSA_894550	0C2665	652302	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708458	US	
+PSA_894589	0CAZ53	863951	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708528	US	
+PSA_894598	0C8NMS	859358	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708542	US	
+PSA_894607	0C7EUD	752642	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708552	US	
+PSA_894614	0C033L	656648	RightsAdministrator	100	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708565	US	
+PSA_385410184	0C224T	1078183	OriginalPublisher	100	MusicalWorkCollectionShare	MechanicalRight	19/12/2020		PSC_344421303	US	
+PSC_1708478	0C2432	800316	OriginalPublisher	50	MusicalWorkCollectionShare	MechanicalRight	29/09/2018			US	
+PSA_111744449	0C2432	916749	OriginalPublisher	50	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_184978205	US	
+PSA_385410183	0C2427	1078183	OriginalPublisher	50	MusicalWorkCollectionShare	MechanicalRight	19/12/2020		PSC_344421302	US	
+PSA_894558	0C2427	682995	RightsAdministrator	50	MusicalWorkCollectionShare	MechanicalRight	29/09/2018		PSC_1708477	US	
+PSC_152573217	0C7EUD	4074516	Composer							US	
+PSC_154711353	0CAZ53	1773643	Composer							US	
+PSC_26697865	0C2432	1212217	Composer							US	
+PSC_37507570	0C2432	2071537	Composer							US	
+PSC_31558093	0C2432	1735943	Composer							US	
+PSC_34738791	0C2427	1624821	Composer							US	
+PSC_154768758	0C788E	2036957	Composer							US	
+PSC_154979989	0C788E	983258	Composer							US	
+PSC_153551536	0C8NMS	1159555	Composer							US	
+PSC_33808993	0C033L	1986767	Composer							US	
+PSC_33961909	0C2665	1983626	Composer							US	
+PSC_311299482	0C224T	1472446	Composer							US	
+PSC_309952479	0C224T	2239747	Composer							US	
+PSC_156421844	0C9DHE	1772821	Composer							US	

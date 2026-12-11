@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<rdr:RevokeSoundRecordingRightsClaimMessage xmlns:rdr="http://ddex.net/xml/rdr-n/15"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" 
+  xs:schemaLocation="http://ddex.net/xml/rdr-n/15 http://ddex.net/xml/rdr-n/15/rdr-notification.xsd"
+  LanguageAndScriptCode="en" AvsVersionId="1">
+  <MessageHeader>
+    <MessageId>20200217182945071</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDA2020013102K</PartyId>
+      <PartyName>
+        <FullName>IFPI Data Source 2</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDA2019062107O</PartyId>
+      <PartyName>
+        <FullName>Repertoire Data Exchange Limited</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2020-02-17T18:29:45</MessageCreatedDateTime>
+  </MessageHeader>
+  <SoundRecordingId>
+    <ISRC>DEHM81500036</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">0001</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>USSM11710307</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">0009</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059430574</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00027</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059430575</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00028</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059431805</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00030</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059431806</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00031</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059431814</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00032</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>DEF059431815</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00033</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901201</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00076</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901292</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00077</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901203</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00078</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901204</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00079</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901205</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00080</ProprietaryId>
+  </SoundRecordingId>
+  <SoundRecordingId>
+    <ISRC>UK6VU1901207</ISRC>
+    <ProprietaryId Namespace="PADPIDA2020013102K">00082</ProprietaryId>
+  </SoundRecordingId>
+</rdr:RevokeSoundRecordingRightsClaimMessage>

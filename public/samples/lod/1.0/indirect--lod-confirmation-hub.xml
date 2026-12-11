@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lod:LoDConfirmationMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+    LanguageAndScriptCode="en">
+    
+    <MessageHeader>
+        <MessageId>456</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA0815081508</PartyId>
+        </MessageSender>
+        <SentOnBehalfOf>
+            <PartyId>PADPIDA0987654321</PartyId>
+        </SentOnBehalfOf>
+        <MessageRecipient>
+            <PartyId>PADPIDA1234567890</PartyId>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2020-03-09T10:11:10Z</MessageCreatedDateTime>
+    </MessageHeader>
+
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W55244047</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdAAAA</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Title for Singin'</TitleText>
+            </Title>
+        </MusicalWork>
+        <MusicalWork>
+            <MusicalWorkReference>W55244038</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdBBBB</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Another Love Song</TitleText>
+            </Title>
+        </MusicalWork>       
+        <MusicalWork>
+            <MusicalWorkReference>WR3647594</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdDDDD</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>My Love Song</TitleText>
+            </Title>
+        </MusicalWork>       
+        <MusicalWork>
+            <MusicalWorkReference>WR3647599</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdFFFF</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Cluster</TitleText>
+            </Title>
+        </MusicalWork>       
+        <MusicalWork>
+            <MusicalWorkReference>WR3647595</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA1234567890">PropIdGGGG</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Working Man</TitleText>
+            </Title>
+        </MusicalWork>       
+    </WorkList>
+
+    <ResourceList>
+        <SoundRecording>
+            <ResourceReference>A1234567</ResourceReference>
+            <SoundRecordingId>
+                <ProprietaryId Namespace=""></ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Working Man</TitleText>
+            </Title>
+            <DisplayArtistName>Tony Smith</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <ResourceMusicalWorkReference>W55244047</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+        </SoundRecording>
+    </ResourceList>
+    <ReleaseList>
+        <Release>
+            <ReleaseReference>
+                R1234567
+            </ReleaseReference>
+            <ReleaseId>
+                <ProprietaryId Namespace="PADPIDA0987654321">123456789</ProprietaryId>
+            </ReleaseId>
+            <Title>
+                <TitleText>My Release</TitleText>
+            </Title>
+            <ReleaseResourceReferenceList>
+                <ReleaseResourceReference ReleaseResourceType="PrimaryResource">
+                    A1234567
+                </ReleaseResourceReference>
+            </ReleaseResourceReferenceList>
+        </Release>
+    </ReleaseList>
+    
+    <CatalogTransferList>
+        <ConfirmedCatalogTransfer>
+            <CatalogTransferId Namespace="PADPIDA1234567890">CatTransfer1234567890</CatalogTransferId>
+            <ResourceList>
+                <CatalogResourceReference>
+                    A1234567
+                </CatalogResourceReference>
+            </ResourceList>
+            <ReleaseList>
+                <CatalogReleaseReference >
+                    R1234567
+                </CatalogReleaseReference>
+            </ReleaseList>
+        </ConfirmedCatalogTransfer>
+
+    </CatalogTransferList>
+</lod:LoDConfirmationMessage>

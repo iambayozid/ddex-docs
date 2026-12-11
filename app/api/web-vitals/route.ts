@@ -7,11 +7,24 @@
 const METRICS = new Set(["LCP", "CLS", "INP", "FCP", "TTFB"]);
 const RATINGS = new Set(["good", "needs-improvement", "poor"]);
 
+/** A real beacon is ~250 bytes; anything much larger is not from components/web-vitals.tsx. */
+const MAX_BODY_BYTES = 2048;
+
 export async function POST(request: Request) {
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return new Response(null, { status: 413 });
+  }
+
   let metric: Record<string, unknown>;
   try {
-    metric = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return new Response(null, { status: 413 });
+    metric = JSON.parse(text);
   } catch {
+    return new Response(null, { status: 400 });
+  }
+  if (!metric || typeof metric !== "object") {
     return new Response(null, { status: 400 });
   }
 

@@ -1,0 +1,154 @@
+<lod:LoDMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+	LanguageAndScriptCode="en">
+	<MessageHeader>
+		<MessageId>123</MessageId>
+		<MessageSender>
+			<PartyId>PADPIDA11111111111</PartyId>
+		</MessageSender>
+		<MessageRecipient>
+			<PartyId>PADPIDA2222222222</PartyId>
+		</MessageRecipient>
+		<MessageCreatedDateTime>2020-03-09T10:10:10Z</MessageCreatedDateTime>
+	</MessageHeader>
+	<PartyList>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID1111</ProprietaryId>
+			</PartyId>
+			<PartyReference>P1634825</PartyReference>
+			<PartyName>
+				<FullName>Gerry Hiery</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID1111</ProprietaryId>
+			</PartyId>
+			<PartyReference>P19961853</PartyReference>
+			<PartyName>
+				<FullName>Jay Gaye</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID1111</ProprietaryId>
+			</PartyId>
+			<PartyReference>PTP0047D64</PartyReference>
+			<PartyName>
+				<FullName>Franky</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID1111</ProprietaryId>
+			</PartyId>
+			<PartyReference>P16238502</PartyReference>
+			<PartyName>
+				<FullName>Emperor</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID3333</ProprietaryId>
+			</PartyId>
+			<PartyReference>P337358742</PartyReference>
+			<PartyName>
+				<FullName>Publisher D</FullName>
+			</PartyName>
+			<IsOrganization>true</IsOrganization>
+		</Party>
+	</PartyList>
+	<WorkList>
+		<MusicalWork>
+			<MusicalWorkReference>WWW00215230200</MusicalWorkReference>
+			<MusicalWorkId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropIdAAAA</ProprietaryId>
+			</MusicalWorkId>
+			<Title>
+				<TitleText>You!!</TitleText>
+			</Title>
+			<Writer>
+				<WriterPartyReference>P1634825</WriterPartyReference>
+			</Writer>
+			<Writer>
+				<WriterPartyReference>P19961853</WriterPartyReference>
+			</Writer>
+		</MusicalWork>
+		<MusicalWork>
+			<MusicalWorkReference>WWW00222302000</MusicalWorkReference>
+			<MusicalWorkId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropIdJJJJ</ProprietaryId>
+			</MusicalWorkId>
+			<Title>
+				<TitleText>Memories</TitleText>
+			</Title>
+			<Writer>
+				<WriterPartyReference>P1634825</WriterPartyReference>
+			</Writer>
+			<Writer>
+				<WriterPartyReference>PTP0047D64</WriterPartyReference>
+			</Writer>
+			<Writer>
+				<WriterPartyReference>P16238502</WriterPartyReference>
+			</Writer>
+		</MusicalWork>
+	</WorkList>
+	<RightShareList>
+		<RightShare>
+			<RightShareReference>S1</RightShareReference>
+			<RightShareType>MusicalWorkCollectionShare</RightShareType>
+			<RightShareWorkReference>WWW00215230200</RightShareWorkReference>
+			<TerritoryCode>US</TerritoryCode>
+			<RightsType>MechanicalRight</RightsType>
+			<RightsController>
+				<RightsControllerPartyReference>P337358742</RightsControllerPartyReference>
+			</RightsController>
+			<ValidityPeriod>
+				<StartDate>2018-06-01</StartDate>
+			</ValidityPeriod>
+			<RightSharePercentage>100</RightSharePercentage>
+		</RightShare>
+		<RightShare>
+			<RightShareReference>S2</RightShareReference>
+			<RightShareType>MusicalWorkCollectionShare</RightShareType>
+			<RightShareWorkReference>WWW00222302000</RightShareWorkReference>
+			<TerritoryCode>US</TerritoryCode>
+			<RightsType>MechanicalRight</RightsType>
+			<RightsController>
+				<RightsControllerPartyReference>P337358742</RightsControllerPartyReference>
+			</RightsController>
+			<ValidityPeriod>
+				<StartDate>2018-06-01</StartDate>
+			</ValidityPeriod>
+			<RightSharePercentage>100</RightSharePercentage>
+		</RightShare>
+	</RightShareList>
+	<CatalogTransferList>
+		<CatalogTransfer>
+			<CatalogTransferId Namespace="PADPIDA11111111111"
+				>CatTransfer1234567890</CatalogTransferId>
+			<CatalogTransferType>StandardCatalogTransfer</CatalogTransferType>
+			<CatalogName Namespace="PADPIDA11111111111">
+				<Name>Gerry Hiery</Name>
+			</CatalogName>
+			<TransferredRightShareList>
+				<IsPartial>true</IsPartial>
+				<TransferredRightShare>
+					<PostTransfer>S1</PostTransfer>
+					<PostTransfer>S2</PostTransfer>
+				</TransferredRightShare>
+			</TransferredRightShareList>
+			<Condition>
+				<TerritoryCode>US</TerritoryCode>
+				<EffectiveTransferDate>2018-06-01</EffectiveTransferDate>
+				<RightsType>MechanicalRight</RightsType>
+			</Condition>
+		</CatalogTransfer>
+	</CatalogTransferList>
+</lod:LoDMessage>

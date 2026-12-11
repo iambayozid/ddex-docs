@@ -1,0 +1,11 @@
+CDMH	CDM/1.0/1.0/1.4.1	M2340000012	2019-12-10T11:30:16Z	OverClaimDiscrepancy	1.0	A00008427	1234567890	2019-09-01	2019-09-30	PADPIDA00123456743	DSP1	Music Streaming Service	PADPIDA0000123456P	Licensor2	1
+#CDMH	MessageVersion	MessageId	MessageCreatedDateTime	Profile	ProfileVersion	RelatedCDM	SalesReportId	StartDate	EndDate	SenderPartyId	SenderName	ServiceDescription	RecipientPartyId	RecipientName	ClaimingRound
+#CDS1	SummaryRecordId	DiscrepancyDescription	NumberOfDiscrepancies	CurrencyOfInvoicing	EstimatedRoyaltyImpact	CommercialModel	UseType	Territory	ServiceDescription						
+#CDD2	ClaimDiscrepancyID	ClaimId	SummaryRecordId	DiscrepancyType	ActionTaken	DspResourceId	ResourceTitle	ResourceDisplayArtistName	ResourceDisplayArtistPartyId	SalesTransactionId	Usages	SumShareClaimedMechanical	SumShareClaimedPerforming	SumBlendedShareClaimedForMechAndPerf	RoyaltyImpactInCurrencyOfInvoicing
+#CDD3	ClaimDiscrepancyID	RightsControllerName	RightsControllerPartyId	ClaimId	LicensorWorkId	ISWC	ShareClaimedMechanical	ShareClaimedPerforming	BlendedShareClaimedForMechAndPerf	WorkTitle	AlternativeWorkTitles	ComposerAuthor	ComposerAuthorPartyId		
+#SRFO	NumberOfLines	NumberOfSummaryRecords													
+CDS1	1	Overclaim conflicts	1	EUR	2.44	SubscriptionModel	OnDemandStream	GB	Music Streaming Service
+CDD2	1	1	1	Overclaim	Not Paid	B0023AY8FI	Barbara Ann (2001 - Remaster)	The Beach Boys		1B0023AY8FI2019867780000001	34	110	110	110	2.44
+CDD3	1	Licensor1	PADPIDA0123456766K	2	356003	T0708807457	60	60	60	BARBARA ANN		Fred Fassert	IPI::94444440
+CDD3	1	Licensor2	PADPIDA0000123456P	1	11000223344134	T0708807457	50	50	50	BARBARA ANN		Fred Fassert	IPI::94444440
+SRFO	11	1													

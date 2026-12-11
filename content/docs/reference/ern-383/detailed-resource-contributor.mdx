@@ -17,8 +17,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyId` | 1–n | Required, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
-| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
-| ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-383/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ ↳ `PartyId` | 0–n | Optional, repeatable | [PartyId](/reference/ern-383/party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, Producers or other Creators. |
 | `ResourceContributorRole` | 0–n | Optional, repeatable | [ResourceContributorRole](/reference/ern-383/resource-contributor-role) | A Composite containing details of a role played by the Contributor. |
 | `IsFeaturedArtist` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is a featured Artist (=true) or not (=false). |
 | `IsContractedArtist` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is an Artist that has a contract for its part in creating the Resource (=true) or not (=false). |

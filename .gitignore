@@ -43,3 +43,6 @@ next-env.d.ts
 
 # fumadocs-mdx generated files
 /.source
+
+# downloaded XSDs (scripts/validate_samples.py)
+/.cache/

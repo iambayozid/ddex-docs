@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   This is an example XML file.
+   The file and its content should be viewed as test data solely for the purpose
+   of demonstrating how the message is populated with data to help implementing the standard.
+
+   (c) 2020 Digital Data Exchange, Ltd.
+-->
+
+<mwl:LicenseRequestMessage xmlns:mwl="http://ddex.net/xml/mc-us-lic/101"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://ddex.net/xml/mc-us-lic/101 http://ddex.net/xml/mc-us-lic/101/us-works-licensing-choreography.xsd"
+  LanguageAndScriptCode="en">
+
+  <MessageHeader>
+    <MessageId>1aa7e07e-cc3a-4d03-8b22-e292f1b89245</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDALLLLLLLLLLLL</PartyId>
+      <PartyName>
+        <FullName>Label 1</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDAP3P3P3P3P3P</PartyId>
+      <PartyName>
+        <FullName>Publisher 3</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2019-12-02T16:56:29.094+02:00</MessageCreatedDateTime>
+    <MessageControlType>TestMessage</MessageControlType>
+  </MessageHeader>
+
+  <MessagePurpose>LicenseRequest</MessagePurpose>
+
+  <PartyList>
+    <Party>
+      <PartyId>
+        <IpiNameNumber>00503659557</IpiNameNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">007</ProprietaryId>
+      </PartyId>
+      <PartyReference>P0001</PartyReference>
+      <PartyName>
+        <FullName>Publisher 3</FullName>
+      </PartyName>
+      <IsOrganization>true</IsOrganization>
+    </Party>
+    <Party>
+      <PartyId>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">UNKNOWN</ProprietaryId>
+      </PartyId>
+      <PartyReference>P0002</PartyReference>
+      <PartyName>
+        <FullName>Kirk Donkey</FullName>
+      </PartyName>
+      <IsOrganization>false</IsOrganization>
+    </Party>
+ </PartyList>
+ 
+  <WorkList>
+    <MusicalWork>
+      <MusicalWorkReference>W0001</MusicalWorkReference>
+      <MusicalWorkId>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropIdNNNN</ProprietaryId>
+      </MusicalWorkId>
+      <Title>
+        <TitleText>Three times</TitleText>
+      </Title>
+      <Writer>
+        <WriterPartyReference>P0002</WriterPartyReference>
+      </Writer>
+    </MusicalWork>
+  </WorkList>
+  <ResourceList>
+    <SoundRecording>
+      <ResourceReference>A0001</ResourceReference>
+      <SoundRecordingId>
+        <ISRC>DETST4444444</ISRC>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropIdPPPP;!!</ProprietaryId>
+      </SoundRecordingId>
+      <Title>
+        <TitleText>Three times</TitleText>
+      </Title>
+      <DisplayArtistName>Krischan Adler</DisplayArtistName>
+      <ResourceMusicalWorkReferenceList>
+        <ResourceMusicalWorkReference>
+          <SequenceNumber>12</SequenceNumber>
+          <DurationUsed>PT4M02S</DurationUsed>
+          <ResourceMusicalWorkReference>W0001</ResourceMusicalWorkReference>
+        </ResourceMusicalWorkReference>
+      </ResourceMusicalWorkReferenceList>
+      <PLine>
+        <Year>2018</Year>
+        <PLineCompany>Another Record Company</PLineCompany>
+        <PLineText>(P) 2018 Another Record Company, a division of Label 1</PLineText>
+      </PLine>
+      <Duration>PT3M48S</Duration>
+    </SoundRecording>
+  </ResourceList>
+  <ReleaseList>
+    <Release>
+      <ReleaseReference>R0001</ReleaseReference>
+      <ReleaseType>Album</ReleaseType>
+      <ReleaseId>
+        <ICPN>PropIdRRRR4</ICPN>
+        <CatalogNumber Namespace="PADPIDALLLLLLLLLLLL">PropIdRRRR</CatalogNumber>
+        <ProprietaryId Namespace="PADPIDALLLLLLLLLLLL">PropIdSSSS</ProprietaryId>
+      </ReleaseId>
+      <Title>
+        <TitleText>Free</TitleText>
+      </Title>
+      <ReleaseResourceReferenceList>
+        <ReleaseResourceReference>A0001</ReleaseResourceReference>
+      </ReleaseResourceReferenceList>
+      <DisplayArtistName>Krischan Adler</DisplayArtistName>
+      <Label LabelNameType="DisplayLabelName">P0002</Label>
+      <ReleaseDate>2018-06-15</ReleaseDate>
+    </Release>
+  </ReleaseList>
+  <RightShareList>
+    
+    <RightShare>
+      <RightShareReference>S000011</RightShareReference>
+      <RightShareType>MusicalWorkManuscriptShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0002</RightsControllerPartyReference>
+      </RightsController>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+    </RightShare>
+  
+    <RightShare>
+      <RightShareReference>S000012</RightShareReference>
+      <RightShareType>OriginalPublisherShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0001</RightsControllerPartyReference>
+      </RightsController>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+      <IsFollowerInTitleOf>
+        <BaseRightShare>S000011</BaseRightShare>
+        <RightSharePercentage>100.00</RightSharePercentage>
+        <ManuscriptShare>
+          <BaseRightShare>S000011</BaseRightShare>
+          <RightSharePercentage>100.00</RightSharePercentage>
+        </ManuscriptShare>
+      </IsFollowerInTitleOf>
+    </RightShare>
+    
+    
+    
+    <RightShare>
+      <RightShareReference>S000013</RightShareReference>
+      <RightShareType>MusicalWorkCollectionShare</RightShareType>
+      <RightShareWorkReference>W0001</RightShareWorkReference>
+      <TerritoryCode>US</TerritoryCode>
+      <RightsType>MechanicalRight</RightsType>
+      <RightsController>
+        <RightsControllerPartyReference>P0001</RightsControllerPartyReference>
+      </RightsController>
+      <PublisherCredits>credit line goes here...
+      </PublisherCredits>
+      <ValidityPeriod>
+        <StartDate>1900-01-01</StartDate>
+      </ValidityPeriod>
+      <RightSharePercentage>100.00</RightSharePercentage>
+      <HasOriginalPublisherShare>
+        <OriginalPublisherShare>S000012</OriginalPublisherShare>
+      </HasOriginalPublisherShare>
+      <IsFollowerInTitleOf>
+        <BaseRightShare>S000012</BaseRightShare>
+        <RightSharePercentage>100.00</RightSharePercentage>
+        <ManuscriptShare>
+          <BaseRightShare>S000011</BaseRightShare>
+          <RightSharePercentage>100.00</RightSharePercentage>
+        </ManuscriptShare>
+      </IsFollowerInTitleOf>
+    </RightShare>
+    </RightShareList>
+  <ConditionList>
+    <Condition>
+      <LicenseConditionReference>E0001</LicenseConditionReference>
+      <RightsType>MechanicalRight</RightsType>
+      <Usage>
+        <UseType>PurchaseAsPhysicalProduct</UseType>
+        <DistributionChannelType>Physical</DistributionChannelType>
+        <CarrierType>CD</CarrierType>
+      </Usage>
+      <RoyaltyRate>
+        <RoyaltyRateCalculationType>ControlledCompositionRoyaltyRate</RoyaltyRateCalculationType>
+        <PercentageRate PercentageType="PercentageOfStatutoryRoyaltyRate">75.00</PercentageRate>
+      </RoyaltyRate>
+    </Condition>
+  </ConditionList>
+  <LicenseRequestList>
+    <LicenseRequest>
+      <LicenseRequestId Namespace="PADPIDALLLLLLLLLLLL">93730764</LicenseRequestId>
+      <RequestRightShareReference>S000013</RequestRightShareReference>
+      <RequestConditionReference>E0001</RequestConditionReference>
+    </LicenseRequest>
+  </LicenseRequestList>
+
+</mwl:LicenseRequestMessage>

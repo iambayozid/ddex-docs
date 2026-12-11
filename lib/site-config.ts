@@ -4,7 +4,7 @@ import { docsCollections } from "@/lib/docs-collections";
  * Central site configuration.
  *
  * This is the single source of truth for branding and navigation.
- * Update the values below to re-brand the entire template without
+ * Update the values below to re-brand the whole site without
  * touching any component.
  */
 

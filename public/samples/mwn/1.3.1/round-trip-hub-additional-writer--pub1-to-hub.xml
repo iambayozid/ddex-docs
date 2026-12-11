@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   This is an example XML file.
+   The file and its content should be viewed as test data solely for the purpose
+   of demonstrating how the message is populated with data to help implementing the standard.
+
+   (c) 2026 Digital Data Exchange (DDEX)
+-->
+
+<mc-notif:MusicalWorkClaimNotificationMessage xmlns:mc-notif="http://ddex.net/xml/mc-notif/131"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LanguageAndScriptCode="en" AvsVersionId="11"
+    xsi:schemaLocation="http://ddex.net/xml/mc-notif/131 ../../works-share-notification-choreography.xsd">
+    <MessageHeader>
+        <MessageThreadId/>
+        <MessageId>TBD</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA21234567893</PartyId>
+            <PartyName>
+                <FullName>Publishing Organization 1</FullName>
+            </PartyName>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA21234567892</PartyId>
+            <PartyName>
+                <FullName>Hub Organization</FullName>
+            </PartyName>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2017-03-23T23:56:51.171+01:00</MessageCreatedDateTime>
+        <MessageControlType>TestMessage</MessageControlType>
+    </MessageHeader>
+    <ProfileId>ShareNotification</ProfileId>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <IpiNameNumber>01234567891</IpiNameNumber>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0002</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893"
+                    >PADPIDA21234567893-PW0002</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0002</PartyReference>
+            <PartyName>
+                <FullName>Writer 1</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <IpiNameNumber>01234567892</IpiNameNumber>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0003</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893"
+                    >PADPIDA21234567893-PW0003</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0003</PartyReference>
+            <PartyName>
+                <FullName>Writer 2</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <DPID>PADPIDA21234567893</DPID>
+                <IpiNameNumber>01234567896</IpiNameNumber>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PP0006</ProprietaryId>
+            </PartyId>
+            <PartyReference>PP0006</PartyReference>
+            <PartyName>
+                <FullName>Publisher 1</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+    </PartyList>
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W0001</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-W0001</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893"
+                    >PADPIDA21234567893-W0001</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Musical Work 1</TitleText>
+            </Title>
+            <Writer>
+                <WriterPartyReference>PW0002</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>PW0003</WriterPartyReference>
+            </Writer>
+        </MusicalWork>
+    </WorkList>
+    <RightShareList>
+        <!-- manuscript shares -->
+        <RightShare>
+            <RightShareReference>S0001</RightShareReference>
+            <RightShareType>MusicalWorkManuscriptShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>Worldwide</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PW0002</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+        </RightShare>
+        <RightShare>
+            <RightShareReference>S0002</RightShareReference>
+            <RightShareType>MusicalWorkManuscriptShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>Worldwide</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PW0003</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+        </RightShare>
+
+        <!-- original publisher shares -->
+        <RightShare>
+            <RightShareReference>S0005</RightShareReference>
+            <RightShareType>OriginalPublisherShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PP0006</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+            <IsFollowerInTitleOf>
+                <BaseRightShare>S0001</BaseRightShare>
+                <RightSharePercentage>25</RightSharePercentage>
+                <ManuscriptShare>
+                    <BaseRightShare>S0001</BaseRightShare>
+                    <RightSharePercentage>25</RightSharePercentage>
+                </ManuscriptShare>
+            </IsFollowerInTitleOf>
+        </RightShare>
+        <RightShare>
+            <RightShareReference>S0006</RightShareReference>
+            <RightShareType>OriginalPublisherShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PP0006</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+            <IsFollowerInTitleOf>
+                <BaseRightShare>S0002</BaseRightShare>
+                <RightSharePercentage>25</RightSharePercentage>
+                <ManuscriptShare>
+                    <BaseRightShare>S0002</BaseRightShare>
+                    <RightSharePercentage>25</RightSharePercentage>
+                </ManuscriptShare>
+            </IsFollowerInTitleOf>
+        </RightShare>
+
+        <!-- collection shares -->
+        <RightShare>
+            <RightShareReference>S0009</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PP0006</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+            <HasOriginalPublisherShare>
+                <OriginalPublisherShare>S0005</OriginalPublisherShare>
+            </HasOriginalPublisherShare>
+            <IsFollowerInTitleOf>
+                <BaseRightShare>S0005</BaseRightShare>
+                <RightSharePercentage>25</RightSharePercentage>
+                <ManuscriptShare>
+                    <BaseRightShare>S0001</BaseRightShare>
+                    <RightSharePercentage>25</RightSharePercentage>
+                </ManuscriptShare>
+            </IsFollowerInTitleOf>
+        </RightShare>
+        <RightShare>
+            <RightShareReference>S0010</RightShareReference>
+            <RightShareType>MusicalWorkCollectionShare</RightShareType>
+                <RightShareWorkReference>W0001</RightShareWorkReference>
+            <TerritoryCode>US</TerritoryCode>
+            <RightsType>MechanicalRight</RightsType>
+            <RightsController>
+                <RightsControllerPartyReference>PP0006</RightsControllerPartyReference>
+            </RightsController>
+            <ValidityPeriod>
+                <StartDate>1980-10-15</StartDate>
+            </ValidityPeriod>
+            <RightSharePercentage>25</RightSharePercentage>
+            <HasOriginalPublisherShare>
+                <OriginalPublisherShare>S0006</OriginalPublisherShare>
+            </HasOriginalPublisherShare>
+            <IsFollowerInTitleOf>
+                <BaseRightShare>S0006</BaseRightShare>
+                <RightSharePercentage>25</RightSharePercentage>
+                <ManuscriptShare>
+                    <BaseRightShare>S0002</BaseRightShare>
+                    <RightSharePercentage>25</RightSharePercentage>
+                </ManuscriptShare>
+            </IsFollowerInTitleOf>
+        </RightShare>
+    </RightShareList>
+    <RightShareNotificationList>
+        <RightShareNotification>
+            <NotificationId Namespace="PADPIDA21234567893"
+                >PADPIDA21234567893-000000001</NotificationId>
+            <RequestId Namespace="PADPIDA21234567892">RequestID-HUB-000000001</RequestId>
+            <RightShare>
+                <RequestRightShareReference>S0009</RequestRightShareReference>
+                <RequestRightShareReference>S0010</RequestRightShareReference>
+                <RightsControllerRequestId Namespace="PADPIDA21234567892"
+                    >RequestID-HUB-000000001.1</RightsControllerRequestId>
+            </RightShare>
+        </RightShareNotification>
+    </RightShareNotificationList>
+</mc-notif:MusicalWorkClaimNotificationMessage>

@@ -7,11 +7,12 @@ import {
 } from "fumadocs-ui/layouts/notebook/page";
 import { getPageMarkdownUrl, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
-import { getDocsRedirect } from "@/lib/docs-collections";
+import { docsCollections, getDocsRedirect } from "@/lib/docs-collections";
 import { DocsPageActions } from "@/components/docs-page-actions";
 import { Footer } from "@/components/docs-footer";
 import { Sponsors } from "@/components/sponsors";
 import { siteConfig } from "@/lib/site-config";
+import { getFallbackFooterItems } from "@/lib/page-tree";
 import {
   getOgImagePath,
   getPageJsonLd,
@@ -44,6 +45,7 @@ export default async function Page({
       }}
       tableOfContentPopover={{ enabled: false }}
       slots={{ footer: Footer }}
+      footer={{ items: getFallbackFooterItems(page.url) }}
     >
       <script
         type="application/ld+json"
@@ -68,8 +70,16 @@ export default async function Page({
   );
 }
 
+/** Only prebuilt paths exist; any other URL gets the static 404 instead of an on-demand render. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return source.generateParams();
+  return [
+    ...source.generateParams(),
+    // Redirect-only paths: "/" and each section root (handled by getDocsRedirect)
+    { slug: [] },
+    ...docsCollections.map((collection) => ({ slug: [collection.id] })),
+  ];
 }
 
 export async function generateMetadata({

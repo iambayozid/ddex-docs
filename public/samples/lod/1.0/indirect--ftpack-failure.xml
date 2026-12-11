@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<lod:FtpAcknowledgementMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd" 
+    MessageVersionId="1">
+    <MessageHeader>
+        <MessageSender>
+            <PartyId>PADPIDA0815081508</PartyId>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA1234567890</PartyId>
+        </MessageRecipient>
+        <MessageCreatedDateTime>
+            2020-01-01T00:00:00
+        </MessageCreatedDateTime>
+    </MessageHeader>
+    <AcknowledgedMessageId>123</AcknowledgedMessageId>
+    <FileStatus UserDefinedValue="Failure">UserDefined</FileStatus>
+    <ErrorText>Invalid message</ErrorText>
+    <ProposedActionType  UserDefinedValue="Send valid message">UserDefined</ProposedActionType>
+</lod:FtpAcknowledgementMessage>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+   This is an example XML file.
+   The file and its content should be viewed as test data solely for the purpose
+   of demonstrating how the message is populated with data to help implementing the standard.
+
+   (c) 2026 Digital Data Exchange (DDEX)
+-->
+
+<mc-notif:MusicalWorkClaimNotificationMessage xmlns:mc-notif="http://ddex.net/xml/mc-notif/131"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LanguageAndScriptCode="en" AvsVersionId="11"
+    xsi:schemaLocation="http://ddex.net/xml/mc-notif/131 ../works-share-notification-choreography.xsd">
+	<MessageHeader>
+		<MessageId>LN1234XPUBCMOX2</MessageId>
+		<MessageSender>
+			<PartyId>PADPIDA21234567893</PartyId>
+			<PartyName>
+                <FullName>Hymnary Music Publishing</FullName>
+			</PartyName>
+		</MessageSender>
+		<MessageRecipient>
+			<PartyId>PADPIDA21234560000</PartyId>
+			<PartyName>
+                <FullName>Gregorian Church Music Society</FullName>
+			</PartyName>
+		</MessageRecipient>
+		<MessageCreatedDateTime>2017-03-23T23:56:51.171+01:00</MessageCreatedDateTime>
+	</MessageHeader>
+	<ProfileId>LinkNotification</ProfileId>
+	<PartyList>
+		<Party>
+			<PartyId>
+				<IpiNameNumber>01234567891</IpiNameNumber>
+                <ProprietaryId Namespace="PADPIDA21234560000">PADPIDA21234560000-W12</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893">PADPIDA21234567893-P22</ProprietaryId>
+			</PartyId>
+            <PartyReference>PW0002</PartyReference>
+			<PartyName>
+                <FullName>George Brown</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<IpiNameNumber>01234567892</IpiNameNumber>
+                <ProprietaryId Namespace="PADPIDA21234560000">PADPIDA21234560000-W13</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893">PADPIDA21234567893-P23</ProprietaryId>
+			</PartyId>
+            <PartyReference>PW0003</PartyReference>
+			<PartyName>
+                <FullName>Mary Blue</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+                <ProprietaryId Namespace="PADPIDA21234560000">PADPIDA21234560000-W14</ProprietaryId>
+			</PartyId>
+            <PartyReference>PW0004</PartyReference>
+			<PartyName>
+                <FullName>Joe Green</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+                <ProprietaryId Namespace="PADPIDA21234560000">PADPIDA21234560000-W15</ProprietaryId>
+			</PartyId>
+            <PartyReference>PW0005</PartyReference>
+			<PartyName>
+                <FullName>Jenny Black</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+	</PartyList>
+	<WorkList>
+		<MusicalWork>
+			<MusicalWorkReference>W0001</MusicalWorkReference>
+			<MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA21234560000">PADPIDA21234560000-1111</ProprietaryId>
+                <ProprietaryId Namespace="PADPIDA21234567893">PADPIDA21234567893-W1</ProprietaryId>
+			</MusicalWorkId>
+			<Title>
+                <TitleText>Colorful World</TitleText>
+			</Title>
+			<Writer>
+                <WriterPartyReference>PW0002</WriterPartyReference>
+			</Writer>
+			<Writer>
+                <WriterPartyReference>PW0003</WriterPartyReference>
+			</Writer>
+			<Writer>
+                <WriterPartyReference>PW0004</WriterPartyReference>
+			</Writer>
+			<Writer>
+                <WriterPartyReference>PW0005</WriterPartyReference>
+			</Writer>
+		</MusicalWork>
+	</WorkList>
+	<ResourceList>
+		<SoundRecording>
+			<ResourceReference>A0001</ResourceReference>
+			<SoundRecordingId>
+				<ISRC>USRC11417001</ISRC>
+				<ProprietaryId Namespace="PADPIDA21234567891">PADPIDA21234567891-A0001</ProprietaryId>
+			</SoundRecordingId>
+			<Title>
+				<TitleText>Oh, Colorful World</TitleText>
+			</Title>
+			<DisplayArtistName>Blue, Green, Black and Brown</DisplayArtistName>
+			<ResourceMusicalWorkReferenceList>
+				<ResourceMusicalWorkReference>
+					<SequenceNumber>1</SequenceNumber>
+					<DurationUsed>PT3M01S</DurationUsed>
+					<ResourceMusicalWorkReference>W0001</ResourceMusicalWorkReference>
+				</ResourceMusicalWorkReference>
+			</ResourceMusicalWorkReferenceList>
+			<PLine>
+				<Year>2017</Year>
+				<PLineCompany>Hymnary Music Pub</PLineCompany>
+				<PLineText>2017, Hymnary Music Pub</PLineText>
+			</PLine>
+			<Duration>PT3M01S</Duration>
+		</SoundRecording>
+	</ResourceList>
+</mc-notif:MusicalWorkClaimNotificationMessage>

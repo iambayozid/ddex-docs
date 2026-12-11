@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   This is an example XML file.
+   The file and its content should be viewed as test data solely for the purpose
+   of demonstrating how the message is populated with data to help implementing the standard.
+
+   (c) 2026 Digital Data Exchange (DDEX)
+-->
+
+<mc-notif:MusicalWorkClaimRequestMessage xmlns:mc-notif="http://ddex.net/xml/mc-notif/131"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LanguageAndScriptCode="en" AvsVersionId="11"
+    xsi:schemaLocation="http://ddex.net/xml/mc-notif/131 ../works-share-notification-choreography.xsd">
+    <MessageHeader>
+        <MessageThreadId/>
+        <MessageId>TBD</MessageId>
+        <MessageSender>
+            <PartyId>PADPIDA21234567892</PartyId>
+            <PartyName>
+                <FullName>Hub Organization</FullName>
+            </PartyName>
+        </MessageSender>
+        <MessageRecipient>
+            <PartyId>PADPIDA21234567894</PartyId>
+            <PartyName>
+                <FullName>Publishing Organization 2</FullName>
+            </PartyName>
+        </MessageRecipient>
+        <MessageCreatedDateTime>2017-03-23T23:56:51.171+01:00</MessageCreatedDateTime>
+        <MessageControlType>TestMessage</MessageControlType>
+    </MessageHeader>
+    <ProfileId>ShareNotification</ProfileId>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PL0001</ProprietaryId>
+            </PartyId>
+            <PartyReference>PL0001</PartyReference>
+            <PartyName>
+                <FullName>Label 1</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0002</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0002</PartyReference>
+            <PartyName>
+                <FullName>Writer 1</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0003</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0003</PartyReference>
+            <PartyName>
+                <FullName>Writer 2</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0004</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0004</PartyReference>
+            <PartyName>
+                <FullName>Writer 3</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PW0005</ProprietaryId>
+            </PartyId>
+            <PartyReference>PW0005</PartyReference>
+            <PartyName>
+                <FullName>Writer 4</FullName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <DPID>PADPIDA21234567893</DPID>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PP0006</ProprietaryId>
+            </PartyId>
+            <PartyReference>PP0006</PartyReference>
+            <PartyName>
+                <FullName>Publisher 1</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <DPID>PADPIDA21234567894</DPID>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-PP0007</ProprietaryId>
+            </PartyId>
+            <PartyReference>PP0007</PartyReference>
+            <PartyName>
+                <FullName>Publisher 2</FullName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+    </PartyList>
+    <WorkList>
+        <MusicalWork>
+            <MusicalWorkReference>W0001</MusicalWorkReference>
+            <MusicalWorkId>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-W0001</ProprietaryId>
+            </MusicalWorkId>
+            <Title>
+                <TitleText>Musical Work 1</TitleText>
+            </Title>
+            <Writer>
+                <WriterPartyReference>PW0002</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>PW0003</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>PW0004</WriterPartyReference>
+            </Writer>
+            <Writer>
+                <WriterPartyReference>PW0005</WriterPartyReference>
+            </Writer>
+        </MusicalWork>
+    </WorkList>
+    <ResourceList>
+        <SoundRecording>
+            <ResourceReference>A0001</ResourceReference>
+            <SoundRecordingId>
+                <ISRC>USRC11417001</ISRC>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-A0001</ProprietaryId>
+            </SoundRecordingId>
+            <Title>
+                <TitleText>Sound Recording 1</TitleText>
+            </Title>
+            <DisplayArtistName>Sound Recording 1 Display Artist</DisplayArtistName>
+            <ResourceMusicalWorkReferenceList>
+                <ResourceMusicalWorkReference>
+                    <SequenceNumber>1</SequenceNumber>
+                    <DurationUsed>PT3M01S</DurationUsed>
+                    <ResourceMusicalWorkReference>W0001</ResourceMusicalWorkReference>
+                </ResourceMusicalWorkReference>
+            </ResourceMusicalWorkReferenceList>
+            <PLine>
+                <Year>2017</Year>
+                <PLineCompany>P-Line Company</PLineCompany>
+                <PLineText>P-Line Text</PLineText>
+            </PLine>
+            <Duration>PT3M01S</Duration>
+        </SoundRecording>
+    </ResourceList>
+    <ReleaseList>
+        <Release>
+            <ReleaseReference>R0001</ReleaseReference>
+            <ReleaseType>Album</ReleaseType>
+            <ReleaseId>
+                <ICPN>999999990001</ICPN>
+                <CatalogNumber Namespace="PADPIDA21234567891">999999990001</CatalogNumber>
+                <ProprietaryId Namespace="PADPIDA21234567891"
+                    >PADPIDA21234567891-R0001</ProprietaryId>
+            </ReleaseId>
+            <Title>
+                <TitleText>Release 1 Title</TitleText>
+            </Title>
+            <ReleaseResourceReferenceList>
+                <ReleaseResourceReference ReleaseResourceType="PrimaryResource"
+                    >A0001</ReleaseResourceReference>
+            </ReleaseResourceReferenceList>
+            <DisplayArtistName>Release 1 Display Artist</DisplayArtistName>
+            <Label>PL0001</Label>
+            <ReleaseDate>2017-01-01</ReleaseDate>
+        </Release>
+    </ReleaseList>
+    <RequestList>
+        <Request>
+            <RequestId Namespace="PADPIDA21234567892">RequestID-HUB-000000001</RequestId>
+            <RequestWorkReference>W0001</RequestWorkReference>
+            <MusicalWorkShareRequest>
+                <RightsControllerRequestId Namespace="PADPIDA21234567892"
+                    >RequestID-HUB-000000001.1</RightsControllerRequestId>
+                <RequestRightsControllerReference>PP0006</RequestRightsControllerReference>
+                <RequestWriterReference>PW0002</RequestWriterReference>
+                <RequestWriterReference>PW0003</RequestWriterReference>
+            </MusicalWorkShareRequest>
+            <MusicalWorkShareRequest>
+                <RightsControllerRequestId Namespace="PADPIDA21234567892"
+                    >RequestID-HUB-000000001.2</RightsControllerRequestId>
+                <RequestRightsControllerReference>PP0007</RequestRightsControllerReference>
+                <RequestWriterReference>PW0004</RequestWriterReference>
+                <RequestWriterReference>PW0005</RequestWriterReference>
+            </MusicalWorkShareRequest>
+            <Condition>
+                <TerritoryCode>US</TerritoryCode>
+                <ValidityPeriod>
+                    <StartDate IsAfter="true">2017-08-01</StartDate>
+                </ValidityPeriod>
+                <RightsType>MechanicalRight</RightsType>
+            </Condition>
+            <RequestReason>GeneralRequest</RequestReason>
+        </Request>
+    </RequestList>
+</mc-notif:MusicalWorkClaimRequestMessage>

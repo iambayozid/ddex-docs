@@ -1,0 +1,2341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rin:RecordingInformationNotification xmlns:rin="http://ddex.net/xml/f-rin/10"
+    xmlns:avs="http://ddex.net/xml/avs/avs" xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://ddex.net/xml/f-rin/10 http://ddex.net/xml/rin/10/full-recording-information-notification.xsd"
+    SchemaVersionId="rin/10" LanguageAndScriptCode="en">
+
+    <!-- 
+        (c) 2015 DDEX. 
+        
+        This sample file is formed in accordance with the current draft of the RIN XML Schema Definition. 
+        It serves, at this stage, solely to demonstrate the capabilities of Recording Information Notifications. 
+        For further information please go to  http://ddex.net/rin.
+        
+        This sample RIN file shows the full flexibility of the RIN format. In this file – which can be used to 
+        describe an archival scenario –, all of the metadata from the three previous examples is present as 
+        well as metadata for all of the files associated with this project (whether they be audio, image or 
+        data files) and finally metadata about pertinent equipment used during the sessions. 
+        
+        Sources: "The Bealtes Recording Sessions" by Mark Lewisohn and "Remastering The Beatles" published in 
+        "Sound On Sound Magazine" in October 2009        
+    -->
+
+    <FileHeader>
+        <FileId>TestMessage4</FileId>
+        <FileName>Studio-1251 - Sample 4 (Complete).xml</FileName>
+        <FileCreatedDateTime>2017-07-07T10:00:00.0</FileCreatedDateTime>
+        <FileControlType>TestMessage</FileControlType>
+    </FileHeader>
+    <PartyList>
+        <Party>
+            <PartyId>
+                <ISNI>0000 0001 1473 8741</ISNI>
+            </PartyId>
+            <PartyReference>P-00001</PartyReference>
+            <PartyName>
+                <FullName>George Martin</FullName>
+                <FullNameIndexed>Martin, George</FullNameIndexed>
+                <NamesBeforeKeyName>George</NamesBeforeKeyName>
+                <KeyName>Martin</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000 0001 0992 4566</ISNI>
+            </PartyId>
+            <PartyReference>P-00002</PartyReference>
+            <PartyName>
+                <FullName>Geoff Emerick</FullName>
+                <FullNameIndexed>Emerick, Geoff</FullNameIndexed>
+                <NamesBeforeKeyName>Geoff</NamesBeforeKeyName>
+                <KeyName>Emerick</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00003</PartyReference>
+            <PartyName>
+                <FullName>John Kurlander</FullName>
+                <FullNameIndexed>Kurlander, John</FullNameIndexed>
+                <NamesBeforeKeyName>John</NamesBeforeKeyName>
+                <KeyName>Kurlander</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000 0001 2117 4585</ISNI>
+            </PartyId>
+            <PartyReference>P-00004</PartyReference>
+            <PartyName>
+                <FullName>John Lennon, MBE</FullName>
+                <FullNameIndexed>Lennon, John</FullNameIndexed>
+                <NamesBeforeKeyName>John</NamesBeforeKeyName>
+                <KeyName>Lennon</KeyName>
+                <NamesAfterKeyName>MBE</NamesAfterKeyName>
+                <AbbreviatedName>J. Lennon</AbbreviatedName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000 0001 2145 2530</ISNI>
+            </PartyId>
+            <PartyReference>P-00005</PartyReference>
+            <PartyName>
+                <FullName>Paul McCartney</FullName>
+                <FullNameIndexed>McCartney, Paul</FullNameIndexed>
+                <NamesBeforeKeyName>Paul</NamesBeforeKeyName>
+                <KeyName>McCartney</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+            <PostalAddress SequenceNumber="0">
+                <PostalAddressLine>7 Cavendish Avenue</PostalAddressLine>
+                <CityName>London</CityName>
+                <DistrictName>St. John's Wood</DistrictName>
+                <PostCode>NW89AY</PostCode>
+                <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            </PostalAddress>
+            <PhoneNumber SequenceNumber="0">4402072667000</PhoneNumber>
+            <EmailAddress SequenceNumber="0">info@paulmccartney.com</EmailAddress>
+            <Nationality IdentifierType="ISO">GB</Nationality>
+        </Party>
+        <Party>
+            <PartyId>
+                <ISNI>0000 0001 2170 7484</ISNI>
+            </PartyId>
+            <PartyReference>P-00006</PartyReference>
+            <PartyName>
+                <FullName>The Beatles</FullName>
+                <FullNameIndexed>Beatles, The</FullNameIndexed>
+                <KeyName>Beatles</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00007</PartyReference>
+            <PartyName>
+                <FullName>Apple Records</FullName>
+                <FullNameIndexed>Apple Records</FullNameIndexed>
+                <KeyName>Apple</KeyName>
+            </PartyName>
+            <IsOrganization>true</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00008</PartyReference>
+            <PartyName>
+                <FullName>Mal Evans</FullName>
+                <FullNameIndexed>Evans, Mal</FullNameIndexed>
+                <NamesBeforeKeyName>Mal</NamesBeforeKeyName>
+                <KeyName>Evans</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00009</PartyReference>
+            <PartyName>
+                <FullName>Steve Rooke</FullName>
+                <FullNameIndexed>Rooke, Steve</FullNameIndexed>
+                <NamesBeforeKeyName>Steve</NamesBeforeKeyName>
+                <KeyName>Rooke</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00010</PartyReference>
+            <PartyName>
+                <FullName>Guy Massey</FullName>
+                <FullNameIndexed>Massey, Guy</FullNameIndexed>
+                <NamesBeforeKeyName>Guy</NamesBeforeKeyName>
+                <KeyName>Massey</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+        <Party>
+            <PartyId/>
+            <PartyReference>P-00011</PartyReference>
+            <PartyName>
+                <FullName>Paul Hicks</FullName>
+                <FullNameIndexed>Hicks, Paul</FullNameIndexed>
+                <NamesBeforeKeyName>Paul</NamesBeforeKeyName>
+                <KeyName>Hicks</KeyName>
+            </PartyName>
+            <IsOrganization>false</IsOrganization>
+        </Party>
+    </PartyList>
+    <MusicalWorkList>
+        <MusicalWork IsUpdated="false">
+            <MusicalWorkId IsReplaced="false">
+                <ISWC>T-010.433.712-3</ISWC>
+            </MusicalWorkId>
+            <MusicalWorkReference>W-00001</MusicalWorkReference>
+            <Title TitleType="FormalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+            </Title>
+            <AlternateTitle TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </AlternateTitle>
+            <CreationDate IsApproximate="true">1969-04-14</CreationDate>
+            <Lyrics>Standing in the dock at Southampton, Trying to get to Holland or France. The man
+                in the mac said, "You've got to turn back". You know they didn't even give us a
+                chance. Christ you know it ain't easy, You know how hard it can be. The way things
+                are going They're going to crucify me. Finally made the plane into Paris, Honey
+                mooning down by the Seine. Peter Brown called to say, "You can make it O.K., You can
+                get married in Gibraltar, near Spain". Christ you know it ain't easy, You know how
+                hard it can be. The way things are going They're going to crucify me. Drove from
+                Paris to the Amsterdam Hilton, Talking in our beds for a week. The newspapers said,
+                "Say what you doing in bed?" I said, "We're only trying to get us some peace".
+                Christ you know it ain't easy, You know how hard it can be. The way things are going
+                They're going to crucify me. Saving up your money for a rainy day, Giving all your
+                clothes to charity. Last night the wife said, "Oh boy, when you're dead You don't
+                take nothing with you But your soul - think!" Made a lightning trip to Vienna,
+                eating chocolate cake in a bag. The newspapers said, "She's gone to his head, They
+                look just like two gurus in drag". Christ you know it ain't easy, You know how hard
+                it can be. The way things are going They're going to crucify me. Caught an early
+                plane back to London. Fifty acorns tied in a sack. The men from the press said, "We
+                wish you success, It's good to have the both of you back". Christ you know it ain't
+                easy, You know how hard it can be. The way things are going They're going to crucify
+                me. The way things are going They're going to crucify me. </Lyrics>
+            <Comment>Written by John. Shared as usual betwen John and Paul</Comment>
+            <MusicalWorkType>OriginalMusicalWork</MusicalWorkType>
+            <ContributorReference SequenceNumber="0">
+                <MusicalWorkContributorReference>P-00004</MusicalWorkContributorReference>
+                <Role>ComposerLyricist</Role>
+            </ContributorReference>
+            <ContributorReference SequenceNumber="1">
+                <MusicalWorkContributorReference>P-00005</MusicalWorkContributorReference>
+                <Role>ComposerLyricist</Role>
+            </ContributorReference>
+        </MusicalWork>
+    </MusicalWorkList>
+    <ResourceList>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00001</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 1 - Complete</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>1</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Duration>P0Y0M0DT0H2M57S</Duration>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00001</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00002</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00003</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00002</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 2 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>2</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Lennon says "Un string avec caput, Mal!" at breakdown</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00004</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00005</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00006</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00003</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 3 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>3</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line
+                "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00007</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00008</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00009</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00004</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 4 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>4</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Prior to start of take, John says to drumming Paul "Go a bit faster Ringo" to
+                which Paul replies "OK, George". Breakdown with Paul erroneously adding an extra
+                drum fill before the vocal line "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00010</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00011</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00012</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00005</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 5 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>5</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line
+                "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00013</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00014</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00015</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00006</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 6 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>6</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line
+                "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00016</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00017</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00018</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00007</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 7 - Complete</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>7</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Duration>P0Y0M0DT0H3M05S</Duration>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00019</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00020</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00021</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00008</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 8 - False Start and Take 9 - Breakdown</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>8</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>Breakdown with Paul erroneously adding an extra drum fill before the vocal line
+                "Made a lightning tip to Vienna"</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00022</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00023</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00024</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <SoundRecordingId>
+                <ISRC>GBAYE0000942</ISRC>
+            </SoundRecordingId>
+            <ResourceReference>A-00009</ResourceReference>
+            <Title TitleType="FormalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+            </Title>
+            <Version>Take 10 - Complete MASTER Take</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>9</SequenceNumber>
+            <KeySignature>E Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Duration>P0Y0M0DT0H3M0S</Duration>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>PercussionInstrument</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Bass</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType UserDefinedValue="Piano">UserDefined</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Backgrounds</InstrumentType>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Maracas</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00002</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00003</SoundRecordingSessionReference>
+            <SoundRecordingSessionReference>O-00004</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00025</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00026</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00027</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00028</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00029</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00030</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00031</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00032</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+        <SoundRecording>
+            <SoundRecordingType>MusicalWorkSoundRecording</SoundRecordingType>
+            <MainArtist>P-00006</MainArtist>
+            <ResourceReference>A-00010</ResourceReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>The Ballad Of John And Yoko</TitleText>
+                <SubTitle>(They're Gonna Crucify Me)</SubTitle>
+            </Title>
+            <Version>Take 11 - Complete</Version>
+            <LanguageOfPerformance>en</LanguageOfPerformance>
+            <SequenceNumber>10</SequenceNumber>
+            <KeySignature>G Major</KeySignature>
+            <TimeSignature>4/4</TimeSignature>
+            <Tempo>130</Tempo>
+            <Comment>One take in a higher key</Comment>
+            <SoundRecordingMusicalWorkReference>W-00001</SoundRecordingMusicalWorkReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00001</SoundRecordingContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00002</SoundRecordingContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00003</SoundRecordingContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00004</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+
+                <SoundRecordingContributorReference>P-00005</SoundRecordingContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SoundRecordingSessionReference>O-00001</SoundRecordingSessionReference>
+            <SoundRecordingRecordingComponentReference>K-00033</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00034</SoundRecordingRecordingComponentReference>
+            <SoundRecordingRecordingComponentReference>K-00035</SoundRecordingRecordingComponentReference>
+        </SoundRecording>
+    </ResourceList>
+    <RecordingComponentList>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00001</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00001</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00002</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00002</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00003</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00003</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00004</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00004</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00005</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00005</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00006</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00006</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00007</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00007</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00008</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00008</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00009</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00009</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00010</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00010</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00011</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00011</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00012</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00012</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00013</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00013</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00014</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00014</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00015</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00015</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00016</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00016</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00017</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00017</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00018</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00018</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00019</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00019</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00020</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00020</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00021</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00021</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00022</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00022</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00023</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00023</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00024</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00024</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00025</RecordingComponentReference>
+            <SequenceNumber>1</SequenceNumber>
+            <Title>Bass</Title>
+            <Comment>Overdub</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Bass</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00025</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00026</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00026</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00027</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00027</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00028</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00028</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00029</RecordingComponentReference>
+            <SequenceNumber>5</SequenceNumber>
+            <Title>Electric Guitar</Title>
+            <Comment>Overdub</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00029</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00030</RecordingComponentReference>
+            <SequenceNumber>6</SequenceNumber>
+            <Title>Electric Guitar and Piano</Title>
+            <Comment>Overdub</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType UserDefinedValue="Piano">UserDefined</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00030</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00031</RecordingComponentReference>
+            <SequenceNumber>7</SequenceNumber>
+            <Title>Background Vocal</Title>
+            <Comment>Overdub</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Backgrounds</InstrumentType>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00031</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00032</RecordingComponentReference>
+            <SequenceNumber>8</SequenceNumber>
+            <Title>Maracas and John Thumps</Title>
+            <Comment>Overdub. John thumps on the back of a guitar</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>PercussionInstrument</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Maracas</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00032</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00033</RecordingComponentReference>
+            <SequenceNumber>2</SequenceNumber>
+            <Title>Acoustic Guitar</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00033</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00034</RecordingComponentReference>
+            <SequenceNumber>3</SequenceNumber>
+            <Title>DrumSet</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00005</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00034</RecordingComponentFileReference>
+        </RecordingComponent>
+        <RecordingComponent>
+            <RecordingComponentId/>
+            <RecordingComponentReference>K-00035</RecordingComponentReference>
+            <SequenceNumber>4</SequenceNumber>
+            <Title>Lead Vocal</Title>
+            <Comment>Basic Track</Comment>
+            <ContributorReference>
+                <RecordingComponentContributorReference>P-00004</RecordingComponentContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <RecordingComponentFileReference>F-00035</RecordingComponentFileReference>
+        </RecordingComponent>
+    </RecordingComponentList>
+    <ProjectList>
+        <Project>
+            <ProjectId>
+                <ProprietaryId Namespace="Apple Release Number">R 5786</ProprietaryId>
+            </ProjectId>
+            <ProjectReference>J-00001</ProjectReference>
+            <MainArtist>P-00006</MainArtist>
+            <ProjectArtist>The Beatles</ProjectArtist>
+            <Title>The Ballad Of John And Yoko</Title>
+            <Genre>
+                <GenreText>Pop</GenreText>
+                <SubGenre>Rock</SubGenre>
+            </Genre>
+            <Label>P-00007</Label>
+            <CreationDate>1969-04-14</CreationDate>
+            <Status>Closed</Status>
+            <Comment>This will be the fisrt stereo relaese of a Beatles single in the UK. No mono
+                mix made</Comment>
+            <ContributorReference>
+                <ProjectContributorReference>P-00008</ProjectContributorReference>
+                <Role>ProductionManager</Role>
+            </ContributorReference>
+        </Project>
+    </ProjectList>
+    <SessionList>
+        <Session>
+            <SessionId>
+                <ProprietaryId Namespace="Job Number">1088</ProprietaryId>
+            </SessionId>
+            <SessionReference>O-00001</SessionReference>
+            <SessionType>Tracking</SessionType>
+            <StartDateTime>1969-04-14T14:30:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T21:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>11 Takes of Basic Track</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>AcousticGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>DrumSet</InstrumentType>
+            </ContributorReference>
+            <SessionEquipmentReference>I-00001</SessionEquipmentReference>
+            <SessionDataCarrierReference>D-00001</SessionDataCarrierReference>
+            <SessionSoundRecordingReference>A-00001</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00002</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00003</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00004</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00005</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00006</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00007</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00008</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00010</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionId>
+                <ProprietaryId Namespace="Job Number">1088</ProprietaryId>
+            </SessionId>
+            <SessionReference>O-00002</SessionReference>
+            <SessionType>Overdub</SessionType>
+            <StartDateTime>1969-04-14T14:30:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T21:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>Overdubs onto Take 10</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>ElectricGuitar</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00004</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>PercussionInstrument</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType UserDefinedValue="Piano">UserDefined</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Backgrounds</InstrumentType>
+                <InstrumentType>Voice</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Maracas</InstrumentType>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00005</SessionContributorReference>
+                <Role>Musician</Role>
+                <InstrumentType>Bass</InstrumentType>
+            </ContributorReference>
+            <SessionEquipmentReference>I-00001</SessionEquipmentReference>
+            <SessionDataCarrierReference>D-00001</SessionDataCarrierReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionId>
+                <ProprietaryId Namespace="Job Number">1088</ProprietaryId>
+            </SessionId>
+            <SessionReference>O-00003</SessionReference>
+            <SessionType>Mixing</SessionType>
+            <StartDateTime>1969-04-14T21:00:00.0</StartDateTime>
+            <EndDateTime>1969-04-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Studio 3</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>true</IsAnalogSession>
+            <Comment>Stereo Mixing from Take 10 onto Analog 1/4"</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00001</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00002</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00003</SessionContributorReference>
+                <Role>TapeOperator</Role>
+            </ContributorReference>
+            <SessionEquipmentReference>I-00001</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00002</SessionEquipmentReference>
+            <SessionDataCarrierReference>D-00001</SessionDataCarrierReference>
+            <SessionDataCarrierReference>D-00002</SessionDataCarrierReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionId>
+                <ProprietaryId Namespace="Job Number">Archive-1088</ProprietaryId>
+            </SessionId>
+            <SessionReference>O-00004</SessionReference>
+            <SessionType>Transfer</SessionType>
+            <StartDateTime>2009-04-14T21:00:00.0</StartDateTime>
+            <EndDateTime>2009-04-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Steve Rooke's Matering Room</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>false</IsAnalogSession>
+            <BitDepth>24</BitDepth>
+<SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <Comment>Digitize analog reels for iTunes Remastering, Rock Band video game and
+                archiving</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00009</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00010</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00011</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <SessionEquipmentReference>I-00003</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00004</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00005</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00006</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00007</SessionEquipmentReference>
+            <SessionDataCarrierReference>D-00001</SessionDataCarrierReference>
+            <SessionDataCarrierReference>D-00002</SessionDataCarrierReference>
+            <SessionDataCarrierReference>D-00003</SessionDataCarrierReference>
+            <SessionSoundRecordingReference>A-00001</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00002</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00003</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00004</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00005</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00006</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00007</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00008</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+            <SessionSoundRecordingReference>A-00010</SessionSoundRecordingReference>
+        </Session>
+        <Session>
+            <SessionId>
+                <ProprietaryId Namespace="Job Number">Archive-1088</ProprietaryId>
+            </SessionId>
+            <SessionReference>O-00005</SessionReference>
+            <SessionType>Mastering</SessionType>
+            <StartDateTime>2009-06-14T21:00:00.0</StartDateTime>
+            <EndDateTime>2009-06-14T23:00:00.0</EndDateTime>
+            <VenueName>Abbey Road Studios</VenueName>
+            <VenueAddress>St. Johns Wood London NW8</VenueAddress>
+            <TerritoryCode IdentifierType="ISO">GB</TerritoryCode>
+            <VenueRoom>Steve Rooke's Matering Room</VenueRoom>
+            <IsUnionSession>false</IsUnionSession>
+            <IsAnalogSession>false</IsAnalogSession>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <Comment>Mastering for iTunes</Comment>
+            <ContributorReference>
+                <SessionContributorReference>P-00009</SessionContributorReference>
+                <Role>StudioProducer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00010</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <ContributorReference>
+                <SessionContributorReference>P-00011</SessionContributorReference>
+                <Role>Engineer</Role>
+            </ContributorReference>
+            <SessionEquipmentReference>I-00003</SessionEquipmentReference>
+            <SessionEquipmentReference>I-00005</SessionEquipmentReference>
+            <SessionDataCarrierReference>D-00003</SessionDataCarrierReference>
+            <SessionSoundRecordingReference>A-00009</SessionSoundRecordingReference>
+        </Session>
+    </SessionList>
+    <EquipmentList>
+        <Equipment>
+            <EquipmentReference>I-00001</EquipmentReference>
+            <EquipmentType>Recorder</EquipmentType>
+            <EquipmentName>1 Inch 8 Track Recorder</EquipmentName>
+            <ManufacturerName>Ampex</ManufacturerName>
+            <ModelName>MM 1000</ModelName>
+            <SerialNumber>12345678</SerialNumber>
+            <Comment>Not sure about manufacturer and model</Comment>
+        </Equipment>
+        <Equipment>
+            <EquipmentReference>I-00002</EquipmentReference>
+            <EquipmentType>Recorder</EquipmentType>
+            <EquipmentName>1/4 Inch Stereo Recorder</EquipmentName>
+            <Comment>Mixdown deck</Comment>
+        </Equipment>
+        <Equipment>
+            <EquipmentId>
+                <ProprietaryId Namespace="Studio 3">ProTools Rig</ProprietaryId>
+            </EquipmentId>
+            <EquipmentReference>I-00003</EquipmentReference>
+            <EquipmentType>Computer</EquipmentType>
+            <EquipmentName>Mac Pro</EquipmentName>
+            <ManufacturerName>Apple</ManufacturerName>
+            <ModelName>MacPro 5,1</ModelName>
+            <SerialNumber>CQ2LXY4ZFH07</SerialNumber>
+            <Comment>Studio Mac Pro running ProTools 11.x Software</Comment>
+        </Equipment>
+        <Equipment>
+            <EquipmentId>
+                <ProprietaryId Namespace="Studio 3">A/D Converter Box</ProprietaryId>
+            </EquipmentId>
+            <EquipmentReference>I-00004</EquipmentReference>
+            <EquipmentType>SignalProcessor</EquipmentType>
+            <EquipmentName>A/D Converter</EquipmentName>
+            <ManufacturerName>Prism</ManufacturerName>
+            <Comment>A/D interface to ProTools (8 Channels)</Comment>
+        </Equipment>
+        <Equipment>
+            <EquipmentId>
+                <ProprietaryId Namespace="DAW">ProTools Software</ProprietaryId>
+            </EquipmentId>
+            <EquipmentReference>I-00005</EquipmentReference>
+            <EquipmentType>Software</EquipmentType>
+            <EquipmentName>ProTools</EquipmentName>
+            <ManufacturerName>Avid</ManufacturerName>
+            <ModelName>ProTools 11</ModelName>
+        </Equipment>
+        <Equipment>
+            <EquipmentReference>I-00006</EquipmentReference>
+            <EquipmentType>Recorder</EquipmentType>
+            <EquipmentName>1 Inch 8 Track Recorder</EquipmentName>
+            <Comment>Used for Digital Transfer</Comment>
+        </Equipment>
+        <Equipment>
+            <EquipmentReference>I-00007</EquipmentReference>
+            <EquipmentType>Recorder</EquipmentType>
+            <EquipmentName>1/4 Inch Stereo Recorder</EquipmentName>
+            <ManufacturerName>Studer</ManufacturerName>
+            <ModelName>A80</ModelName>
+            <Comment>Transfer deck</Comment>
+        </Equipment>
+    </EquipmentList>
+    <DataCarrierList>
+        <DataCarrier>
+            <DataCarrierId>
+                <ProprietaryId Namespace="TapeID">641380</ProprietaryId>
+            </DataCarrierId>
+            <DataCarrierReference>D-00001</DataCarrierReference>
+            <DataCarrierType>1InchAnalogAudioTape_10.5InchReel</DataCarrierType>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Multitrack Master</TitleText>
+            </Title>
+            <ManufacturerName>Ampex</ManufacturerName>
+            <ModelName>406</ModelName>
+            <NumberOfDataCarriersInSet>1</NumberOfDataCarriersInSet>
+            <DataCarrierOfSet>1</DataCarrierOfSet>
+            <ContentSummary>11 takes of The Ballad Of John And Yoko</ContentSummary>
+            <CurrentLocation>Abbey Road Vault</CurrentLocation>
+        </DataCarrier>
+        <DataCarrier>
+            <DataCarrierId>
+                <ProprietaryId Namespace="TapeID">345678</ProprietaryId>
+            </DataCarrierId>
+            <DataCarrierReference>D-00002</DataCarrierReference>
+            <DataCarrierType>1/4InchAnalogAudioTape_10.5InchReel</DataCarrierType>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Stereo Mix Master</TitleText>
+            </Title>
+            <ManufacturerName>Ampex</ManufacturerName>
+            <ModelName>406</ModelName>
+            <NumberOfDataCarriersInSet>1</NumberOfDataCarriersInSet>
+            <DataCarrierOfSet>1</DataCarrierOfSet>
+            <ContentSummary>5 mixes of The Ballad Of John And Yoko</ContentSummary>
+            <CurrentLocation>Abbey Road Vault</CurrentLocation>
+        </DataCarrier>
+        <DataCarrier>
+            <DataCarrierId>
+                <ProprietaryId Namespace="Hard Drives">Hard Drive 001</ProprietaryId>
+            </DataCarrierId>
+            <DataCarrierReference>D-00003</DataCarrierReference>
+            <DataCarrierType>HardDiskDrive_ExternalFirewire/UsbInterface</DataCarrierType>
+            <Title>
+                <TitleText>ProTools Hard Drive</TitleText>
+                <SubTitle>2 TB USB</SubTitle>
+            </Title>
+            <ManufacturerName>Glyph</ManufacturerName>
+            <ModelName>S2000</ModelName>
+            <NumberOfDataCarriersInSet>1</NumberOfDataCarriersInSet>
+            <DataCarrierOfSet>1</DataCarrierOfSet>
+            <Comment>Has a butterfly sticker on the top of the hard drive</Comment>
+            <DataCarrierFileReference>F-00001</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00002</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00003</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00004</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00005</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00006</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00007</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00008</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00009</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00010</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00011</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00012</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00013</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00014</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00015</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00016</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00017</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00018</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00019</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00020</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00021</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00022</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00023</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00024</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00025</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00026</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00027</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00028</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00029</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00030</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00031</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00032</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00033</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00034</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00035</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00036</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00037</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00038</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00039</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00040</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00041</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00042</DataCarrierFileReference>
+            <DataCarrierFileReference>F-00043</DataCarrierFileReference>
+        </DataCarrier>
+    </DataCarrierList>
+    <ElementList>
+        <Element>
+            <ElementReference>M-00001</ElementReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Multitrack Master analog tape</TitleText>
+            </Title>
+            <IsMultiTrack>true</IsMultiTrack>
+            <Designation>Master</Designation>
+            <Configuration>8Track</Configuration>
+            <FileType>AnaFile</FileType>
+            <Comment>Original Multitrack Master</Comment>
+            <ElementDataCarrierReference>
+                <ElementDataCarrierReference>D-00001</ElementDataCarrierReference>
+                <DataCarrierFormat>AnalogAudio</DataCarrierFormat>
+            </ElementDataCarrierReference>
+            <ElementSessionReference>O-00001</ElementSessionReference>
+            <ElementSessionReference>O-00002</ElementSessionReference>
+            <ElementSoundRecordingReference>A-00001</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00002</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00003</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00004</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00005</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00006</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00007</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00008</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00009</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00010</ElementSoundRecordingReference>
+        </Element>
+        <Element>
+            <ElementReference>M-00002</ElementReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Mix Master analog tape</TitleText>
+            </Title>
+            <IsMultiTrack>false</IsMultiTrack>
+            <Designation>Master</Designation>
+            <Configuration>HalfTrackStereo</Configuration>
+            <FileType>AnaFile</FileType>
+            <Comment>All 5 Mixes on this one tape</Comment>
+            <ElementDataCarrierReference>
+                <ElementDataCarrierReference>D-00002</ElementDataCarrierReference>
+                <DataCarrierFormat>AnalogAudio</DataCarrierFormat>
+            </ElementDataCarrierReference>
+            <ElementSessionReference>O-00003</ElementSessionReference>
+            <ElementSoundRecordingReference>A-00009</ElementSoundRecordingReference>
+        </Element>
+        <Element>
+            <ElementReference>M-00003</ElementReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Digital multitrack master transferred from analog tape</TitleText>
+            </Title>
+            <IsMultiTrack>true</IsMultiTrack>
+            <Designation>Transfer</Designation>
+            <Configuration>ProTools</Configuration>
+            <BitDepth>24</BitDepth>
+<SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <FileType>BwfFile</FileType>
+            <Comment>Digital Copy of Analog Tape</Comment>
+            <ElementDataCarrierReference>
+                <ElementDataCarrierReference>D-00003</ElementDataCarrierReference>
+                <DataCarrierFormat>HierarchicalFileSystemPlus</DataCarrierFormat>
+            </ElementDataCarrierReference>
+            <ElementSessionReference>O-00004</ElementSessionReference>
+            <ElementSoundRecordingReference>A-00001</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00002</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00003</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00004</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00005</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00006</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00007</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00008</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00009</ElementSoundRecordingReference>
+            <ElementSoundRecordingReference>A-00010</ElementSoundRecordingReference>
+        </Element>
+        <Element>
+            <ElementReference>M-00004</ElementReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Digital mix master transferred from analog tape</TitleText>
+            </Title>
+            <IsMultiTrack>false</IsMultiTrack>
+            <Designation>Transfer</Designation>
+            <Configuration>ProTools</Configuration>
+            <BitDepth>24</BitDepth>
+<SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <FileType>BwfFile</FileType>
+            <Comment>Digital Copy of Analog Tape</Comment>
+            <ElementDataCarrierReference>
+                <ElementDataCarrierReference>D-00003</ElementDataCarrierReference>
+                <DataCarrierFormat>HierarchicalFileSystemPlus</DataCarrierFormat>
+            </ElementDataCarrierReference>
+            <ElementSessionReference>O-00004</ElementSessionReference>
+            <ElementSoundRecordingReference>A-00009</ElementSoundRecordingReference>
+        </Element>
+        <Element>
+            <ElementReference>M-00005</ElementReference>
+            <Title TitleType="OriginalTitle">
+                <TitleText>Mastered for iTunes</TitleText>
+            </Title>
+            <IsMultiTrack>false</IsMultiTrack>
+            <Designation>Master</Designation>
+            <Configuration>InterleavedStereoFiles</Configuration>
+            <BitDepth>24</BitDepth>
+<SamplingRate>192</SamplingRate>
+            <Timecode>
+                <TimecodeType>SMPTE</TimecodeType>
+                <FrameRate>30</FrameRate>
+                <IsDropFrame>false</IsDropFrame>
+            </Timecode>
+            <FileType>BwfFile</FileType>
+            <Comment>Mastered for iTunes</Comment>
+            <ElementDataCarrierReference>
+                <ElementDataCarrierReference>D-00003</ElementDataCarrierReference>
+                <DataCarrierFormat>HierarchicalFileSystemPlus</DataCarrierFormat>
+            </ElementDataCarrierReference>
+            <ElementSessionReference>O-00005</ElementSessionReference>
+            <ElementSoundRecordingReference>A-00009</ElementSoundRecordingReference>
+        </Element>
+    </ElementList>
+    <FileList>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE7681AE-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00001</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 1\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>001b4dd8df432bc22fa9e0e5144c478d</HashSum></HashSum>
+            <Size>206</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CEDC944C-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00002</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 1\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>003324a56f375baa991dcbefae969700</HashSum></HashSum>
+            <Size>206</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE766973-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00003</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 1\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>00a32d279cfca5fe0d5614b9549f31ce</HashSum></HashSum>
+            <Size>206</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CEC32C29-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00004</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 2\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>00eb6ccb097bad77525c505545a12c74</HashSum></HashSum>
+            <Size>142</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDFCF96A-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00005</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 2\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>00faf67accc544169c1716edcba34742</HashSum></HashSum>
+            <Size>142</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE833B22-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00006</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 2\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0126db1b6e0631e01ed3f35bc3e8f8d0</HashSum></HashSum>
+            <Size>142</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE6A06DD-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00007</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 3\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>01813796e3d5a721a66b2b32b7de91bb</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE43EA6C-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00008</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 3\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>01e706427bb18d5d1e7444fc6dddd667</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE507002-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00009</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 3\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>020a7ea8fc54fe1da88e546049c4c3b3</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE375C3E-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00010</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 4\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>028f1aebc91f107e89f466a615caaa44</HashSum></HashSum>
+            <Size>148</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE50B1E0-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00011</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 4\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>02e1e8a8f68f016e06f77dfdc256e317</HashSum></HashSum>
+            <Size>148</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE909204-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00012</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 4\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0322bb213c55416f3062847bc805a1da</HashSum></HashSum>
+            <Size>103</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CEA9C08A-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00013</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 5\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>03510ed0f542aa2ff7205da9b8a52904</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDE0E7E8-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00014</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 5\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0360aa990e5e8852bb330dbb1f8c5e3c</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDE0EADE-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00015</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 5\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0360aa990e5e8852bb330dbb1f8c7a4d</HashSum></HashSum>
+            <Size>146</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE6A475C-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00016</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 6\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>039fa7897cc132baa133166b9a353006</HashSum></HashSum>
+            <Size>143</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE2A5FC0-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00017</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 6\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0485bc1366776df18a4738bd30bc4087</HashSum></HashSum>
+            <Size>143</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE50CA51-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00018</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 6\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>05221b5faaec7399dac652785f6906d4</HashSum></HashSum>
+            <Size>143</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE767B8A-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00019</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 7\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>CE767B8A-3F43-11DB-8C0F-000393BB8388</HashSum></HashSum>
+            <Size>308</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE8FF616-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00020</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 7\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>060d3527a0c4c4c10b089289979b760a</HashSum></HashSum>
+            <Size>308</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDFCB2A1-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00021</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 7\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>064e6d8cca5bac4e70fc80b9c7c0fde6</HashSum></HashSum>
+            <Size>308</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE1DF7F8-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00022</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 9\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>06f7062671051a95b8d911e30586fac6</HashSum></HashSum>
+            <Size>216</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE5D565C-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00023</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 9\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>073454311e77a28c9667dbdca638e282</HashSum></HashSum>
+            <Size>216</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE6A1795-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00024</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 9\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>078cb12f183d7f5b53432f7ccc5228c3</HashSum></HashSum>
+            <Size>216</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE908F1F-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00025</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\Bass.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>08353dad6dd87b7cf96198780d6ba158</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDE10F32-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00026</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>086512c35171e12db928cc0118596128</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE370894-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00027</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>08a1665b8220fcbe20d9eaa4b362fecf</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CEC2C2AF-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00028</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>08c6bcb5aa7da4642dcb851268cc924f</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE8389B1-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00029</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\ElectricGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>08f30a271927cfefc85e79dc5d7b5851</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDFC7D96-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00030</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\ElectricGuitar_Piano.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0915850c23ee8dba110948b77fc3f620</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE908958-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00031</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\BackgroundVocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>091c645bb16cc0bab24c437e0de2d1d5</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE76E29F-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00032</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 10\Maracas_Thumps.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>096de34450aa0ba6f9c3621f00e13411</HashSum></HashSum>
+            <Size>310</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE377156-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00033</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 11\AcousticGuitar.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0989f4e0d7762d4f5289ad62fbe657cd</HashSum></HashSum>
+            <Size>300</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE441104-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00034</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 11\Drums.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>09f9d295cfd2df9b61ffc054a6fa04dd</HashSum></HashSum>
+            <Size>300</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE83B425-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00035</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\Audio_Files\Take 11\Lead_Vocal.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0a01ff048aef9ac982304594a1073061</HashSum></HashSum>
+            <Size>300</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE5D130D-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00036</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mixes\Stereo_Mix_1.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0a043da12a83be9b19d7b19225d8c890</HashSum></HashSum>
+            <Size>650</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDFC7466-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00037</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mixes\Stereo_Mix_2.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0a2845720bb3011ad7982209eb63ea25</HashSum></HashSum>
+            <Size>622</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CDFCB5AE-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00038</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mixes\Stereo_Mix_3.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0a3aefaab000967fdbc16d5e0865b851</HashSum></HashSum>
+            <Size>626</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE50BE1A-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00039</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mixes\Stereo_Mix_4.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0a8d4f33ebc509b1720ed657a4672822</HashSum></HashSum>
+            <Size>617</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE5D683E-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00040</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mixes\Stereo_Mix_5.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0b530e7cb5ea514d99cdf5138413744c</HashSum></HashSum>
+            <Size>622</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>192</SamplingRate>
+        </File>
+        <File>
+            <FileId>
+                <ProprietaryId Namespace="GUID">CE376850-3F43-11DB-8C0F-000393BB8388</ProprietaryId>
+            </FileId>
+            <FileReference>F-00041</FileReference>
+            <FileType>BwfFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\Audio_Files\Mastered\Mastered_for_iTunes.wav</URI>
+            <HashSum><Algorithm>MD5</Algorithm><HashSum>0ba0ef68cdf2367b62d25b664892bebf</HashSum></HashSum>
+            <Size>327</Size>
+            <BitDepth>24</BitDepth>
+            <SamplingRate>96</SamplingRate>
+        </File>
+        <File>
+            <FileReference>F-00042</FileReference>
+            <FileType>PtsFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Multitrack Master Transfer\BOJAY Multitrack Master Transfer.ptx</URI>
+        </File>
+        <File>
+            <FileReference>F-00043</FileReference>
+            <FileType>PtsFile</FileType>
+            <URI>ProTools Hard Drive\BOJAY Mix Master Transfer\BOJAY Mix Master Transfer.ptx</URI>
+        </File>
+    </FileList>
+    <ImportedRinFiles>
+        <IncorporatedRecordingInformationNotificationFile SchemaVersionId="/f-rin/10" LanguageAndScriptCode="en" />        
+    </ImportedRinFiles>
+</rin:RecordingInformationNotification>

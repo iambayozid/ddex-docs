@@ -16,10 +16,12 @@ Elements must appear in the order listed (XML Schema sequence).
 | Element | Card. | Required? | Type | What it means |
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
-| ↳ `StartDate` | 0–1 | Optional | [EventDate](/reference/ern-432/event-date) | A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DD). The StartDate must be no later than the EndDate if both are provided. |
-| ↳ `EndDate` | 0–1 | Optional | [EventDate](/reference/ern-432/event-date) | A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. |
-| ↳ `StartDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-432/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The StartDateTime must be no later than the EndDateTime if both are provided. |
-| ↳ `EndDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-432/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The EndDateTime must not be earlier than the StartDateTime if both are provided. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `StartDate` | 0–1 | Optional | [EventDate](/reference/ern-432/event-date) | A Composite containing details of the Date and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DD). The StartDate must be no later than the EndDate if both are provided. |
+| ↳ ↳ `EndDate` | 0–1 | Optional | [EventDate](/reference/ern-432/event-date) | A Composite containing details of the Date and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DD). The EndDate must not be earlier than the StartDate if both are provided. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `StartDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-432/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the beginning of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The StartDateTime must be no later than the EndDateTime if both are provided. |
+| ↳ ↳ `EndDateTime` | 0–1 | Optional | [EventDateTime](/reference/ern-432/event-date-time) | A Composite containing details of the DateTime and Place of an Event that marks the end of the Period (in ISO 8601 format: YYYY-MM-DDThh:mm:ss). The EndDateTime must not be earlier than the StartDateTime if both are provided. |
 
 ## Used in
 

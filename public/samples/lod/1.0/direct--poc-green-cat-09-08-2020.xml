@@ -1,0 +1,90 @@
+<lod:LoDMessage xmlns:lod="http://ddex.net/xml/mc-us-lod/10"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://ddex.net/xml/mc-us-lod/10 http://ddex.net/xml/mc-us-lod/10/us-letter-of-direction-choreography.xsd"
+	LanguageAndScriptCode="en">
+	<MessageHeader>
+		<MessageId>123</MessageId>
+		<MessageSender>
+			<PartyId>PADPIDA11111111111</PartyId>
+		</MessageSender>
+		<MessageRecipient>
+			<PartyId>PADPIDA2222222222</PartyId>
+		</MessageRecipient>
+		<MessageCreatedDateTime>2020-03-09T10:10:10Z</MessageCreatedDateTime>
+	</MessageHeader>
+	<PartyList>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID1111</ProprietaryId>
+			</PartyId>
+			<PartyReference>P584477996</PartyReference>
+			<PartyName>
+				<FullName>Blacky</FullName>
+			</PartyName>
+			<IsOrganization>false</IsOrganization>
+		</Party>
+		<Party>
+			<PartyId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropID3333</ProprietaryId>
+			</PartyId>
+			<PartyReference>P53026414</PartyReference>
+			<PartyName>
+				<FullName>Publisher E</FullName>
+			</PartyName>
+			<IsOrganization>true</IsOrganization>
+		</Party>
+	</PartyList>
+	<WorkList>
+		<MusicalWork>
+			<MusicalWorkReference>WWW01523233000</MusicalWorkReference>
+			<MusicalWorkId>
+				<ProprietaryId Namespace="PADPIDA11111111111">PropIdAAAA</ProprietaryId>
+			</MusicalWorkId>
+			<Title>
+				<TitleText>Down it goes</TitleText>
+			</Title>
+			<Writer>
+				<WriterPartyReference>P584477996</WriterPartyReference>
+			</Writer>
+		</MusicalWork>
+	</WorkList>
+	<RightShareList>
+		<RightShare>
+			<RightShareReference>S1</RightShareReference>
+			<RightShareType>MusicalWorkCollectionShare</RightShareType>
+			<RightShareWorkReference>WWW01523233000</RightShareWorkReference>
+			<TerritoryCode>US</TerritoryCode>
+			<RightsType>MechanicalRight</RightsType>
+			<UseType>OnDemandStream</UseType>
+			<UseType>PermanentDownload</UseType>
+			<RightsController>
+				<RightsControllerPartyReference>P584477996</RightsControllerPartyReference>
+			</RightsController>
+			<ValidityPeriod>
+				<StartDate>2018-07-01</StartDate>
+			</ValidityPeriod>
+			<RightSharePercentage>100</RightSharePercentage>
+		</RightShare>
+	</RightShareList>
+	<CatalogTransferList>
+		<CatalogTransfer>
+			<CatalogTransferId Namespace="PADPIDA11111111111"
+				>CatTransfer1234567890</CatalogTransferId>
+			<CatalogTransferType>StandardCatalogTransfer</CatalogTransferType>
+			<CatalogName Namespace="PADPIDA11111111111">
+				<Name>Green Cat</Name>
+			</CatalogName>
+			<TransferredRightShareList>
+				<IsPartial>true</IsPartial>
+				<TransferredRightShare>
+					<PostTransfer>S1</PostTransfer>
+				</TransferredRightShare>
+			</TransferredRightShareList>
+			<Condition>
+				<TerritoryCode>US</TerritoryCode>
+				<EffectiveTransferDate>2018-07-01</EffectiveTransferDate>
+				<RightsType>MechanicalRight</RightsType>
+			</Condition>
+		</CatalogTransfer>
+	</CatalogTransferList>
+</lod:LoDMessage>

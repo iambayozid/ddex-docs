@@ -18,8 +18,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | `DocumentType` | 0–1 | Optional | [DocumentType_LoD](/reference/allowed-values/document-type-lo-d) (allowed values) | A Type of document sent in this Message. |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `ReferencedDocumentId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of an Identifier of a previously sent document. |
-| ↳ `URL` | 1 | Required | string | A URL of the PDF File of the contract. |
-| ↳ `DocumentId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of the Identifier of the document sent in this Message, for future reference. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `URL` | 1 | Required | string | A URL of the PDF File of the contract. |
+| ↳ ↳ `DocumentId` | 1 | Required | [ProprietaryId](/reference/lod-10/proprietary-id) | A Composite containing details of the Identifier of the document sent in this Message, for future reference. |
 
 ## Used in
 

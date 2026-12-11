@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { BookOpen, Braces, Library, Send } from "lucide-react";
+import { BookOpen, Braces, FileArchive, Library, Send } from "lucide-react";
 
 type CollectionIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -36,6 +36,14 @@ export const docsCollections = [
     defaultPath: "/standards/overview",
     description: "MEAD, PIE, RIN, DSR, CDM, MWN, MWL, RDR, BWARM and the rest.",
     icon: Library,
+  },
+  {
+    id: "samples",
+    title: "Samples",
+    path: "/samples",
+    defaultPath: "/samples/overview",
+    description: "Sample DDEX files to download for every standard and version, checked against the XSDs.",
+    icon: FileArchive,
   },
   {
     id: "reference",

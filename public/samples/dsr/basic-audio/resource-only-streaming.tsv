@@ -1,0 +1,18 @@
+HEAD	dsrf/1.1/1.4/1.3	BasicAudioProfile	1.3	3a5c2d49	2020-10-28T20:00:00Z	1	1	2020-09-01	2020-09-30	PADPIDA20110217043	SenderName	ServiceDescription			
+#HEAD	MessageVersion	Profile	ProfileVersion	MessageId	MessageCreatedDateTime	FileNumber	NumberOfFiles	UsageStartDate	UsageEndDate	SenderPartyId	SenderName	ServiceDescription	RecipientPartyId	RecipientName	RepresentedRepertoire
+#SY01.02	SummaryRecordId	DistributionChannel	DistributionChannelDPID	CommercialModel	UseType	Territory	ServiceDescription	TotalUsages	Subscribers	CurrencyOfReporting	NetRevenue	IndirectValue	CurrencyOfTransaction	ExchangeRate
+#AS02.03	BlockId	ResourceReference	DspResourceId	ResourceISRC	ResourceTitle	ResourceSubTitle	ResourceDisplayArtistName	ResourceDisplayArtistPartyId	ResourceDuration	ResourceType	MusicalWorkISWC	MusicalWorkComposerAuthorName	MusicalWorkComposerAuthorPartyId	MusicalWorkArrangerName	MusicalWorkArrangerPartyId	MusicPublisherName	MusicPublisherPartyId	MusicalWorkContributorName	MusicalWorkContributorPartyId	ProprietaryMusicalWorkId	IsMasterRecording	IsSubjectToOwnershipConflict	LastConflictCheck
+#SU02.02	BlockId	SummaryRecordId	SalesTransactionId	TransactedRelease	TransactedResource	IsRoyaltyBearing	NumberOfStreams	PriceConsumerPaidExcSalesTax	PromotionalActivity	UseType
+#FOOT	NumberOfLinesInFile	NumberOfLinesInReport	NumberOfSummaryRecords	NumberOfBlocksInFile	NumberOfBlocksInReport
+SY01.02	1			SubscriptionModel	OnDemandStream	AT	ServiceDescription	150	22.5	EUR	220.50	0.00	EUR	1.00
+AS02.03	1	ARESOURCE01	DSPRESOURCE01	USA560841485	Gangsta's Paradise		Coolio		PT237S	SoundRecording								Coolio					
+SU02.02	1	1	tx-8f9e		ARESOURCE01	true	16			
+AS02.03	2	ARESOURCE01	DSPRESOURCE02	GBDVX0400056	Everyday I Love You Less and Less		Kaiser Chiefs		PT217S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+SU02.02	2	1	tx-8f2e		ARESOURCE01	true	110			
+AS02.03	3	ARESOURCE01	DSPRESOURCE03	GBDVX0400055	Oh My God		Kaiser Chiefs		PT214S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+SU02.02	3	1	tx-8g4e		ARESOURCE01	true	14			
+AS02.03	4	ARESOURCE01	DSPRESOURCE04	GBDVX0400066	What Did I Ever Give You		Kaiser Chiefs		PT249S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+SU02.02	4	1	tx-8z3e		ARESOURCE01	true	5			
+AS02.03	5	ARESOURCE01	DSPRESOURCE05	GBDVX0400069	Team Mate		Kaiser Chiefs		PT203S	SoundRecording		Andrew White|Nick Baines|Nick Hodgson|Ricky Wilson|Simon Rix											
+SU02.02	5	1	tx-7f7e		ARESOURCE01	true	5			
+FOOT	18	18	1	5	5

@@ -17,8 +17,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
-| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the PartyName(s). |
-| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/mlc-141/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/mlc-141/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
 | `DisplayArtistRole` | 1–n | Required, repeatable | [DisplayArtistRole](/reference/mlc-141/display-artist-role) | A Composite containing details of a ContributorRole played by the DisplayArtist. |
 | `Nationality` | 0–n | Optional, repeatable | [CurrentTerritoryCode](/reference/mlc-141/current-territory-code) | The nationality of the Artist. |
 

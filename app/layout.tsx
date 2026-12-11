@@ -2,10 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { RootProvider } from "fumadocs-ui/provider/next";
-import { DocsLayout } from "fumadocs-ui/layouts/notebook";
-import { baseOptions } from "@/lib/layout.shared";
-import { source } from "@/lib/source";
-import { DocsSiteHeader } from "@/components/docs-site-header";
 import { siteConfig } from "@/lib/site-config";
 import { WebVitals } from "@/components/web-vitals";
 import { getOgImagePath, jsonLdScript } from "@/lib/seo";
@@ -101,21 +97,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd) }}
         />
         <WebVitals />
-        <RootProvider>
-          <DocsLayout
-            {...baseOptions()}
-            tree={source.getPageTree()}
-            nav={{ mode: "top" }}
-            tabs={false}
-            slots={{ header: DocsSiteHeader }}
-            sidebar={{
-              collapsible: true,
-              defaultOpenLevel: 1,
-            }}
-          >
-            {children}
-          </DocsLayout>
-        </RootProvider>
+        {/* The docs chrome (header, sidebar) lives in components/docs-shell.tsx so each page can get its own sidebar tree. */}
+        <RootProvider>{children}</RootProvider>
       </body>
     </html>
   );

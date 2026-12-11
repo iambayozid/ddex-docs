@@ -16,10 +16,12 @@ Elements must appear in the order listed (XML Schema sequence).
 | Element | Card. | Required? | Type | What it means |
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
-| ↳ `StartPoint` | 1 | Required | decimal number | The start point given in seconds from the start of the referenced Resource. |
-| ↳ `EndPoint` | 0–1 | Optional | decimal number | The end point given in seconds from the start of the referenced Resource. |
-| ↳ `StartBar` | 1 | Required | integer | The start point given in bars from the start of the referenced Work. |
-| ↳ `EndBar` | 0–1 | Optional | integer | The end point given in bars from the start of the referenced Work. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `StartPoint` | 1 | Required | decimal number | The start point given in seconds from the start of the referenced Resource. |
+| ↳ ↳ `EndPoint` | 0–1 | Optional | decimal number | The end point given in seconds from the start of the referenced Resource. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `StartBar` | 1 | Required | integer | The start point given in bars from the start of the referenced Work. |
+| ↳ ↳ `EndBar` | 0–1 | Optional | integer | The end point given in bars from the start of the referenced Work. |
 | `Value` | 1 | Required | decimal number | The value of the beats per minute. |
 
 ## Used in

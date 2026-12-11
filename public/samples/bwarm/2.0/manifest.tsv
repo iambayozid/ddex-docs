@@ -1,0 +1,16 @@
+#DataFeedVersionId	AvsVersionId	DataFeedSender	DataFeedSenderDPID	DataFeedRecipient	DataFeedRecipientDPID	DataFeedCreatedDateTime 
+2.0	6	The MLC	PADPIDA12345678910			2024-05-08T 11:14:45Z
+#TableType	FileName	NumberOfLinesInFile	MD5HashSum
+MusicalWorks	musicalworks.tsv	10	
+AlternativeMusicalWorkTitles	alternativemusicalworktitles.tsv	1	
+MusicalWorkIdentifiers	musicalworkidentifiers.tsv	6	
+Parties	parties.tsv	40	
+MusicalWorkRightShares	musicalworkrightshares.tsv	38	
+Resources	resources.tsv	0	
+AlternativeResourceTitles	alternativeresourcetitles.tsv	0	
+ResourceIdentifiers	resourceidentifiers.tsv	0	
+Releases	releases.tsv	0	
+ReleaseIdentifiers	releaseidentifiers.tsv	0	
+WorkResourceLinks	workresourcelinks.tsv	0	
+UnclaimedMusicalWorkRightShares	unclaimedmusicalworkrightshares.tsv	0	
+EOF	14				

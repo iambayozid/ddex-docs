@@ -17,8 +17,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | --- | --- | --- | --- | --- |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyId` | 1–n | Required, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
-| ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-432/party-name) | A Composite containing details of the PartyName(s). |
-| ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyName` | 1–n | Required, repeatable | [PartyName](/reference/ern-432/party-name) | A Composite containing details of the PartyName(s). |
+| ↳ ↳ `PartyId` | 0–n | Optional, repeatable | [DetailedPartyId](/reference/ern-432/detailed-party-id) | A Composite containing details of the PartyId for the Party. If no Namespace is given, the Identifier is a DdexPartyId (DPID). Note that DPIDs are not normally used to identify Artists, producers or other Creators. |
 | `Role` | 0–n | Optional, repeatable | [ContributorRole](/reference/ern-432/contributor-role) | A Composite containing details of a Role played by the Contributor. |
 | `InstrumentType` | 0–n | Optional, repeatable | [InstrumentType](/reference/ern-432/instrument-type) | A Type of musical Instrument played by the Artist. |
 | `HasMadeFeaturedContribution` | 0–1 | Optional | boolean (`true` / `false`) | A Flag indicating whether the Contributor is a featured Artist (=true) or not (=false). |

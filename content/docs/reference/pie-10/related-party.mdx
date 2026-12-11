@@ -20,8 +20,9 @@ Elements must appear in the order listed (XML Schema sequence).
 | `BusinessPurpose` | 0–1 | Optional | string | A business Purpose for which the two Parties can be treated as the same. |
 | **Choose one of:** | 1 | Required | | |
 | ↳ `PartyRelatedPartyReference` | 1 | Required | ID reference matching `P[\d\-_a-zA-Z]+` | A Reference for a related Party (specific to this Message). This is a LocalPartyAnchorReference starting with the letter P. |
-| ↳ `PartyId` | 0–1 | Optional | [DetailedPartyIdForParty](/reference/pie-10/detailed-party-id-for-party) | A Composite containing details of the PartyId for the Party. |
-| ↳ `PartyName` | 0–1 | Optional | [PartyName](/reference/pie-10/party-name) | A Composite containing details of a PartyName. |
+| ↳ **Group (together):** | 1 | Required | | |
+| ↳ ↳ `PartyId` | 0–1 | Optional | [DetailedPartyIdForParty](/reference/pie-10/detailed-party-id-for-party) | A Composite containing details of the PartyId for the Party. |
+| ↳ ↳ `PartyName` | 0–1 | Optional | [PartyName](/reference/pie-10/party-name) | A Composite containing details of a PartyName. |
 | `Description` | 0–n | Optional, repeatable | [Description](/reference/pie-10/description) | A Composite containing details of a Description for the relationship. |
 | `Contract` | 0–1 | Optional | string | A Contract in which the Party and the related Party are involved. |
 | `ValidityPeriod` | 0–n | Optional, repeatable | [ValidityPeriod](/reference/pie-10/validity-period) | A Composite containing details about the Period of Time for which the relationship is valid. |
